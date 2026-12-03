@@ -465,8 +465,9 @@ async function connectTikTok(username) {
   io.emit('tiktok:status', tiktokStatus);
 
   const conn = new TikTokLiveConnection(cleanUser, {
-    processInitialData: false,
-    enableExtendedGiftInfo: true
+    processInitialData: true,
+    fetchRoomInfoOnConnect: false,
+    enableExtendedGiftInfo: false
   });
   tiktokConn = conn;
 
@@ -518,9 +519,10 @@ async function connectTikTok(username) {
     if (data.giftType === 1 && !data.repeatEnd) return;
     const user = extractUser(data);
     const count = Math.max(1, Number(data.repeatCount) || 1);
-    const diamondPerUnit = Math.max(1, Number(data.diamondCount) || 1);
+    const diamondPerUnit = Math.max(1, Number(data.diamondCount ?? data.giftDetails?.diamondCount) || 1);
+    const giftName = data.giftName || data.giftDetails?.giftName;
     const totalCoins = diamondPerUnit * count;
-    const cfg = classifyGift(diamondPerUnit, data.giftName);
+    const cfg = classifyGift(diamondPerUnit, giftName);
 
     applyAttack({
       user,
@@ -537,6 +539,12 @@ async function connectTikTok(username) {
   conn.on(ControlEvent.DISCONNECTED, () => {
     tiktokStatus.connected = false;
     tiktokStatus.connecting = false;
+    io.emit('tiktok:status', tiktokStatus);
+  });
+
+  conn.on(ControlEvent.ERROR, (err) => {
+    tiktokStatus.error = err?.message || String(err);
+    console.warn('[TikTok Live Warning]', tiktokStatus.error);
     io.emit('tiktok:status', tiktokStatus);
   });
 
