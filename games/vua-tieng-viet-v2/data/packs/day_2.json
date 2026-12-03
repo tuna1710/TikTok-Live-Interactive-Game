@@ -1,0 +1,2102 @@
+[
+  {
+    "id": 2301,
+    "word": "HOA SÚNG",
+    "category": "Thực Vật",
+    "hint": "Loài hoa thủy sinh nở trên mặt nước sông suối miền Tây mùa nước nổi",
+    "pack": "day_2"
+  },
+  {
+    "id": 2302,
+    "word": "RAU CÀNG CUA",
+    "category": "Thực Vật",
+    "hint": "Loại rau mọc dại giòn sần sật bóp gỏi thịt bò ngon tuyệt",
+    "pack": "day_2"
+  },
+  {
+    "word": "TRÁI CHUỐI NGỰ TIẾN VUA",
+    "category": "Thực Vật",
+    "hint": "Chuối quả nhỏ thơm nức ruột vàng ươm tiến vua của vùng đất Nam Định",
+    "id": 2303,
+    "pack": "day_2"
+  },
+  {
+    "id": 2304,
+    "word": "ĐU ĐỦ CHÍN CÂY",
+    "category": "Thực Vật",
+    "hint": "Trái cây ruột đỏ cam ngọt mềm nhiều vitamin A",
+    "pack": "day_2"
+  },
+  {
+    "word": "HOA HƯỚNG DƯƠNG RỰC NẮNG",
+    "category": "Thực Vật",
+    "hint": "Loài hoa luôn kiên định hướng về phía mặt trời tràn đầy sinh khí",
+    "id": 2305,
+    "pack": "day_2"
+  },
+  {
+    "id": 2306,
+    "word": "HOA LAN",
+    "category": "Thực Vật",
+    "hint": "Loài hoa quý phái biểu tượng cho sự thanh cao vương giả",
+    "pack": "day_2"
+  },
+  {
+    "id": 2307,
+    "word": "CHÔM CHÔM NHÃN",
+    "category": "Thực Vật",
+    "hint": "Trái tròn xoe lông ngắn cùi giòn ngọt thơm thoang thoảng mùi nhãn",
+    "pack": "day_2"
+  },
+  {
+    "id": 2308,
+    "word": "HOA QUỲNH NỞ ĐÊM",
+    "category": "Thực Vật",
+    "hint": "Nữ hoàng bóng đêm chỉ khoe sắc tỏa hương ngào ngạt khi màn đêm buông xuống",
+    "pack": "day_2"
+  },
+  {
+    "id": 2309,
+    "word": "QUẢ ỔI",
+    "category": "Thực Vật",
+    "hint": "Trái cây giàu vitamin C cùi giòn chấm muối ớt cay xè",
+    "pack": "day_2"
+  },
+  {
+    "id": 2310,
+    "word": "HOA ĐÀO",
+    "category": "Thực Vật",
+    "hint": "Loài hoa sắc hồng rực rỡ đón Tết xứ Bắc",
+    "pack": "day_2"
+  },
+  {
+    "id": 2311,
+    "word": "QUẢ MẬN HẬU",
+    "category": "Thực Vật",
+    "hint": "Trái mận giòn chua ngọt phủ lớp phấn trắng đặc sản Mộc Châu",
+    "pack": "day_2"
+  },
+  {
+    "id": 2312,
+    "word": "MĂNG CỤT",
+    "category": "Thực Vật",
+    "hint": "Nữ hoàng trái cây vỏ tím sẫm múi trắng ngần chua ngọt thanh tao",
+    "pack": "day_2"
+  },
+  {
+    "id": 2313,
+    "word": "RAU RỪNG TÂY NINH",
+    "category": "Thực Vật",
+    "hint": "Tập hợp các loại lá non đọt chát bùi cuốn bánh tráng phơi sương",
+    "pack": "day_2"
+  },
+  {
+    "word": "QUẢ VÚ SỮA LÒ RÈN VĨNH KIM",
+    "category": "Thực Vật",
+    "hint": "Trái chín vỏ mỏng dòng sữa trắng ngọt lịm thơm mùi ngọc ngà",
+    "id": 2314,
+    "pack": "day_2"
+  },
+  {
+    "word": "TRÁI MÃNG CẦU XIÊM",
+    "category": "Thực Vật",
+    "hint": "Quả vỏ gai mềm thịt trắng ngà chua ngọt làm sinh tố thanh mát",
+    "id": 2315,
+    "pack": "day_2"
+  },
+  {
+    "id": 2316,
+    "word": "HOA SỮA",
+    "category": "Thực Vật",
+    "hint": "Loài hoa thơm nồng nàn góc phố thủ đô khi trời chuyển sang thu",
+    "pack": "day_2"
+  },
+  {
+    "id": 2317,
+    "word": "HOA PHƯỢNG ĐỎ",
+    "category": "Thực Vật",
+    "hint": "Sắc đỏ rực cháy góc sân trường báo hiệu mùa chia tay hè sang",
+    "pack": "day_2"
+  },
+  {
+    "word": "CÂY MAI CHIẾU THỦY",
+    "category": "Thực Vật",
+    "hint": "Cây cảnh bonsai hoa trắng nhỏ li ti rủ xuống tỏa hương thơm ngát",
+    "id": 2318,
+    "pack": "day_2"
+  },
+  {
+    "id": 2319,
+    "word": "QUẢ CHANH LEO",
+    "category": "Thực Vật",
+    "hint": "Trái cây chua dịu ruột vàng pha nước uống giải nhiệt ngày hè",
+    "pack": "day_2"
+  },
+  {
+    "word": "HOA SÚNG TÍM MẶT HỒ",
+    "category": "Thực Vật",
+    "hint": "Những đóa hoa nở tím biếc thanh bình trên mặt nước đồng bằng",
+    "id": 2320,
+    "pack": "day_2"
+  },
+  {
+    "id": 2321,
+    "word": "SẦU RIÊNG",
+    "category": "Thực Vật",
+    "hint": "Vua của các loại trái cây vỏ đầy gai nhọn nhân vàng ngọt béo nức mũi",
+    "pack": "day_2"
+  },
+  {
+    "id": 2322,
+    "word": "VẢI THIỀU THANH HÀ",
+    "category": "Thực Vật",
+    "hint": "Trái cây mùa hè vỏ mỏng đỏ au cùi mọng ngọt lịm vùng đất Hải Dương",
+    "pack": "day_2"
+  },
+  {
+    "id": 2323,
+    "word": "CÂY BỒ ĐỀ",
+    "category": "Thực Vật",
+    "hint": "Cây thiêng tỏa bóng râm mát gắn liền chốn cửa Phật thanh tịnh",
+    "pack": "day_2"
+  },
+  {
+    "id": 2324,
+    "word": "BÁNH GẬY QUẢNG TRỊ",
+    "category": "Ẩm Thực",
+    "hint": "Món bánh dân dã ăn kèm cháo lòng cay xé lưỡi",
+    "pack": "day_2"
+  },
+  {
+    "id": 2325,
+    "word": "BÁNH ĐẬU ĐEN NƯỚNG",
+    "category": "Ẩm Thực",
+    "hint": "Món bánh thơm nức bùi béo gắn với kỷ niệm mùa gặt",
+    "pack": "day_2"
+  },
+  {
+    "id": 2326,
+    "word": "BÚN ĐẬU MẮM TÔM PHỐ CỔ",
+    "category": "Ẩm Thực",
+    "hint": "Mẹt bún lá ăn kèm chả cốm, nem rán và bát mắm tôm đánh sủi bọt nức tiếng Hà Thành",
+    "pack": "day_2"
+  },
+  {
+    "id": 2327,
+    "word": "SINH TỐ BƠ",
+    "category": "Ẩm Thực",
+    "hint": "Ly sinh tố sánh mịn béo ngậy từ những quả bơ sáp Đắk Lắk",
+    "pack": "day_2"
+  },
+  {
+    "id": 2328,
+    "word": "CHÈ HẺM XỨ HUẾ",
+    "category": "Ẩm Thực",
+    "hint": "Nét văn hóa thưởng thức chè độc đáo len lỏi trong từng ngõ nhỏ cố đô",
+    "pack": "day_2"
+  },
+  {
+    "id": 2329,
+    "word": "MỨT DỪA BẾN TRE",
+    "category": "Ẩm Thực",
+    "hint": "Món quà ngọt ngày Tết trắng ngần dẻo thơm ngậy béo",
+    "pack": "day_2"
+  },
+  {
+    "id": 2330,
+    "word": "NƯỚC ĐẬU BIẾC CHANH",
+    "category": "Ẩm Thực",
+    "hint": "Ly nước màu xanh lam kỳ diệu chuyển tím biếc khi vắt chanh",
+    "pack": "day_2"
+  },
+  {
+    "word": "VỊT NẤU CHAO CẦN THƠ",
+    "category": "Ẩm Thực",
+    "hint": "Món lẩu miền Tây thịt vịt mềm béo ngậy mùi chao đỏ ăn cùng rau muống",
+    "id": 2331,
+    "pack": "day_2"
+  },
+  {
+    "word": "ỐC LEN XÀO DỪA BÉO NGẬY",
+    "category": "Ẩm Thực",
+    "hint": "Món ốc hút độc đáo nước sốt cốt dừa ngọt béo thơm nồng rau răm",
+    "id": 2332,
+    "pack": "day_2"
+  },
+  {
+    "id": 2333,
+    "word": "BÁNH THUẪN",
+    "category": "Ẩm Thực",
+    "hint": "Bánh bông lan nướng trong khuôn gang hình bông mai ngày Tết miền Trung",
+    "pack": "day_2"
+  },
+  {
+    "word": "SỦNG SÔI NỒI LẨU",
+    "category": "Ẩm Thực",
+    "hint": "Hình ảnh nồi lẩu nghi ngút khói sôi ùng ục giữa bàn tiệc sum vầy",
+    "id": 2334,
+    "pack": "day_2"
+  },
+  {
+    "id": 2335,
+    "word": "MÌ Ý",
+    "category": "Ẩm Thực",
+    "hint": "Món spaghetti sợi dài sốt bò băm thơm lừng phô mai",
+    "pack": "day_2"
+  },
+  {
+    "id": 2336,
+    "word": "BÁNH CHÈ LAM",
+    "category": "Ẩm Thực",
+    "hint": "Bánh ngọt thơm cay mùi gừng và dẻo bùi hạt lạc nhâm nhi cùng trà nóng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2337,
+    "word": "BÁNH KHỌT VŨNG TÀU",
+    "category": "Ẩm Thực",
+    "hint": "Bánh chiên giòn rụm trong khuôn nhỏ có con tôm tươi nằm giữa mặt bánh",
+    "pack": "day_2"
+  },
+  {
+    "word": "CHẢ CHUỐI CHIÊN GIÒN",
+    "category": "Ẩm Thực",
+    "hint": "Món ăn vặt thơm ngọt chuối sứ ép dẹp chiên ngập dầu vàng ươm",
+    "id": 2338,
+    "pack": "day_2"
+  },
+  {
+    "id": 2339,
+    "word": "SÚP CUA",
+    "category": "Ẩm Thực",
+    "hint": "Món súp sánh đặc thịt cua, trứng bắc thảo và nấm đông cô",
+    "pack": "day_2"
+  },
+  {
+    "id": 2340,
+    "word": "NƯỚC MÍA",
+    "category": "Ẩm Thực",
+    "hint": "Thức uống giải khát mát lạnh vắt từ cây mía thêm chút quất",
+    "pack": "day_2"
+  },
+  {
+    "id": 2341,
+    "word": "NƯỚC MẮM NHĨ",
+    "category": "Ẩm Thực",
+    "hint": "Nước mắm cốt nguyên chất nhỏ giọt thơm ngon hảo hạng từ cá cơm tươi",
+    "pack": "day_2"
+  },
+  {
+    "id": 2342,
+    "word": "CỐM LÀNG VÒNG",
+    "category": "Ẩm Thực",
+    "hint": "Hạt ngọc xanh dẻo thơm gói trong lá sen tươi ngát hương thu Hà Nội",
+    "pack": "day_2"
+  },
+  {
+    "id": 2343,
+    "word": "LẨU MẮM",
+    "category": "Ẩm Thực",
+    "hint": "Món lẩu đậm đà miền Tây Nam Bộ nấu từ mắm cá linh, cá sặc",
+    "pack": "day_2"
+  },
+  {
+    "id": 2344,
+    "word": "MÌ QUẢNG ẾCH",
+    "category": "Ẩm Thực",
+    "hint": "Món mì sợi dẹt vàng óng ăn kèm thịt ếch om nghệ và bánh tráng mè nướng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2345,
+    "word": "SỮA CHUA NẾP CẨM",
+    "category": "Ẩm Thực",
+    "hint": "Sự kết hợp hoàn hảo giữa sữa chua chua thanh và hạt nếp cẩm dẻo bùi",
+    "pack": "day_2"
+  },
+  {
+    "id": 2346,
+    "word": "NEM RÁN",
+    "category": "Ẩm Thực",
+    "hint": "Món chả giò chiên vàng rộm giòn tan chấm nước mắm chua ngọt",
+    "pack": "day_2"
+  },
+  {
+    "id": 2347,
+    "word": "MỨT HẠT SEN TRẦN",
+    "category": "Ẩm Thực",
+    "hint": "Món mứt sang trọng ngày Tết hạt sen bở tơi ngọt thanh",
+    "pack": "day_2"
+  },
+  {
+    "id": 2348,
+    "word": "XÔI VÒ HÀ NỘI",
+    "category": "Ẩm Thực",
+    "hint": "Hạt xôi vàng óng tơi xốp bọc đều lớp đậu xanh nghiền mịn",
+    "pack": "day_2"
+  },
+  {
+    "id": 2349,
+    "word": "CANH KHỔ QUA",
+    "category": "Ẩm Thực",
+    "hint": "Món canh mướp đắng nhồi thịt mong mọi nỗi khổ qua đi đầu năm mới",
+    "pack": "day_2"
+  },
+  {
+    "id": 2350,
+    "word": "BÁNH PÍA SÓC TRĂNG",
+    "category": "Ẩm Thực",
+    "hint": "Bánh lột da nhiều lớp nhân sầu riêng đậu xanh và trứng muối",
+    "pack": "day_2"
+  },
+  {
+    "id": 2351,
+    "word": "CƠM NIÊU ĐẬP",
+    "category": "Ẩm Thực",
+    "hint": "Món cơm nướng trong niêu đất đập vỡ lớp vỏ lấy phần cơm cháy giòn rụm",
+    "pack": "day_2"
+  },
+  {
+    "id": 2352,
+    "word": "RƯỢU GÒ ĐEN LONG AN",
+    "category": "Ẩm Thực",
+    "hint": "Danh tửu nức tiếng Nam Bộ nấu từ nếp than và men gia truyền",
+    "pack": "day_2"
+  },
+  {
+    "id": 2353,
+    "word": "BÁNH BÒ THỐT NỐT HẤP",
+    "category": "Ẩm Thực",
+    "hint": "Bánh mềm xốp vàng óng thơm ngào ngạt hương đường thốt nốt",
+    "pack": "day_2"
+  },
+  {
+    "word": "CÁ KHO LẠT BÔNG ĐIÊN ĐIỂN",
+    "category": "Ẩm Thực",
+    "hint": "Món ngon sông nước miền Tây cá béo chấm hoa điên điển vàng rực",
+    "id": 2354,
+    "pack": "day_2"
+  },
+  {
+    "word": "ỐC BƯƠU NHỒI THỊT HẤP SẢ",
+    "category": "Ẩm Thực",
+    "hint": "Thịt ốc giòn sần sật trộn giò sống nhồi vỏ ốc hấp sả gừng thơm lừng",
+    "id": 2355,
+    "pack": "day_2"
+  },
+  {
+    "word": "GỎI MỰC ỐNG SA TẾ",
+    "category": "Ẩm Thực",
+    "hint": "Mực tươi giòn sần sật ngấm đẫm sốt sa tế cay nồng thơm mùi cần tây",
+    "id": 2356,
+    "pack": "day_2"
+  },
+  {
+    "id": 2357,
+    "word": "CHÈ THÁI",
+    "category": "Ẩm Thực",
+    "hint": "Món chè ngọt mát thơm ngát sầu riêng và thạch sắc màu",
+    "pack": "day_2"
+  },
+  {
+    "id": 2358,
+    "word": "BÁNH GAI TỨ TRỤ",
+    "category": "Ẩm Thực",
+    "hint": "Bánh đen tuyền thơm mùi lá gai nhân đậu xanh thịt mỡ dừa nạo xứ Thanh",
+    "pack": "day_2"
+  },
+  {
+    "id": 2359,
+    "word": "CHẢ GIÒ HẢI SẢN",
+    "category": "Ẩm Thực",
+    "hint": "Cuốn ram vàng rụm bọc tôm mực chấm sốt mayonnaise béo ngậy",
+    "pack": "day_2"
+  },
+  {
+    "id": 2360,
+    "word": "NEM NƯỚNG SẢ",
+    "category": "Ẩm Thực",
+    "hint": "Thịt quấn cây sả tươi nướng than hoa thơm nức mũi chấm nước chấm đậu",
+    "pack": "day_2"
+  },
+  {
+    "id": 2361,
+    "word": "CÀ PHÊ MUỐI XỨ HUẾ",
+    "category": "Ẩm Thực",
+    "hint": "Thức uống bùng nổ xu hướng với vị cà phê đậm đà kết hợp lớp kem mặn béo ngậy",
+    "pack": "day_2"
+  },
+  {
+    "id": 2362,
+    "word": "HỦ TIẾU NAM VANG",
+    "category": "Ẩm Thực",
+    "hint": "Món hủ tiếu trứ danh với tôm, thịt nạc, gan và trứng cút",
+    "pack": "day_2"
+  },
+  {
+    "id": 2363,
+    "word": "SUSHI",
+    "category": "Ẩm Thực",
+    "hint": "Món cơm trộn giấm cuộn rong biển và hải sản tươi sống của Nhật Bản",
+    "pack": "day_2"
+  },
+  {
+    "id": 2364,
+    "word": "BÁNH RÁN ĐƯỜNG",
+    "category": "Ẩm Thực",
+    "hint": "Bánh nếp chiên phồng bọc một lớp đường trắng giòn ngọt lịm",
+    "pack": "day_2"
+  },
+  {
+    "id": 2365,
+    "word": "BÁNH CUỐN PHỦ LÝ",
+    "category": "Ẩm Thực",
+    "hint": "Bánh cuốn ăn nguội kèm chả thịt nướng than hoa và nước mắm cà cuống",
+    "pack": "day_2"
+  },
+  {
+    "id": 2366,
+    "word": "ỐC HƯƠNG XÀO BƠ TỎI",
+    "category": "Ẩm Thực",
+    "hint": "Món ốc biển thơm nức mũi chấm bánh mì giòn tan",
+    "pack": "day_2"
+  },
+  {
+    "id": 2367,
+    "word": "CÁ NỤC KHO MÍA",
+    "category": "Ẩm Thực",
+    "hint": "Món cá biển kho nhừ cả xương ngọt lịm từ nước mía tươi",
+    "pack": "day_2"
+  },
+  {
+    "id": 2368,
+    "word": "CHÈ THÁI SẦU RIÊNG",
+    "category": "Ẩm Thực",
+    "hint": "Bát chè ngập tràn hoa quả thạch giòn và múi sầu riêng béo ngậy",
+    "pack": "day_2"
+  },
+  {
+    "id": 2369,
+    "word": "KẸO LẠC",
+    "category": "Ẩm Thực",
+    "hint": "Kẹo ngọt giòn thơm lừng hạt đậu phộng thưởng thức cùng trà xanh",
+    "pack": "day_2"
+  },
+  {
+    "id": 2370,
+    "word": "BÁNH KHỌT",
+    "category": "Ẩm Thực",
+    "hint": "Bánh tròn nhỏ giòn rụm đặc sản nổi tiếng của Vũng Tàu",
+    "pack": "day_2"
+  },
+  {
+    "id": 2371,
+    "word": "KHOAI TÂY CHIÊN",
+    "category": "Ẩm Thực",
+    "hint": "Món ăn vặt chiên vàng giòn rụm chấm tương cà",
+    "pack": "day_2"
+  },
+  {
+    "id": 2372,
+    "word": "BÁNH TỔ",
+    "category": "Ẩm Thực",
+    "hint": "Món bánh ngọt dẻo màu nâu làm từ bột nếp và đường bát ngày Tết xứ Quảng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2373,
+    "word": "CHẢ MỰC HẠ LONG",
+    "category": "Ẩm Thực",
+    "hint": "Đặc sản mực tươi giã tay chiên giòn sần sật vàng ruộm",
+    "pack": "day_2"
+  },
+  {
+    "word": "BÚN CÁ RÔ ĐỒNG HẢI DƯƠNG",
+    "category": "Ẩm Thực",
+    "hint": "Bát bún nước ngọt lịm từ xương cá rô đồng ăn kèm rau cải cúc xanh mát",
+    "id": 2374,
+    "pack": "day_2"
+  },
+  {
+    "id": 2375,
+    "word": "BÁNH XÈO TÔM NHẢY",
+    "category": "Ẩm Thực",
+    "hint": "Bánh đổ từ những con tôm đất tươi rói nhảy tanh tách trên chảo gang Bình Định",
+    "pack": "day_2"
+  },
+  {
+    "id": 2376,
+    "word": "BÁNH CỐNG",
+    "category": "Ẩm Thực",
+    "hint": "Bánh chiên trong cống sâu lòng giòn rụm bên trên có con tôm tươi roi rói",
+    "pack": "day_2"
+  },
+  {
+    "id": 2377,
+    "word": "BÁNH CỐM HÀ NỘI",
+    "category": "Ẩm Thực",
+    "hint": "Hương vị mùa thu nếp non nhân đậu xanh ngọt ngào phố Hàng Than",
+    "pack": "day_2"
+  },
+  {
+    "word": "CÁ DIÊU HỒNG HẤP XÌ DẦU",
+    "category": "Ẩm Thực",
+    "hint": "Thịt cá ngọt mềm hấp cùng gừng thì là hành hoa thơm phức",
+    "id": 2378,
+    "pack": "day_2"
+  },
+  {
+    "id": 2379,
+    "word": "BÁNH CANH GHẸ MUỐI ỚT",
+    "category": "Ẩm Thực",
+    "hint": "Món sợi bánh canh dẻo dai hòa quyện thịt ghẹ tươi ngon chấm muối ớt xanh cay nồng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2380,
+    "word": "CƠM CHÁY NINH BÌNH",
+    "category": "Ẩm Thực",
+    "hint": "Món đặc sản giòn rụm chấm nước sốt dê trứ danh đất cố đô",
+    "pack": "day_2"
+  },
+  {
+    "id": 2381,
+    "word": "ỐC HƯƠNG XÀO ME",
+    "category": "Ẩm Thực",
+    "hint": "Ốc biển thơm vị chua ngọt quyến rũ chấm bánh mì giòn",
+    "pack": "day_2"
+  },
+  {
+    "id": 2382,
+    "word": "BÁNH ĐẬU XANH",
+    "category": "Ẩm Thực",
+    "hint": "Đặc sản bánh ngọt tan mịn trong miệng thường thưởng thức cùng trà xanh",
+    "pack": "day_2"
+  },
+  {
+    "word": "THỊT BÒ XÀO CẦN TỎI",
+    "category": "Ẩm Thực",
+    "hint": "Đĩa thịt bò chín mềm xào nhanh tay dậy mùi thơm nức của cần tây và tỏi phi",
+    "id": 2383,
+    "pack": "day_2"
+  },
+  {
+    "id": 2384,
+    "word": "BÁNH CỐNG SÓC TRĂNG",
+    "category": "Ẩm Thực",
+    "hint": "Bánh chiên ngập dầu trong khuôn cống có con tôm đất đỏ au trên mặt",
+    "pack": "day_2"
+  },
+  {
+    "id": 2385,
+    "word": "BÚN QUẬY PHÚ QUỐC",
+    "category": "Ẩm Thực",
+    "hint": "Món bún độc đáo ở đảo ngọc khi ăn thực khách tự quậy đều nước chấm hải sản",
+    "pack": "day_2"
+  },
+  {
+    "id": 2386,
+    "word": "BÁNH PHU THÊ",
+    "category": "Ẩm Thực",
+    "hint": "Bánh xu sê biểu tượng cho tình nghĩa vợ chồng son sắt",
+    "pack": "day_2"
+  },
+  {
+    "id": 2387,
+    "word": "CHÁO CÓC",
+    "category": "Ẩm Thực",
+    "hint": "Món cháo dinh dưỡng dân gian giàu đạm giúp trẻ biếng ăn còi xương",
+    "pack": "day_2"
+  },
+  {
+    "id": 2388,
+    "word": "CHÈ HẠT SEN LONG NHÃN",
+    "category": "Ẩm Thực",
+    "hint": "Món chè cung đình quý phái hạt sen bùi bọc trong cùi nhãn ngọt giòn",
+    "pack": "day_2"
+  },
+  {
+    "id": 2389,
+    "word": "CHÈ TRÔI NƯỚC GỪNG",
+    "category": "Ẩm Thực",
+    "hint": "Viên bánh nếp dẻo bọc nhân đậu xanh chan nước đường gừng ấm sực",
+    "pack": "day_2"
+  },
+  {
+    "id": 2390,
+    "word": "XÔI GẤC",
+    "category": "Ẩm Thực",
+    "hint": "Món xôi màu đỏ thắm mang lại may mắn trong dịp cưới hỏi, lễ Tết",
+    "pack": "day_2"
+  },
+  {
+    "id": 2391,
+    "word": "NƯỚC MÍA TRÂN CHÂU",
+    "category": "Ẩm Thực",
+    "hint": "Thức uống giải khát đường phố ngọt lịm kết hợp trân châu dai giòn được giới trẻ ưa chuộng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2392,
+    "word": "TRÀ SỮA TRÂN CHÂU",
+    "category": "Ẩm Thực",
+    "hint": "Thức uống quốc dân với những viên trân châu đen dai giòn ngọt ngào",
+    "pack": "day_2"
+  },
+  {
+    "id": 2393,
+    "word": "BÌNH MINH",
+    "category": "Thiên Nhiên",
+    "hint": "Khoảnh khắc mặt trời bắt đầu mọc lúc rạng sáng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2394,
+    "word": "BẠT NGÀN RỪNG NÚI",
+    "category": "Thiên Nhiên",
+    "hint": "Cảnh sắc thiên nhiên hùng vĩ non ngàn trải dài bất tận",
+    "pack": "day_2"
+  },
+  {
+    "word": "HẠT MƯA XUÂN LẤM TẤM",
+    "category": "Thiên Nhiên",
+    "hint": "Cơn mưa phùn nhè nhẹ đánh thức chồi non đâm hoa kết trái",
+    "id": 2395,
+    "pack": "day_2"
+  },
+  {
+    "word": "MƯA PHÙN MÙA XUÂN XỨ BẮC",
+    "category": "Thiên Nhiên",
+    "hint": "Những hạt mưa li ti giăng mắc mầm non đâm chồi nảy lộc",
+    "id": 2396,
+    "pack": "day_2"
+  },
+  {
+    "id": 2397,
+    "word": "HOÀNG HÔN",
+    "category": "Thiên Nhiên",
+    "hint": "Khoảnh khắc mặt trời lặn cuối ngày",
+    "pack": "day_2"
+  },
+  {
+    "id": 2398,
+    "word": "CÁNH ĐỒNG LÚA CHÍN",
+    "category": "Thiên Nhiên",
+    "hint": "Biển vàng nhấp nhô hương lúa thơm ngát báo hiệu mùa màng bội thu",
+    "pack": "day_2"
+  },
+  {
+    "id": 2399,
+    "word": "SƯƠNG MÙ",
+    "category": "Thiên Nhiên",
+    "hint": "Màn hơi nước dày đặc làm mờ ảo cảnh vật trong sớm mùa đông",
+    "pack": "day_2"
+  },
+  {
+    "id": 2400,
+    "word": "CỰC QUANG",
+    "category": "Thiên Nhiên",
+    "hint": "Hiện tượng dải ánh sáng rực rỡ kỳ ảo trên bầu trời đêm vùng cực",
+    "pack": "day_2"
+  },
+  {
+    "word": "MẦM XANH HY VỌNG",
+    "category": "Thiên Nhiên",
+    "hint": "Chồi non mới nhú tượng trưng cho tương lai tươi sáng",
+    "id": 2401,
+    "pack": "day_2"
+  },
+  {
+    "word": "TRI THỨC LÀ SỨC MẠNH",
+    "category": "Đời Sống",
+    "hint": "Sự hiểu biết mở ra cánh cửa dẫn đến tự do và thành công",
+    "id": 2402,
+    "pack": "day_2"
+  },
+  {
+    "id": 2403,
+    "word": "ĐOÀN KẾT",
+    "category": "Đời Sống",
+    "hint": "Sự gắn bó, chung sức đồng lòng giữa mọi người",
+    "pack": "day_2"
+  },
+  {
+    "word": "NIỀM TIN CHIẾN THẮNG",
+    "category": "Đời Sống",
+    "hint": "Ý chí sắt đá tin tưởng vào kết quả thành công cuối cùng",
+    "id": 2404,
+    "pack": "day_2"
+  },
+  {
+    "id": 2405,
+    "word": "BỎ PHỐ VỀ RỪNG",
+    "category": "Đời Sống",
+    "hint": "Trào lưu rời xa khói bụi thành thị để về quê xây nhà, trồng rau nuôi cá",
+    "pack": "day_2"
+  },
+  {
+    "word": "HOA HỒNG NÀO CHẲNG CÓ GAI",
+    "category": "Đời Sống",
+    "hint": "Những điều đẹp đẽ vinh quang luôn đi kèm với thử thách chông gai",
+    "id": 2406,
+    "pack": "day_2"
+  },
+  {
+    "word": "TIẾNG CƯỜI RỘN RÃ",
+    "category": "Đời Sống",
+    "hint": "Âm thanh vui tươi làm tan biến mọi muộn phiền mệt nhọc",
+    "id": 2407,
+    "pack": "day_2"
+  },
+  {
+    "id": 2408,
+    "word": "HOAN HỶ VUI TƯƠI",
+    "category": "Đời Sống",
+    "hint": "Nét mặt rạng rỡ đón nhận những điều may mắn tốt lành",
+    "pack": "day_2"
+  },
+  {
+    "word": "ĐỈNH CAO THÀNH CÔNG",
+    "category": "Đời Sống",
+    "hint": "Vị trí vinh quang đạt được sau chuỗi ngày bền bỉ phấn đấu",
+    "id": 2409,
+    "pack": "day_2"
+  },
+  {
+    "id": 2410,
+    "word": "BÌNH YÊN HẠNH PHÚC",
+    "category": "Đời Sống",
+    "hint": "Cuộc sống an lành thanh thản không âu lo muộn phiền",
+    "pack": "day_2"
+  },
+  {
+    "id": 2411,
+    "word": "NGÀY KHAI TRƯỜNG",
+    "category": "Đời Sống",
+    "hint": "Ngày hội mùa thu rộn rã cờ hoa đón chào năm học mới",
+    "pack": "day_2"
+  },
+  {
+    "word": "THAY ĐỔI TÍCH CỰC",
+    "category": "Đời Sống",
+    "hint": "Sự chuyển biến tốt đẹp đem lại kết quả tươi sáng hơn",
+    "id": 2412,
+    "pack": "day_2"
+  },
+  {
+    "word": "BƯỚC ĐẦU KHỞI SỰ",
+    "category": "Đời Sống",
+    "hint": "Giai đoạn chập chững ban đầu khi bắt tay xây dựng sự nghiệp",
+    "id": 2413,
+    "pack": "day_2"
+  },
+  {
+    "id": 2414,
+    "word": "CHẠY KPI KHÔNG NGỦ",
+    "category": "Đời Sống",
+    "hint": "Tình cảnh thức thâu đêm suốt sáng để kịp tiến độ chỉ tiêu công việc",
+    "pack": "day_2"
+  },
+  {
+    "word": "DỒI DÀO NĂNG LƯỢNG",
+    "category": "Đời Sống",
+    "hint": "Trạng thái phấn chấn tràn đầy nhiệt huyết sẵn sàng làm việc",
+    "id": 2415,
+    "pack": "day_2"
+  },
+  {
+    "id": 2416,
+    "word": "CON TRAI NGỌC",
+    "category": "Động Vật",
+    "hint": "Sinh vật chịu đau đớn nuôi dưỡng hạt cát thành viên ngọc lấp lánh",
+    "pack": "day_2"
+  },
+  {
+    "id": 2417,
+    "word": "BÁO HOA MAI",
+    "category": "Động Vật",
+    "hint": "Loài dã thú săn mồi với bộ lông đốm hoa mai và tốc độ leo trèo cực đỉnh",
+    "pack": "day_2"
+  },
+  {
+    "id": 2418,
+    "word": "NAI RỪNG",
+    "category": "Động Vật",
+    "hint": "Loài động vật móng guốc nhút nhát với cặp sừng nhiều nhánh",
+    "pack": "day_2"
+  },
+  {
+    "id": 2419,
+    "word": "CHIM ƯNG",
+    "category": "Động Vật",
+    "hint": "Sát thủ săn mồi trên không trung lao xuống bắt mồi tốc độ chóng mặt",
+    "pack": "day_2"
+  },
+  {
+    "id": 2420,
+    "word": "SỨA BIỂN",
+    "category": "Động Vật",
+    "hint": "Sinh vật biển thân trong suốt dập dềnh như chiếc ô dưới nước",
+    "pack": "day_2"
+  },
+  {
+    "word": "CHÚ HỔ CHÚA TỂ RỪNG XANH",
+    "category": "Động Vật",
+    "hint": "Vua muôn thú với bộ lông vằn oai vệ và tiếng gầm rúng động",
+    "id": 2421,
+    "pack": "day_2"
+  },
+  {
+    "id": 2422,
+    "word": "KIẾN LỬA",
+    "category": "Động Vật",
+    "hint": "Loài côn trùng nhỏ bé sống theo đàn có vết cắn buốt nhức",
+    "pack": "day_2"
+  },
+  {
+    "id": 2423,
+    "word": "HƯƠU SAO",
+    "category": "Động Vật",
+    "hint": "Loài thú hiền lành có những đốm trắng tròn như sao trên lưng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2424,
+    "word": "TẮC KÈ HOA",
+    "category": "Động Vật",
+    "hint": "Loài bò sát có khả năng đổi màu da ngụy trang và lưỡi bắn mồi siêu tốc",
+    "pack": "day_2"
+  },
+  {
+    "id": 2425,
+    "word": "TÊ TÊ",
+    "category": "Động Vật",
+    "hint": "Loài thú cuộn tròn như quả bóng bảo vệ lớp vảy cứng chuyên ăn kiến",
+    "pack": "day_2"
+  },
+  {
+    "id": 2426,
+    "word": "GẤU TRÚC",
+    "category": "Động Vật",
+    "hint": "Quốc bảo của Trung Quốc với hai khoang mắt đen tròn thích ăn tre trúc",
+    "pack": "day_2"
+  },
+  {
+    "id": 2427,
+    "word": "CÁ HỐ PHƠI KHÔ",
+    "category": "Động Vật",
+    "hint": "Loài cá biển thân dài dẹt như dải lụa bạc nướng than thơm lừng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2428,
+    "word": "ẾCH CÂY",
+    "category": "Động Vật",
+    "hint": "Chú ếch xanh bám dính trên lá cây bằng các giác hút ở đầu ngón chân",
+    "pack": "day_2"
+  },
+  {
+    "id": 2429,
+    "word": "HỔ ĐÔNG DƯƠNG",
+    "category": "Động Vật",
+    "hint": "Chúa sơn lâm dũng mãnh của rừng rậm nhiệt đới",
+    "pack": "day_2"
+  },
+  {
+    "id": 2430,
+    "word": "CHIM BÓI CÁ",
+    "category": "Động Vật",
+    "hint": "Loài chim có bộ lông xanh biếc và chiếc mỏ dài lao thẳng xuống nước bắt cá",
+    "pack": "day_2"
+  },
+  {
+    "id": 2431,
+    "word": "HẢI SÂM",
+    "category": "Động Vật",
+    "hint": "Món ăn quý của biển cả còn được gọi là nhân sâm đáy biển",
+    "pack": "day_2"
+  },
+  {
+    "id": 2432,
+    "word": "VOỌC CHÀ VÀ CHÂN NÂU",
+    "category": "Động Vật",
+    "hint": "Được mệnh danh là nữ hoàng linh trưởng sống trên bán đảo Sơn Trà",
+    "pack": "day_2"
+  },
+  {
+    "id": 2433,
+    "word": "HÀ MÃ",
+    "category": "Động Vật",
+    "hint": "Loài thú ăn cỏ khổng lồ có bộ hàm cực khỏe sống nửa dưới nước",
+    "pack": "day_2"
+  },
+  {
+    "word": "CON BƯỚM VÀNG LƯỢN VƯỜN RAU",
+    "category": "Động Vật",
+    "hint": "Cánh bướm vàng dập dờn bay lượn bên luống hoa cải ngồng nở rộ",
+    "id": 2434,
+    "pack": "day_2"
+  },
+  {
+    "id": 2435,
+    "word": "CHIM VẸT",
+    "category": "Động Vật",
+    "hint": "Loài chim thông minh có bộ lông sặc sỡ và tài bắt chước tiếng người",
+    "pack": "day_2"
+  },
+  {
+    "id": 2436,
+    "word": "CHIM THIÊN NGA",
+    "category": "Động Vật",
+    "hint": "Biểu tượng của tình yêu thủy chung son sắt bơi lội quý phái trên hồ",
+    "pack": "day_2"
+  },
+  {
+    "id": 2437,
+    "word": "CHIM GÕ KIẾN",
+    "category": "Động Vật",
+    "hint": "Bác sĩ của rừng xanh chuyên dùng mỏ gõ thân cây bắt sâu",
+    "pack": "day_2"
+  },
+  {
+    "id": 2438,
+    "word": "NGỖNG TRỜI DI CƯ",
+    "category": "Động Vật",
+    "hint": "Đàn ngỗng bay hình chữ V báo hiệu mùa đông lạnh giá",
+    "pack": "day_2"
+  },
+  {
+    "id": 2439,
+    "word": "GẤU KOALA",
+    "category": "Động Vật",
+    "hint": "Loài thú có túi dễ thương suốt ngày ôm thân cây bạch đàn ngủ",
+    "pack": "day_2"
+  },
+  {
+    "id": 2440,
+    "word": "CẦU GAI",
+    "category": "Động Vật",
+    "hint": "Nhím biển đen đầy gai nhọn nướng mỡ hành béo như lòng đỏ trứng",
+    "pack": "day_2"
+  },
+  {
+    "word": "CON TÔM HÙM BIỂN SÂU",
+    "category": "Động Vật",
+    "hint": "Vua giáp xác có lớp vỏ cứng và cặp râu dài bơi lùi cực nhanh",
+    "id": 2441,
+    "pack": "day_2"
+  },
+  {
+    "id": 2442,
+    "word": "RẮN HỔ MANG",
+    "category": "Động Vật",
+    "hint": "Loài rắn độc bạnh cổ đe dọa kẻ thù",
+    "pack": "day_2"
+  },
+  {
+    "id": 2443,
+    "word": "CHIM YẾN HÀNG",
+    "category": "Động Vật",
+    "hint": "Loài chim làm tổ bằng nước bọt trên vách đá tạo ra món cao lương mỹ vị",
+    "pack": "day_2"
+  },
+  {
+    "word": "ĐÀN ÉN LIỆNG TRÊN BẦU TRỜI",
+    "category": "Động Vật",
+    "hint": "Báo hiệu mùa xuân ấm áp đang về khắp muôn nẻo đường",
+    "id": 2444,
+    "pack": "day_2"
+  },
+  {
+    "id": 2445,
+    "word": "DIỀU HÂU",
+    "category": "Động Vật",
+    "hint": "Loài chim săn mồi hung dữ bay lượn trên đồng ruộng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2446,
+    "word": "CHIM HẢI ÂU BIỂN",
+    "category": "Động Vật",
+    "hint": "Cánh chim chao lượn rẽ sóng đồng hành cùng ngư dân vươn khơi",
+    "pack": "day_2"
+  },
+  {
+    "id": 2447,
+    "word": "VỊNH LAN HẠ",
+    "category": "Địa Danh",
+    "hint": "Vịnh biển đẹp tựa tiên cảnh nằm phía nam vịnh Hạ Long",
+    "pack": "day_2"
+  },
+  {
+    "word": "ĐÈO PHA ĐIN ĐIỆN BIÊN",
+    "category": "Địa Danh",
+    "hint": "Nơi tiếp giáp giữa trời và đất một trong tứ đại đỉnh đèo hiểm trở Tây Bắc",
+    "id": 2448,
+    "pack": "day_2"
+  },
+  {
+    "id": 2449,
+    "word": "ĐẦM THỊ NẠI",
+    "category": "Địa Danh",
+    "hint": "Đầm nước mặn lớn nhất Bình Định với cây cầu vượt biển nổi tiếng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2450,
+    "word": "CÙ LAO CHÀM",
+    "category": "Địa Danh",
+    "hint": "Khu dự trữ sinh quyển thế giới hoang sơ với rạn san hô lộng lẫy",
+    "pack": "day_2"
+  },
+  {
+    "id": 2451,
+    "word": "BÃI BIỂN MỸ KHÊ",
+    "category": "Địa Danh",
+    "hint": "Bãi biển cát trắng mịn từng được tạp chí Forbes vinh danh quyến rũ hàng đầu thế giới",
+    "pack": "day_2"
+  },
+  {
+    "id": 2452,
+    "word": "TỈNH BÌNH THUẬN",
+    "category": "Địa Danh",
+    "hint": "Thủ phủ thanh long ruột trắng ruột đỏ và đồi cát bay Mũi Né",
+    "pack": "day_2"
+  },
+  {
+    "id": 2453,
+    "word": "TỈNH BÌNH DƯƠNG",
+    "category": "Địa Danh",
+    "hint": "Thủ phủ công nghiệp phát triển năng động với gốm sứ Lái Thiêu",
+    "pack": "day_2"
+  },
+  {
+    "word": "LÀNG CỔ ĐƯỜNG LÂM HÀ NỘI",
+    "category": "Địa Danh",
+    "hint": "Ngôi làng cổ đá ong đất hai vua Phùng Hưng và Ngô Quyền",
+    "id": 2454,
+    "pack": "day_2"
+  },
+  {
+    "id": 2455,
+    "word": "QUẦN ĐẢO HOÀNG SA",
+    "category": "Địa Danh",
+    "hint": "Quần đảo hải cương thuộc chủ quyền bất khả xâm phạm của Việt Nam",
+    "pack": "day_2"
+  },
+  {
+    "id": 2456,
+    "word": "PHỐ CỔ HỘI AN",
+    "category": "Địa Danh",
+    "hint": "Đô thị cổ lung linh đèn lồng tại Quảng Nam",
+    "pack": "day_2"
+  },
+  {
+    "id": 2457,
+    "word": "CHỢ BẾN THÀNH",
+    "category": "Địa Danh",
+    "hint": "Biểu tượng lịch sử và mua sắm sầm uất tại trung tâm TP.HCM",
+    "pack": "day_2"
+  },
+  {
+    "word": "QUÊ HƯƠNG TƯƠI ĐẸP",
+    "category": "Địa Danh",
+    "hint": "Mảnh đất chôn rau cắt rốn thân thương ngập tràn tình cảm",
+    "id": 2458,
+    "pack": "day_2"
+  },
+  {
+    "id": 2459,
+    "word": "ĐẢO NAM DU",
+    "category": "Địa Danh",
+    "hint": "Quần đảo hoang sơ tuyệt đẹp thuộc vùng biển Kiên Giang",
+    "pack": "day_2"
+  },
+  {
+    "id": 2460,
+    "word": "CỘT CỜ HÀ NỘI",
+    "category": "Địa Danh",
+    "hint": "Di tích kỳ đài lịch sử sừng sững bên đường Điện Biên Phủ",
+    "pack": "day_2"
+  },
+  {
+    "id": 2461,
+    "word": "TỈNH ĐỒNG THÁP",
+    "category": "Địa Danh",
+    "hint": "Xứ sở sen hồng Tháp Mười đẹp nhất bông sen",
+    "pack": "day_2"
+  },
+  {
+    "word": "DI TÍCH LỊCH SỬ NHÀ TÙ CÔN ĐẢO",
+    "category": "Địa Danh",
+    "hint": "Địa ngục trần gian nơi chứng kiến tinh thần bất khuất của các chiến sĩ cách mạng",
+    "id": 2462,
+    "pack": "day_2"
+  },
+  {
+    "word": "CHÙA TAM CHÚC BA SAO",
+    "category": "Địa Danh",
+    "hint": "Quần thể chùa non nước hữu tình tựa lưng vào núi Thất Tinh",
+    "id": 2463,
+    "pack": "day_2"
+  },
+  {
+    "id": 2464,
+    "word": "TỈNH QUẢNG NINH",
+    "category": "Địa Danh",
+    "hint": "Vùng đất mỏ than và kỳ quan thiên nhiên thế giới vịnh Hạ Long",
+    "pack": "day_2"
+  },
+  {
+    "id": 2465,
+    "word": "DÒNG SÔNG LAM",
+    "category": "Địa Danh",
+    "hint": "Con sông quê hương xứ Nghệ gắn liền với núi Hồng Lĩnh hùng vĩ",
+    "pack": "day_2"
+  },
+  {
+    "id": 2466,
+    "word": "THÁC GIANG ĐIỀN",
+    "category": "Địa Danh",
+    "hint": "Thác nước sinh thái trong lành điểm dã ngoại cuối tuần tại Đồng Nai",
+    "pack": "day_2"
+  },
+  {
+    "id": 2467,
+    "word": "THÁC CAM LY",
+    "category": "Địa Danh",
+    "hint": "Dòng thác đi vào thi ca gắn liền với bao kỷ niệm người Đà Lạt",
+    "pack": "day_2"
+  },
+  {
+    "id": 2468,
+    "word": "BÃI BIỂN SẦM SƠN",
+    "category": "Địa Danh",
+    "hint": "Bãi biển nghỉ mát nổi tiếng từ thời Pháp thuộc tại Thanh Hóa",
+    "pack": "day_2"
+  },
+  {
+    "id": 2469,
+    "word": "CHỢ ĐÔNG BA",
+    "category": "Địa Danh",
+    "hint": "Khu chợ sầm uất mang đậm nét văn hóa mua bán của người dân xứ cố đô",
+    "pack": "day_2"
+  },
+  {
+    "id": 2470,
+    "word": "THÁC PONGOUR",
+    "category": "Địa Danh",
+    "hint": "Thác bảy tầng hùng vĩ bậc nhất vùng đất Nam Tây Nguyên",
+    "pack": "day_2"
+  },
+  {
+    "id": 2471,
+    "word": "ĐỀN TRẦN NAM ĐỊNH",
+    "category": "Địa Danh",
+    "hint": "Nơi phát ấn đầu xuân tri ân công đức các vua Trần anh minh",
+    "pack": "day_2"
+  },
+  {
+    "id": 2472,
+    "word": "TỈNH LÂM ĐỒNG",
+    "category": "Địa Danh",
+    "hint": "Xứ sở ngàn hoa Đà Lạt với rừng thông reo và sương mù lãng đãng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2473,
+    "word": "TỈNH ĐIỆN BIÊN",
+    "category": "Địa Danh",
+    "hint": "Mảnh đất lừng lẫy năm châu chấn động địa cầu với chiến thắng Điện Biên Phủ",
+    "pack": "day_2"
+  },
+  {
+    "word": "HÀ NỘI BA MƯƠI SÁU PHỐ PHƯỜNG",
+    "category": "Địa Danh",
+    "hint": "Khu phố cổ nghìn năm văn hiến mang tên từng ngành nghề thủ công",
+    "id": 2474,
+    "pack": "day_2"
+  },
+  {
+    "id": 2475,
+    "word": "ĐỈNH PHANSIPAN",
+    "category": "Địa Danh",
+    "hint": "Được mệnh danh là nóc nhà Đông Dương sừng sững giữa trời mây Hoàng Liên Sơn",
+    "pack": "day_2"
+  },
+  {
+    "id": 2476,
+    "word": "ĐẤT NƯỚC HOA ANH ĐÀO",
+    "category": "Địa Danh",
+    "hint": "Tên gọi thiêng liêng và thơ mộng của xứ sở Phù Tang Nhật Bản",
+    "pack": "day_2"
+  },
+  {
+    "id": 2477,
+    "word": "ĐỀN CỬA ÔNG",
+    "category": "Địa Danh",
+    "hint": "Ngôi đền linh thiêng trấn giữ vùng biển than Đông Bắc Quảng Ninh",
+    "pack": "day_2"
+  },
+  {
+    "id": 2478,
+    "word": "THÁC BẠC SA PA",
+    "category": "Địa Danh",
+    "hint": "Dòng thác đổ từ trên vách núi cao bọt tung trắng xóa như dải lụa bạc",
+    "pack": "day_2"
+  },
+  {
+    "id": 2479,
+    "word": "HỒ XUÂN HƯƠNG",
+    "category": "Địa Danh",
+    "hint": "Trái tim xanh thơ mộng uốn lượn giữa trung tâm thành phố Đà Lạt",
+    "pack": "day_2"
+  },
+  {
+    "id": 2480,
+    "word": "HANG SƠN ĐOÒNG",
+    "category": "Địa Danh",
+    "hint": "Hang động tự nhiên lớn nhất hành tinh có thể chứa cả tòa nhà chọc trời",
+    "pack": "day_2"
+  },
+  {
+    "id": 2481,
+    "word": "HỒ TƠ NƯNG",
+    "category": "Địa Danh",
+    "hint": "Biển Hồ Pleiku đôi mắt ngọc ngà của cao nguyên Gia Lai",
+    "pack": "day_2"
+  },
+  {
+    "id": 2482,
+    "word": "VƯỜN QUỐC GIA BA BỂ",
+    "category": "Địa Danh",
+    "hint": "Khu bảo tồn thiên nhiên bao quanh hồ nước ngọt giữa núi đá vôi",
+    "pack": "day_2"
+  },
+  {
+    "id": 2483,
+    "word": "CHÙA MỘT CỘT",
+    "category": "Địa Danh",
+    "hint": "Biểu tượng kiến trúc độc đáo hình bông sen nở trên mặt nước ở Hà Nội",
+    "pack": "day_2"
+  },
+  {
+    "id": 2484,
+    "word": "THỦ ĐÔ TOKYO",
+    "category": "Địa Danh",
+    "hint": "Đại đô thị hiện đại và sầm uất bậc nhất thế giới của Nhật Bản",
+    "pack": "day_2"
+  },
+  {
+    "word": "THUNG LŨNG BẮC SƠN LẠNG SƠN",
+    "category": "Địa Danh",
+    "hint": "Thung lũng lúa chín vàng rực bao quanh bởi những dãy núi đá vôi kỳ ảo",
+    "id": 2485,
+    "pack": "day_2"
+  },
+  {
+    "id": 2486,
+    "word": "ĐẤT NƯỚC TRIỆU VOI",
+    "category": "Địa Danh",
+    "hint": "Tên gọi cổ xưa Vạn Tượng của nước Cộng hòa Dân chủ Nhân dân Lào",
+    "pack": "day_2"
+  },
+  {
+    "id": 2487,
+    "word": "TỈNH HÀ GIANG",
+    "category": "Địa Danh",
+    "hint": "Mảnh đất địa đầu cực Bắc với cao nguyên đá Đồng Văn hùng vĩ",
+    "pack": "day_2"
+  },
+  {
+    "word": "TƯỢNG ĐÀI MẸ THỨ QUẢNG NAM",
+    "category": "Địa Danh",
+    "hint": "Bức tượng Mẹ Việt Nam anh hùng lớn nhất khắc họa nỗi đau và sự hy sinh cao cả",
+    "id": 2488,
+    "pack": "day_2"
+  },
+  {
+    "id": 2489,
+    "word": "TỈNH ĐẮK LẮK",
+    "category": "Địa Danh",
+    "hint": "Thủ phủ cà phê Buôn Ma Thuột rộn ràng tiếng cồng chiêng voi rừng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2490,
+    "word": "BƯU ĐIỆN TRUNG TÂM SÀI GÒN",
+    "category": "Địa Danh",
+    "hint": "Tòa nhà bưu điện kiến trúc Gothic Pháp tuyệt đẹp bên hông nhà thờ Đức Bà",
+    "pack": "day_2"
+  },
+  {
+    "word": "BÃI ĐÁ TRỨNG BÌNH ĐỊNH",
+    "category": "Địa Danh",
+    "hint": "Bãi biển Hoàng Hậu với vô số hòn đá tròn nhẵn như quả trứng khổng lồ",
+    "id": 2491,
+    "pack": "day_2"
+  },
+  {
+    "word": "HỒ TRỊ AN ĐỒNG NAI",
+    "category": "Địa Danh",
+    "hint": "Hồ thủy điện mênh mông sông nước nơi cung cấp nguồn điện cho phương Nam",
+    "id": 2492,
+    "pack": "day_2"
+  },
+  {
+    "id": 2493,
+    "word": "HÒN KHOAI",
+    "category": "Địa Danh",
+    "hint": "Hòn đảo xanh ngát nhìn ra biển Tây Nam nơi địa đầu biển đảo Cà Mau",
+    "pack": "day_2"
+  },
+  {
+    "word": "MŨI KÊ GÀ BÌNH THUẬN",
+    "category": "Địa Danh",
+    "hint": "Ngọn hải đăng cổ nhất Việt Nam sừng sững trên mỏm đá nhô ra biển",
+    "id": 2494,
+    "pack": "day_2"
+  },
+  {
+    "word": "SÔNG GIANH QUẢNG BÌNH",
+    "category": "Địa Danh",
+    "hint": "Dòng sông lịch sử từng là ranh giới Đàng Trong và Đàng Ngoài thời Trịnh Nguyễn",
+    "id": 2495,
+    "pack": "day_2"
+  },
+  {
+    "id": 2496,
+    "word": "NHÀ HÁT LỚN HÀ NỘI",
+    "category": "Địa Danh",
+    "hint": "Công trình kiến trúc mang đậm phong cách tân cổ điển Pháp giữa lòng thủ đô",
+    "pack": "day_2"
+  },
+  {
+    "id": 2497,
+    "word": "ĐỈNH ĐÈO Ô QUY HỒ",
+    "category": "Địa Danh",
+    "hint": "Một trong tứ đại đỉnh đèo hiểm trở và hùng vĩ bậc nhất vùng Tây Bắc mờ sương",
+    "pack": "day_2"
+  },
+  {
+    "id": 2498,
+    "word": "TRỐN TÌM",
+    "category": "Trò Chơi Dân Gian",
+    "hint": "Trò chơi tuổi thơ một người bịt mắt đếm số người khác nấp kỹ",
+    "pack": "day_2"
+  },
+  {
+    "word": "CHƠI CỜ TƯỚNG DƯỚI GỐC ĐA",
+    "category": "Trò Chơi Dân Gian",
+    "hint": "Thú vui tao nhã của các bậc cao niên thi thố tài thao lược điều binh",
+    "id": 2499,
+    "pack": "day_2"
+  },
+  {
+    "id": 2500,
+    "word": "TRÒ CHƠI KÉO CO",
+    "category": "Trò Chơi Dân Gian",
+    "hint": "Trò chơi tập thể thể hiện sức mạnh tinh thần đoàn kết kéo dây thừng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2501,
+    "word": "GÀ CÙNG MỘT MẸ CHỚ HOÀI ĐÁ NHAU",
+    "category": "Thành Ngữ",
+    "hint": "Lời khuyên răn anh em ruột thịt hòa thuận không tranh giành cãi vã",
+    "pack": "day_2"
+  },
+  {
+    "id": 2502,
+    "word": "THƯƠNG NGƯỜI NHƯ THỂ THƯƠNG THÂN",
+    "category": "Thành Ngữ",
+    "hint": "Tấm lòng bác ái yêu thương người khác như chính bản thân mình",
+    "pack": "day_2"
+  },
+  {
+    "id": 2503,
+    "word": "ĂN TRÔNG NỒI NGỒI TRÔNG HƯỚNG",
+    "category": "Thành Ngữ",
+    "hint": "Phép lịch sự tế nhị trong ăn uống và ứng xử giao tiếp",
+    "pack": "day_2"
+  },
+  {
+    "id": 2504,
+    "word": "TÍCH THIỆN PHÙNG THIỆN",
+    "category": "Thành Ngữ",
+    "hint": "Làm điều tốt lành ắt sẽ gặp gỡ điều may mắn cát tường",
+    "pack": "day_2"
+  },
+  {
+    "id": 2505,
+    "word": "MỘT VỐN BỐN LỜI",
+    "category": "Thành Ngữ",
+    "hint": "Kinh doanh phát đạt sinh lời to lớn vượt trội",
+    "pack": "day_2"
+  },
+  {
+    "id": 2506,
+    "word": "NGƯỜI ĐẸP VÌ LỤA",
+    "category": "Thành Ngữ",
+    "hint": "Trang phục phù hợp làm tôn thêm vẻ đẹp duyên dáng của con người",
+    "pack": "day_2"
+  },
+  {
+    "id": 2507,
+    "word": "VẠN THỌ VÔ CƯƠNG",
+    "category": "Thành Ngữ",
+    "hint": "Lời chúc thọ bách niên trường thọ sống lâu trăm tuổi",
+    "pack": "day_2"
+  },
+  {
+    "id": 2508,
+    "word": "YÊU NHAU LẮM CẮN NHAU ĐAU",
+    "category": "Thành Ngữ",
+    "hint": "Càng yêu quý gắn bó thì đôi khi lại càng làm tổn thương nhau",
+    "pack": "day_2"
+  },
+  {
+    "id": 2509,
+    "word": "MÁU ĐỎ DA VÀNG",
+    "category": "Thành Ngữ",
+    "hint": "Đặc điểm nhận diện đầy tự hào của con Lạc cháu Hồng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2510,
+    "word": "PHÁT TÀI PHÁT LỘC",
+    "category": "Thành Ngữ",
+    "hint": "Lời chúc kinh doanh buôn bán thuận lợi tiền bạc dồi dào",
+    "pack": "day_2"
+  },
+  {
+    "id": 2511,
+    "word": "ĐỒNG BỆNH TƯƠNG LÂN",
+    "category": "Thành Ngữ",
+    "hint": "Cùng chung cảnh ngộ đau khổ nên dễ thấu hiểu cảm thông cho nhau",
+    "pack": "day_2"
+  },
+  {
+    "id": 2512,
+    "word": "QUẢ NGỌT TRÁI THƠM",
+    "category": "Thành Ngữ",
+    "hint": "Thành quả xứng đáng sau bao ngày gieo trồng vun xới chăm bón",
+    "pack": "day_2"
+  },
+  {
+    "id": 2513,
+    "word": "ĐỒNG LÒNG ĐỒNG SỨC",
+    "category": "Thành Ngữ",
+    "hint": "Mọi người chung một chí hướng và dồn toàn lực hoàn thành mục tiêu",
+    "pack": "day_2"
+  },
+  {
+    "id": 2514,
+    "word": "CÓ CÔNG MÀI SẮT CÓ NGÀY NÊN KIM",
+    "category": "Thành Ngữ",
+    "hint": "Lời khuyên kiên trì nhẫn nại ắt sẽ gặt hái thành công",
+    "pack": "day_2"
+  },
+  {
+    "id": 2515,
+    "word": "TIÊN HỌC LỄ HẬU HỌC VĂN",
+    "category": "Thành Ngữ",
+    "hint": "Trước tiên phải học đạo đức lễ phép sau mới học kiến thức",
+    "pack": "day_2"
+  },
+  {
+    "id": 2516,
+    "word": "CON HỒNG CHÁU LẠC",
+    "category": "Thành Ngữ",
+    "hint": "Tự hào dòng giống Tiên Rồng cao quý của dân tộc Việt Nam",
+    "pack": "day_2"
+  },
+  {
+    "id": 2517,
+    "word": "CƯỠI NGỰA XEM HOA",
+    "category": "Thành Ngữ",
+    "hint": "Làm việc qua loa đại khái chỉ nhìn ngắm bề ngoài",
+    "pack": "day_2"
+  },
+  {
+    "id": 2518,
+    "word": "MANG CHUÔNG ĐI ĐÁNH XỨ NGƯỜI",
+    "category": "Thành Ngữ",
+    "hint": "Đem tài năng đại diện cho quê hương đất nước ra thi đấu quốc tế",
+    "pack": "day_2"
+  },
+  {
+    "id": 2519,
+    "word": "CHUYỆN NHỎ NHƯ CON THỎ",
+    "category": "Thành Ngữ",
+    "hint": "Lời nói vui diễn tả những trở ngại đơn giản, hoàn toàn trong tầm tay xử lý",
+    "pack": "day_2"
+  },
+  {
+    "id": 2520,
+    "word": "THẢ CON SĂN SẮT BẮT CON CÁ RÔ",
+    "category": "Thành Ngữ",
+    "hint": "Hy sinh một lợi ích nhỏ để thu về món lợi lớn hơn",
+    "pack": "day_2"
+  },
+  {
+    "word": "MUÔN HÌNH VẠN TRẠNG",
+    "category": "Thành Ngữ",
+    "hint": "Sự phong phú muôn màu muôn vẻ không ngừng biến hóa của cuộc sống",
+    "id": 2521,
+    "pack": "day_2"
+  },
+  {
+    "id": 2522,
+    "word": "NUÔI ONG TAY ÁO",
+    "category": "Thành Ngữ",
+    "hint": "Cưu mang giúp đỡ kẻ phản trắc để rồi bị quay lại cắn",
+    "pack": "day_2"
+  },
+  {
+    "word": "CÙNG NHAU TIẾN BỘ",
+    "category": "Thành Ngữ",
+    "hint": "Tập thể gắn kết tương trợ giúp đỡ nhau cùng vươn lên từng ngày",
+    "id": 2523,
+    "pack": "day_2"
+  },
+  {
+    "id": 2524,
+    "word": "TAY BẮT MẶT MỪNG",
+    "category": "Thành Ngữ",
+    "hint": "Cử chỉ thân mật hân hoan khi hội ngộ người thân quen sau bao ngày",
+    "pack": "day_2"
+  },
+  {
+    "id": 2525,
+    "word": "MẬT NGỌT CHẾT RUỒI",
+    "category": "Thành Ngữ",
+    "hint": "Những lời đường mật nịnh hót dễ khiến người ta mất cảnh giác sa bẫy",
+    "pack": "day_2"
+  },
+  {
+    "id": 2526,
+    "word": "MÁU CHẢY RUỘT MỀM",
+    "category": "Thành Ngữ",
+    "hint": "Tình cảm xót xa đau đớn khi người thân ruột thịt gặp nạn",
+    "pack": "day_2"
+  },
+  {
+    "id": 2527,
+    "word": "TAY LÀM HÀM NHAI",
+    "category": "Thành Ngữ",
+    "hint": "Có chăm chỉ lao động thì mới có cái ăn cái mặc ấm no",
+    "pack": "day_2"
+  },
+  {
+    "id": 2528,
+    "word": "MẸ TRÒN CON VUÔNG",
+    "category": "Thành Ngữ",
+    "hint": "Lời chúc vượt cạn sinh nở bình an khỏe mạnh",
+    "pack": "day_2"
+  },
+  {
+    "id": 2529,
+    "word": "KHỔ TẬN CAM LAI",
+    "category": "Thành Ngữ",
+    "hint": "Hết cơn bĩ cực đến hồi thái lai, qua ngày gian khổ sẽ tới ngày ngọt ngào",
+    "pack": "day_2"
+  },
+  {
+    "id": 2530,
+    "word": "BÚT SA GÀ CHẾT",
+    "category": "Thành Ngữ",
+    "hint": "Một khi đã đặt bút ký kết văn bản thì phải chịu trách nhiệm hoàn toàn",
+    "pack": "day_2"
+  },
+  {
+    "id": 2531,
+    "word": "GIẤY RÁCH PHẢI GIỮ LẤY LỀ",
+    "category": "Thành Ngữ",
+    "hint": "Dù khó khăn sa sút vẫn giữ nếp nhà và đạo đức gia phong",
+    "pack": "day_2"
+  },
+  {
+    "word": "TRỌN NGHĨA VẸN TÌNH",
+    "category": "Thành Ngữ",
+    "hint": "Sống có trước có sau cư xử chu toàn cả tình lẫn nghĩa",
+    "id": 2532,
+    "pack": "day_2"
+  },
+  {
+    "id": 2533,
+    "word": "ĐÁNH BÙN SANG AO",
+    "category": "Thành Ngữ",
+    "hint": "Làm việc luẩn quẩn vô ích không giải quyết dứt điểm vấn đề",
+    "pack": "day_2"
+  },
+  {
+    "id": 2534,
+    "word": "VỎ QUÝT DÀY CÓ MÓNG TAY NHỌN",
+    "category": "Thành Ngữ",
+    "hint": "Kẻ gian xảo hiểm hóc ắt sẽ có người tài giỏi hơn trị lại",
+    "pack": "day_2"
+  },
+  {
+    "id": 2535,
+    "word": "CÓ CHÍ THÌ NÊN",
+    "category": "Thành Ngữ",
+    "hint": "Người có ý chí quyết tâm chắc chắn sẽ làm nên sự nghiệp",
+    "pack": "day_2"
+  },
+  {
+    "id": 2536,
+    "word": "GẠO CHỢ NƯỚC SÔNG",
+    "category": "Thành Ngữ",
+    "hint": "Chỉ cảnh sống bấp bênh, phụ thuộc vào chợ búa đò giang nơi đất khách",
+    "pack": "day_2"
+  },
+  {
+    "id": 2537,
+    "word": "CÂY CAO BÓNG CẢ",
+    "category": "Thành Ngữ",
+    "hint": "Người cao tuổi uy tín đức độ là chỗ dựa vững chắc cho con cháu",
+    "pack": "day_2"
+  },
+  {
+    "id": 2538,
+    "word": "NÓI DỄ LÀM KHÓ",
+    "category": "Thành Ngữ",
+    "hint": "Miệng lưỡi phân bua thì dễ bắt tay vào làm mới thấy gian nan",
+    "pack": "day_2"
+  },
+  {
+    "id": 2539,
+    "word": "MỘT NẮNG HAI SƯƠNG",
+    "category": "Thành Ngữ",
+    "hint": "Diễn tả nỗi vất vả, dãi dầu sớm hôm của người lao động làm nông",
+    "pack": "day_2"
+  },
+  {
+    "id": 2540,
+    "word": "THẦN TÀI GÕ CỬA",
+    "category": "Thành Ngữ",
+    "hint": "Vận may tài lộc bất ngờ mang lại cuộc sống sung túc giàu sang",
+    "pack": "day_2"
+  },
+  {
+    "id": 2541,
+    "word": "VẸN CẢ ĐÔI ĐƯỜNG",
+    "category": "Thành Ngữ",
+    "hint": "Giải pháp thấu tình đạt lý làm hài lòng cả hai bên",
+    "pack": "day_2"
+  },
+  {
+    "id": 2542,
+    "word": "RỪNG VÀNG BIỂN BẠC",
+    "category": "Thành Ngữ",
+    "hint": "Ca ngợi nguồn tài nguyên thiên nhiên trù phú giàu đẹp của quê hương đất nước",
+    "pack": "day_2"
+  },
+  {
+    "word": "VƯỢT LÊN SỐ PHẬN",
+    "category": "Phẩm Chất",
+    "hint": "Nghị lực phi thường chiến thắng hoàn cảnh ngặt nghèo để thành công",
+    "id": 2543,
+    "pack": "day_2"
+  },
+  {
+    "word": "KIÊN CƯỜNG BẤT KHUẤT",
+    "category": "Phẩm Chất",
+    "hint": "Khí phách hiên ngang không bao giờ cúi đầu khuất phục gian nguy",
+    "id": 2544,
+    "pack": "day_2"
+  },
+  {
+    "id": 2545,
+    "word": "NHẤT TÂM BẤT LOẠN",
+    "category": "Phẩm Chất",
+    "hint": "Tâm trí kiên định tập trung cao độ không bị dao động",
+    "pack": "day_2"
+  },
+  {
+    "word": "TRÁI TIM NHÂN ÁI",
+    "category": "Phẩm Chất",
+    "hint": "Tấm lòng bao dung luôn biết sẻ chia yêu thương đồng loại",
+    "id": 2546,
+    "pack": "day_2"
+  },
+  {
+    "word": "DỒN HẾT TÂM HUYẾT",
+    "category": "Phẩm Chất",
+    "hint": "Cống hiến toàn bộ tâm sức và trí tuệ cho công việc mình yêu thích",
+    "id": 2547,
+    "pack": "day_2"
+  },
+  {
+    "word": "TÂM ĐỨC SÁNG NGỜI",
+    "category": "Phẩm Chất",
+    "hint": "Tấm lòng nhân ái thanh cao như viên ngọc sáng không tì vết",
+    "id": 2548,
+    "pack": "day_2"
+  },
+  {
+    "id": 2549,
+    "word": "LÒNG BAO DUNG",
+    "category": "Phẩm Chất",
+    "hint": "Tấm lòng độ lượng tha thứ cho lỗi lầm của người khác",
+    "pack": "day_2"
+  },
+  {
+    "id": 2550,
+    "word": "CA SĨ THANH NHẠC",
+    "category": "Nghề Nghiệp",
+    "hint": "Người mang giọng hát chạm đến trái tim khán giả",
+    "pack": "day_2"
+  },
+  {
+    "id": 2551,
+    "word": "BÁC SĨ ĐA KHOA",
+    "category": "Nghề Nghiệp",
+    "hint": "Thiên thần áo trắng tận tụy khám chữa bệnh cứu người",
+    "pack": "day_2"
+  },
+  {
+    "id": 2552,
+    "word": "THỢ LẶN BIỂN SÂU",
+    "category": "Nghề Nghiệp",
+    "hint": "Người mang bình dưỡng khí thám hiểm sửa chữa công trình dưới đáy biển",
+    "pack": "day_2"
+  },
+  {
+    "id": 2553,
+    "word": "THỢ ĐIỆN VÙNG CAO",
+    "category": "Nghề Nghiệp",
+    "hint": "Người trèo đèo lội suối kéo ánh sáng điện lưới về buôn làng xa xôi",
+    "pack": "day_2"
+  },
+  {
+    "id": 2554,
+    "word": "HƯỚNG DẪN VIÊN DU LỊCH",
+    "category": "Nghề Nghiệp",
+    "hint": "Người đồng hành kể những câu chuyện lịch sử văn hóa trên mỗi chuyến đi",
+    "pack": "day_2"
+  },
+  {
+    "id": 2555,
+    "word": "HUẤN LUYỆN VIÊN BÓNG ĐÁ",
+    "category": "Nghề Nghiệp",
+    "hint": "Người đứng ngoài đường pitch chỉ đạo chiến thuật đưa đội bóng đến vinh quang",
+    "pack": "day_2"
+  },
+  {
+    "id": 2556,
+    "word": "NGƯỜI CHÈO ĐÒ TRÀNG AN",
+    "category": "Nghề Nghiệp",
+    "hint": "Bàn tay dẻo dai khua mái chèo đưa du khách luồn lách qua các hang động",
+    "pack": "day_2"
+  },
+  {
+    "id": 2557,
+    "word": "CÔ LAO CÔNG",
+    "category": "Nghề Nghiệp",
+    "hint": "Người thức khuya dậy sớm quét sạch rác giữ gìn đường phố xanh sạch đẹp",
+    "pack": "day_2"
+  },
+  {
+    "id": 2558,
+    "word": "NHÀ KHẢO CỔ HỌC",
+    "category": "Nghề Nghiệp",
+    "hint": "Người lần tìm dấu tích cổ xưa giải mã bí ẩn lịch sử nghìn năm",
+    "pack": "day_2"
+  },
+  {
+    "id": 2559,
+    "word": "NGƯ DÂN VƯƠN KHƠI",
+    "category": "Nghề Nghiệp",
+    "hint": "Người bám biển đón đầu sóng gió đem về nguồn hải sản dồi dào",
+    "pack": "day_2"
+  },
+  {
+    "id": 2560,
+    "word": "LẬP TRÌNH VIÊN",
+    "category": "Nghề Nghiệp",
+    "hint": "Kỹ sư công nghệ viết những dòng mã code tạo nên phần mềm và ứng dụng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2561,
+    "word": "THỢ MAY ÁO DÀI",
+    "category": "Nghề Nghiệp",
+    "hint": "Bàn tay tỉ mỉ đo may từng đường kim mũi chỉ tôn vinh vóc dáng người mặc",
+    "pack": "day_2"
+  },
+  {
+    "word": "THỢ KIM HOÀN TINH XẢO",
+    "category": "Nghề Nghiệp",
+    "hint": "Nghệ nhân chạm khắc vàng bạc đá quý thành những món trang sức lộng lẫy",
+    "id": 2562,
+    "pack": "day_2"
+  },
+  {
+    "id": 2563,
+    "word": "CHUYÊN VIÊN PHA CHẾ",
+    "category": "Nghề Nghiệp",
+    "hint": "Nghệ sĩ pha chế đồ uống tạo nên những ly cocktail hay cà phê thơm ngon",
+    "pack": "day_2"
+  },
+  {
+    "id": 2564,
+    "word": "NGƯỜI THỔI THỦY TINH",
+    "category": "Nghề Nghiệp",
+    "hint": "Nghệ nhân dùng hơi thở tạo hình những bình thủy tinh lung linh rực rỡ",
+    "pack": "day_2"
+  },
+  {
+    "id": 2565,
+    "word": "CHÚ BỘ ĐỘI HẢI QUÂN",
+    "category": "Nghề Nghiệp",
+    "hint": "Người lính kiên cường ôm súng canh giữ biển trời hải đảo quê hương",
+    "pack": "day_2"
+  },
+  {
+    "id": 2566,
+    "word": "INTERNET",
+    "category": "Công Nghệ",
+    "hint": "Mạng lưới thông tin toàn cầu kết nối cả nhân loại",
+    "pack": "day_2"
+  },
+  {
+    "id": 2567,
+    "word": "TAI NGHE KHÔNG DÂY",
+    "category": "Công Nghệ",
+    "hint": "Phụ kiện âm thanh kết nối bluetooth tiện lợi nhỏ gọn",
+    "pack": "day_2"
+  },
+  {
+    "id": 2568,
+    "word": "TÀU NGẦM",
+    "category": "Phương Tiện",
+    "hint": "Con tàu quân sự lặn sâu thám hiểm dưới lòng đại dương bí ẩn",
+    "pack": "day_2"
+  },
+  {
+    "id": 2569,
+    "word": "MÁY BAY THƯƠNG MẠI",
+    "category": "Phương Tiện",
+    "hint": "Phương tiện hàng không đưa hành khách bay qua những tầng mây",
+    "pack": "day_2"
+  },
+  {
+    "id": 2570,
+    "word": "MÁY BAY TRỰC THĂNG",
+    "category": "Phương Tiện",
+    "hint": "Máy bay cánh quạt quay trên đỉnh có thể cất cánh thẳng đứng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2571,
+    "word": "MẶT TRỜI",
+    "category": "Vũ Trụ",
+    "hint": "Ngôi sao trung tâm mang lại ánh sáng và sự sống cho Trái Đất",
+    "pack": "day_2"
+  },
+  {
+    "id": 2572,
+    "word": "VÕ CỔ TRUYỀN",
+    "category": "Thể Thao",
+    "hint": "Môn võ mang bản sắc văn hóa dân tộc rèn đức luyện tài",
+    "pack": "day_2"
+  },
+  {
+    "id": 2573,
+    "word": "BƠI LỘI",
+    "category": "Thể Thao",
+    "hint": "Môn thể thao vận động toàn thân dưới làn nước mát",
+    "pack": "day_2"
+  },
+  {
+    "id": 2574,
+    "word": "CẦU LÔNG",
+    "category": "Thể Thao",
+    "hint": "Môn thể thao đánh quả cầu qua lưới bằng chiếc vợt nhỏ",
+    "pack": "day_2"
+  },
+  {
+    "id": 2575,
+    "word": "KARATE",
+    "category": "Thể Thao",
+    "hint": "Môn võ truyền thống Nhật Bản với những đòn đấm đánh trực diện",
+    "pack": "day_2"
+  },
+  {
+    "id": 2576,
+    "word": "ÁO TỨ THÂN",
+    "category": "Trang Phục",
+    "hint": "Trang phục truyền thống bốn vạt của các liền chị quan họ miền Bắc",
+    "pack": "day_2"
+  },
+  {
+    "word": "BÀI CHÒI TRUNG BỘ",
+    "category": "Văn Hóa",
+    "hint": "Di sản văn hóa phi vật thể nghệ thuật hô bài chòi độc đáo xứ Quảng",
+    "id": 2577,
+    "pack": "day_2"
+  },
+  {
+    "word": "ĐẠO LÝ LÀM NGƯỜI",
+    "category": "Văn Hóa",
+    "hint": "Những chuẩn mực đạo đức cốt lõi để sống lương thiện có ích",
+    "id": 2578,
+    "pack": "day_2"
+  },
+  {
+    "id": 2579,
+    "word": "ĐỜN CA TÀI TỬ",
+    "category": "Văn Hóa",
+    "hint": "Di sản âm nhạc dân gian đậm chất tình của người dân Nam Bộ",
+    "pack": "day_2"
+  },
+  {
+    "id": 2580,
+    "word": "NHÀ RÔNG TÂY NGUYÊN",
+    "category": "Văn Hóa",
+    "hint": "Ngôi nhà sàn mái nhọn vút cao sừng sững trái tim văn hóa của buôn làng",
+    "pack": "day_2"
+  },
+  {
+    "id": 2581,
+    "word": "MÚA XÒE HOA",
+    "category": "Văn Hóa",
+    "hint": "Điệu múa xòe tay nắm tay uyển chuyển của các cô gái Thái đón khách quý",
+    "pack": "day_2"
+  },
+  {
+    "id": 2582,
+    "word": "HÁT QUAN HỌ BẮC NINH",
+    "category": "Văn Hóa",
+    "hint": "Làn điệu dân ca mượt mà trữ tình nức tiếng vùng Kinh Bắc",
+    "pack": "day_2"
+  },
+  {
+    "word": "LỄ VU LAN BÁO HIẾU",
+    "category": "Văn Hóa",
+    "hint": "Ngày rằm tháng bảy cài bông hồng lên áo tưởng nhớ công ơn cha mẹ",
+    "id": 2583,
+    "pack": "day_2"
+  },
+  {
+    "id": 2584,
+    "word": "HÁT ĐỐI ĐÁP",
+    "category": "Văn Hóa",
+    "hint": "Hình thức ca hát trao duyên dân gian giữa nam thanh nữ tú",
+    "pack": "day_2"
+  },
+  {
+    "id": 2585,
+    "word": "ÁO DÀI VIỆT NAM",
+    "category": "Văn Hóa",
+    "hint": "Trang phục truyền thống thướt tha tôn vinh vẻ đẹp dịu dàng của người phụ nữ",
+    "pack": "day_2"
+  },
+  {
+    "word": "ĐẾN HẸN LẠI LÊN",
+    "category": "Ca Dao",
+    "hint": "Lời hẹn ước quen thuộc mỗi dịp lễ hội xuân về của liền anh liền chị",
+    "id": 2586,
+    "pack": "day_2"
+  },
+  {
+    "id": 2587,
+    "word": "BỘ TÁCH TRÀ TỬ SA",
+    "category": "Đồ Dùng",
+    "hint": "Bộ ấm chén đất nung lưu giữ trọn vẹn hương vị trà ngon",
+    "pack": "day_2"
+  },
+  {
+    "id": 2588,
+    "word": "CHIẾC KHĂN RẰN",
+    "category": "Đồ Dùng",
+    "hint": "Khăn choàng carô đen trắng biểu tượng thân thương của người dân Nam Bộ",
+    "pack": "day_2"
+  },
+  {
+    "id": 2589,
+    "word": "BÀN BÀO GỖ",
+    "category": "Đồ Dùng",
+    "hint": "Dụng cụ của bác thợ mộc làm phẳng nhẵn nhụi thớ gỗ ráp",
+    "pack": "day_2"
+  },
+  {
+    "id": 2590,
+    "word": "CÁI RỔ ĐAN TRE",
+    "category": "Đồ Dùng",
+    "hint": "Dụng cụ vo gạo rửa rau giản dị nơi gian bếp thôn quê",
+    "pack": "day_2"
+  },
+  {
+    "id": 2591,
+    "word": "CÁI NỎ BẮN TÊN",
+    "category": "Đồ Dùng",
+    "hint": "Vũ khí thô sơ săn bắn gắn liền truyền thuyết nỏ thần An Dương Vương",
+    "pack": "day_2"
+  },
+  {
+    "id": 2592,
+    "word": "CHÀY GIÃ CUA",
+    "category": "Đồ Dùng",
+    "hint": "Dụng cụ giã nhuyễn cua đồng nấu canh mồng tơi ngọt mát",
+    "pack": "day_2"
+  },
+  {
+    "id": 2593,
+    "word": "GỐI ÔM CHỮ U",
+    "category": "Đồ Dùng",
+    "hint": "Chiếc gối mềm mại êm ái hỗ trợ giấc ngủ sâu thoải mái",
+    "pack": "day_2"
+  },
+  {
+    "id": 2594,
+    "word": "CHIẾC CHÕ ĐỒ XÔI",
+    "category": "Đồ Dùng",
+    "hint": "Dụng cụ hấp bằng gỗ hoặc gốm cho hạt xôi dẻo thơm chín đều",
+    "pack": "day_2"
+  },
+  {
+    "id": 2595,
+    "word": "CHIẾC GÙNG ĐEO LƯNG",
+    "category": "Đồ Dùng",
+    "hint": "Chiếc gùi đan mây tre gắn bó keo sơn với đồng bào vùng cao",
+    "pack": "day_2"
+  },
+  {
+    "id": 2596,
+    "word": "QUẠT NAN TRE",
+    "category": "Đồ Dùng",
+    "hint": "Chiếc quạt đan bằng tre phe phẩy làn gió ru con giấc trưa",
+    "pack": "day_2"
+  },
+  {
+    "id": 2597,
+    "word": "CHIẾC NỒI ĐẤT",
+    "category": "Đồ Dùng",
+    "hint": "Dụng cụ kho cá giữ nhiệt tốt thơm ngon chuẩn vị truyền thống",
+    "pack": "day_2"
+  },
+  {
+    "id": 2598,
+    "word": "ẤM ĐIỆN SIÊU TỐC",
+    "category": "Đồ Dùng",
+    "hint": "Thiết bị đun sôi nước chỉ trong vài phút",
+    "pack": "day_2"
+  },
+  {
+    "id": 2599,
+    "word": "TỦ LẠNH HAI CÁNH",
+    "category": "Đồ Dùng",
+    "hint": "Thiết bị bảo quản thực phẩm tươi ngon bằng nhiệt độ thấp",
+    "pack": "day_2"
+  },
+  {
+    "id": 2600,
+    "word": "SÁO TRÚC",
+    "category": "Nhạc Cụ",
+    "hint": "Cây sáo thổi hơi du dương ngân nga trên lưng trâu đồng quê",
+    "pack": "day_2"
+  }
+]
