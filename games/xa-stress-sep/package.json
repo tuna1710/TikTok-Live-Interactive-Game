@@ -1,0 +1,17 @@
+{
+  "name": "xa-stress-sep",
+  "version": "1.0.0",
+  "description": "Xả Stress Công Sở (Ném Giấy, Ném Cứt Chim Vào Sếp) - TikTok LIVE Interactive 9:16 Game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "tiktok-live-connector": "^2.1.0"
+  }
+}

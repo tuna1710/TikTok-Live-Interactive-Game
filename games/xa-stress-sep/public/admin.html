@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Xả Stress Công Sở</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #334155;
+    }
+    .header h1 { color: #fbbf24; font-size: 26px; }
+    .btn-link {
+      background: #2563eb;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1.5px solid #334155;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      font-size: 18px;
+      color: #fde047;
+      margin-bottom: 14px;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input[type="text"], input[type="password"] {
+      background: #0f172a;
+      border: 1.5px solid #475569;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      flex: 1;
+      min-width: 200px;
+    }
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    button:active { transform: scale(0.97); }
+    .btn-primary { background: #22c55e; color: #052e16; }
+    .btn-danger { background: #ef4444; color: #fff; }
+    .btn-warn { background: #f59e0b; color: #0f172a; }
+    .btn-blue { background: #38bdf8; color: #0f172a; }
+    .btn-purple { background: #c084fc; color: #0f172a; }
+    .btn-dark { background: #475569; color: #fff; }
+
+    .grid-tests {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .status-bar {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+    .status-bar b { color: #4ade80; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      border: 2px solid #22c55e;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      z-index: 99;
+    }
+    .hidden { display: none !important; }
+    #login-box { max-width: 400px; margin: 80px auto; text-align: center; }
+  </style>
+</head>
+<body>
+  <div id="login-box" class="card">
+    <h2>🔐 Đăng Nhập Admin</h2>
+    <p style="color:#94a3b8; margin-bottom:16px; font-size:14px;">Nhập mã PIN (mặc định trong .env là 1234)</p>
+    <div class="row">
+      <input type="password" id="pin-input" placeholder="Nhập mã PIN..." />
+      <button class="btn-primary" id="btn-login">Mở Khóa</button>
+    </div>
+    <p id="login-err" style="color:#f87171; margin-top:10px; font-size:14px;"></p>
+  </div>
+
+  <div id="admin-app" class="container hidden">
+    <div class="header">
+      <div>
+        <h1>🛠️ Admin — Xả Stress Công Sở</h1>
+        <p style="color:#94a3b8; font-size:14px;">Quản lý kết nối TikTok LIVE & Test giả lập ném Sếp</p>
+      </div>
+      <a href="/" target="_blank" class="btn-link">📺 Mở Màn Hình Game 9:16</a>
+    </div>
+
+    <!-- TRẠNG THÁI HIỆN TẠI -->
+    <div class="card">
+      <h2>📊 Trạng Thái Hiện Tại</h2>
+      <div class="status-bar">
+        <div>Boss: <b id="st-boss">...</b></div>
+        <div>HP: <b id="st-hp">...</b></div>
+        <div>Trạng thái: <b id="st-status">...</b></div>
+        <div>Tim tích lũy: <b id="st-likes">0/100</b></div>
+        <div>TikTok: <b id="st-tiktok">OFFLINE</b></div>
+      </div>
+    </div>
+
+    <!-- KẾT NỐI TIKTOK -->
+    <div class="card">
+      <h2>📡 Kết Nối TikTok LIVE</h2>
+      <div class="row">
+        <input type="text" id="tt-username" placeholder="Nhập @username đang LIVE (vd: @vuatiengviet)..." />
+        <button class="btn-primary" id="btn-tt-connect">Kết Nối</button>
+        <button class="btn-danger" id="btn-tt-disconnect">Ngắt Kết Nối</button>
+      </div>
+    </div>
+
+    <!-- TEST GIẢ LẬP -->
+    <div class="card">
+      <h2>🧪 Test Giả Lập Tương Tác & Quà Tặng</h2>
+      <div class="row">
+        <input type="text" id="test-nickname" value="Nhân Viên Quèn" placeholder="Tên người ném test..." />
+      </div>
+      <div class="grid-tests">
+        <button class="btn-dark" onclick="sendTest('comment')">💬 Comment Ném Giấy (-15)</button>
+        <button class="btn-blue" onclick="sendTest('like100')">❤️ +100 Tim (Đàn Chim -80)</button>
+        <button class="btn-blue" onclick="sendTest('follow')">➕ Follow (Dép Lào -35)</button>
+        <button class="btn-warn" onclick="sendTest('gift_t1')">💩 Quà 1 xu (Cứt Chim/Trứng -50)</button>
+        <button class="btn-warn" onclick="sendTest('gift_t2')">🩴 Quà 5 xu (Dép/Trà Sữa -180)</button>
+        <button class="btn-purple" onclick="sendTest('gift_t3')">⛈️ Quà 20 xu (Bão/Nước Đá -650)</button>
+        <button class="btn-danger" onclick="sendTest('gift_t4')">💣 Quà 100 xu (Bom KPI -2500)</button>
+      </div>
+    </div>
+
+    <!-- ĐIỀU CHỈNH BOSS -->
+    <div class="card">
+      <h2>⚙️ Điều Chỉnh Boss & Bảng Xếp Hạng</h2>
+      <div class="row">
+        <button class="btn-primary" onclick="adjustBoss('heal')">💚 Hồi Đầy HP Sếp</button>
+        <button class="btn-warn" onclick="testRage()">🔥 Đưa HP về 15% (Test Rage)</button>
+        <button class="btn-blue" onclick="adjustBoss('nextLevel')">⏭️ Qua Boss Tiếp Theo</button>
+        <button class="btn-dark" onclick="adjustBoss('resetLeaderboard')">🧹 Reset Bảng Xếp Hạng</button>
+        <button class="btn-danger" onclick="adjustBoss('resetGame')">🔄 Reset Toàn Bộ Game</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    let adminPin = sessionStorage.getItem('xa_stress_pin') || '';
+    let currentMaxHp = 1000;
+
+    const loginBox = document.getElementById('login-box');
+    const adminApp = document.getElementById('admin-app');
+    const pinInput = document.getElementById('pin-input');
+    const loginErr = document.getElementById('login-err');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg, isErr = false) {
+      toastEl.textContent = msg;
+      toastEl.style.borderColor = isErr ? '#ef4444' : '#22c55e';
+      toastEl.classList.remove('hidden');
+      setTimeout(() => toastEl.classList.add('hidden'), 2600);
+    }
+
+    async function api(url, method = 'GET', body = null) {
+      const opts = {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-pin': adminPin
+        }
+      };
+      if (body) opts.body = JSON.stringify(body);
+      const res = await fetch(url, opts);
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Lỗi API');
+      }
+      return data;
+    }
+
+    async function refreshState() {
+      try {
+        const { state } = await api('/admin/api/state');
+        currentMaxHp = state.boss.maxHp;
+        document.getElementById('st-boss').textContent = `LV.${state.boss.level} ${state.boss.name}`;
+        document.getElementById('st-hp').textContent = `${state.boss.hp} / ${state.boss.maxHp}`;
+        document.getElementById('st-status').textContent = state.boss.status;
+        document.getElementById('st-likes').textContent = `${state.likeMeter} / ${state.likeGoal}`;
+        document.getElementById('st-tiktok').textContent = state.tiktok.connected
+          ? `ONLINE (@${state.tiktok.username})`
+          : state.tiktok.connecting ? 'Đang kết nối...' : 'OFFLINE';
+      } catch (err) {
+        console.warn(err);
+      }
+    }
+
+    async function tryUnlock(pin) {
+      try {
+        await fetch('/admin/api/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin })
+        }).then(async (r) => {
+          const d = await r.json();
+          if (!r.ok || !d.ok) throw new Error(d.error || 'Sai PIN');
+        });
+        adminPin = pin;
+        sessionStorage.setItem('xa_stress_pin', pin);
+        loginBox.classList.add('hidden');
+        adminApp.classList.remove('hidden');
+        refreshState();
+        setInterval(refreshState, 2500);
+      } catch (err) {
+        loginErr.textContent = err.message;
+      }
+    }
+
+    document.getElementById('btn-login').addEventListener('click', () => {
+      tryUnlock(pinInput.value.trim());
+    });
+    pinInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') tryUnlock(pinInput.value.trim());
+    });
+
+    if (adminPin) {
+      tryUnlock(adminPin);
+    }
+
+    document.getElementById('btn-tt-connect').addEventListener('click', async () => {
+      const username = document.getElementById('tt-username').value.trim();
+      try {
+        await api('/admin/api/tiktok/connect', 'POST', { username });
+        showToast(`Đã kết nối @${username}`);
+        refreshState();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    document.getElementById('btn-tt-disconnect').addEventListener('click', async () => {
+      try {
+        await api('/admin/api/tiktok/disconnect', 'POST');
+        showToast('Đã ngắt kết nối TikTok');
+        refreshState();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    window.sendTest = async (type) => {
+      const nickname = document.getElementById('test-nickname').value.trim() || 'Nhân Viên Test';
+      try {
+        await api('/admin/api/test-action', 'POST', { type, nickname });
+        showToast(`Đã gửi test: ${type}`);
+        refreshState();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    };
+
+    window.adjustBoss = async (action, value) => {
+      try {
+        await api('/admin/api/boss/adjust', 'POST', { action, value });
+        showToast(`Đã thực hiện: ${action}`);
+        refreshState();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    };
+
+    window.testRage = () => {
+      adjustBoss('setHp', Math.max(1, Math.floor(currentMaxHp * 0.15)));
+    };
+  </script>
+</body>
+</html>

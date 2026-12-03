@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Xả Stress Công Sở — Ném Sếp TikTok LIVE 9:16</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div id="scale-wrapper">
+    <div id="game-container">
+      <!-- TOP HUD -->
+      <header class="hud-top">
+        <div class="top-bar">
+          <div class="brand-badge">
+            <span class="brand-emoji">💼</span>
+            <div>
+              <h1>XẢ STRESS CÔNG SỞ</h1>
+              <p>Ném Giấy • Dép Lào • Cứt Chim • Bom KPI</p>
+            </div>
+          </div>
+          <div class="top-controls">
+            <span id="live-pill" class="live-pill offline">● OFFLINE</span>
+            <button id="btn-sound" class="sound-btn" title="Bật/Tắt Âm Thanh">🔊 Âm thanh: BẬT</button>
+          </div>
+        </div>
+
+        <!-- BOSS HP CARD -->
+        <div class="boss-card">
+          <div class="boss-meta">
+            <span id="boss-level" class="boss-level">LV.1</span>
+            <div class="boss-title-wrap">
+              <div id="boss-name" class="boss-name">Sếp Bụng Bự</div>
+              <div id="boss-title" class="boss-subtitle">Trưởng Phòng KPI</div>
+            </div>
+            <div class="boss-hp-text"><span id="boss-hp-val">1000</span> / <span id="boss-max-hp">1000</span> HP</div>
+          </div>
+          <div class="hp-bar-outer">
+            <div id="hp-bar-fill" class="hp-bar-fill" style="width: 100%"></div>
+            <span class="hp-label">CHỈ SỐ BÌNH TĨNH CỦA SẾP</span>
+          </div>
+          <div id="rage-banner" class="rage-banner hidden">
+            🔥 SẾP ĐANG GIAO THÊM KPI ĐỂ HỒI MÁU! Còn <span id="rage-timer">15</span>s — Kết liễu ngay!
+          </div>
+        </div>
+
+        <!-- LIKE METER -->
+        <div class="like-meter-card">
+          <div class="like-meter-head">
+            <span>🕊️ Triệu Hồi Đàn Chim Bồ Câu (Thả Tim)</span>
+            <span id="like-count-text">0 / 100 ❤️</span>
+          </div>
+          <div class="like-bar-outer">
+            <div id="like-bar-fill" class="like-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN ARENA (CANVAS + OVERLAYS) -->
+      <main class="arena-wrap" id="arena-wrap">
+        <canvas id="arena-canvas" width="1080" height="1060"></canvas>
+
+        <!-- Boss Speech Bubble -->
+        <div id="boss-speech" class="boss-speech hidden">
+          <span id="boss-speech-text">Làm việc đi mấy đứa!</span>
+        </div>
+
+        <!-- Attack Feed Toast -->
+        <div id="attack-feed" class="attack-feed"></div>
+
+        <!-- Tier 4 / Knockout Big Overlay -->
+        <div id="big-banner" class="big-banner hidden">
+          <div id="big-banner-icon" class="big-banner-icon">💥</div>
+          <div id="big-banner-title" class="big-banner-title">SIÊU BOM KPI!</div>
+          <div id="big-banner-sub" class="big-banner-sub">Sếp bay màu khỏi ghế!</div>
+        </div>
+      </main>
+
+      <!-- BOTTOM HUD: GUIDE + LEADERBOARDS -->
+      <footer class="hud-bottom">
+        <div class="guide-strip">
+          <div class="guide-item">💬 <b>Comment</b> (giấy, kpi, lương...): <span>Máy bay giấy</span></div>
+          <div class="guide-item">❤️ <b>100 Tim</b>: <span>Đàn bồ câu</span></div>
+          <div class="guide-item">➕ <b>Follow</b>: <span>Phi dép lào</span></div>
+          <div class="guide-item tier1">🎁 <b>1 xu</b>: <span>Cứt chim / Trứng</span></div>
+          <div class="guide-item tier2">🎁 <b>5+ xu</b>: <span>Dép / Trà sữa</span></div>
+          <div class="guide-item tier3">🎁 <b>20+ xu</b>: <span>Bão chim / Nước đá</span></div>
+          <div class="guide-item tier4">👑 <b>100+ xu</b>: <span>Chủ tịch / Bom KPI</span></div>
+        </div>
+
+        <div class="leaderboards-grid">
+          <div class="lb-card">
+            <div class="lb-header dmg">⚔️ CHIẾN THẦN XẢ STRESS (TOP SÁT THƯƠNG)</div>
+            <ul id="lb-damage" class="lb-list">
+              <li class="lb-empty">Chưa có ai ném sếp...</li>
+            </ul>
+          </div>
+          <div class="lb-card">
+            <div class="lb-header donor">👑 NHÀ TÀI TRỢ CỨT CHIM (TOP XU)</div>
+            <ul id="lb-donors" class="lb-list">
+              <li class="lb-empty">Chưa có quà tặng...</li>
+            </ul>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
