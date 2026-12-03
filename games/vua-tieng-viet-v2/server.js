@@ -327,6 +327,57 @@ let likeChestState = {
   lastChestOpened: null,
 };
 
+// Quản lý Thanh Mục Tiêu Quà Phiên Live (Gift Goal -> Vòng Siêu Thưởng 1.000đ)
+const giftGoalConfig = {
+  step: Math.max(1, Number(process.env.GIFT_GOAL_STEP) || 20), // Mặc định 20 xu -> Vòng Siêu Thưởng 1.000đ
+};
+let giftGoalState = {
+  currentDiamonds: 0,
+  totalDiamonds: 0,
+  cyclesCompleted: 0,
+  pendingSuperRound: false,
+};
+
+function getGiftGoalClientState() {
+  const step = Math.max(1, giftGoalConfig.step);
+  const percent = Math.min(100, Math.floor((giftGoalState.currentDiamonds / step) * 100));
+  return {
+    currentDiamonds: giftGoalState.currentDiamonds,
+    step,
+    totalDiamonds: giftGoalState.totalDiamonds,
+    cyclesCompleted: giftGoalState.cyclesCompleted,
+    pendingSuperRound: giftGoalState.pendingSuperRound,
+    percent,
+  };
+}
+
+function addDiamondsToGiftGoal(diamonds = 0, donorName = '') {
+  const inc = Math.max(0, Number(diamonds) || 0);
+  if (inc <= 0) return;
+  giftGoalState.totalDiamonds += inc;
+  giftGoalState.currentDiamonds += inc;
+
+  let reached = false;
+  while (giftGoalState.currentDiamonds >= giftGoalConfig.step) {
+    giftGoalState.currentDiamonds -= giftGoalConfig.step;
+    giftGoalState.cyclesCompleted++;
+    giftGoalState.pendingSuperRound = true;
+    reached = true;
+  }
+
+  const statePayload = getGiftGoalClientState();
+  io.emit('giftGoalUpdate', statePayload);
+
+  if (reached) {
+    console.log(`🎯 [MỤC TIÊU QUÀ] Đạt mốc ${giftGoalConfig.step} xu! Đã mở khóa Vòng Siêu Thưởng 1.000đ!`);
+    io.emit('giftGoalReached', {
+      ...statePayload,
+      donorName,
+      ttsText: `Tuyệt vời! Cả phòng đã góp đủ ${giftGoalConfig.step} xu quà! Vòng tiếp theo sẽ là Vòng Siêu Thưởng 1.000 điểm!`,
+    });
+  }
+}
+
 // Quản lý Câu Đố Trùm (Đã bỏ theo yêu cầu)
 let nextRoundIsBoss = false;
 let pendingStreamerWord = null;
@@ -775,6 +826,8 @@ function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1) {
 
   console.log(`🎁 [Tặng Quà +Điểm] ${playerInLeaderboard.nickname} tặng ${giftName} (${totalDiamonds} xu): +${actualAddedPoints}đ (Tổng: ${playerInLeaderboard.score}đ / Max quà: ${MAX_GIFT_SCORE}đ)`);
 
+  addDiamondsToGiftGoal(totalDiamonds, existing.nickname);
+
   // Kích hoạt Siêu Vinh Danh Nhà Hảo Tâm nếu:
   // 1) Lượt tặng này có giá trị lớn (>= 50 xu)
   // 2) Hoặc vượt lên Top 1 nhà hảo tâm với tổng tích lũy >= 20 xu
@@ -1074,20 +1127,30 @@ function startNewRound() {
   gameState.timeLeft = gameState.roundTimeTotal;
   gameState.roundState = 'PLAYING';
 
-  if (isSpecial500Round) {
+  if (giftGoalState.pendingSuperRound) {
+    giftGoalState.pendingSuperRound = false;
+    gameState.isSpecial1000 = true;
+    gameState.isSpecial500 = false;
+    gameState.pointsReward = 1000;
+    io.emit('giftGoalUpdate', getGiftGoalClientState());
+  } else if (isSpecial500Round) {
+    gameState.isSpecial1000 = false;
     gameState.isSpecial500 = true;
     gameState.pointsReward = 500;
   } else {
+    gameState.isSpecial1000 = false;
     gameState.isSpecial500 = false;
     gameState.pointsReward = 100;
   }
   isSpecial500Round = false;
   nextSpecialCategory = null;
 
-  console.log(`\n[Vòng ${gameState.round}] ${gameState.isSpecial500 ? '🌟 CÂU HỎI ĐẶC BIỆT 500Đ 🌟 | ' : ''}Từ cần đoán: "${wordObj.word}" (Chủ đề: ${wordObj.category})`);
+  console.log(`\n[Vòng ${gameState.round}] ${gameState.isSpecial1000 ? '🔥 VÒNG SIÊU THƯỞNG 1.000Đ 🔥 | ' : (gameState.isSpecial500 ? '🌟 CÂU HỎI ĐẶC BIỆT 500Đ 🌟 | ' : '')}Từ cần đoán: "${wordObj.word}" (Chủ đề: ${wordObj.category})`);
 
   let ttsText = '';
-  if (gameState.isSpecial500) {
+  if (gameState.isSpecial1000) {
+    ttsText = `Vòng ${gameState.round}. Vòng Siêu Thưởng 1.000 điểm! Chủ đề: ${wordObj.category}. Gợi ý là: ${wordObj.hint}`;
+  } else if (gameState.isSpecial500) {
     ttsText = `Vòng ${gameState.round}. Câu hỏi đặc biệt 500 điểm! Chủ đề: ${wordObj.category}. Gợi ý là: ${wordObj.hint}`;
   } else {
     ttsText = `Vòng ${gameState.round}. Chủ đề ${wordObj.category}. Gợi ý: ${wordObj.hint}`;
@@ -1203,6 +1266,12 @@ function checkGuess(user, text) {
 
   console.log(`[Bình luận] ${user.nickname} (@${user.uniqueId}): "${text}" => ${isCorrect ? '🎯 ĐÚNG!' : 'Chưa đúng'}`);
 
+  // Kiểm tra đặc quyền VIP / Top 1 Đại Gia cho bình luận
+  const donorEntry = donorLeaderboard.get(user.uniqueId);
+  const currentTopDonor = getDonorLeaderboardList()[0];
+  const isTop1Donor = Boolean(currentTopDonor && currentTopDonor.uniqueId === user.uniqueId && currentTopDonor.diamonds > 0);
+  const isDonorVip = Boolean(donorEntry && donorEntry.diamonds > 0);
+
   // Thêm vào danh sách bình luận gần đây (ẩn nội dung đáp án đúng trong lúc đang giữ bí mật 7s)
   const guessItem = {
     uniqueId: user.uniqueId,
@@ -1210,6 +1279,9 @@ function checkGuess(user, text) {
     avatar: user.avatar || '',
     comment: isCorrect ? '🎯 ĐÃ ĐOÁN ĐÚNG! (Đang giữ bí mật...)' : text,
     isCorrect,
+    isTop1Donor,
+    isDonorVip,
+    donorDiamonds: donorEntry ? donorEntry.diamonds : 0,
     time: Date.now(),
   };
   recentGuesses.unshift(guessItem);
@@ -1225,11 +1297,11 @@ function checkGuess(user, text) {
     const rank = roundCorrectWinners.length + 1;
     let basePoints = 50;
     if (rank === 1) {
-      basePoints = gameState.isSpecial500 ? 500 : 200;
+      basePoints = gameState.isSpecial1000 ? 1000 : (gameState.isSpecial500 ? 500 : 200);
     } else if (rank === 2) {
-      basePoints = 100;
+      basePoints = gameState.isSpecial1000 ? 200 : 100;
     } else {
-      basePoints = 50;
+      basePoints = gameState.isSpecial1000 ? 100 : 50;
     }
 
     // Chuỗi thắng liên tiếp (giữ nguyên hệ số nhân cho Top 1)
@@ -1742,6 +1814,8 @@ function getClientGameState() {
     bossMultiplier: 1,
     roundTimeTotal: gameState.roundTimeTotal || ROUND_TIME_DEFAULT,
     isSpecial500: !!gameState.isSpecial500,
+    isSpecial1000: !!gameState.isSpecial1000,
+    giftGoal: getGiftGoalClientState(),
     pointsReward: gameState.pointsReward || 100,
     answerWindow: {
       active: answerWindowActive,
@@ -2553,6 +2627,27 @@ app.post('/admin/api', (req, res) => {
       ...result,
       message: `Đã cập nhật điểm Win thành ${result.winScoreTarget.toLocaleString('vi-VN')}đ (Trần quà: ${result.maxGiftScore.toLocaleString('vi-VN')}đ)!`
     });
+  }
+
+  if (action === 'setGiftGoal') {
+    const newStep = Math.round(Number(req.body.step || req.body.goal));
+    if (!Number.isFinite(newStep) || newStep < 1 || newStep > 100000) {
+      return res.status(400).json({ ok: false, message: 'Mục tiêu xu phải từ 1 đến 100.000!' });
+    }
+    giftGoalConfig.step = newStep;
+    const statePayload = getGiftGoalClientState();
+    io.emit('giftGoalUpdate', statePayload);
+    return res.json({ ok: true, giftGoal: statePayload, message: `Đã đặt mục tiêu Quà Phiên Live là ${newStep} xu!` });
+  }
+
+  if (action === 'resetGiftGoal') {
+    giftGoalState.currentDiamonds = 0;
+    giftGoalState.totalDiamonds = 0;
+    giftGoalState.cyclesCompleted = 0;
+    giftGoalState.pendingSuperRound = false;
+    const statePayload = getGiftGoalClientState();
+    io.emit('giftGoalUpdate', statePayload);
+    return res.json({ ok: true, giftGoal: statePayload, message: 'Đã reset thanh Mục Tiêu Quà về 0 xu!' });
   }
 
   if (action === 'resetPlayedWords') {

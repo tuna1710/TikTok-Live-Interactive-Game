@@ -2460,6 +2460,91 @@
     .live-end-top-row:nth-child(even) {
       background: rgba(255, 255, 255, 0.04);
     }
+
+    /* V2: Thanh Mục Tiêu Quà Phiên Live (Gift Goal -> Vòng 1.000đ) */
+    .gift-goal-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 12px 6px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(88, 28, 135, 0.72), rgba(180, 83, 9, 0.65));
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.25);
+    }
+    .ggb-icon {
+      font-size: 20px;
+      filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.7));
+    }
+    .ggb-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .ggb-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fef08a;
+      margin-bottom: 4px;
+    }
+    .ggb-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.7);
+      overflow: hidden;
+    }
+    .ggb-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #fde047, #ec4899);
+      transition: width 0.35s ease;
+    }
+    .ggb-badge {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.2);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #fde047;
+      white-space: nowrap;
+    }
+
+    /* V2: Khung VIP / Top 1 Đại Gia khi bình luận đoán chữ */
+    .chat-item.vip-top1 {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.26), rgba(217, 119, 6, 0.24)) !important;
+      border: 1.5px solid #fde047 !important;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+    }
+    .chat-item.vip-top1 .chat-user {
+      color: #fde047 !important;
+      font-weight: 900;
+    }
+    .chat-item.vip-donor {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(236, 72, 153, 0.18)) !important;
+      border: 1px solid rgba(216, 180, 254, 0.7) !important;
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+    }
+    .vip-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .vip-badge.top1 {
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #111827;
+    }
+    .vip-badge.donor {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: #fff;
+    }
   </style>
 </head>
 <body>
@@ -2555,6 +2640,21 @@
       <div class="lcb-count-badge" id="lcbCountBadge" title="Số rương đã mở trong phiên">
         🏆 <span id="lcbChestsOpenedCount">0</span>
       </div>
+    </div>
+
+    <!-- V2: Thanh Mục Tiêu Quà Phiên Live (Xu -> Vòng Siêu Thưởng 1.000đ) -->
+    <div class="gift-goal-bar" id="giftGoalBar">
+      <span class="ggb-icon">🎯</span>
+      <div class="ggb-content">
+        <div class="ggb-top-row">
+          <span>MỤC TIÊU QUÀ ➜ VÒNG 1.000Đ</span>
+          <span><span id="ggbCurrent">0</span> / <span id="ggbTarget">20</span> xu</span>
+        </div>
+        <div class="ggb-track">
+          <div class="ggb-fill" id="ggbFill" style="width: 0%;"></div>
+        </div>
+      </div>
+      <div class="ggb-badge" id="ggbBadge">🔥 0 vòng</div>
     </div>
 
     <!-- Container Tim Bay Khi Thả Like -->
@@ -3683,9 +3783,18 @@
 
     function addGuess(guess) {
       const item = document.createElement('div');
-      item.className = 'chat-item' + (guess.isCorrect ? ' correct' : '');
+      let cls = 'chat-item';
+      if (guess.isCorrect) cls += ' correct';
+      if (guess.isTop1Donor) cls += ' vip-top1';
+      else if (guess.isDonorVip) cls += ' vip-donor';
+      item.className = cls;
+
+      const vipBadge = guess.isTop1Donor
+        ? '<span class="vip-badge top1">👑 TOP 1</span>'
+        : (guess.isDonorVip ? '<span class="vip-badge donor">💎 VIP</span>' : '');
+
       item.innerHTML = `
-        <span class="chat-user">${guess.nickname}:</span>
+        ${vipBadge}<span class="chat-user">${guess.nickname}:</span>
         <span class="chat-text">${guess.comment}</span>
         ${guess.isCorrect ? '<span>✅</span>' : ''}
       `;
@@ -3794,10 +3903,21 @@
       updateGiftHintBadge(state.canRevealMore, state.remainingHiddenLetters);
       updateStreakTicker(state.currentStreak);
       if (state.likeChest) updateLikeChestBar(state.likeChest);
+      if (state.giftGoal) updateGiftGoalBar(state.giftGoal);
 
       const s500 = document.getElementById('special500Banner');
       if (s500) {
-        s500.style.display = state.isSpecial500 ? 'flex' : 'none';
+        if (state.isSpecial1000) {
+          s500.style.display = 'flex';
+          const t = s500.querySelector('.special-title');
+          if (t) t.textContent = '🔥 VÒNG SIÊU THƯỞNG 1.000 ĐIỂM! (Top 2: 200đ • Top 3+: 100đ)';
+        } else if (state.isSpecial500) {
+          s500.style.display = 'flex';
+          const t = s500.querySelector('.special-title');
+          if (t) t.textContent = 'CÂU HỎI ĐẶC BIỆT BÌNH CHỌN: THƯỞNG 500 ĐIỂM!';
+        } else {
+          s500.style.display = 'none';
+        }
       }
       if (state.topicVoteState && state.roundState === 'TOPIC_VOTING') {
         renderTopicVoting(state.topicVoteState.options, state.topicVoteState.timeLeft);
@@ -4229,7 +4349,17 @@
 
       const s500 = document.getElementById('special500Banner');
       if (s500) {
-        s500.style.display = state.isSpecial500 ? 'flex' : 'none';
+        if (state.isSpecial1000) {
+          s500.style.display = 'flex';
+          const t = s500.querySelector('.special-title');
+          if (t) t.textContent = '🔥 VÒNG SIÊU THƯỞNG 1.000 ĐIỂM! (Top 2: 200đ • Top 3+: 100đ)';
+        } else if (state.isSpecial500) {
+          s500.style.display = 'flex';
+          const t = s500.querySelector('.special-title');
+          if (t) t.textContent = 'CÂU HỎI ĐẶC BIỆT BÌNH CHỌN: THƯỞNG 500 ĐIỂM!';
+        } else {
+          s500.style.display = 'none';
+        }
       }
 
       roundNumber.textContent = state.round;
@@ -4758,6 +4888,35 @@
 
     socket.on('liveResumed', () => {
       hideLiveEndOverlay();
+    });
+
+    function updateGiftGoalBar(goal) {
+      if (!goal) return;
+      const cur = document.getElementById('ggbCurrent');
+      const tgt = document.getElementById('ggbTarget');
+      const fill = document.getElementById('ggbFill');
+      const badge = document.getElementById('ggbBadge');
+      if (cur) cur.textContent = goal.currentDiamonds ?? 0;
+      if (tgt) tgt.textContent = goal.step ?? 20;
+      if (fill) fill.style.width = `${Math.min(100, goal.percent ?? 0)}%`;
+      if (badge) {
+        badge.textContent = goal.pendingSuperRound ? '🌟 ĐÃ MỞ 1.000Đ!' : `🔥 ${goal.cyclesCompleted ?? 0} vòng`;
+      }
+    }
+
+    socket.on('giftGoalUpdate', goal => {
+      updateGiftGoalBar(goal);
+    });
+
+    socket.on('giftGoalReached', data => {
+      updateGiftGoalBar(data);
+      showToastNotice(`🎯 <b>ĐẠT MỤC TIÊU ${data.step} XU QUÀ!</b> Vòng sau: <b>SIÊU THƯỞNG 1.000 ĐIỂM!</b> 🔥`);
+      if (window.confetti) {
+        confetti({ particleCount: 70, spread: 75, origin: { y: 0.7 } });
+      }
+      if (data.ttsText) {
+        ttsManager.speak(data.ttsText, false);
+      }
     });
 
     // Tự động căn chỉnh full 100% màn hình
