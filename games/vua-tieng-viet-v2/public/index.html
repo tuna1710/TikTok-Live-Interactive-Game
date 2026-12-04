@@ -40,7 +40,7 @@
 
     /* Header */
     .header {
-      padding: 14px 16px 8px;
+      padding: 6px 12px 5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -48,16 +48,7 @@
       background: rgba(10, 7, 26, 0.92);
     }
     .game-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.15rem;
-      font-weight: 900;
-      background: linear-gradient(135deg, #ffd700, #ff8c00, #ff3366);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
+      display: none;
     }
     .channel-badge {
       font-size: 11px;
@@ -86,7 +77,7 @@
 
     /* Vòng & Chủ Đề */
     .info-bar {
-      padding: 10px 16px;
+      padding: 6px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -737,7 +728,7 @@
 
     /* Thanh Ticker Vinh Danh Top 1 Tặng Quà */
     .top-donor-ticker {
-      margin: 4px 16px 0;
+      margin: 2px 14px 0;
       padding: 4px 10px;
       background: linear-gradient(90deg, rgba(35, 12, 55, 0.95), rgba(75, 15, 65, 0.95));
       border: 1px solid rgba(255, 215, 0, 0.4);
@@ -1222,9 +1213,13 @@
     }
     .winner-overlay.show { display: flex; }
     .winner-box {
-      width: 85%;
+      width: 88%;
+      max-height: 92%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       background: linear-gradient(135deg, #2b1055, #7597de);
-      padding: 24px 20px;
+      padding: 20px 18px;
       border-radius: 16px;
       text-align: center;
       border: 2px solid #ffd700;
@@ -1546,6 +1541,117 @@
     .cta-sub { font-size: 10px; color: #fdf2f8; font-weight: 600; margin-top: 2px; }
     .countdown-highlight { font-weight: 900; color: #ffd700; font-size: 13px; }
 
+    /* Mục 4: Thanh tương tác 1: Ném cà chua, 2: Tặng hoa ở màn vinh danh đạt mốc */
+    .milestone-reaction-bar {
+      margin: 6px 0 8px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid rgba(255, 215, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      align-items: center;
+    }
+    .mreact-prompt {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fef08a;
+      letter-spacing: 0.2px;
+    }
+    .mreact-prompt b {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .mreact-counters {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .mreact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .mreact-pill.tomato {
+      background: rgba(239, 68, 68, 0.25);
+      border: 1px solid rgba(239, 68, 68, 0.7);
+      color: #fca5a5;
+    }
+    .mreact-pill.flower {
+      background: rgba(236, 72, 153, 0.25);
+      border: 1px solid rgba(236, 72, 153, 0.7);
+      color: #f9a8d4;
+    }
+    .milestone-fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 30;
+    }
+    .mreact-fly-item {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .mreact-fly-emoji {
+      font-size: 30px;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+    }
+    .mreact-fly-name {
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.68);
+      padding: 1px 6px;
+      border-radius: 10px;
+      white-space: nowrap;
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .mreact-fly-item.tomato {
+      animation: tomatoThrow 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .mreact-fly-item.flower {
+      animation: flowerRise 1.45s ease-out forwards;
+    }
+    @keyframes tomatoThrow {
+      0% { transform: translateY(180px) scale(0.5) rotate(-30deg); opacity: 0; }
+      35% { transform: translateY(0px) scale(1.25) rotate(10deg); opacity: 1; }
+      55% { transform: translateY(6px) scale(1.35, 0.85) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(35px) scale(0.9); opacity: 0; }
+    }
+    @keyframes flowerRise {
+      0% { transform: translateY(150px) scale(0.6) rotate(-10deg); opacity: 0; }
+      30% { transform: translateY(30px) scale(1.15) rotate(8deg); opacity: 1; }
+      100% { transform: translateY(-130px) scale(1.0) rotate(-6deg); opacity: 0; }
+    }
+    .milestone-avatar-wrap.tomato-hit {
+      animation: avatarHitShake 0.35s ease-in-out;
+    }
+    @keyframes avatarHitShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px) rotate(-4deg); }
+      75% { transform: translateX(6px) rotate(4deg); }
+    }
+
     /* Bảng Vàng Chia Đôi 2 Cột Trong Modal Vinh Danh: Top Cao Thủ & Top Nhà Hảo Tâm */
     .milestone-split-grid {
       display: grid;
@@ -1723,8 +1829,8 @@
        MỤC 6: RƯƠNG KHO BÁU & MỐC THẢ TIM (LIKE MILESTONE CHEST)
        ======================================================== */
     .like-chest-bar {
-      margin: 4px 0 6px;
-      padding: 6px 10px;
+      margin: 2px 0 4px;
+      padding: 5px 10px;
       background: linear-gradient(135deg, rgba(30, 10, 48, 0.95), rgba(58, 12, 54, 0.92));
       border: 1.5px solid rgba(255, 215, 0, 0.45);
       border-radius: 12px;
@@ -2333,25 +2439,27 @@
 
     /* V2: Danh sách Top 1/2/3+ trong modal chiến thắng */
     .winner-multi-list {
-      margin-top: 14px;
+      margin-top: 12px;
       width: 100%;
-      max-height: 210px;
+      max-height: 360px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
       text-align: left;
+      padding-right: 2px;
     }
     .wm-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 7px 12px;
-      border-radius: 10px;
+      padding: 5px 10px;
+      border-radius: 8px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 700;
+      flex-shrink: 0;
     }
     .wm-row.rank-1 {
       background: rgba(250, 204, 21, 0.18);
@@ -2466,8 +2574,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 4px 12px 6px;
-      padding: 6px 12px;
+      margin: 2px 12px 4px;
+      padding: 5px 12px;
       border-radius: 12px;
       background: linear-gradient(135deg, rgba(88, 28, 135, 0.72), rgba(180, 83, 9, 0.65));
       border: 1.5px solid rgba(251, 191, 36, 0.55);
@@ -2549,16 +2657,15 @@
 </head>
 <body>
   <div class="game-container">
-    <!-- Header -->
+    <!-- Header (đã bỏ logo, thu gọn kéo lên trên) -->
     <div class="header">
-      <div class="game-title">👑 Vua Tiếng Việt V2.0</div>
+      <div class="channel-badge" id="channelBadge">
+        <div class="pulse-dot" id="channelDot"></div>
+        <span id="channelName">@vuatiengviet171095</span>
+      </div>
       <div style="display:flex;align-items:center;gap:6px;">
-        <button id="btnSoundToggle" style="background:rgba(255,215,0,0.15);border:1px solid rgba(255,215,0,0.3);color:#ffd700;padding:4px 8px;border-radius:12px;font-size:11px;cursor:pointer;font-weight:700;">🔊 Âm thanh</button>
+        <button id="btnSoundToggle" style="background:rgba(255,215,0,0.15);border:1px solid rgba(255,215,0,0.3);color:#ffd700;padding:3px 8px;border-radius:12px;font-size:11px;cursor:pointer;font-weight:700;">🔊 Âm thanh</button>
         <button id="btnTtsToggle" class="btn-tts-toggle">🎙️ Giọng đọc: BẬT</button>
-        <div class="channel-badge" id="channelBadge">
-          <div class="pulse-dot" id="channelDot"></div>
-          <span id="channelName">@vuatiengviet171095</span>
-        </div>
       </div>
     </div>
 
@@ -2794,9 +2901,9 @@
     <!-- Toast thông báo nổi -->
     <div class="toast-notice" id="toastNotice">Gợi ý mở chữ!</div>
 
-    <!-- V2: Banner đếm ngược 7s khi có người đoán đúng đầu tiên -->
+    <!-- V2: Banner đếm ngược 10s khi có người đoán đúng đầu tiên -->
     <div class="answer-window-banner" id="answerWindowBanner">
-      <div class="aw-countdown" id="awCountdown">7</div>
+      <div class="aw-countdown" id="awCountdown">10</div>
       <div class="aw-text-wrap">
         <div class="aw-title" id="awTitle">🎯 ĐÃ CÓ NGƯỜI ĐOÁN ĐÚNG!</div>
         <div class="aw-sub" id="awSub">Nhanh tay bình luận để giành Top 2 (+100đ) &amp; Top 3+ (+50đ)!</div>
@@ -2841,12 +2948,13 @@
 
     <!-- Siêu Vinh Danh Cán Mốc 2000 Điểm (Khoảng 1 phút để chụp màn hình khoe) -->
     <div class="milestone-overlay" id="milestoneOverlay">
+      <div class="milestone-fx-layer" id="milestoneFxLayer"></div>
       <div class="milestone-card">
         <div class="milestone-badge-top">🎖️ BẢNG VÀNG DANH DỰ 🎖️</div>
         <div class="milestone-trophy">🏆</div>
         <div class="milestone-honor-title" id="milestoneTitle">ĐẠI KIỆN TƯỚNG TIẾNG VIỆT</div>
 
-        <div class="milestone-avatar-wrap">
+        <div class="milestone-avatar-wrap" id="milestoneAvatarWrap">
           <img id="milestoneAvatar" class="milestone-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="avatar" />
           <div class="milestone-crown-aura">👑</div>
         </div>
@@ -2884,6 +2992,15 @@
 
         <div class="milestone-congrats-text">
           🌟 Chân thành cảm ơn tất cả quý khán giả đã nhiệt tình tham gia và tương tác cùng phòng live! Xin mời mọi người cùng chờ đợi trong giây lát để bước vào màn chơi tiếp theo! 🌟
+        </div>
+
+        <!-- Mục 4: Tương tác 1: Ném cà chua, 2: Tặng hoa -->
+        <div class="milestone-reaction-bar" id="milestoneReactionBar">
+          <div class="mreact-prompt">💬 Bình luận: <b>1</b> 🍅 Ném cà chua &nbsp;|&nbsp; <b>2</b> 💐 Tặng hoa</div>
+          <div class="mreact-counters">
+            <span class="mreact-pill tomato">🍅 <span id="mTomatoCount">0</span></span>
+            <span class="mreact-pill flower">💐 <span id="mFlowerCount">0</span></span>
+          </div>
         </div>
 
         <div class="milestone-screenshot-cta">
@@ -4404,6 +4521,13 @@
       let remaining = Math.max(1, data.duration || 20);
       mCountdown.textContent = `${remaining}s`;
 
+      const mTomatoEl = document.getElementById('mTomatoCount');
+      const mFlowerEl = document.getElementById('mFlowerCount');
+      const fxLayer = document.getElementById('milestoneFxLayer');
+      if (mTomatoEl) mTomatoEl.textContent = data.tomatoCount || 0;
+      if (mFlowerEl) mFlowerEl.textContent = data.flowerCount || 0;
+      if (fxLayer) fxLayer.innerHTML = '';
+
       const mTop5List = document.getElementById('milestoneTop5List');
       if (mTop5List) {
         mTop5List.innerHTML = '';
@@ -4489,6 +4613,53 @@
       closeMilestoneOverlay();
     });
 
+    socket.on('milestoneReaction', data => {
+      const mTomatoEl = document.getElementById('mTomatoCount');
+      const mFlowerEl = document.getElementById('mFlowerCount');
+      if (mTomatoEl && typeof data.tomatoCount === 'number') mTomatoEl.textContent = data.tomatoCount;
+      if (mFlowerEl && typeof data.flowerCount === 'number') mFlowerEl.textContent = data.flowerCount;
+
+      const fxLayer = document.getElementById('milestoneFxLayer');
+      if (!fxLayer) return;
+
+      const isTomato = data.type === 'tomato';
+      const item = document.createElement('div');
+      item.className = `mreact-fly-item ${isTomato ? 'tomato' : 'flower'}`;
+
+      const leftPct = 18 + Math.random() * 64;
+      const topPct = isTomato ? (22 + Math.random() * 24) : (34 + Math.random() * 24);
+      item.style.left = `${leftPct}%`;
+      item.style.top = `${topPct}%`;
+
+      const emojiSpan = document.createElement('span');
+      emojiSpan.className = 'mreact-fly-emoji';
+      emojiSpan.textContent = isTomato ? '🍅' : (Math.random() > 0.5 ? '💐' : '🌹');
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'mreact-fly-name';
+      nameSpan.textContent = data.user?.nickname || 'Khán giả';
+
+      item.appendChild(emojiSpan);
+      item.appendChild(nameSpan);
+      fxLayer.appendChild(item);
+
+      if (isTomato) {
+        const avtWrap = document.getElementById('milestoneAvatarWrap');
+        if (avtWrap) {
+          avtWrap.classList.remove('tomato-hit');
+          void avtWrap.offsetWidth;
+          avtWrap.classList.add('tomato-hit');
+        }
+        soundTick(true);
+      } else {
+        soundReveal();
+      }
+
+      setTimeout(() => {
+        item.remove();
+      }, 1500);
+    });
+
     socket.on('timerTick', data => {
       timerSec.textContent = data.timeLeft;
       if (data.timeLeft <= 10 && data.timeLeft > 0) {
@@ -4555,12 +4726,12 @@
       const awCountdown = document.getElementById('awCountdown');
       const awTitle = document.getElementById('awTitle');
       const awSub = document.getElementById('awSub');
-      if (awCountdown) awCountdown.textContent = data.secondsLeft ?? 7;
+      if (awCountdown) awCountdown.textContent = data.secondsLeft ?? 10;
       if (awTitle && data.firstWinner) {
         awTitle.textContent = `🎯 ${data.firstWinner.nickname} ĐÃ ĐOÁN ĐÚNG ĐẦU TIÊN!`;
       }
       if (awSub) {
-        awSub.textContent = `Còn ${data.secondsLeft ?? 7}s để giành Top 2 (+100đ) & Top 3+ (+50đ)! (Đã có ${data.winnersCount || 1} người đúng)`;
+        awSub.textContent = `Còn ${data.secondsLeft ?? 10}s để giành Top 2 (+100đ) & Top 3+ (+50đ)! (Đã có ${data.winnersCount || 1} người đúng)`;
       }
       if (awBanner) awBanner.classList.add('show');
       if (data.ttsText) {
@@ -4637,7 +4808,10 @@
       } else {
         soundWin();
         if (winnerPts) {
-          winnerPts.textContent = `+${data.winner?.points || 200} ĐIỂM CHIẾN THẮNG 🎯`;
+          const donorBonusTag = data.winner?.donorMultiplier > 1
+            ? ` (Top ${data.winner.donorRank} Quà x${data.winner.donorMultiplier} 🎁)`
+            : '';
+          winnerPts.textContent = `+${data.winner?.points || 200} ĐIỂM CHIẾN THẮNG 🎯${donorBonusTag}`;
         }
         if (winnerStreakCard) {
           winnerStreakCard.style.display = 'none';
@@ -4652,11 +4826,14 @@
       if (winnerMultiList) {
         const winners = Array.isArray(data.winners) ? data.winners : [];
         if (winners.length > 1) {
-          winnerMultiList.innerHTML = winners.slice(0, 6).map(w => {
+          winnerMultiList.innerHTML = winners.slice(0, 25).map(w => {
             const medal = w.rank === 1 ? '🥇' : (w.rank === 2 ? '🥈' : (w.rank === 3 ? '🥉' : `#${w.rank}`));
             const rankCls = w.rank <= 3 ? `rank-${w.rank}` : '';
+            const donorBadge = w.donorMultiplier > 1
+              ? `<span style="font-size:10px;background:rgba(255,215,0,0.22);border:1px solid rgba(255,215,0,0.55);color:#fde047;padding:1px 5px;border-radius:6px;margin-left:2px;">🎁Top${w.donorRank} x${w.donorMultiplier}</span>`
+              : '';
             return `<div class="wm-row ${rankCls}">
-              <span class="wm-left"><span>${medal}</span><span>${w.nickname}</span></span>
+              <span class="wm-left"><span>${medal}</span><span>${w.nickname}</span>${donorBadge}</span>
               <span class="wm-pts">+${w.totalPoints}đ</span>
             </div>`;
           }).join('');

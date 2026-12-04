@@ -197,7 +197,7 @@ let gameState = {
 let timerInterval = null;
 let reconnectTimer = null;
 let nextRoundTimer = null;
-const ANSWER_WINDOW_SECONDS = 7;
+const ANSWER_WINDOW_SECONDS = 10;
 let answerWindowActive = false;
 let answerWindowLeft = 0;
 let answerWindowTimer = null;
@@ -207,6 +207,11 @@ const DEFAULT_END_LIVE_MESSAGE = 'Phiên live Vua Tiếng Việt hôm nay xin ph
 let liveEndMessage = DEFAULT_END_LIVE_MESSAGE;
 let isCelebratingMilestone = false;
 let activeMilestone = null;
+let milestoneReactionState = {
+  tomatoCount: 0,
+  flowerCount: 0,
+  userCooldowns: new Map(),
+};
 let MILESTONE_SCORE = Math.max(200, Number(process.env.MILESTONE_SCORE) || 2000);
 const MILESTONE_DURATION = Number(process.env.MILESTONE_DURATION) || 20; // 20 giây vinh danh cho khán giả chụp màn hình
 const leaderboard = new Map();      // uniqueId -> { uniqueId, nickname, avatar, score, wins, milestones }
@@ -274,10 +279,10 @@ const IDLE_ENGAGING_LINES = [
   "Không khí đang nóng dần lên rồi, hãy cho tôi thấy cánh tay của các chiến thần đố chữ nào!",
   "Mọi người tập trung cao độ quá, sắp có đáp án chính xác xuất hiện rồi đúng không?",
   "Đáp án đang ở ngay trên đầu lưỡi rồi kìa, nhanh tay gõ vào phần chat đi nào!",
-  "Đồng hồ đang tích tắc trôi, cơ hội ghi điểm đang tuột dần đó quý vị ơi!",
-  "Thời gian suy nghĩ không còn nhiều đâu, nhanh tay gửi câu trả lời nào cả nhà!",
-  "Chỉ còn ít giây nữa thôi, ai sẽ giành trọn điểm số vòng này trước khi hết giờ đây?",
-  "Chuông báo sắp reo rồi, bình luận ngay đáp án của bạn trước khi quá muộn nhé!"
+  "Tiếng Việt mình phong phú lắm nhé, thử ghép lại các âm tiết xem ra từ gì nào cả nhà!",
+  "Có ai nhìn phát ra luôn đáp án không ạ? Gõ ngay cho phòng live trầm trồ đi nào!",
+  "Đừng để đối thủ vượt mặt nhé, chỉ cần nhanh tay một chút là có điểm ngay!",
+  "Cả phòng mình cùng tập trung cao độ nào, ai sẽ là người giải mã thành công câu này đây?"
 ];
 
 function resetIdleTimer() {
@@ -658,6 +663,9 @@ function endMilestoneAndResetLeaderboard() {
   }
   isCelebratingMilestone = false;
   activeMilestone = null;
+  milestoneReactionState.tomatoCount = 0;
+  milestoneReactionState.flowerCount = 0;
+  milestoneReactionState.userCooldowns.clear();
   currentStreakWinner = null;
   console.log('🔄 [Vinh Danh Hoàn Tất] Reset bảng top điểm (giữ nguyên bảng tấm lòng vàng)! Bắt đầu chặng đua mới.');
 
@@ -671,6 +679,9 @@ function endMilestoneAndResetLeaderboard() {
 
 function triggerMilestoneCelebration(user, score = MILESTONE_SCORE, duration = MILESTONE_DURATION) {
   isCelebratingMilestone = true;
+  milestoneReactionState.tomatoCount = 0;
+  milestoneReactionState.flowerCount = 0;
+  milestoneReactionState.userCooldowns.clear();
   const top5List = getLeaderboardList().slice(0, 5);
   const topDonorsList = getDonorLeaderboardList().slice(0, 5);
 
@@ -686,7 +697,7 @@ function triggerMilestoneCelebration(user, score = MILESTONE_SCORE, duration = M
     topDonorsTts = ` Trân trọng tri ân đại phú hộ ${top1.nickname} với ${top1.diamonds} xu cùng các nhà hảo tâm đã ủng hộ hết mình!`;
   }
 
-  const ttsText = `Nhiệt liệt chúc mừng Đại Kiện Tướng ${user.nickname} đã xuất sắc đoán đúng câu quyết định để chạm mốc ${score} điểm!${top5Tts}${topDonorsTts} Chân thành cảm ơn tất cả quý khán giả đã nhiệt tình tham gia và tương tác cùng phòng live! Xin mời mọi người cùng chờ đợi trong giây lát để bước vào màn chơi tiếp theo!`;
+  const ttsText = `Nhiệt liệt chúc mừng Đại Kiện Tướng ${user.nickname} đã xuất sắc đoán đúng câu quyết định để chạm mốc ${score} điểm!${top5Tts}${topDonorsTts} Chân thành cảm ơn tất cả quý khán giả đã nhiệt tình tham gia và tương tác cùng phòng live! Khán giả có thể bình luận 1 để ném cà chua hoặc 2 để tặng hoa cho người thắng cuộc nhé!`;
   console.log(`🌟 ĐẠI VINH DANH CÁN MỐC: ${user.nickname} đạt ${score} điểm! (${duration}s)`);
   console.log(`📢 BẢNG VÀNG TOP 5 CAO THỦ:\n` + top5List.map((p, i) => `   Top ${i + 1}: ${p.nickname} (${p.score}đ)`).join('\n'));
   console.log(`💎 BẢNG VÀNG TOP NHÀ HẢO TÂM:\n` + topDonorsList.map((d, i) => `   Top ${i + 1}: ${d.nickname} (${d.diamonds} xu)`).join('\n'));
@@ -705,6 +716,8 @@ function triggerMilestoneCelebration(user, score = MILESTONE_SCORE, duration = M
     title: 'ĐẠI KIỆN TƯỚNG TIẾNG VIỆT',
     duration: duration,
     startedAt: Date.now(),
+    tomatoCount: 0,
+    flowerCount: 0,
     ttsText: ttsText,
   };
 
@@ -1218,6 +1231,45 @@ function checkGuess(user, text) {
   gameState.totalCommentsReceived++;
   resetIdleTimer();
 
+  // Xử lý tương tác khán giả ở màn vinh danh người thắng chung cuộc (1: ném cà chua, 2: tặng hoa)
+  if (isCelebratingMilestone && activeMilestone) {
+    const raw = String(text || '').trim();
+    let reactionType = null;
+    if (raw === '1' || raw.startsWith('1 ') || raw === '11') {
+      reactionType = 'tomato';
+    } else if (raw === '2' || raw.startsWith('2 ') || raw === '22') {
+      reactionType = 'flower';
+    }
+
+    if (reactionType) {
+      const userKey = user.uniqueId || user.nickname || 'viewer';
+      const now = Date.now();
+      const lastAt = milestoneReactionState.userCooldowns.get(userKey) || 0;
+      if (now - lastAt >= 1200) {
+        milestoneReactionState.userCooldowns.set(userKey, now);
+        if (reactionType === 'tomato') {
+          milestoneReactionState.tomatoCount++;
+        } else {
+          milestoneReactionState.flowerCount++;
+        }
+        activeMilestone.tomatoCount = milestoneReactionState.tomatoCount;
+        activeMilestone.flowerCount = milestoneReactionState.flowerCount;
+
+        io.emit('milestoneReaction', {
+          type: reactionType,
+          user: {
+            uniqueId: user.uniqueId || '',
+            nickname: user.nickname || user.uniqueId || 'Khán giả',
+          },
+          targetNickname: activeMilestone.user?.nickname || '',
+          tomatoCount: milestoneReactionState.tomatoCount,
+          flowerCount: milestoneReactionState.flowerCount,
+        });
+      }
+    }
+    return;
+  }
+
   // Xử lý bình chọn chủ đề (1, 2, 3)
   if (gameState.roundState === 'TOPIC_VOTING' && topicVoteState.active) {
     const raw = String(text || '').trim();
@@ -1333,7 +1385,23 @@ function checkGuess(user, text) {
       }
     }
 
-    const effectiveMultiplier = multiplier;
+    // Hệ số nhân Top Quà (Top 1: x1.5, Top 2: x1.2, Top 3: x1.1)
+    const donorTopList = getDonorLeaderboardList().filter(d => d.diamonds > 0);
+    const donorIndex = donorTopList.findIndex(d => d.uniqueId === user.uniqueId);
+    let donorRank = 0;
+    let donorMultiplier = 1.0;
+    if (donorIndex === 0) {
+      donorRank = 1;
+      donorMultiplier = 1.5;
+    } else if (donorIndex === 1) {
+      donorRank = 2;
+      donorMultiplier = 1.2;
+    } else if (donorIndex === 2) {
+      donorRank = 3;
+      donorMultiplier = 1.1;
+    }
+
+    const effectiveMultiplier = Number((multiplier * donorMultiplier).toFixed(2));
     const totalPoints = Math.round(basePoints * effectiveMultiplier);
     const bonusPoints = totalPoints - basePoints;
 
@@ -1344,6 +1412,8 @@ function checkGuess(user, text) {
       rank,
       basePoints,
       multiplier: effectiveMultiplier,
+      donorRank,
+      donorMultiplier,
       bonusPoints,
       points: totalPoints,
       totalPoints,
@@ -1355,17 +1425,29 @@ function checkGuess(user, text) {
     };
     roundCorrectWinners.push(winnerEntry);
 
-    console.log(`🎯 [TOP ${rank}] ${winnerEntry.nickname} đoán đúng (+${totalPoints}đ, chờ chốt sau ${answerWindowActive ? answerWindowLeft : ANSWER_WINDOW_SECONDS}s)`);
+    console.log(`🎯 [TOP ${rank}] ${winnerEntry.nickname} đoán đúng (+${totalPoints}đ${donorRank ? `, Top ${donorRank} Quà x${donorMultiplier}` : ''}, chờ chốt sau ${answerWindowActive ? answerWindowLeft : ANSWER_WINDOW_SECONDS}s)`);
 
     if (rank === 1) {
       answerWindowActive = true;
       answerWindowLeft = ANSWER_WINDOW_SECONDS;
 
-      // Gia hạn giờ nếu thời gian còn lại < 7s
+      // Gia hạn giờ nếu thời gian còn lại < 10s
       if (gameState.timeLeft < ANSWER_WINDOW_SECONDS) {
         gameState.timeLeft = ANSWER_WINDOW_SECONDS;
         io.emit('timerTick', { timeLeft: gameState.timeLeft });
       }
+
+      const answerWindowScripts = [
+        'Chính xác rồi! Đã có cao thủ mở bát vòng này, cả nhà mau chốt đáp án cùng nhé!',
+        'Tuyệt vời! Có người tìm ra từ khóa rồi kìa, ai sẽ là những người tiếp theo ghi điểm đây?',
+        'Xuất sắc! Đáp án đầu tiên đã lộ diện, nhanh tay bình luận để cùng rinh điểm nào mọi người ơi!',
+        'Hay quá! Đã có người giải được rồi, các bạn khác mau gõ câu trả lời để không bỏ lỡ điểm nhé!',
+        'Chúc mừng bạn đầu tiên đoán đúng! Vẫn còn cơ hội ghi điểm cho cả nhà, nhanh tay lên nào!',
+        'Quá đỉnh! Đã có người vượt ải thành công, mời các cao thủ còn lại cùng lên bảng vàng vòng này nhé!',
+        'Một đáp án chuẩn xác vừa xuất hiện! Ai sẽ giành thêm vị trí Top hai và Top ba vòng này đây?',
+        'Đúng rồi nha! Cửa sổ chốt đáp án đã mở, cả phòng mình cùng tăng tốc bình luận nào!'
+      ];
+      const randomTts = answerWindowScripts[Math.floor(Math.random() * answerWindowScripts.length)];
 
       io.emit('answerWindowStart', {
         secondsLeft: answerWindowLeft,
@@ -1375,7 +1457,7 @@ function checkGuess(user, text) {
           points: winnerEntry.totalPoints,
         },
         winnersCount: roundCorrectWinners.length,
-        ttsText: 'Đã có người đoán đúng! Còn 7 giây để các bạn giành Top 2 và Top 3!',
+        ttsText: randomTts,
       });
 
       if (answerWindowTimer) clearInterval(answerWindowTimer);
@@ -1486,6 +1568,8 @@ function finalizeRoundWinners() {
     basePoints: top1.basePoints,
     bonusPoints: top1.bonusPoints,
     multiplier: top1.multiplier,
+    donorRank: top1.donorRank || 0,
+    donorMultiplier: top1.donorMultiplier || 1.0,
     streakCount: top1.streakCount,
     streakBadge: top1.streakBadge,
     streakTitle: top1.streakTitle,
