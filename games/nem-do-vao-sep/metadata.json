@@ -1,0 +1,6 @@
+{
+  "name": "Ném Đồ Vào Sếp - TikTok Live Boss Beatdown",
+  "description": "Game tương tác phong cách TikTok Live ném đồ văn phòng vào sếp: thanh máu boss, sếp mắng mỏ van nài hài hước, sổ thù vặt trừ KPI thưởng và bảng xếp hạng phá phách.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
