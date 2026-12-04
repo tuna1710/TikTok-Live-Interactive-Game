@@ -2653,6 +2653,112 @@
       background: linear-gradient(135deg, #a855f7, #ec4899);
       color: #fff;
     }
+
+    /* ==================== PHÁ HOẠI: HẠC GIẤY 99 XU (RESET BXH ĐIỂM) ==================== */
+    @keyframes sabotageShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-8px, 4px) rotate(-0.8deg); }
+      30% { transform: translate(8px, -4px) rotate(0.8deg); }
+      45% { transform: translate(-6px, -3px) rotate(-0.5deg); }
+      60% { transform: translate(6px, 3px) rotate(0.5deg); }
+      75% { transform: translate(-4px, 2px) rotate(-0.2deg); }
+    }
+    body.sabotage-shaking {
+      animation: sabotageShake 0.65s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    .sabotage-alert-banner {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.75);
+      z-index: 9500;
+      width: min(92vw, 480px);
+      background: linear-gradient(145deg, rgba(127, 29, 29, 0.96), rgba(88, 28, 135, 0.96));
+      border: 2.5px solid #f43f5e;
+      border-radius: 22px;
+      padding: 18px 20px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 0 40px rgba(244, 63, 94, 0.75), 0 18px 45px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sabotage-alert-banner.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .sabotage-badge-top {
+      display: inline-block;
+      background: linear-gradient(90deg, #ef4444, #ec4899);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.5);
+      margin-bottom: 10px;
+    }
+    .sabotage-user-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 6px 0 10px;
+    }
+    .sabotage-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fda4af;
+      box-shadow: 0 0 16px rgba(251, 113, 133, 0.8);
+    }
+    .sabotage-user-name {
+      font-size: 18px;
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+      text-align: left;
+    }
+    .sabotage-gift-sub {
+      font-size: 12px;
+      color: #fbcfe8;
+      font-weight: 700;
+      text-align: left;
+    }
+    .sabotage-main-msg {
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px dashed rgba(253, 164, 175, 0.6);
+      border-radius: 12px;
+      padding: 10px 12px;
+      line-height: 1.4;
+    }
+    .sabotage-sub-note {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: #fde68a;
+      font-weight: 700;
+    }
+    @keyframes craneFlyAcross {
+      0% { transform: translate(-15vw, 0) scale(0.8) rotate(-10deg); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translate(115vw, -18vh) scale(1.3) rotate(12deg); opacity: 0; }
+    }
+    .sabotage-crane-fly {
+      position: fixed;
+      z-index: 9400;
+      font-size: 36px;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(244, 63, 94, 0.7));
+      animation: craneFlyAcross 2.4s ease-in-out forwards;
+    }
   </style>
 </head>
 <body>
@@ -2896,6 +3002,23 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Cảnh báo Phá Hoại: Hạc Giấy 99 xu Reset Bảng Xếp Hạng Điểm -->
+    <div id="sabotageAlertBanner" class="sabotage-alert-banner">
+      <div class="sabotage-badge-top">🚨 PHÁ HOẠI PHÒNG LIVE 🚨</div>
+      <div class="sabotage-user-row">
+        <img id="sabotageAvatar" class="sabotage-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="Avatar" />
+        <div>
+          <div id="sabotageUserName" class="sabotage-user-name">Kẻ Phá Hoại</div>
+          <div id="sabotageGiftSub" class="sabotage-gift-sub">🦢 Đã thả Hạc Giấy (99 xu)</div>
+        </div>
+      </div>
+      <div class="sabotage-main-msg">
+        💥 ĐÃ RESET TOÀN BỘ BẢNG XẾP HẠNG ĐIỂM VỀ 0!<br/>
+        <span style="font-size:12.5px;color:#fda4af;font-weight:700;">Cuộc đua bắt đầu lại từ đầu!</span>
+      </div>
+      <div class="sabotage-sub-note">💎 Bảng Tấm Lòng Vàng vẫn được giữ nguyên!</div>
     </div>
 
     <!-- Toast thông báo nổi -->
@@ -4364,6 +4487,57 @@
 
     socket.on('leaderboardReset', list => {
       updateLeaderboard(Array.isArray(list) ? list : []);
+    });
+
+    let sabotageBannerTimer = null;
+    socket.on('sabotageResetLeaderboard', data => {
+      updateLeaderboard([]);
+      const banner = document.getElementById('sabotageAlertBanner');
+      const avatarEl = document.getElementById('sabotageAvatar');
+      const userEl = document.getElementById('sabotageUserName');
+      const subEl = document.getElementById('sabotageGiftSub');
+      const fallbackAvt = 'https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg';
+
+      const u = data?.user || {};
+      if (avatarEl) {
+        avatarEl.src = u.avatar || fallbackAvt;
+        avatarEl.onerror = () => { avatarEl.src = fallbackAvt; };
+      }
+      if (userEl) userEl.textContent = u.nickname || 'Kẻ Phá Hoại';
+      if (subEl) subEl.textContent = `🦢 Đã thả ${data?.giftName || 'Hạc Giấy'} (${data?.diamonds || 99} xu)`;
+
+      if (banner) {
+        banner.classList.add('show');
+        if (sabotageBannerTimer) clearTimeout(sabotageBannerTimer);
+        sabotageBannerTimer = setTimeout(() => {
+          banner.classList.remove('show');
+        }, 5500);
+      }
+
+      document.body.classList.remove('sabotage-shaking');
+      void document.body.offsetWidth;
+      document.body.classList.add('sabotage-shaking');
+      setTimeout(() => document.body.classList.remove('sabotage-shaking'), 700);
+
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const crane = document.createElement('div');
+          crane.className = 'sabotage-crane-fly';
+          crane.textContent = '🦢';
+          crane.style.top = `${20 + Math.random() * 55}vh`;
+          crane.style.left = '0';
+          document.body.appendChild(crane);
+          setTimeout(() => crane.remove(), 2600);
+        }, i * 180);
+      }
+
+      playTone(440, 'sawtooth', 0.16, 0.35);
+      setTimeout(() => playTone(311.13, 'sawtooth', 0.22, 0.35), 140);
+      setTimeout(() => playTone(220, 'sawtooth', 0.35, 0.4), 300);
+
+      if (data?.ttsText && typeof ttsManager !== 'undefined') {
+        ttsManager.speak(data.ttsText, true);
+      }
     });
 
     let milestoneTimer = null;

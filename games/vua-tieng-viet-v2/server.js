@@ -741,8 +741,9 @@ function getDonorLeaderboardList() {
     .slice(0, 10);
 }
 
-function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1) {
+function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1, options = {}) {
   resetIdleTimer();
+  const skipLeaderboardScore = Boolean(options?.skipLeaderboardScore);
   const count = Math.max(1, Number(repeatCount) || 1);
   const singleValue = Math.max(1, Number(diamonds) || 1);
   const totalDiamonds = singleValue * count;
@@ -769,32 +770,56 @@ function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1) {
   if (user.nickname && user.nickname !== existing.nickname) existing.nickname = user.nickname;
   donorLeaderboard.set(key, existing);
 
-  // 1. Cứ 1 xu tặng quà cộng 500 điểm vào bảng xếp hạng (Tối đa từ quà là 1.900đ)
-  const pointsFromGift = totalDiamonds * POINTS_PER_DIAMOND;
-  const donorKey = user.uniqueId || key;
-  const playerInLeaderboard = leaderboard.get(donorKey) || {
-    uniqueId: donorKey,
-    nickname: user.nickname || existing.nickname,
-    avatar: user.avatar || existing.avatar || '',
-    score: 0,
-    wins: 0,
-    streak: 0,
-    maxStreak: 0,
-    milestones: [],
-  };
-  if (!playerInLeaderboard.milestones) playerInLeaderboard.milestones = [];
+  let actualAddedPoints = 0;
+  let pointsFromGift = 0;
+  let totalScoreAfter = 0;
+  let currentLeaderboard = getLeaderboardList();
 
-  const oldScore = playerInLeaderboard.score;
-  const newScore = Math.min(MAX_GIFT_SCORE, oldScore + pointsFromGift);
-  const actualAddedPoints = Math.max(0, newScore - oldScore);
-  playerInLeaderboard.score = newScore;
+  if (!skipLeaderboardScore) {
+    // 1. Cứ 1 xu tặng quà cộng 500 điểm vào bảng xếp hạng (Tối đa từ quà là 1.900đ)
+    pointsFromGift = totalDiamonds * POINTS_PER_DIAMOND;
+    const donorKey = user.uniqueId || key;
+    const playerInLeaderboard = leaderboard.get(donorKey) || {
+      uniqueId: donorKey,
+      nickname: user.nickname || existing.nickname,
+      avatar: user.avatar || existing.avatar || '',
+      score: 0,
+      wins: 0,
+      streak: 0,
+      maxStreak: 0,
+      milestones: [],
+    };
+    if (!playerInLeaderboard.milestones) playerInLeaderboard.milestones = [];
 
-  if (user.avatar && !playerInLeaderboard.avatar) playerInLeaderboard.avatar = user.avatar;
-  if (user.nickname && user.nickname !== playerInLeaderboard.nickname) playerInLeaderboard.nickname = user.nickname;
-  leaderboard.set(donorKey, playerInLeaderboard);
-  const currentLeaderboard = getLeaderboardList();
-  io.emit('leaderboardUpdate', currentLeaderboard);
-  io.emit('leaderboardReset', currentLeaderboard);
+    const oldScore = playerInLeaderboard.score;
+    const newScore = Math.min(MAX_GIFT_SCORE, oldScore + pointsFromGift);
+    actualAddedPoints = Math.max(0, newScore - oldScore);
+    playerInLeaderboard.score = newScore;
+    totalScoreAfter = newScore;
+
+    if (user.avatar && !playerInLeaderboard.avatar) playerInLeaderboard.avatar = user.avatar;
+    if (user.nickname && user.nickname !== playerInLeaderboard.nickname) playerInLeaderboard.nickname = user.nickname;
+    leaderboard.set(donorKey, playerInLeaderboard);
+    currentLeaderboard = getLeaderboardList();
+    io.emit('leaderboardUpdate', currentLeaderboard);
+    io.emit('leaderboardReset', currentLeaderboard);
+
+    io.emit('donorScoreAdded', {
+      uniqueId: donorKey,
+      nickname: playerInLeaderboard.nickname,
+      avatar: playerInLeaderboard.avatar,
+      giftName,
+      diamonds: totalDiamonds,
+      giftPoints: actualAddedPoints,
+      rawPoints: pointsFromGift,
+      totalScore: playerInLeaderboard.score,
+      leaderboard: currentLeaderboard,
+      maxGiftScore: MAX_GIFT_SCORE,
+      reachCap: playerInLeaderboard.score >= MAX_GIFT_SCORE,
+    });
+
+    console.log(`🎁 [Tặng Quà +Điểm] ${playerInLeaderboard.nickname} tặng ${giftName} (${totalDiamonds} xu): +${actualAddedPoints}đ (Tổng: ${playerInLeaderboard.score}đ / Max quà: ${MAX_GIFT_SCORE}đ)`);
+  }
 
   const donorList = getDonorLeaderboardList();
   const newTopDonor = donorList[0];
@@ -815,36 +840,22 @@ function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1) {
     donorLeaderboard: donorList,
     topDonor: newTopDonor || null,
     giftPoints: actualAddedPoints,
-    totalScore: playerInLeaderboard.score,
-    ttsText: `Cảm ơn bạn ${existing.nickname} đã tặng ${count > 1 ? count + ' ' : ''}${giftName} ủng hộ kênh!`,
+    totalScore: totalScoreAfter,
+    ttsText: skipLeaderboardScore ? '' : `Cảm ơn bạn ${existing.nickname} đã tặng ${count > 1 ? count + ' ' : ''}${giftName} ủng hộ kênh!`,
     timestamp: Date.now()
   };
 
   io.emit('donorUpdate', payload);
-  io.emit('giftHonorNotification', payload);
-
-  io.emit('donorScoreAdded', {
-    uniqueId: donorKey,
-    nickname: playerInLeaderboard.nickname,
-    avatar: playerInLeaderboard.avatar,
-    giftName,
-    diamonds: totalDiamonds,
-    giftPoints: actualAddedPoints,
-    rawPoints: pointsFromGift,
-    totalScore: playerInLeaderboard.score,
-    leaderboard: currentLeaderboard,
-    maxGiftScore: MAX_GIFT_SCORE,
-    reachCap: playerInLeaderboard.score >= MAX_GIFT_SCORE,
-  });
-
-  console.log(`🎁 [Tặng Quà +Điểm] ${playerInLeaderboard.nickname} tặng ${giftName} (${totalDiamonds} xu): +${actualAddedPoints}đ (Tổng: ${playerInLeaderboard.score}đ / Max quà: ${MAX_GIFT_SCORE}đ)`);
+  if (!skipLeaderboardScore) {
+    io.emit('giftHonorNotification', payload);
+  }
 
   addDiamondsToGiftGoal(totalDiamonds, existing.nickname);
 
   // Kích hoạt Siêu Vinh Danh Nhà Hảo Tâm nếu:
   // 1) Lượt tặng này có giá trị lớn (>= 50 xu)
   // 2) Hoặc vượt lên Top 1 nhà hảo tâm với tổng tích lũy >= 20 xu
-  if (!isCelebratingMilestone) {
+  if (!skipLeaderboardScore && !isCelebratingMilestone) {
     if (totalDiamonds >= 50 || (oldTop1Id !== existing.uniqueId && newTopDonor?.uniqueId === existing.uniqueId && existing.diamonds >= 20)) {
       triggerDonorHonorCelebration(existing, DONOR_HONOR_DURATION);
     }
@@ -860,6 +871,46 @@ function stripVietnameseAccents(str) {
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/đ/g, 'd')
     .replace(/Đ/g, 'd');
+}
+
+// Cấu hình tính năng Phá Hoại: Hạc Giấy (99 xu) -> Reset Bảng Xếp Hạng Điểm (giữ nguyên Bảng Tấm Lòng Vàng)
+const sabotageConfig = {
+  enabled: true,
+  targetDiamonds: 99,
+};
+
+function isSabotageCraneGift(giftName = '', singleDiamondValue = 0) {
+  const norm = stripVietnameseAccents(String(giftName || '')).toLowerCase().trim();
+  const isCraneName =
+    norm.includes('hac giay') ||
+    norm.includes('paper crane') ||
+    norm.includes('crane');
+  return isCraneName || Number(singleDiamondValue) === sabotageConfig.targetDiamonds;
+}
+
+function triggerSabotageResetLeaderboard(user = {}, giftName = 'Hạc Giấy', totalDiamonds = 99) {
+  const affectedPlayers = leaderboard.size;
+  leaderboard.clear();
+  currentStreakWinner = null;
+  io.emit('streakUpdate', null);
+  io.emit('leaderboardReset', []);
+
+  const nickname = user.nickname || user.user || 'Kẻ Phá Hoại';
+  const uniqueId = user.uniqueId || ('sabotage_' + Date.now());
+  const avatar = user.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(uniqueId)}`;
+
+  const payload = {
+    user: { uniqueId, nickname, avatar },
+    giftName: giftName || 'Hạc Giấy',
+    diamonds: Number(totalDiamonds) || 99,
+    affectedPlayers,
+    ttsText: `Cảnh báo! ${nickname} vừa thả ${giftName || 'Hạc Giấy'} ${Number(totalDiamonds) || 99} xu để phá hoại! Toàn bộ bảng xếp hạng điểm đã bị reset về không! Cuộc đua bắt đầu lại từ đầu!`,
+    timestamp: Date.now(),
+  };
+
+  console.log(`🦢 [PHÁ HOẠI - RESET BXH ĐIỂM] ${nickname} tặng ${payload.giftName} (${payload.diamonds} xu) -> Đã xóa ${affectedPlayers} người khỏi BXH điểm (Giữ nguyên Bảng Tấm Lòng Vàng)!`);
+  io.emit('sabotageResetLeaderboard', payload);
+  return payload;
 }
 
 function normalizeAnswer(str) {
@@ -1885,6 +1936,7 @@ function getClientGameState() {
     lastFollow: (lastFollowEvent && (Date.now() - lastFollowEvent.timestamp < 7000)) ? lastFollowEvent : null,
     lastGiftHint: (lastGiftHintEvent && (Date.now() - lastGiftHintEvent.timestamp < 6000)) ? lastGiftHintEvent : null,
     giftHintConfig: { ...giftHintConfig },
+    sabotageConfig: { ...sabotageConfig },
     remainingHiddenLetters: hiddenCount,
     canRevealMore: hiddenCount > giftHintConfig.keepLastLettersSecret,
     currentStreak: currentStreakWinner,
@@ -2085,6 +2137,14 @@ async function connectTikTokLive(usernameOrUrl) {
     const displayGiftName = repeatCount > 1 ? `${repeatCount}x ${giftName}` : giftName;
 
     console.log(`[Quà tặng] ${user} gửi ${displayGiftName} (${totalDiamonds} xu)`);
+
+    if (sabotageConfig.enabled && isSabotageCraneGift(giftName, diamondCount)) {
+      const giftUser = { uniqueId, nickname: user, avatar };
+      recordGiftDonation(giftUser, giftName, diamondCount, repeatCount, { skipLeaderboardScore: true });
+      triggerSabotageResetLeaderboard(giftUser, giftName, totalDiamonds);
+      return;
+    }
+
     recordGiftDonation({ uniqueId, nickname: user, avatar }, giftName, diamondCount, repeatCount);
 
     if (giftHintConfig.enabled && totalDiamonds >= giftHintConfig.minDiamonds) {
@@ -2414,7 +2474,7 @@ app.post('/admin/api', (req, res) => {
   if (action === 'simulateGift') {
     const diamonds = Number(req.body.diamonds) || 1;
     const repeatCount = Number(req.body.repeatCount) || 1;
-    const giftName = req.body.giftName || (diamonds >= 100 ? 'Tên Lửa' : (diamonds >= 10 ? 'Nước Hoa' : 'Hoa Hồng'));
+    const giftName = req.body.giftName || (diamonds >= 100 ? 'Tên Lửa' : (diamonds === 99 ? 'Hạc Giấy' : (diamonds >= 10 ? 'Nước Hoa' : 'Hoa Hồng')));
     const totalDiamonds = diamonds * repeatCount;
     const donorNick = user || req.body.nickname || 'Đại Gia Hảo Tâm';
     const donorUid = req.body.uniqueId || ('donor_' + donorNick.toLowerCase().replace(/[\s\W]+/g, '_'));
@@ -2424,6 +2484,16 @@ app.post('/admin/api', (req, res) => {
       avatar: req.body.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(donorUid)}`,
       diamonds: totalDiamonds,
     };
+
+    if (sabotageConfig.enabled && isSabotageCraneGift(giftName, diamonds)) {
+      recordGiftDonation(giftUser, giftName, diamonds, repeatCount, { skipLeaderboardScore: true });
+      const sabotageResult = triggerSabotageResetLeaderboard(giftUser, giftName, totalDiamonds);
+      return res.json({
+        ok: true,
+        sabotageResult,
+        message: `🦢 PHÁ HOẠI! ${giftUser.nickname} thả ${giftName} (${totalDiamonds} xu) -> Đã reset Bảng Xếp Hạng điểm (giữ nguyên Bảng Tấm Lòng Vàng)!`
+      });
+    }
 
     recordGiftDonation(giftUser, giftName, diamonds, repeatCount);
     let hintResult = null;
@@ -2437,6 +2507,37 @@ app.post('/admin/api', (req, res) => {
       ok: true,
       hintResult,
       message: `Đã kích hoạt quà tặng: ${giftUser.nickname} gửi ${giftName} (${totalDiamonds} xu${hintResult?.revealedCount ? ` - Mở ${hintResult.revealedCount} chữ` : ''})`
+    });
+  }
+
+  if (action === 'simulateSabotage') {
+    const diamonds = Number(req.body.diamonds) || 99;
+    const giftName = req.body.giftName || 'Hạc Giấy';
+    const saboteurNick = req.body.nickname || user || 'Kẻ Phá Hoại 🦢';
+    const saboteurUid = req.body.uniqueId || ('sabotage_' + saboteurNick.toLowerCase().replace(/[\s\W]+/g, '_'));
+    const saboteurUser = {
+      uniqueId: saboteurUid,
+      nickname: saboteurNick,
+      avatar: req.body.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(saboteurUid)}`,
+      diamonds,
+    };
+
+    recordGiftDonation(saboteurUser, giftName, diamonds, 1, { skipLeaderboardScore: true });
+    const sabotageResult = triggerSabotageResetLeaderboard(saboteurUser, giftName, diamonds);
+    return res.json({
+      ok: true,
+      sabotageResult,
+      message: `🦢 Đã test Phá Hoại: ${saboteurUser.nickname} tặng ${giftName} (${diamonds} xu) -> Đã reset BXH điểm (${sabotageResult.affectedPlayers} người về 0), giữ nguyên Bảng Tấm Lòng Vàng!`
+    });
+  }
+
+  if (action === 'updateSabotageConfig') {
+    if (typeof req.body.enabled === 'boolean') sabotageConfig.enabled = req.body.enabled;
+    io.emit('sabotageConfigUpdate', { ...sabotageConfig });
+    return res.json({
+      ok: true,
+      sabotageConfig: { ...sabotageConfig },
+      message: `Đã ${sabotageConfig.enabled ? 'BẬT' : 'TẮT'} tính năng Phá Hoại (Hạc Giấy 99 xu = Reset BXH điểm)`
     });
   }
 

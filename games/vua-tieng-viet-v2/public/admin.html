@@ -532,6 +532,18 @@
               btnTts.textContent = json.state.ttsEnabled ? '🔇 Tắt Giọng Đọc Game' : '🔊 Bật Giọng Đọc Game';
             }
           }
+          if (json.state.sabotageConfig) {
+            sabotageEnabled = !!json.state.sabotageConfig.enabled;
+            const sabBadge = document.getElementById('sabotageStatusBadge');
+            if (sabBadge) {
+              sabBadge.textContent = sabotageEnabled ? 'ĐANG BẬT' : 'ĐÃ TẮT';
+              sabBadge.style.color = sabotageEnabled ? '#00e676' : '#ef4444';
+            }
+            const btnSab = document.getElementById('btnToggleSabotage');
+            if (btnSab) {
+              btnSab.textContent = sabotageEnabled ? '🛑 Tắt Phá Hoại' : '✅ Bật Phá Hoại';
+            }
+          }
           const streakStat = document.getElementById('currentStreakStat');
           if (streakStat) {
             if (json.state.currentStreak && json.state.currentStreak.count >= 2) {
