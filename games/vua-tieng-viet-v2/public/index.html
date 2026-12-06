@@ -37,6 +37,44 @@
       border: none;
       flex-shrink: 0;
     }
+    .game-container::before {
+      content: '';
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 30% 30%, rgba(121, 40, 202, 0.12), transparent 45%),
+                  radial-gradient(circle at 70% 70%, rgba(0, 242, 254, 0.08), transparent 45%);
+      animation: ambientFloat 16s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes ambientFloat {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(24px, -18px) rotate(8deg); }
+    }
+    .game-container > * {
+      position: relative;
+      z-index: 1;
+    }
+    .live-clock-badge {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      background: rgba(255, 59, 92, 0.16);
+      color: #ff8fa3;
+      border: 1px solid rgba(255, 59, 92, 0.35);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.3px;
+    }
+    .policy-disclaimer {
+      font-size: 9px;
+      color: rgba(255, 255, 255, 0.45);
+      text-align: center;
+      padding: 2px 8px 4px;
+      background: rgba(5, 3, 15, 0.75);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      letter-spacing: 0.2px;
+    }
 
     /* Header */
     .header {
@@ -2765,9 +2803,12 @@
   <div class="game-container">
     <!-- Header (đã bỏ logo, thu gọn kéo lên trên) -->
     <div class="header">
-      <div class="channel-badge" id="channelBadge">
-        <div class="pulse-dot" id="channelDot"></div>
-        <span id="channelName">@vuatiengviet171095</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div class="channel-badge" id="channelBadge">
+          <div class="pulse-dot" id="channelDot"></div>
+          <span id="channelName">@vuatiengviet171095</span>
+        </div>
+        <div class="live-clock-badge" id="liveClockBadge">🔴 LIVE • --:--:--</div>
       </div>
       <div style="display:flex;align-items:center;gap:6px;">
         <button id="btnSoundToggle" style="background:rgba(255,215,0,0.15);border:1px solid rgba(255,215,0,0.3);color:#ffd700;padding:3px 8px;border-radius:12px;font-size:11px;cursor:pointer;font-weight:700;">🔊 Âm thanh</button>
@@ -2788,9 +2829,9 @@
       <div class="ticker-left">
         <span class="ticker-badge">👑 TOP 1 QUÀ:</span>
         <img id="topDonorTickerAvt" class="top-donor-ticker-avt" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%236366f1'/><circle cx='32' cy='24' r='12' fill='%23fbbf24'/><path d='M14 54 C14 42, 50 42, 50 54 Z' fill='%23fbbf24'/></svg>" alt="" />
-        <span id="topDonorTickerName" class="top-donor-ticker-name">Chưa có nhà hảo tâm</span>
+        <span id="topDonorTickerName" class="top-donor-ticker-name">Chưa có người tặng quà</span>
       </div>
-      <div id="topDonorTickerVal" class="top-donor-ticker-val">💎 0 xu</div>
+      <div id="topDonorTickerVal" class="top-donor-ticker-val">💎 0 điểm quà</div>
     </div>
 
     <!-- Popup Cảm Ơn Follow -->
@@ -2855,13 +2896,13 @@
       </div>
     </div>
 
-    <!-- V2: Thanh Mục Tiêu Quà Phiên Live (Xu -> Vòng Siêu Thưởng 1.000đ) -->
+    <!-- V2: Thanh Mục Tiêu Tương Tác Phiên Live (Điểm quà -> Vòng Siêu Thưởng 1.000 điểm) -->
     <div class="gift-goal-bar" id="giftGoalBar">
       <span class="ggb-icon">🎯</span>
       <div class="ggb-content">
         <div class="ggb-top-row">
-          <span>MỤC TIÊU QUÀ ➜ VÒNG 1.000Đ</span>
-          <span><span id="ggbCurrent">0</span> / <span id="ggbTarget">20</span> xu</span>
+          <span>MỤC TIÊU TƯƠNG TÁC ➜ VÒNG 1.000 ĐIỂM</span>
+          <span><span id="ggbCurrent">0</span> / <span id="ggbTarget">20</span> điểm quà</span>
         </div>
         <div class="ggb-track">
           <div class="ggb-fill" id="ggbFill" style="width: 0%;"></div>
@@ -2923,7 +2964,7 @@
     <!-- Hướng dẫn tương tác -->
     <div class="cta-banner">
       <div class="cta-item" style="color:#00f2fe;font-weight:700;">💖 <b>Follow = Mở 3 Ô Chữ</b></div>
-      <div class="cta-item highlight-gift">🌹 <b>1 Xu = 1 Chữ (+500đ)</b> <span id="giftHintCtaBadge" class="hint-remain-pill">Sẵn sàng</span></div>
+      <div class="cta-item highlight-gift">🌹 <b>Tặng Hoa = Mở 1 Chữ (+500 điểm)</b> <span id="giftHintCtaBadge" class="hint-remain-pill">Sẵn sàng</span></div>
       <div class="cta-item">💬 <b>Bình luận đoán từ</b></div>
     </div>
 
@@ -2950,7 +2991,7 @@
         </div>
         <!-- Tab 2: Top Người Tặng Quà -->
         <div class="donor-list" id="donorList" style="display:none;">
-          <div style="font-size:10px;color:#888;text-align:center;margin-top:15px;">Chưa có nhà hảo tâm</div>
+          <div style="font-size:10px;color:#888;text-align:center;margin-top:15px;">Chưa có người tặng quà</div>
         </div>
       </div>
     </div>
@@ -2960,7 +3001,7 @@
       <img id="vipGiftAvatar" class="vip-gift-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="avatar" />
       <div>
         <div style="font-size:11px;font-weight:900;color:#ffd700;" id="vipGiftDonor">Tên Khán Giả</div>
-        <div style="font-size:9.5px;color:#fbcfe8;" id="vipGiftDetails">Đã gửi 1 Hoa Hồng (💎 1 xu)</div>
+        <div style="font-size:9.5px;color:#fbcfe8;" id="vipGiftDetails">Đã gửi 1 Hoa Hồng (💎 +1 điểm quà)</div>
       </div>
     </div>
 
@@ -2990,7 +3031,7 @@
         <div class="ghs-stats-pills">
           <div class="ghs-pill pill-diamonds" id="ghsDiamondPill">
             <span>💎</span>
-            <span id="ghsDiamondsText">+1 Xu</span>
+            <span id="ghsDiamondsText">+1 Điểm quà</span>
           </div>
           <div class="ghs-pill pill-rank" id="ghsRankPill">
             <span>🏆</span>
@@ -2998,7 +3039,7 @@
           </div>
           <div class="ghs-pill pill-points" id="ghsPointsPill">
             <span>⭐</span>
-            <span id="ghsPointsText">+500đ</span>
+            <span id="ghsPointsText">+500 điểm</span>
           </div>
         </div>
       </div>
@@ -3006,16 +3047,16 @@
 
     <!-- Cảnh báo Phá Hoại: Hạc Giấy 99 xu Reset Bảng Xếp Hạng Điểm -->
     <div id="sabotageAlertBanner" class="sabotage-alert-banner">
-      <div class="sabotage-badge-top">🚨 PHÁ HOẠI PHÒNG LIVE 🚨</div>
+      <div class="sabotage-badge-top">🔄 ĐẢO NGƯỢC BẢNG XẾP HẠNG 🔄</div>
       <div class="sabotage-user-row">
         <img id="sabotageAvatar" class="sabotage-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="Avatar" />
         <div>
-          <div id="sabotageUserName" class="sabotage-user-name">Kẻ Phá Hoại</div>
-          <div id="sabotageGiftSub" class="sabotage-gift-sub">🦢 Đã thả Hạc Giấy (99 xu)</div>
+          <div id="sabotageUserName" class="sabotage-user-name">Người Đảo Ngược</div>
+          <div id="sabotageGiftSub" class="sabotage-gift-sub">🦢 Đã gửi Hạc Giấy</div>
         </div>
       </div>
       <div class="sabotage-main-msg">
-        💥 ĐÃ RESET TOÀN BỘ BẢNG XẾP HẠNG ĐIỂM VỀ 0!<br/>
+        💥 ĐÃ LÀM MỚI TOÀN BỘ BẢNG XẾP HẠNG ĐIỂM VỀ 0!<br/>
         <span style="font-size:12.5px;color:#fda4af;font-weight:700;">Cuộc đua bắt đầu lại từ đầu!</span>
       </div>
       <div class="sabotage-sub-note">💎 Bảng Tấm Lòng Vàng vẫn được giữ nguyên!</div>
@@ -3029,7 +3070,7 @@
       <div class="aw-countdown" id="awCountdown">10</div>
       <div class="aw-text-wrap">
         <div class="aw-title" id="awTitle">🎯 ĐÃ CÓ NGƯỜI ĐOÁN ĐÚNG!</div>
-        <div class="aw-sub" id="awSub">Nhanh tay bình luận để giành Top 2 (+100đ) &amp; Top 3+ (+50đ)!</div>
+        <div class="aw-sub" id="awSub">Nhanh tay bình luận để giành Top 2 (+100 điểm) &amp; Top 3+ (+50 điểm)!</div>
       </div>
     </div>
 
@@ -3047,7 +3088,7 @@
             <span id="wsTitle">COMBO THẮNG x2</span>
             <span class="ws-mult-badge" id="wsMult">x1.2</span>
           </div>
-          <div class="ws-detail" id="wsDetail">Gốc 200đ + Thưởng chuỗi 40đ</div>
+          <div class="ws-detail" id="wsDetail">Gốc 200 điểm + Thưởng chuỗi 40 điểm</div>
         </div>
         <div class="winner-multi-list" id="winnerMultiList" style="display:none;"></div>
       </div>
@@ -3141,7 +3182,7 @@
       <div class="donor-honor-card">
         <div class="donor-badge-top">💎 BẢNG VÀNG TRI ÂN NHÀ HẢO TÂM 💎</div>
         <div class="donor-trophy">👑</div>
-        <div class="donor-honor-title" id="donorHonorTitle">ĐỆ NHẤT PHÚ HỘ</div>
+        <div class="donor-honor-title" id="donorHonorTitle">QUÁN QUÂN TƯƠNG TÁC</div>
 
         <div class="donor-avatar-wrap">
           <img id="donorHonorAvatar" class="donor-honor-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="avatar" />
@@ -3154,7 +3195,7 @@
         <div class="donor-stats-box">
           <div class="dstat-item">
             <div class="dstat-val" id="donorHonorDiamonds">500</div>
-            <div class="dstat-lbl">XU ỦNG HỘ 💎</div>
+            <div class="dstat-lbl">ĐIỂM ỦNG HỘ 💎</div>
           </div>
           <div class="dstat-divider"></div>
           <div class="dstat-item">
@@ -3228,6 +3269,7 @@
         </div>
       </div>
     </div>
+    <div class="policy-disclaimer">🎮 Trò chơi đố chữ giải trí tương tác • Điểm số chỉ dùng xếp hạng vui vẻ, không quy đổi giá trị</div>
   </div>
 
   <script>
@@ -3706,13 +3748,13 @@
       if (!name || !val) return;
 
       if (!topDonor || !topDonor.nickname || topDonor.diamonds <= 0) {
-        name.textContent = 'Chưa có nhà hảo tâm';
-        val.textContent = '💎 0 xu';
+        name.textContent = 'Chưa có người tặng quà';
+        val.textContent = '💎 0 điểm quà';
         return;
       }
 
       name.textContent = topDonor.nickname || topDonor.uniqueId;
-      val.textContent = `💎 ${(topDonor.diamonds || 0).toLocaleString('vi-VN')} xu`;
+      val.textContent = `💎 ${(topDonor.diamonds || 0).toLocaleString('vi-VN')} điểm quà`;
       const fallbackAvt = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(topDonor.uniqueId || 'donor')}`;
       if (avt) {
         avt.src = topDonor.avatar || fallbackAvt;
@@ -3723,7 +3765,7 @@
     function updateDonorLeaderboard(list) {
       if (!donorList) return;
       if (!list || list.length === 0) {
-        donorList.innerHTML = '<div style="font-size:10px;color:#888;text-align:center;margin-top:15px;">Chưa có nhà hảo tâm</div>';
+        donorList.innerHTML = '<div style="font-size:10px;color:#888;text-align:center;margin-top:15px;">Chưa có người tặng quà</div>';
         updateTopDonorTicker(null);
         return;
       }
@@ -3752,7 +3794,7 @@
       const repeats = data?.repeatCount || 1;
 
       vipGiftDonor.textContent = donor.nickname || donor.uniqueId || 'Nhà Hảo Tâm';
-      vipGiftDetails.textContent = `Tặng ${repeats > 1 ? repeats + ' ' : ''}${giftName} (💎 +${diamonds} xu)`;
+      vipGiftDetails.textContent = `Tặng ${repeats > 1 ? repeats + ' ' : ''}${giftName} (💎 +${diamonds} điểm quà)`;
       const fallbackAvt = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(donor.uniqueId || 'donor')}`;
       vipGiftAvatar.src = donor.avatar || fallbackAvt;
       vipGiftAvatar.onerror = () => { vipGiftAvatar.src = fallbackAvt; };
@@ -3863,7 +3905,7 @@
       }
 
       if (diamondsTextEl) {
-        diamondsTextEl.textContent = `+${diamonds.toLocaleString('vi-VN')} Xu (Tổng: ${totalDiamonds.toLocaleString('vi-VN')})`;
+        diamondsTextEl.textContent = `+${diamonds.toLocaleString('vi-VN')} Điểm quà (Tổng: ${totalDiamonds.toLocaleString('vi-VN')})`;
       }
 
       if (rankTextEl) {
@@ -4150,7 +4192,7 @@
         if (state.isSpecial1000) {
           s500.style.display = 'flex';
           const t = s500.querySelector('.special-title');
-          if (t) t.textContent = '🔥 VÒNG SIÊU THƯỞNG 1.000 ĐIỂM! (Top 2: 200đ • Top 3+: 100đ)';
+          if (t) t.textContent = '🔥 VÒNG SIÊU THƯỞNG 1.000 ĐIỂM! (Top 2: 200 điểm • Top 3+: 100 điểm)';
         } else if (state.isSpecial500) {
           s500.style.display = 'flex';
           const t = s500.querySelector('.special-title');
@@ -4406,11 +4448,11 @@
                 <span class="dtop5-medal">${medals[idx] || (idx + 1)}</span>
                 <span class="dtop5-name">${p.nickname || p.uniqueId}</span>
               </div>
-              <div class="dtop5-score">💎 ${(p.diamonds || 0).toLocaleString('vi-VN')} xu</div>
+              <div class="dtop5-score">💎 ${(p.diamonds || 0).toLocaleString('vi-VN')} điểm quà</div>
             </div>
           `).join('');
         } else {
-          dTop5List.innerHTML = '<div style="font-size:10px;color:#fce7f3;text-align:center;padding:4px;">Chưa có dữ liệu nhà hảo tâm</div>';
+          dTop5List.innerHTML = '<div style="font-size:10px;color:#fce7f3;text-align:center;padding:4px;">Chưa có dữ liệu quà tặng</div>';
         }
       }
 
@@ -4504,7 +4546,7 @@
         avatarEl.onerror = () => { avatarEl.src = fallbackAvt; };
       }
       if (userEl) userEl.textContent = u.nickname || 'Kẻ Phá Hoại';
-      if (subEl) subEl.textContent = `🦢 Đã thả ${data?.giftName || 'Hạc Giấy'} (${data?.diamonds || 99} xu)`;
+      if (subEl) subEl.textContent = `🦢 Đã gửi ${data?.giftName || 'Hạc Giấy'}`;
 
       if (banner) {
         banner.classList.add('show');
@@ -4643,7 +4685,7 @@
         if (state.isSpecial1000) {
           s500.style.display = 'flex';
           const t = s500.querySelector('.special-title');
-          if (t) t.textContent = '🔥 VÒNG SIÊU THƯỞNG 1.000 ĐIỂM! (Top 2: 200đ • Top 3+: 100đ)';
+          if (t) t.textContent = '🔥 VÒNG SIÊU THƯỞNG 1.000 ĐIỂM! (Top 2: 200 điểm • Top 3+: 100 điểm)';
         } else if (state.isSpecial500) {
           s500.style.display = 'flex';
           const t = s500.querySelector('.special-title');
@@ -4734,7 +4776,7 @@
                 <span class="mcol-medal">${donorBadges[idx] || '💎'}</span>
                 <span class="mcol-name" title="${d.nickname || d.uniqueId}">${d.nickname || d.uniqueId}</span>
               </div>
-              <div class="mcol-val donor-val">${(d.diamonds || 0).toLocaleString('vi-VN')} xu</div>
+              <div class="mcol-val donor-val">${(d.diamonds || 0).toLocaleString('vi-VN')} điểm quà</div>
             </div>
           `).join('');
         } else {
@@ -4905,7 +4947,7 @@
         awTitle.textContent = `🎯 ${data.firstWinner.nickname} ĐÃ ĐOÁN ĐÚNG ĐẦU TIÊN!`;
       }
       if (awSub) {
-        awSub.textContent = `Còn ${data.secondsLeft ?? 10}s để giành Top 2 (+100đ) & Top 3+ (+50đ)! (Đã có ${data.winnersCount || 1} người đúng)`;
+        awSub.textContent = `Còn ${data.secondsLeft ?? 10}s để giành Top 2 (+100 điểm) & Top 3+ (+50 điểm)! (Đã có ${data.winnersCount || 1} người đúng)`;
       }
       if (awBanner) awBanner.classList.add('show');
       if (data.ttsText) {
@@ -4918,7 +4960,7 @@
       const awSub = document.getElementById('awSub');
       if (awCountdown) awCountdown.textContent = data.secondsLeft;
       if (awSub) {
-        awSub.textContent = `Còn ${data.secondsLeft}s để giành Top 2 (+100đ) & Top 3+ (+50đ)! (Đã có ${data.winnersCount || 1} người đúng)`;
+        awSub.textContent = `Còn ${data.secondsLeft}s để giành Top 2 (+100 điểm) & Top 3+ (+50 điểm)! (Đã có ${data.winnersCount || 1} người đúng)`;
       }
     });
 
@@ -5030,8 +5072,8 @@
         updateLeaderboard(data.leaderboard);
       }
       const capVal = (data.maxGiftScore ?? 1800).toLocaleString('vi-VN');
-      const capText = data.reachCap ? ` • <i>Đã đạt trần ${capVal}đ (Đoán đúng 1 câu để Thắng!)</i>` : '';
-      showToastNotice(`🎁 <b>${data.nickname}</b> tặng <b>${data.giftName}</b> (${data.diamonds} xu): <b>+${data.giftPoints}đ</b> (BXH: <b>${data.totalScore}đ</b>)${capText}`);
+      const capText = data.reachCap ? ` • <i>Đã đạt mốc ${capVal} điểm (Đoán đúng 1 câu để Thắng!)</i>` : '';
+      showToastNotice(`🎁 <b>${data.nickname}</b> tặng <b>${data.giftName}</b>: <b>+${data.giftPoints} điểm</b> (BXH: <b>${data.totalScore} điểm</b>)${capText}`);
       soundGift();
     });
 
@@ -5164,7 +5206,7 @@
         ? ` mở chữ [ ${data.lettersRevealed.join(', ')} ]`
         : '';
       if (topLiker && topLiker.nickname) {
-        showToastNotice(`💖 Cảm ơn <b>${topLiker.nickname}</b> thả tim nhiều nhất (+50đ)${lettersStr}!`);
+        showToastNotice(`💖 Cảm ơn <b>${topLiker.nickname}</b> thả tim nhiều nhất (+50 điểm)${lettersStr}!`);
       } else if (lettersStr) {
         showToastNotice(`🎁 RƯƠNG KHO BÁU MỞ:${lettersStr}!`);
       } else {
@@ -5251,7 +5293,7 @@
       if (tgt) tgt.textContent = goal.step ?? 20;
       if (fill) fill.style.width = `${Math.min(100, goal.percent ?? 0)}%`;
       if (badge) {
-        badge.textContent = goal.pendingSuperRound ? '🌟 ĐÃ MỞ 1.000Đ!' : `🔥 ${goal.cyclesCompleted ?? 0} vòng`;
+        badge.textContent = goal.pendingSuperRound ? '🌟 ĐÃ MỞ 1.000 ĐIỂM!' : `🔥 ${goal.cyclesCompleted ?? 0} vòng`;
       }
     }
 
@@ -5261,7 +5303,7 @@
 
     socket.on('giftGoalReached', data => {
       updateGiftGoalBar(data);
-      showToastNotice(`🎯 <b>ĐẠT MỤC TIÊU ${data.step} XU QUÀ!</b> Vòng sau: <b>SIÊU THƯỞNG 1.000 ĐIỂM!</b> 🔥`);
+      showToastNotice(`🎯 <b>ĐẠT MỤC TIÊU ${data.step} ĐIỂM QUÀ!</b> Vòng sau: <b>SIÊU THƯỞNG 1.000 ĐIỂM!</b> 🔥`);
       if (window.confetti) {
         confetti({ particleCount: 70, spread: 75, origin: { y: 0.7 } });
       }
@@ -5281,6 +5323,19 @@
     window.addEventListener('resize', fitScreen);
     window.addEventListener('DOMContentLoaded', fitScreen);
     fitScreen();
+
+    // Cập nhật đồng hồ thời gian thực trên Header (chứng minh luồng LIVE real-time)
+    function updateLiveClock() {
+      const el = document.getElementById('liveClockBadge');
+      if (!el) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      el.textContent = `🔴 LIVE • ${hh}:${mm}:${ss}`;
+    }
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
   </script>
 </body>
 </html>

@@ -270,9 +270,9 @@ const IDLE_ENGAGING_LINES = [
   "Mọi người cùng nhau nhấp đôi vào màn hình thả tim nào, rương kho báu sắp mở bung rồi đó!",
   "Thả tim nhiệt tình lên cả nhà ơi, rương mở ra là có thêm chữ cái gợi ý và cộng thêm thời gian liền!",
   "Tiến độ rương tim đang tăng rất nhanh, cả nhà cùng chung tay thả tim mở khóa đáp án nào!",
-  "Câu này khó quá thì gửi nhẹ một bông hoa hồng một xu là hệ thống mở ngay một chữ cái nhé!",
+  "Câu này khó quá thì gửi nhẹ một bông hoa hồng để hệ thống mở gợi ý thêm một chữ cái nhé!",
   "Bí đáp án thì đừng quên tuyệt chiêu tặng một bông hoa để hé lộ ngay chữ cái bí mật nha!",
-  "Chỉ cần một xu là mở ngay một ô chữ, ai sẽ là người tiên phong mở đường vòng này đây?",
+  "Gửi một món quà nhỏ là mở ngay một ô chữ gợi ý, ai sẽ là người tiên phong mở đường vòng này đây?",
   "Muốn vượt lên top bảng xếp hạng? Tặng quà vừa mở chữ vừa cộng thẳng năm trăm điểm luôn nhé!",
   "Cố lên nào các bạn ơi, chiến thắng chỉ cách một bình luận chính xác mà thôi!",
   "Đừng ngại thử vận may, cứ gõ suy đoán của mình vào bình luận, biết đâu lại đúng!",
@@ -378,7 +378,7 @@ function addDiamondsToGiftGoal(diamonds = 0, donorName = '') {
     io.emit('giftGoalReached', {
       ...statePayload,
       donorName,
-      ttsText: `Tuyệt vời! Cả phòng đã góp đủ ${giftGoalConfig.step} xu quà! Vòng tiếp theo sẽ là Vòng Siêu Thưởng 1.000 điểm!`,
+      ttsText: `Tuyệt vời! Cả phòng đã đạt mục tiêu ${giftGoalConfig.step} điểm tương tác! Vòng tiếp theo sẽ là Vòng Siêu Thưởng 1.000 điểm!`,
     });
   }
 }
@@ -613,11 +613,11 @@ function triggerDonorHonorCelebration(donor = null, duration = DONOR_HONOR_DURAT
 
   let top5Tts = '';
   if (top5Donors.length > 0) {
-    const listDesc = top5Donors.map((d, i) => `Top ${i + 1}: ${d.nickname} ${d.diamonds} xu`).join(', ');
-    top5Tts = ` Cùng bảng vàng Top 5 nhà hảo tâm: ${listDesc}.`;
+    const listDesc = top5Donors.map((d, i) => `Top ${i + 1}: ${d.nickname} ${d.diamonds} điểm quà`).join(', ');
+    top5Tts = ` Cùng bảng vàng Top 5 khán giả đồng hành: ${listDesc}.`;
   }
 
-  const ttsText = `Nhiệt liệt tri ân và vinh danh nhà hảo tâm ${targetDonor.nickname} đã ủng hộ ${targetDonor.diamonds} xu cho kênh!${top5Tts} Chân thành cảm ơn tấm lòng vàng của bạn!`;
+  const ttsText = `Nhiệt liệt cảm ơn khán giả ${targetDonor.nickname} đã đồng hành và gửi tặng ${targetDonor.diamonds} điểm quà cho trò chơi!${top5Tts} Chân thành cảm ơn sự ủng hộ của bạn!`;
 
   activeDonorHonor = {
     donor: {
@@ -694,7 +694,7 @@ function triggerMilestoneCelebration(user, score = MILESTONE_SCORE, duration = M
   let topDonorsTts = '';
   if (topDonorsList.length > 0) {
     const top1 = topDonorsList[0];
-    topDonorsTts = ` Trân trọng tri ân đại phú hộ ${top1.nickname} với ${top1.diamonds} xu cùng các nhà hảo tâm đã ủng hộ hết mình!`;
+    topDonorsTts = ` Trân trọng cảm ơn quán quân tương tác ${top1.nickname} cùng tất cả khán giả đã đồng hành hết mình!`;
   }
 
   const ttsText = `Nhiệt liệt chúc mừng Đại Kiện Tướng ${user.nickname} đã xuất sắc đoán đúng câu quyết định để chạm mốc ${score} điểm!${top5Tts}${topDonorsTts} Chân thành cảm ơn tất cả quý khán giả đã nhiệt tình tham gia và tương tác cùng phòng live! Khán giả có thể bình luận 1 để ném cà chua hoặc 2 để tặng hoa cho người thắng cuộc nhé!`;
@@ -904,7 +904,7 @@ function triggerSabotageResetLeaderboard(user = {}, giftName = 'Hạc Giấy', t
     giftName: giftName || 'Hạc Giấy',
     diamonds: Number(totalDiamonds) || 99,
     affectedPlayers,
-    ttsText: `Cảnh báo! ${nickname} vừa thả ${giftName || 'Hạc Giấy'} ${Number(totalDiamonds) || 99} xu để phá hoại! Toàn bộ bảng xếp hạng điểm đã bị reset về không! Cuộc đua bắt đầu lại từ đầu!`,
+    ttsText: `Bất ngờ! ${nickname} vừa gửi ${giftName || 'Hạc Giấy'} để đảo ngược bảng xếp hạng! Toàn bộ điểm vòng hiện tại đã được làm mới về không! Cuộc đua bắt đầu lại từ đầu!`,
     timestamp: Date.now(),
   };
 
