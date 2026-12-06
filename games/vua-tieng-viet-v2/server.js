@@ -229,9 +229,21 @@ let lastFollowEvent = null;
 // Quản lý Chuỗi Thắng Liên Tiếp (Combo Win Streak & Flame - Mục 2)
 let currentStreakWinner = null; // { uniqueId, nickname, avatar, count, multiplier, basePoints, bonusPoints, totalPoints, streakBadge, streakTitle, flameLevel }
 
-// Quản lý Điểm Quà Tặng (1 Xu = 500 Điểm, Tối đa từ quà = 1.900đ, Bỏ Buff x2)
-const POINTS_PER_DIAMOND = Number(process.env.POINTS_PER_DIAMOND) || 500; // 1 xu tặng quà = +500 điểm
+// Quản lý Điểm Quà Tặng (Mặc định 1 Xu = 500 Điểm, có thể chỉnh từ Admin)
+let POINTS_PER_DIAMOND = Number(process.env.POINTS_PER_DIAMOND) || 500; // 1 xu tặng quà = +500 điểm
 let MAX_GIFT_SCORE = Math.max(0, MILESTONE_SCORE - 200); // Trần điểm từ quà, phải trả lời đúng ít nhất 1 câu mới chạm mốc Win
+
+function setPointsPerDiamond(newPoints) {
+  const parsed = Math.round(Number(newPoints));
+  if (!Number.isFinite(parsed) || parsed < 1 || parsed > 100000) {
+    return { ok: false, message: 'Điểm mỗi 1 xu quà phải từ 1 đến 100.000!' };
+  }
+  POINTS_PER_DIAMOND = parsed;
+  console.log(`🌹 [CẬP NHẬT ĐIỂM QUÀ] 1 xu = +${POINTS_PER_DIAMOND} điểm`);
+  io.emit('pointsPerDiamondUpdated', { pointsPerDiamond: POINTS_PER_DIAMOND });
+  io.emit('gameState', getClientGameState());
+  return { ok: true, pointsPerDiamond: POINTS_PER_DIAMOND };
+}
 
 function setWinScoreTarget(newTarget) {
   const parsed = Math.round(Number(newTarget));
@@ -1962,6 +1974,7 @@ function getClientGameState() {
     liveEndMessage,
     winScoreTarget: MILESTONE_SCORE,
     maxGiftScore: MAX_GIFT_SCORE,
+    pointsPerDiamond: POINTS_PER_DIAMOND,
     questionsInVoteCycle: questionsInVoteCycle,
     topicVoteInterval: TOPIC_VOTE_INTERVAL,
     topicVoteState: topicVoteState.active ? {
@@ -2811,6 +2824,18 @@ app.post('/admin/api', (req, res) => {
     return res.json({
       ...result,
       message: `Đã cập nhật điểm Win thành ${result.winScoreTarget.toLocaleString('vi-VN')}đ (Trần quà: ${result.maxGiftScore.toLocaleString('vi-VN')}đ)!`
+    });
+  }
+
+  if (action === 'setPointsPerDiamond') {
+    const pts = req.body.pointsPerDiamond ?? req.body.points ?? req.body.value;
+    const result = setPointsPerDiamond(pts);
+    if (!result.ok) {
+      return res.status(400).json(result);
+    }
+    return res.json({
+      ...result,
+      message: `Đã cập nhật: 1 xu quà = +${result.pointsPerDiamond.toLocaleString('vi-VN')} điểm!`
     });
   }
 

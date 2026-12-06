@@ -183,6 +183,17 @@
       <div id="winScoreInfo" style="font-size:11px;color:#94a3b8;margin-top:4px;">Mốc Win: 2.000đ • Trần điểm quà: 1.800đ</div>
     </div>
     <div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.15);">
+      <div style="font-size:12px;color:#38bdf8;font-weight:700;margin-bottom:6px;">🌹 Điểm Quy Đổi Quà Tặng (1 xu = ? điểm):</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input type="number" id="pointsPerDiamondInput" min="1" max="100000" step="50" value="500" style="margin:0;flex:1;" />
+        <button class="btn-purple" style="margin:0;padding:10px 10px;width:auto;" onclick="savePointsPerDiamond(100)">100</button>
+        <button class="btn-purple" style="margin:0;padding:10px 10px;width:auto;" onclick="savePointsPerDiamond(200)">200</button>
+        <button class="btn-purple" style="margin:0;padding:10px 10px;width:auto;" onclick="savePointsPerDiamond(500)">500</button>
+        <button class="btn-gold" style="margin:0;padding:10px 14px;width:auto;white-space:nowrap;" onclick="savePointsPerDiamond()">💾 Lưu</button>
+      </div>
+      <div id="pointsPerDiamondInfo" style="font-size:11px;color:#94a3b8;margin-top:4px;">Hiện tại: 1 xu = +500 điểm</div>
+    </div>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.15);">
       <div style="font-size:12px;color:#f472b6;font-weight:700;margin-bottom:6px;">🎯 Mục Tiêu Quà (Xu ➜ Vòng Siêu Thưởng 1.000đ):</div>
       <div style="display:flex;gap:8px;align-items:center;">
         <input type="number" id="giftGoalInput" min="1" max="100000" step="5" value="20" style="margin:0;flex:1;" />
@@ -494,6 +505,16 @@
               wsInfo.textContent = `Mốc Win: ${json.state.winScoreTarget.toLocaleString('vi-VN')}đ • Trần điểm quà: ${maxGift.toLocaleString('vi-VN')}đ`;
             }
           }
+          if (json.state.pointsPerDiamond !== undefined) {
+            const ppdInput = document.getElementById('pointsPerDiamondInput');
+            if (ppdInput && document.activeElement !== ppdInput) {
+              ppdInput.value = json.state.pointsPerDiamond;
+            }
+            const ppdInfo = document.getElementById('pointsPerDiamondInfo');
+            if (ppdInfo) {
+              ppdInfo.textContent = `Hiện tại: 1 xu = +${Number(json.state.pointsPerDiamond).toLocaleString('vi-VN')} điểm`;
+            }
+          }
           if (json.state.giftGoal) {
             const ggInput = document.getElementById('giftGoalInput');
             if (ggInput && document.activeElement !== ggInput) {
@@ -692,6 +713,16 @@
         return alert('Mốc điểm Win phải >= 200!');
       }
       sendAction('setWinScore', { winScore: val });
+    }
+
+    function savePointsPerDiamond(presetVal) {
+      const input = document.getElementById('pointsPerDiamondInput');
+      const val = presetVal !== undefined ? Number(presetVal) : Number(input?.value);
+      if (!Number.isFinite(val) || val < 1 || val > 100000) {
+        return alert('Điểm mỗi 1 xu quà phải từ 1 đến 100.000!');
+      }
+      if (input && presetVal !== undefined) input.value = val;
+      sendAction('setPointsPerDiamond', { pointsPerDiamond: val });
     }
 
     function saveGiftGoal() {
