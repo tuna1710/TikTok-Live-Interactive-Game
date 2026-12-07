@@ -223,7 +223,8 @@ function getPublicState() {
     totalHits: gameState.totalHits,
     totalCoins: gameState.totalCoins,
     leaderboards: getLeaderboards(),
-    tiktok: { ...tiktokStatus }
+    tiktok: { ...tiktokStatus },
+    heartMeTier: HEART_ME_TIER
   };
 }
 
@@ -403,8 +404,20 @@ function handleLikeEvent(user, likeCount) {
   }
 }
 
-function classifyGift(diamondCount, giftName) {
-  if (diamondCount >= 100) {
+let HEART_ME_TIER = Math.min(4, Math.max(1, Math.round(Number(process.env.HEART_ME_TIER) || 2)));
+
+function isHeartMeGift(giftName = '') {
+  const norm = String(giftName || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/gi, 'd')
+    .toLowerCase()
+    .trim();
+  return norm.includes('heart me') || norm.includes('tim doi') || norm.includes('team heart');
+}
+
+function classifyGiftByTier(tier, giftName) {
+  if (tier >= 4) {
     return {
       tier: 4,
       weapon: Math.random() < 0.5 ? 'chairman_visit' : 'kpi_bomb',
@@ -413,7 +426,7 @@ function classifyGift(diamondCount, giftName) {
       tauntCategory: 'ultimate'
     };
   }
-  if (diamondCount >= 20) {
+  if (tier === 3) {
     return {
       tier: 3,
       weapon: Math.random() < 0.5 ? 'pigeon_storm' : 'ice_bucket',
@@ -422,7 +435,7 @@ function classifyGift(diamondCount, giftName) {
       tauntCategory: 'storm'
     };
   }
-  if (diamondCount >= 5) {
+  if (tier === 2) {
     return {
       tier: 2,
       weapon: Math.random() < 0.5 ? 'slipper' : 'milk_tea',
@@ -438,6 +451,16 @@ function classifyGift(diamondCount, giftName) {
     label: giftName || 'Ném Cứt Chim / Trứng Thối',
     tauntCategory: 'poop'
   };
+}
+
+function classifyGift(diamondCount, giftName) {
+  if (isHeartMeGift(giftName)) {
+    return classifyGiftByTier(HEART_ME_TIER, '🧡 Tim đội (Heart Me)');
+  }
+  if (diamondCount >= 100) return classifyGiftByTier(4, giftName);
+  if (diamondCount >= 20) return classifyGiftByTier(3, giftName);
+  if (diamondCount >= 5) return classifyGiftByTier(2, giftName);
+  return classifyGiftByTier(1, giftName);
 }
 
 // ==========================================
@@ -709,11 +732,36 @@ app.post('/admin/api/test-action', requireAdmin, (req, res) => {
       });
       break;
     }
+    case 'gift_heart_me': {
+      const cfg = classifyGift(1, 'Heart Me');
+      applyAttack({
+        user: testUser,
+        weapon: cfg.weapon,
+        tier: cfg.tier,
+        damage: cfg.damagePerUnit,
+        coins: 1,
+        count: 1,
+        label: `${cfg.label} (Test 1 xu)`,
+        tauntCategory: cfg.tauntCategory
+      });
+      break;
+    }
     default:
       return res.status(400).json({ ok: false, error: 'Loại test không hợp lệ' });
   }
 
   res.json({ ok: true, state: getPublicState() });
+});
+
+app.post('/admin/api/heart-me-tier', requireAdmin, (req, res) => {
+  const tier = Math.round(Number(req.body?.tier));
+  if (!Number.isFinite(tier) || tier < 1 || tier > 4) {
+    return res.status(400).json({ ok: false, error: 'Tier Tim đội phải từ 1 đến 4' });
+  }
+  HEART_ME_TIER = tier;
+  console.log(`🧡 [Tim đội] Đã cập nhật HEART_ME_TIER = Tier ${HEART_ME_TIER}`);
+  broadcastState();
+  res.json({ ok: true, heartMeTier: HEART_ME_TIER, state: getPublicState() });
 });
 
 app.post('/admin/api/boss/adjust', requireAdmin, (req, res) => {

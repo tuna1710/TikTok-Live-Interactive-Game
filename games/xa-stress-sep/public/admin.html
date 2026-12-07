@@ -158,6 +158,21 @@
         <button class="btn-warn" onclick="sendTest('gift_t2')">🩴 Quà 5 xu (Dép/Trà Sữa -180)</button>
         <button class="btn-purple" onclick="sendTest('gift_t3')">⛈️ Quà 20 xu (Bão/Nước Đá -650)</button>
         <button class="btn-danger" onclick="sendTest('gift_t4')">💣 Quà 100 xu (Bom KPI -2500)</button>
+        <button class="btn-primary" onclick="sendTest('gift_heart_me')">🧡 Tim đội (Heart Me - 1 xu)</button>
+      </div>
+    </div>
+
+    <!-- CẤU HÌNH TIM ĐỘI (HEART ME) -->
+    <div class="card">
+      <h2>🧡 Cấu Hình Tier Cho Tim Đội (Heart Me - 1 xu/ngày)</h2>
+      <p style="font-size:13px;color:#94a3b8;margin-bottom:10px;">
+        Đang áp dụng: <b id="st-heart-me-tier" style="color:#fbbf24;">Tier 2 (Dép Lào / Trà Sữa -180 HP)</b>
+      </p>
+      <div class="row">
+        <button class="btn-dark" onclick="setHeartMeTier(1)">Tier 1 (-50 HP)</button>
+        <button class="btn-warn" onclick="setHeartMeTier(2)">Tier 2 (-180 HP) [Mặc định]</button>
+        <button class="btn-purple" onclick="setHeartMeTier(3)">Tier 3 (-650 HP)</button>
+        <button class="btn-danger" onclick="setHeartMeTier(4)">Tier 4 (-2500 HP)</button>
       </div>
     </div>
 
@@ -221,6 +236,16 @@
         document.getElementById('st-tiktok').textContent = state.tiktok.connected
           ? `ONLINE (@${state.tiktok.username})`
           : state.tiktok.connecting ? 'Đang kết nối...' : 'OFFLINE';
+        if (state.heartMeTier !== undefined) {
+          const tierDesc = {
+            1: 'Tier 1 (Cứt Chim / Trứng -50 HP)',
+            2: 'Tier 2 (Dép Lào / Trà Sữa -180 HP)',
+            3: 'Tier 3 (Bão Chim / Nước Đá -650 HP)',
+            4: 'Tier 4 (Chủ Tịch / Bom KPI -2500 HP)'
+          };
+          const el = document.getElementById('st-heart-me-tier');
+          if (el) el.textContent = tierDesc[state.heartMeTier] || `Tier ${state.heartMeTier}`;
+        }
       } catch (err) {
         console.warn(err);
       }
