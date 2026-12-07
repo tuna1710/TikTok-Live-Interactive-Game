@@ -17,6 +17,7 @@
   // ==========================================
   // 2. DOM REFERENCES
   // ==========================================
+  const roundTimerPill = document.getElementById('round-timer-pill');
   const livePill = document.getElementById('live-pill');
   const btnSound = document.getElementById('btn-sound');
   const bossCardEl = document.getElementById('boss-card');
@@ -41,6 +42,8 @@
   const bigBannerSub = document.getElementById('big-banner-sub');
   const lbDamageEl = document.getElementById('lb-damage');
   const lbDonorsEl = document.getElementById('lb-donors');
+  const commentListEl = document.getElementById('comment-list');
+  const commentCountPillEl = document.getElementById('comment-count-pill');
   const voteModal = document.getElementById('vote-modal');
   const voteDefeatedSub = document.getElementById('vote-defeated-sub');
   const voteDefeatedTitle = document.getElementById('vote-defeated-title');
@@ -50,12 +53,15 @@
   const voteRecentEl = document.getElementById('vote-recent');
 
   // ==========================================
-  // 3. AUDIO (WEB AUDIO SFX + TTS QUEUE)
+  // 3. AUDIO (WEB AUDIO SFX + PRIORITY TTS QUEUE)
   // ==========================================
   let soundEnabled = true;
   let audioCtx = null;
   let ttsPlaying = false;
   let lastTtsTime = 0;
+  const ttsQueue = [];
+  let activeSpeechPriority = -1;
+  let activeSpeechUntil = 0;
 
   btnSound.addEventListener('click', () => {
     soundEnabled = !soundEnabled;
@@ -132,29 +138,63 @@
     }
   }
 
-  function speakBoss(text) {
+  function processTtsQueue() {
+    if (!soundEnabled || ttsPlaying || ttsQueue.length === 0) return;
+    const nextItem = ttsQueue.shift();
+    if (!nextItem || !nextItem.text) {
+      processTtsQueue();
+      return;
+    }
+    lastTtsTime = Date.now();
+    ttsPlaying = true;
+    const audio = new Audio(`/api/tts?text=${encodeURIComponent(nextItem.text)}`);
+    audio.volume = 0.92;
+    const finish = () => {
+      ttsPlaying = false;
+      processTtsQueue();
+    };
+    audio.onended = finish;
+    audio.onerror = finish;
+    audio.play().catch(finish);
+  }
+
+  function speakBoss(text, priority = 0) {
     if (!soundEnabled || !text) return;
     const now = Date.now();
-    if (ttsPlaying || now - lastTtsTime < 2800) return;
-    lastTtsTime = now;
-    ttsPlaying = true;
-    const audio = new Audio(`/api/tts?text=${encodeURIComponent(text)}`);
-    audio.volume = 0.9;
-    audio.onended = () => { ttsPlaying = false; };
-    audio.onerror = () => { ttsPlaying = false; };
-    audio.play().catch(() => { ttsPlaying = false; });
+    if (priority >= 2) {
+      // Gift priority: queue it, sort descending by priority, cap queue at 5
+      ttsQueue.push({ text, priority, ts: now });
+      ttsQueue.sort((a, b) => (b.priority - a.priority) || (a.ts - b.ts));
+      if (ttsQueue.length > 5) ttsQueue.length = 5;
+      processTtsQueue();
+      return;
+    }
+    // Regular comment/follow/like: only speak if queue is idle and cooldown passed
+    if (ttsPlaying || ttsQueue.length > 0 || now - lastTtsTime < 2800) return;
+    ttsQueue.push({ text, priority, ts: now });
+    processTtsQueue();
   }
 
   let speechHideTimer = null;
-  function showBossSpeech(text, speak = true) {
+  function showBossSpeech(text, speak = true, priority = 0) {
     if (!text) return;
+    const now = Date.now();
+    if (now < activeSpeechUntil && priority < activeSpeechPriority) {
+      if (speak && priority >= 2) speakBoss(text, priority);
+      return;
+    }
+    const duration = priority >= 2 ? 4400 : 3000;
+    activeSpeechPriority = priority;
+    activeSpeechUntil = now + duration;
     bossSpeechText.textContent = text;
     bossSpeech.classList.remove('hidden');
     clearTimeout(speechHideTimer);
     speechHideTimer = setTimeout(() => {
       bossSpeech.classList.add('hidden');
-    }, 3600);
-    if (speak) speakBoss(text);
+      activeSpeechPriority = -1;
+      activeSpeechUntil = 0;
+    }, duration);
+    if (speak) speakBoss(text, priority);
   }
 
   let bigBannerTimer = null;
@@ -380,7 +420,9 @@
     });
 
     if (evt.taunt) {
-      showBossSpeech(evt.taunt, evt.tier >= 1 || Math.random() < 0.35);
+      const priority = Number(evt.priority) || (evt.coins > 0 ? Math.max(2, (evt.tier || 1) + 1) : 0);
+      const shouldSpeak = priority >= 1 || Math.random() < 0.35;
+      showBossSpeech(evt.taunt, shouldSpeak, priority);
     }
 
     if (evt.tier >= 4) {
@@ -1708,6 +1750,92 @@
     }
   }
 
+  function updateRoundTimer(secondsLeft) {
+    if (!roundTimerPill || typeof secondsLeft !== 'number') return;
+    const sec = Math.max(0, Math.floor(secondsLeft));
+    const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+    const ss = String(sec % 60).padStart(2, '0');
+    roundTimerPill.textContent = `⏱️ ${mm}:${ss}`;
+    if (sec <= 60) {
+      roundTimerPill.classList.add('urgent');
+    } else {
+      roundTimerPill.classList.remove('urgent');
+    }
+  }
+
+  function hideVoteModal() {
+    if (voteModal) voteModal.classList.add('hidden');
+  }
+
+  function renderVoteModal(voting) {
+    if (!voteModal || !voting) return;
+    if (!voting.active) {
+      hideVoteModal();
+      return;
+    }
+
+    voteModal.classList.remove('hidden');
+    if (voteDefeatedSub && voting.defeatedBoss) {
+      voteDefeatedSub.textContent = `ĐÃ HẠ GỤC ${voting.defeatedBoss.name.toUpperCase()} (LV.${voting.defeatedBoss.level})`;
+    }
+    if (voteDefeatedTitle) {
+      voteDefeatedTitle.textContent = voting.finisher?.nickname
+        ? `${voting.finisher.nickname} tung đòn kết liễu!`
+        : 'SẾP ĐẦU HÀNG VÔ ĐIỀU KIỆN!';
+    }
+    if (voteTimerEl) voteTimerEl.textContent = voting.secondsLeft;
+    if (voteQuoteEl) {
+      voteQuoteEl.textContent = voting.defeatTaunt ? `"${voting.defeatTaunt}"` : '"Ối giời ơi, sếp ngất rồi!"';
+    }
+
+    const profiles = Array.isArray(voting.profiles) ? voting.profiles : [];
+    const counts = voting.counts || { 1: 0, 2: 0, 3: 0, 4: 0 };
+    const totalVotes = [1, 2, 3, 4].reduce((sum, c) => sum + (Number(counts[c]) || 0), 0);
+    const maxVotes = Math.max(counts[1] || 0, counts[2] || 0, counts[3] || 0, counts[4] || 0);
+
+    if (voteOptionsEl) {
+      voteOptionsEl.innerHTML = profiles.map((p, idx) => {
+        const choice = idx + 1;
+        const count = Number(counts[choice]) || 0;
+        const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+        const isLeading = maxVotes > 0 && count === maxVotes;
+        return `
+          <div class="vote-opt${isLeading ? ' leading' : ''}" data-choice="${choice}">
+            <div class="vote-opt-bar" style="width: ${pct}%"></div>
+            <div class="vote-opt-left">
+              <div class="vote-num">${choice}</div>
+              <div>
+                <div class="vote-boss-name">${escapeHtml(p.name)}</div>
+                <div class="vote-boss-meta">${escapeHtml(p.title)} • ${Number(p.maxHp).toLocaleString()} HP</div>
+              </div>
+            </div>
+            <div class="vote-opt-right">
+              <div class="vote-count">${count} phiếu</div>
+              <div class="vote-pct">${pct}%</div>
+            </div>
+          </div>`;
+      }).join('');
+
+      voteOptionsEl.querySelectorAll('.vote-opt').forEach((el) => {
+        el.addEventListener('click', () => {
+          const choice = Number(el.getAttribute('data-choice'));
+          if (choice >= 1 && choice <= 4) {
+            socket.emit('host:select_boss', { choice });
+          }
+        });
+      });
+    }
+
+    if (voteRecentEl) {
+      const recent = Array.isArray(voting.recentVotes) ? voting.recentVotes : [];
+      if (recent.length > 0) {
+        voteRecentEl.textContent = `Vừa bình chọn: ${recent.map((r) => `${r.voter} → #${r.choice}`).join(' • ')}`;
+      } else {
+        voteRecentEl.textContent = 'Chưa có phiếu bầu — tự động chọn Sếp dẫn đầu khi hết 1 phút';
+      }
+    }
+  }
+
   function applyState(state) {
     if (!state) return;
     currentBoss = state.boss;
@@ -1724,6 +1852,9 @@
     hpBarFill.style.width = `${pct}%`;
     if (hpBarDelay) hpBarDelay.style.width = `${pct}%`;
     updatePhaseBadge(state.boss);
+    if (typeof state.roundSecondsLeft === 'number') {
+      updateRoundTimer(state.roundSecondsLeft);
+    }
 
     if (state.boss.status === 'RAGE_HEAL') {
       rageBanner.classList.remove('hidden');
@@ -1739,11 +1870,56 @@
 
     renderLeaderboards(state.leaderboards);
     updateTikTokPill(state.tiktok);
+
+    if (state.bossVoting?.active) {
+      renderVoteModal(state.bossVoting);
+    } else {
+      hideVoteModal();
+    }
   }
+
+  let totalCommentsCount = 0;
+  function pushCommentItem(evt) {
+    if (!commentListEl || !evt) return;
+    totalCommentsCount += 1;
+    if (commentCountPillEl) {
+      commentCountPillEl.textContent = `${totalCommentsCount.toLocaleString()} bình luận`;
+    }
+
+    const emptyEl = commentListEl.querySelector('.comment-empty');
+    if (emptyEl) emptyEl.remove();
+
+    const li = document.createElement('li');
+    li.className = `comment-row${evt.isVote ? ' vote' : ''}`;
+
+    const badgeClass = evt.isVote ? 'vote' : (evt.isAttack ? '' : 'cooldown');
+    const badgeText = evt.isVote
+      ? `🗳️ Vote #${evt.voteChoice}`
+      : (evt.isAttack ? '✈️ Ném!' : '💬 Chat');
+
+    const author = escapeHtml(evt.user?.nickname || 'Khán giả');
+    const text = escapeHtml(evt.comment || '');
+    li.innerHTML = `
+      <span class="comment-author">${author}:</span>
+      <span class="comment-text" title="${text}">${text}</span>
+      <span class="comment-badge ${badgeClass}">${badgeText}</span>
+    `;
+
+    commentListEl.prepend(li);
+    while (commentListEl.children.length > 8) {
+      commentListEl.lastChild.remove();
+    }
+  }
+
+  socket.on('game:comment', pushCommentItem);
 
   socket.on('game:state', applyState);
 
   socket.on('tiktok:status', updateTikTokPill);
+
+  socket.on('game:round_tick', ({ roundSecondsLeft }) => {
+    updateRoundTimer(roundSecondsLeft);
+  });
 
   socket.on('game:like_progress', ({ likeMeter, likeGoal }) => {
     likeCountText.textContent = `${likeMeter} / ${likeGoal} ❤️`;
@@ -1758,7 +1934,7 @@
   socket.on('game:rage_heal', ({ secondsLeft, taunt }) => {
     rageBanner.classList.remove('hidden');
     rageTimerEl.textContent = secondsLeft;
-    showBossSpeech(taunt, true);
+    showBossSpeech(taunt, true, 6);
   });
 
   socket.on('game:rage_tick', ({ secondsLeft }) => {
@@ -1767,7 +1943,7 @@
 
   socket.on('game:boss_healed', ({ healAmount, taunt }) => {
     rageBanner.classList.add('hidden');
-    showBossSpeech(taunt, true);
+    showBossSpeech(taunt, true, 6);
     pushFeedToast(`😈 Sếp giao KPI xong, hồi +${healAmount} HP!`, 3);
   });
 
@@ -1786,20 +1962,49 @@
     });
     spawnConfetti(85);
     playSfx('boom');
-    showBossSpeech(taunt, true);
+    showBossSpeech(taunt, true, 6);
     showBigBanner(
       '🏆',
       `HẠ GỤC ${defeatedBoss.name.toUpperCase()}!`,
       `Đòn kết liễu bởi ${finisher?.nickname || 'Nhân viên'} • Chuẩn bị Sếp LV.${nextLevel}`,
-      3600
+      1800
+    );
+  });
+
+  socket.on('game:vote_start', (voting) => {
+    bigBanner.classList.add('hidden');
+    renderVoteModal(voting);
+  });
+
+  socket.on('game:vote_update', (voting) => {
+    renderVoteModal(voting);
+  });
+
+  socket.on('game:vote_tick', ({ secondsLeft }) => {
+    if (voteTimerEl) voteTimerEl.textContent = secondsLeft;
+  });
+
+  socket.on('game:timeout_lose', ({ boss, taunt, resetInSec }) => {
+    hideVoteModal();
+    screenShake = 18;
+    playSfx('boom');
+    showBossSpeech(taunt, true, 7);
+    pushFeedToast(`😈 Hết 7 phút! ${boss?.name || 'Sếp'} cười nhạo nhân viên và bắt đầu ván mới!`, 4);
+    showBigBanner(
+      '😈',
+      'HẾT 7 PHÚT! NHÂN VIÊN THUA CUỘC!',
+      `${taunt} • Chơi lại ván mới sau ${resetInSec || 5}s...`,
+      4800
     );
   });
 
   socket.on('game:boss_spawn', ({ boss, taunt }) => {
+    hideVoteModal();
+    bigBanner.classList.add('hidden');
     splats.length = 0;
     bossAnim.knockout = false;
     bossAnim.knockoutY = 0;
-    showBossSpeech(taunt, true);
+    showBossSpeech(taunt, true, 6);
     pushFeedToast(`👔 ${boss.name} (${boss.title}) xuất hiện!`, 1);
   });
 })();

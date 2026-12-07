@@ -21,6 +21,7 @@
             </div>
           </div>
           <div class="top-controls">
+            <span id="round-timer-pill" class="round-timer-pill">⏱️ 07:00</span>
             <span id="live-pill" class="live-pill offline">● OFFLINE</span>
             <button id="btn-sound" class="sound-btn" title="Bật/Tắt Âm Thanh">🔊 Âm thanh: BẬT</button>
           </div>
@@ -89,7 +90,7 @@
                 <div id="vote-defeated-sub" class="vote-sub">ĐÃ HẠ GỤC SẾP</div>
                 <div id="vote-defeated-title" class="vote-main-title">SẾP ĐẦU HÀNG VÔ ĐIỀU KIỆN!</div>
               </div>
-              <div class="vote-timer-pill">⏱️ <span id="vote-timer">15</span>s</div>
+              <div class="vote-timer-pill">⏱️ <span id="vote-timer">60</span>s</div>
             </div>
             <div id="vote-quote" class="vote-quote">"Ối giời ơi, sếp ngất rồi!"</div>
             <div class="vote-instruction">
@@ -104,7 +105,7 @@
       <!-- BOTTOM HUD: GUIDE + LEADERBOARDS -->
       <footer class="hud-bottom">
         <div class="guide-strip">
-          <div class="guide-item">💬 <b>Comment</b> (giấy, kpi, lương...): <span>Máy bay giấy</span></div>
+          <div class="guide-item">💬 <b>Comment bất kỳ</b>: <span>Máy bay giấy</span></div>
           <div class="guide-item">❤️ <b>100 Tim</b>: <span>Đàn bồ câu</span></div>
           <div class="guide-item">➕ <b>Follow</b>: <span>Phi dép lào</span></div>
           <div class="guide-item tier1">🎁 <b>1 xu</b>: <span>Cứt chim / Trứng</span></div>
@@ -115,17 +116,27 @@
 
         <div class="leaderboards-grid">
           <div class="lb-card">
-            <div class="lb-header dmg">⚔️ CHIẾN THẦN XẢ STRESS (TOP SÁT THƯƠNG)</div>
+            <div class="lb-header dmg">⚔️ CHIẾN THẦN XẢ STRESS (TOP 8 SÁT THƯƠNG)</div>
             <ul id="lb-damage" class="lb-list">
               <li class="lb-empty">Chưa có ai ném sếp...</li>
             </ul>
           </div>
           <div class="lb-card">
-            <div class="lb-header donor">👑 NHÀ TÀI TRỢ CỨT CHIM (TOP XU)</div>
+            <div class="lb-header donor">👑 NHÀ TÀI TRỢ CỨT CHIM (TOP 8 XU)</div>
             <ul id="lb-donors" class="lb-list">
               <li class="lb-empty">Chưa có quà tặng...</li>
             </ul>
           </div>
+        </div>
+
+        <div class="comment-board-card">
+          <div class="comment-board-header">
+            <span>💬 BẢNG COMMENT TRỰC TIẾP (COMMENT BẤT KỲ = NÉM SẾP!)</span>
+            <span id="comment-count-pill" class="comment-count-pill">0 bình luận</span>
+          </div>
+          <ul id="comment-list" class="comment-list">
+            <li class="comment-empty">Chờ khán giả bình luận bất kỳ để ném máy bay giấy vào sếp...</li>
+          </ul>
         </div>
       </footer>
     </div>

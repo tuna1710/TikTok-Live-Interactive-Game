@@ -80,6 +80,25 @@ html, body {
   gap: 12px;
 }
 
+.round-timer-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 20px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  background: rgba(15, 23, 42, 0.9);
+  color: #fde047;
+  border: 2px solid #f59e0b;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
+}
+
+.round-timer-pill.urgent {
+  background: #991b1b;
+  color: #fff;
+  border-color: #fca5a5;
+  animation: pulseGlow 0.7s infinite alternate;
+}
+
 .live-pill {
   padding: 8px 16px;
   border-radius: 999px;
@@ -299,14 +318,16 @@ html, body {
 .arena-wrap {
   position: relative;
   width: 1080px;
-  height: 1060px;
+  height: 910px;
   flex-shrink: 0;
   overflow: hidden;
 }
 
 #arena-canvas {
   width: 1080px;
-  height: 1060px;
+  height: 910px;
+  object-fit: cover;
+  object-position: center 62%;
   display: block;
 }
 
@@ -633,29 +654,31 @@ html, body {
 /* BOTTOM HUD */
 .hud-bottom {
   flex: 1;
+  min-height: 0;
   background: linear-gradient(180deg, #0f172a 0%, #020617 100%);
   border-top: 3px solid #f59e0b;
-  padding: 14px 24px 20px;
+  padding: 10px 22px 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   z-index: 10;
 }
 
 .guide-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .guide-item {
   background: rgba(30, 41, 59, 0.85);
   border: 1.5px solid rgba(148, 163, 184, 0.35);
   color: #e2e8f0;
-  padding: 6px 12px;
-  border-radius: 10px;
-  font-size: 17px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  font-size: 15px;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
 }
 
@@ -670,30 +693,33 @@ html, body {
 .guide-item.tier4 { border-color: #f43f5e; background: linear-gradient(135deg, #4c0519, #881337); }
 
 .leaderboards-grid {
-  flex: 1;
+  flex: 1.35;
+  min-height: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 14px;
 }
 
 .lb-card {
   background: rgba(30, 41, 59, 0.72);
   backdrop-filter: blur(10px);
   border: 1.5px solid rgba(148, 163, 184, 0.25);
-  border-radius: 18px;
+  border-radius: 16px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-height: 0;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
 .lb-header {
-  padding: 10px 14px;
-  font-size: 18px;
+  padding: 8px 12px;
+  font-size: 16px;
   font-weight: 900;
   text-align: center;
   color: #fff;
   letter-spacing: 0.4px;
+  flex-shrink: 0;
 }
 
 .lb-header.dmg {
@@ -707,23 +733,27 @@ html, body {
 
 .lb-list {
   list-style: none;
-  padding: 10px 12px;
+  padding: 7px 10px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
 }
 
 .lb-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  background: rgba(15, 23, 42, 0.78);
-  padding: 7px 12px;
-  border-radius: 10px;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.8);
+  padding: 4px 10px;
+  border-radius: 9px;
   border: 1px solid rgba(148, 163, 184, 0.12);
   color: #f8fafc;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .lb-row.rank-1 { border-left: 4px solid #fbbf24; background: rgba(251, 191, 36, 0.12); }
@@ -731,15 +761,16 @@ html, body {
 .lb-row.rank-3 { border-left: 4px solid #d97706; background: rgba(217, 119, 6, 0.08); }
 
 .lb-rank {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: #475569;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 900;
+  flex-shrink: 0;
 }
 
 .lb-row.rank-1 .lb-rank { background: #fbbf24; color: #0f172a; box-shadow: 0 0 10px rgba(251, 191, 36, 0.5); }
@@ -756,11 +787,126 @@ html, body {
 .lb-val {
   color: #4ade80;
   font-weight: 900;
+  flex-shrink: 0;
 }
 
 .lb-empty {
   text-align: center;
   color: #64748b;
-  font-size: 18px;
-  padding: 20px 0;
+  font-size: 16px;
+  padding: 18px 0;
+}
+
+/* LIVE COMMENT BOARD */
+.comment-board-card {
+  flex: 0.9;
+  min-height: 0;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(56, 189, 248, 0.4);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.comment-board-header {
+  padding: 7px 14px;
+  background: linear-gradient(90deg, #0369a1, #1d4ed8);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.comment-count-pill {
+  background: rgba(15, 23, 42, 0.65);
+  color: #bae6fd;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.comment-list {
+  list-style: none;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.comment-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(30, 41, 59, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-left: 4px solid #38bdf8;
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-size: 16px;
+  color: #e2e8f0;
+  animation: slideIn 0.2s ease-out;
+  flex-shrink: 0;
+}
+
+.comment-row.vote {
+  border-left-color: #fbbf24;
+  background: rgba(120, 53, 15, 0.28);
+}
+
+.comment-author {
+  font-weight: 800;
+  color: #38bdf8;
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+
+.comment-text {
+  flex: 1;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.comment-badge {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  flex-shrink: 0;
+}
+
+.comment-badge.vote {
+  background: rgba(251, 191, 36, 0.2);
+  color: #fde047;
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+.comment-badge.cooldown {
+  background: rgba(148, 163, 184, 0.18);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.comment-empty {
+  text-align: center;
+  color: #64748b;
+  font-size: 16px;
+  padding: 24px 0;
 }
