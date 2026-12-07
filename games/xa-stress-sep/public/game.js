@@ -41,6 +41,13 @@
   const bigBannerSub = document.getElementById('big-banner-sub');
   const lbDamageEl = document.getElementById('lb-damage');
   const lbDonorsEl = document.getElementById('lb-donors');
+  const voteModal = document.getElementById('vote-modal');
+  const voteDefeatedSub = document.getElementById('vote-defeated-sub');
+  const voteDefeatedTitle = document.getElementById('vote-defeated-title');
+  const voteTimerEl = document.getElementById('vote-timer');
+  const voteQuoteEl = document.getElementById('vote-quote');
+  const voteOptionsEl = document.getElementById('vote-options');
+  const voteRecentEl = document.getElementById('vote-recent');
 
   // ==========================================
   // 3. AUDIO (WEB AUDIO SFX + TTS QUEUE)

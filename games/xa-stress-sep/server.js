@@ -89,40 +89,73 @@ const COMMENT_KEYWORDS = [
 
 const BOSS_TAUNTS = {
   paper: [
-    'Ai vừa ném giấy đấy? Tăng ca đến 10 giờ đêm nhé!',
-    'Ném máy bay giấy hả? Trừ 50% thưởng tháng này!',
-    'Giấy tờ KPI còn chất đống kia kìa, làm việc đi!'
+    'Ê {name}, vừa ném máy bay giấy hả? Tăng ca đến 10 giờ đêm nhé!',
+    '{name} ném giấy kiểu gì mà phi thẳng vào mũi sếp thế này?!',
+    'Giấy A4 của {name} sắc hơn dao cạo, rách cả cà vạt anh rồi!',
+    'Deadline chưa xong mà {name} dám lấy báo cáo chọi sếp à?!',
+    '{name} ơi là {name}, trừ 50% thưởng tháng này vì tội nghịch giấy!',
+    'Cả xấp hồ sơ bay vào mặt, {name} định cho sếp ngộp thở luôn hả?!',
+    'Giấy tờ KPI còn chất đống kia kìa {name}, làm việc đi!',
+    'Á à {name}, phản đối tăng ca bằng cách phi máy bay giấy hả?!',
+    'Chết cha {name} ném trúng ly cà phê của anh rồi!!',
+    'Sếp bảo chạy KPI chứ không bảo {name} lấy KPI chọi vỡ kính sếp!'
   ],
   poop: [
-    'Á á! Cái gì rơi lên đầu tôi thế này?!',
-    'Kinh quá! Bảo vệ đâu, đuổi hết lũ chim này đi!',
-    'Trời ơi, vest hiệu của tôi dính bẩn rồi!'
+    'Á á {name} ơi! Cái gì rơi lên đầu sếp thế này?!',
+    'Kinh quá {name} ơi! Bảo vệ đâu, đuổi hết lũ chim này đi!',
+    'Trời ơi {name}, bộ vest Ý của tôi dính đầy cứt chim rồi!!',
+    '{name} thuê chim bồ câu đánh bom hội nghị lên đầu sếp hả?!',
+    'Thối ngất cả phòng họp vì quả trứng thối của {name} rồi!!',
+    'Ối giời ơi {name}, đầu sếp biến thành bãi đáp chim bồ câu rồi kìa!',
+    'Ghi sổ đen: {name} tấn công lãnh đạo bằng vũ khí sinh học!',
+    'Hu hu {name} ác vừa thôi, vừa gội đầu sáng nay xong đấy!!'
   ],
   slipper: [
-    'Ui da! Ai dám phi dép lào vào mặt sếp thế?!',
-    'Chống đối cấp trên hả? Viết bản kiểm điểm ngay!',
-    'Cú dép này đau điếng thật đấy!'
+    'Ui da {name}! Ai cho tháo dép trong giờ làm việc phi vào mặt sếp?!',
+    '{name} ơi là {name}, dép lào mà bay rát mặt thế?! Ghi sổ ngay!',
+    'Trán sếp in nguyên dấu dép tổ ong của {name} rồi kìa trời ơi!',
+    '{name} gan to bằng trời rồi! Dám tạt trà sữa thẳng mặt giám đốc!',
+    'Trân châu đường đen của {name} chui thẳng vào lỗ mũi sếp rồi huhu!',
+    'Cú dép của {name} đau điếng thật đấy, mai ra đứng cổng bảo vệ nhé!',
+    'Bộ vest 20 triệu của anh ướt nhẹp mùi trà sữa của {name} rồi!!',
+    'Ôi cái mặt tiền của sếp bị dép của {name} đóng dấu đỏ chót rồi!'
   ],
   storm: [
-    'Ối giời ơi! Mưa bồ câu với nước đá thế này sao làm việc!',
-    'Lạnh run hết cả người rồi, tha cho sếp đi mà!',
-    'Toàn bộ phòng ban chuẩn bị họp khẩn cấp ngay!'
+    'Ối giời ơi {name}! Mưa bồ câu với nước đá thế này sao làm việc!',
+    'Lạnh run hết cả người rồi {name} ơi, tha cho sếp đi mà!',
+    'Toàn bộ phòng ban chuẩn bị họp khẩn cấp! {name} làm phản rồi!',
+    '{name} hất nguyên xô nước đá vào người sếp, đóng băng luôn rồi!!',
+    'Cứu tôi với! Cơn bão chim của {name} đánh sập phòng giám đốc rồi!',
+    'Rét cắt da cắt thịt luôn {name} ơi, anh hứa giảm KPI mà!!',
+    'Mưa bom bão đạn thế này thì sếp sống sao nổi hả {name}?!',
+    '{name} định cho sếp cảm lạnh nghỉ ốm cả tuần luôn hả trời?!'
   ],
   ultimate: [
-    'Á! Chủ tịch xuống kiểm tra! Tôi xin lỗi, tôi giảm KPI ngay!',
-    'Bom KPI nổ tung văn phòng rồi! Cứu tôi với!',
-    'Không xong rồi, sếp đầu hàng vô điều kiện!'
+    'Á! Chủ tịch xuống kiểm tra! {name} ơi tôi xin lỗi, tôi giảm KPI ngay!',
+    'Bom KPI của {name} nổ tung văn phòng rồi! Cứu tôi với!!',
+    'Không xong rồi {name} ơi, sếp đầu hàng vô điều kiện!',
+    '{name} kích hoạt đòn hủy diệt! Ghế giám đốc bay màu luôn rồi!!',
+    'Trời ơi {name} gọi cả Chủ tịch đến dằn mặt sếp luôn hả?!',
+    'Toang thật rồi {name} ơi, bay sạch thưởng quý lẫn ghế ngồi rồi!!',
+    'Cấp cứu 115 ơi! {name} cho nổ tung cả phòng họp rồi!!',
+    'Xin {name} tha mạng, từ mai anh cho nhân viên về lúc 5 giờ chiều!'
   ],
   rage: [
     'Tức rồi đấy! Giao thêm 200% KPI để tôi hồi máu!',
-    'Chưa hạ được tôi đâu! Chuẩn bị tăng ca cả tuần nhé!'
+    'Chưa hạ được tôi đâu! Chuẩn bị tăng ca cả tuần nhé!',
+    'Máu sếp sắp cạn nhưng ý chí bóc lột vẫn còn! Hồi máu ngay!',
+    'Đừng hòng nghỉ sớm! Mở bảng Excel lên tăng ca tiếp cho tôi!'
   ],
   healSuccess: [
     'Haha! Giao KPI xong thấy khỏe hẳn! Hồi 30% máu rồi nhé!',
-    'Không kết liễu kịp hả? Làm việc tiếp đi các em!'
+    'Không kết liễu kịp hả? Làm việc tiếp đi các em!',
+    'Sếp hồi sinh rồi đây! Tối nay ở lại làm bù hết nhé!'
   ],
   knockout: [
-    'Ối giời ơi, sếp ngất rồi! Chúc mừng nhân viên chiến thắng!'
+    'Ối giời ơi, {name} hạ gục sếp rồi! Nhân viên toàn thắng!',
+    'Sếp ngất xỉu luôn rồi {name} ơi! Hôm nay cả phòng được nghỉ sớm!',
+    'Đầu hàng vô điều kiện! {name} chính thức lên làm sếp thay anh luôn đi!',
+    'Huhu {name} đánh đau quá, sếp xin nghỉ phép năm đây!!'
   ]
 };
 
@@ -139,13 +172,26 @@ function getBossProfile(level) {
   };
 }
 
-const COMMENT_COOLDOWN_MS = 6000;
+const COMMENT_COOLDOWN_MS = 1500;
 const commentCooldowns = new Map();
 
 const LIKE_GOAL = 100;
 
 let rageTimer = null;
 let knockoutTimer = null;
+let voteInterval = null;
+const VOTE_DURATION_SEC = 15;
+
+const bossVoteState = {
+  active: false,
+  secondsLeft: 0,
+  counts: { 1: 0, 2: 0, 3: 0, 4: 0 },
+  voters: new Map(), // uniqueId -> choice (1..4)
+  recentVotes: [],   // [{ voter, choice }]
+  defeatedBoss: null,
+  finisher: null,
+  defeatTaunt: ''
+};
 
 const gameState = {
   boss: {
@@ -224,7 +270,21 @@ function getPublicState() {
     totalCoins: gameState.totalCoins,
     leaderboards: getLeaderboards(),
     tiktok: { ...tiktokStatus },
-    heartMeTier: HEART_ME_TIER
+    heartMeTier: HEART_ME_TIER,
+    bossVoting: getBossVotingPublicState()
+  };
+}
+
+function getBossVotingPublicState() {
+  return {
+    active: bossVoteState.active,
+    secondsLeft: bossVoteState.secondsLeft,
+    counts: { ...bossVoteState.counts },
+    recentVotes: bossVoteState.recentVotes.slice(0, 5),
+    defeatedBoss: bossVoteState.defeatedBoss,
+    finisher: bossVoteState.finisher,
+    defeatTaunt: bossVoteState.defeatTaunt,
+    profiles: BOSS_PROFILES
   };
 }
 
@@ -241,10 +301,47 @@ function clearTimers() {
     clearTimeout(knockoutTimer);
     knockoutTimer = null;
   }
+  if (voteInterval) {
+    clearInterval(voteInterval);
+    voteInterval = null;
+  }
+}
+
+function resetBossVoting() {
+  bossVoteState.active = false;
+  bossVoteState.secondsLeft = 0;
+  bossVoteState.counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  bossVoteState.voters.clear();
+  bossVoteState.recentVotes = [];
+  bossVoteState.defeatedBoss = null;
+  bossVoteState.finisher = null;
+  bossVoteState.defeatTaunt = '';
+}
+
+function spawnBossByChoice(choice, targetLevel = null) {
+  clearTimers();
+  resetBossVoting();
+  const idx = Math.min(BOSS_PROFILES.length, Math.max(1, Math.round(Number(choice) || 1)));
+  const baseProfile = BOSS_PROFILES[idx - 1];
+  const level = targetLevel !== null ? targetLevel : gameState.boss.level + 1;
+  gameState.boss = {
+    ...baseProfile,
+    level,
+    hp: baseProfile.maxHp,
+    status: 'NORMAL',
+    rageUsed: false,
+    rageSecondsLeft: 0
+  };
+  broadcastState();
+  io.emit('game:boss_spawn', {
+    boss: gameState.boss,
+    taunt: `${baseProfile.name} (${baseProfile.title}) đã vào phòng làm việc! Hãy xả stress đi!`
+  });
 }
 
 function startNextBoss(level) {
   clearTimers();
+  resetBossVoting();
   const profile = getBossProfile(level);
   gameState.boss = {
     ...profile,
@@ -258,6 +355,70 @@ function startNextBoss(level) {
     boss: gameState.boss,
     taunt: `${profile.name} (${profile.title}) đã vào phòng làm việc! Hãy xả stress đi!`
   });
+}
+
+function castBossVote(user, choice) {
+  if (!bossVoteState.active) return;
+  const c = Math.round(Number(choice));
+  if (c < 1 || c > 4) return;
+  const uid = user?.uniqueId || user?.nickname || 'guest';
+  const prev = bossVoteState.voters.get(uid);
+  if (prev && prev >= 1 && prev <= 4) {
+    bossVoteState.counts[prev] = Math.max(0, bossVoteState.counts[prev] - 1);
+  }
+  bossVoteState.voters.set(uid, c);
+  bossVoteState.counts[c] = (bossVoteState.counts[c] || 0) + 1;
+  bossVoteState.recentVotes.unshift({
+    voter: (user?.nickname || uid).slice(0, 18),
+    choice: c
+  });
+  if (bossVoteState.recentVotes.length > 5) bossVoteState.recentVotes.length = 5;
+
+  io.emit('game:vote_update', getBossVotingPublicState());
+}
+
+function getWinningBossChoice() {
+  const counts = bossVoteState.counts;
+  const maxVotes = Math.max(counts[1], counts[2], counts[3], counts[4]);
+  if (maxVotes > 0) {
+    for (let c = 1; c <= 4; c++) {
+      if (counts[c] === maxVotes) return c;
+    }
+  }
+  const currentIdx = BOSS_PROFILES.findIndex((b) => b.skin === gameState.boss.skin);
+  return ((currentIdx >= 0 ? currentIdx + 1 : 0) % 4) + 1;
+}
+
+function startBossVotingPhase(defeatedBoss, finisher, defeatTaunt) {
+  clearTimers();
+  bossVoteState.active = true;
+  bossVoteState.secondsLeft = VOTE_DURATION_SEC;
+  bossVoteState.counts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  bossVoteState.voters.clear();
+  bossVoteState.recentVotes = [];
+  bossVoteState.defeatedBoss = defeatedBoss;
+  bossVoteState.finisher = finisher;
+  bossVoteState.defeatTaunt = defeatTaunt;
+
+  io.emit('game:vote_start', getBossVotingPublicState());
+  broadcastState();
+
+  voteInterval = setInterval(() => {
+    if (!bossVoteState.active) {
+      clearInterval(voteInterval);
+      voteInterval = null;
+      return;
+    }
+    bossVoteState.secondsLeft -= 1;
+    if (bossVoteState.secondsLeft <= 0) {
+      clearInterval(voteInterval);
+      voteInterval = null;
+      const winnerChoice = getWinningBossChoice();
+      spawnBossByChoice(winnerChoice);
+    } else {
+      io.emit('game:vote_tick', { secondsLeft: bossVoteState.secondsLeft });
+    }
+  }, 1000);
 }
 
 function triggerRageHeal() {
@@ -298,6 +459,12 @@ function triggerRageHeal() {
   }, 1000);
 }
 
+function formatTaunt(template, nickname) {
+  if (!template) return '';
+  const cleanName = String(nickname || 'Nhân viên').trim().slice(0, 18) || 'Nhân viên';
+  return template.replace(/\{name\}/g, cleanName);
+}
+
 function triggerKnockout(finisher) {
   clearTimers();
   gameState.boss.hp = 0;
@@ -305,17 +472,20 @@ function triggerKnockout(finisher) {
   gameState.boss.rageSecondsLeft = 0;
 
   const nextLevel = gameState.boss.level + 1;
+  const defeatTaunt = formatTaunt(pickRandom(BOSS_TAUNTS.knockout), finisher?.nickname);
+  const defeatedSnap = { ...gameState.boss };
+
   io.emit('game:knockout', {
-    defeatedBoss: { ...gameState.boss },
+    defeatedBoss: defeatedSnap,
     finisher,
-    taunt: pickRandom(BOSS_TAUNTS.knockout),
+    taunt: defeatTaunt,
     nextLevel
   });
   broadcastState();
 
   knockoutTimer = setTimeout(() => {
-    startNextBoss(nextLevel);
-  }, 4000);
+    startBossVotingPhase(defeatedSnap, finisher, defeatTaunt);
+  }, 1800);
 }
 
 function recordPlayer(user, damage, coins) {
@@ -345,9 +515,10 @@ function applyAttack({ user, weapon, tier, damage, coins = 0, count = 1, label, 
 
   gameState.boss.hp = Math.max(0, gameState.boss.hp - damage);
 
-  const taunt = tauntCategory && BOSS_TAUNTS[tauntCategory]
+  const rawTaunt = tauntCategory && BOSS_TAUNTS[tauntCategory]
     ? pickRandom(BOSS_TAUNTS[tauntCategory])
     : '';
+  const taunt = formatTaunt(rawTaunt, user?.nickname);
 
   io.emit('game:attack', {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
@@ -806,11 +977,36 @@ app.post('/admin/api/boss/adjust', requireAdmin, (req, res) => {
   res.json({ ok: true, state: getPublicState() });
 });
 
+app.post('/admin/api/boss/select', requireAdmin, (req, res) => {
+  const choice = Math.round(Number(req.body?.choice));
+  if (!Number.isFinite(choice) || choice < 1 || choice > 4) {
+    return res.status(400).json({ ok: false, error: 'Chọn Sếp phải từ 1 đến 4' });
+  }
+  spawnBossByChoice(choice);
+  res.json({ ok: true, state: getPublicState() });
+});
+
+app.post('/admin/api/boss/vote', requireAdmin, (req, res) => {
+  const choice = Math.round(Number(req.body?.choice));
+  const nickname = String(req.body?.nickname || 'Admin').trim();
+  if (!bossVoteState.active) {
+    return res.status(400).json({ ok: false, error: 'Chưa ở màn hình bình chọn Sếp' });
+  }
+  castBossVote({ uniqueId: `admin_${nickname}`, nickname }, choice);
+  res.json({ ok: true, state: getPublicState() });
+});
+
 // ==========================================
 // 5. SOCKET.IO & STARTUP
 // ==========================================
 io.on('connection', (socket) => {
   socket.emit('game:state', getPublicState());
+  socket.on('host:select_boss', ({ choice } = {}) => {
+    const c = Math.round(Number(choice));
+    if (c >= 1 && c <= 4) {
+      spawnBossByChoice(c);
+    }
+  });
 });
 
 server.listen(PORT, () => {

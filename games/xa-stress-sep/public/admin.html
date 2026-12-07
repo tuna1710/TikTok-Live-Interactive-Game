@@ -186,6 +186,15 @@
         <button class="btn-dark" onclick="adjustBoss('resetLeaderboard')">🧹 Reset Bảng Xếp Hạng</button>
         <button class="btn-danger" onclick="adjustBoss('resetGame')">🔄 Reset Toàn Bộ Game</button>
       </div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px dashed #334155;">
+        <div style="font-size:13px;font-weight:700;color:#fbbf24;margin-bottom:8px;">👔 Chọn Sếp Đích Danh (Đổi ngay lập tức):</div>
+        <div class="row">
+          <button class="btn-dark" onclick="selectBoss(1)">1. 🍔 Sếp Bụng Bự (1.000 HP)</button>
+          <button class="btn-dark" onclick="selectBoss(2)">2. 👨‍🦲 Sếp Hói (2.500 HP)</button>
+          <button class="btn-dark" onclick="selectBoss(3)">3. 🕶️ Sếp Mặt Lạnh (5.000 HP)</button>
+          <button class="btn-warn" onclick="selectBoss(4)">4. 👑 Đại Boss (10.000 HP)</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -327,6 +336,16 @@
 
     window.testRage = () => {
       adjustBoss('setHp', Math.max(1, Math.floor(currentMaxHp * 0.15)));
+    };
+
+    window.selectBoss = async (choice) => {
+      try {
+        await api('/admin/api/boss/select', 'POST', { choice });
+        showToast(`Đã chọn Sếp #${choice}`);
+        refreshState();
+      } catch (err) {
+        showToast(err.message, true);
+      }
     };
   </script>
 </body>
