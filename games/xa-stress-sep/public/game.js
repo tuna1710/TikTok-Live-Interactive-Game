@@ -1876,14 +1876,32 @@
     } else {
       hideVoteModal();
     }
+
+    if (
+      commentListEl &&
+      !commentListEl.querySelector('.comment-row') &&
+      Array.isArray(state.recentComments) &&
+      state.recentComments.length > 0
+    ) {
+      totalCommentsCount = Number(state.totalComments) || state.recentComments.length;
+      if (commentCountPillEl) {
+        commentCountPillEl.textContent = `${totalCommentsCount.toLocaleString()} bình luận`;
+      }
+      // recentComments is newest-first; iterate reverse so prepend leaves newest at top
+      for (let i = state.recentComments.length - 1; i >= 0; i--) {
+        pushCommentItem(state.recentComments[i], false);
+      }
+    }
   }
 
   let totalCommentsCount = 0;
-  function pushCommentItem(evt) {
+  function pushCommentItem(evt, countIncrement = true) {
     if (!commentListEl || !evt) return;
-    totalCommentsCount += 1;
-    if (commentCountPillEl) {
-      commentCountPillEl.textContent = `${totalCommentsCount.toLocaleString()} bình luận`;
+    if (countIncrement) {
+      totalCommentsCount += 1;
+      if (commentCountPillEl) {
+        commentCountPillEl.textContent = `${totalCommentsCount.toLocaleString()} bình luận`;
+      }
     }
 
     const emptyEl = commentListEl.querySelector('.comment-empty');

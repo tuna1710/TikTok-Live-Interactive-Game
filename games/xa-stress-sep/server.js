@@ -225,6 +225,8 @@ const gameState = {
   likeGoal: LIKE_GOAL,
   totalHits: 0,
   totalCoins: 0,
+  totalComments: 0,
+  recentComments: [],
   players: new Map() // uniqueId -> { uniqueId, nickname, avatar, damage, coins, hits }
 };
 
@@ -292,6 +294,8 @@ function getPublicState() {
     likeGoal: gameState.likeGoal,
     totalHits: gameState.totalHits,
     totalCoins: gameState.totalCoins,
+    totalComments: gameState.totalComments,
+    recentComments: gameState.recentComments,
     leaderboards: getLeaderboards(),
     tiktok: { ...tiktokStatus },
     heartMeTier: HEART_ME_TIER,
@@ -314,6 +318,15 @@ function getBossVotingPublicState() {
 
 function broadcastState() {
   io.emit('game:state', getPublicState());
+}
+
+function emitCommentEvent(payload) {
+  gameState.totalComments += 1;
+  gameState.recentComments.unshift(payload);
+  if (gameState.recentComments.length > 10) {
+    gameState.recentComments.length = 10;
+  }
+  io.emit('game:comment', payload);
 }
 
 function clearTimers() {
@@ -719,10 +732,11 @@ function classifyGift(diamondCount, giftName) {
 // ==========================================
 function extractUser(data) {
   const u = data?.user || data || {};
+  const uniqueId = u.uniqueId || u.displayId || data?.uniqueId || 'viewer';
   return {
-    uniqueId: u.uniqueId || data?.uniqueId || 'viewer',
-    nickname: u.nickname || data?.nickname || u.uniqueId || 'Khán giả',
-    avatar: u.profilePictureUrl || data?.profilePictureUrl || (u.avatarThumb?.urlList?.[0]) || ''
+    uniqueId,
+    nickname: u.nickname || data?.nickname || uniqueId || 'Khán giả',
+    avatar: u.profilePictureUrl || data?.profilePictureUrl || (u.avatarThumb?.urlList?.[0]) || (u.avatarThumb?.urls?.[0]) || ''
   };
 }
 
@@ -746,7 +760,7 @@ async function connectTikTok(username) {
   tiktokConn = conn;
 
   conn.on(WebcastEvent.CHAT, (data) => {
-    const rawComment = String(data.comment || '').trim();
+    const rawComment = String(data?.content || data?.comment || data?.text || '').trim();
     if (!rawComment) return;
 
     const user = extractUser(data);
@@ -755,7 +769,7 @@ async function connectTikTok(username) {
     if (bossVoteState.active && /^[1-4]$/.test(trimmed)) {
       const choice = Number(trimmed);
       castBossVote(user, choice);
-      io.emit('game:comment', {
+      emitCommentEvent({
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         user,
         comment: rawComment,
@@ -771,7 +785,7 @@ async function connectTikTok(username) {
     const last = commentCooldowns.get(user.uniqueId) || 0;
     const canAttack = (now - last >= COMMENT_COOLDOWN_MS) && gameState.boss.status !== 'KNOCKOUT';
 
-    io.emit('game:comment', {
+    emitCommentEvent({
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       user,
       comment: rawComment,
@@ -936,7 +950,7 @@ app.post('/admin/api/test-action', requireAdmin, (req, res) => {
         'KPI cao quá sếp ơi!!'
       ];
       const testComment = String(req.body?.comment || sampleComments[Math.floor(Math.random() * sampleComments.length)]).trim();
-      io.emit('game:comment', {
+      emitCommentEvent({
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         user: testUser,
         comment: testComment,
