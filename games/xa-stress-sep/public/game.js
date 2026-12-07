@@ -24,11 +24,15 @@
   const bossLevelEl = document.getElementById('boss-level');
   const bossNameEl = document.getElementById('boss-name');
   const bossPhaseBadgeEl = document.getElementById('boss-phase-badge');
+  const playerBossPillEl = document.getElementById('player-boss-pill');
   const bossTitleEl = document.getElementById('boss-title');
   const bossHpValEl = document.getElementById('boss-hp-val');
   const bossMaxHpEl = document.getElementById('boss-max-hp');
   const hpBarDelay = document.getElementById('hp-bar-delay');
   const hpBarFill = document.getElementById('hp-bar-fill');
+  const bossShieldRowEl = document.getElementById('boss-shield-row');
+  const bossShieldValEl = document.getElementById('boss-shield-val');
+  const shieldBarFillEl = document.getElementById('shield-bar-fill');
   const rageBanner = document.getElementById('rage-banner');
   const rageTimerEl = document.getElementById('rage-timer');
   const likeCountText = document.getElementById('like-count-text');
@@ -410,12 +414,23 @@
 
     // Floating damage text
     const isCrit = evt.tier >= 3 || Math.random() < 0.15;
+    let dmgLabel = isCrit ? `🔥 CRIT -${evt.damage}!` : `-${evt.damage} HP`;
+    let dmgColor = evt.tier >= 4 ? '#fde047' : isCrit ? '#fb7185' : '#ffffff';
+    if (evt.absorbed > 0 && evt.hpDamage === 0) {
+      dmgLabel = `🛡️ HẤP THỤ -${evt.absorbed}`;
+      dmgColor = '#38bdf8';
+    } else if (evt.shieldBroken) {
+      dmgLabel = `💥 VỠ KHIÊN! -${evt.hpDamage} HP`;
+      dmgColor = '#fde047';
+    } else if (evt.isDodging) {
+      dmgLabel = `☂️ NÉ 50%! -${evt.damage} HP`;
+    }
     floatingTexts.push({
       x: targetX,
       y: targetY - 30,
-      text: isCrit ? `🔥 CRIT -${evt.damage}!` : `-${evt.damage} HP`,
-      color: evt.tier >= 4 ? '#fde047' : isCrit ? '#fb7185' : '#ffffff',
-      scale: evt.tier >= 4 ? 1.55 : isCrit ? 1.25 : 1,
+      text: dmgLabel,
+      color: dmgColor,
+      scale: evt.tier >= 4 || evt.shieldBroken ? 1.45 : isCrit ? 1.25 : 1,
       life: 1
     });
 
@@ -1287,7 +1302,10 @@
     ctx.font = '900 22px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText((currentBoss.title || 'TRƯỞNG PHÒNG KPI').toUpperCase(), 540, 807);
+    const nameplateText = currentBoss.playerBoss?.nickname
+      ? `👑 SẾP ${currentBoss.playerBoss.nickname}`.slice(0, 22).toUpperCase()
+      : (currentBoss.title || 'TRƯỞNG PHÒNG KPI').toUpperCase();
+    ctx.fillText(nameplateText, 540, 807);
     ctx.restore();
 
     // Stack of Paperwork + DEADLINE stamp (Left)
@@ -1637,6 +1655,52 @@
     }
   }
 
+  function drawBossShieldAndDodge(now) {
+    const wallNow = Date.now();
+    const hasShield = (currentBoss.shieldHp || 0) > 0 && (currentBoss.shieldUntil || 0) > wallNow;
+    const isDodging = (currentBoss.dodgeUntil || 0) > wallNow;
+    if (!hasShield && !isDodging) return;
+
+    const cx = BOSS_POS.x + bossAnim.shakeX;
+    const cy = BOSS_POS.y - 35 + bossAnim.shakeY + bossAnim.knockoutY;
+
+    ctx.save();
+    if (hasShield) {
+      const pulse = 0.85 + 0.15 * Math.sin(now * 0.008);
+      const grad = ctx.createRadialGradient(cx, cy, 80, cx, cy, 205);
+      grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+      grad.addColorStop(0.75, `rgba(56, 189, 248, ${0.18 * pulse})`);
+      grad.addColorStop(1, `rgba(14, 165, 233, ${0.55 * pulse})`);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 205, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = `rgba(125, 211, 252, ${0.85 * pulse})`;
+      ctx.lineWidth = 5;
+      ctx.setLineDash([16, 10]);
+      ctx.lineDashOffset = -now * 0.06;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 202, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    if (isDodging) {
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.85)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 218, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+
+      ctx.font = '900 22px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fde047';
+      ctx.fillText('☂️ NÉ 50% SÁT THƯƠNG', cx, cy - 228);
+    }
+    ctx.restore();
+  }
+
   function renderLoop(now) {
     // Decay shake & tilt
     bossAnim.shakeX *= 0.82;
@@ -1652,6 +1716,7 @@
 
     drawOfficeBackground(now);
     drawBossAndChair(now);
+    drawBossShieldAndDodge(now);
     drawOfficeDesk(now);
     drawPigeons();
     drawProjectiles();
@@ -1831,7 +1896,7 @@
       if (recent.length > 0) {
         voteRecentEl.textContent = `Vừa bình chọn: ${recent.map((r) => `${r.voter} → #${r.choice}`).join(' • ')}`;
       } else {
-        voteRecentEl.textContent = 'Chưa có phiếu bầu — tự động chọn Sếp dẫn đầu khi hết 1 phút';
+        voteRecentEl.textContent = 'Chưa có phiếu bầu — tự động chọn Sếp dẫn đầu khi hết 40 giây';
       }
     }
   }
@@ -1847,6 +1912,28 @@
     bossTitleEl.textContent = state.boss.title;
     bossHpValEl.textContent = state.boss.hp.toLocaleString();
     bossMaxHpEl.textContent = state.boss.maxHp.toLocaleString();
+
+    if (playerBossPillEl) {
+      if (state.boss.playerBoss?.nickname) {
+        playerBossPillEl.textContent = `👑 Sếp: ${state.boss.playerBoss.nickname}`;
+        playerBossPillEl.classList.remove('hidden');
+      } else {
+        playerBossPillEl.classList.add('hidden');
+      }
+    }
+
+    if (bossShieldRowEl && bossShieldValEl && shieldBarFillEl) {
+      const hasShield = (state.boss.shieldHp || 0) > 0 && (state.boss.shieldUntil || 0) > Date.now();
+      if (hasShield) {
+        const maxS = Math.max(state.boss.maxShieldHp || 600, state.boss.shieldHp);
+        const sPct = Math.max(0, Math.min(100, (state.boss.shieldHp / maxS) * 100));
+        bossShieldValEl.textContent = state.boss.shieldHp.toLocaleString();
+        shieldBarFillEl.style.width = `${sPct}%`;
+        bossShieldRowEl.classList.remove('hidden');
+      } else {
+        bossShieldRowEl.classList.add('hidden');
+      }
+    }
 
     const pct = Math.max(0, Math.min(100, (state.boss.hp / state.boss.maxHp) * 100));
     hpBarFill.style.width = `${pct}%`;
@@ -1908,12 +1995,14 @@
     if (emptyEl) emptyEl.remove();
 
     const li = document.createElement('li');
-    li.className = `comment-row${evt.isVote ? ' vote' : ''}`;
+    li.className = `comment-row${evt.isVote || evt.isBossSkill ? ' vote' : ''}`;
 
-    const badgeClass = evt.isVote ? 'vote' : (evt.isAttack ? '' : 'cooldown');
+    const badgeClass = evt.isVote || evt.isBossSkill ? 'vote' : (evt.isAttack ? '' : 'cooldown');
     const badgeText = evt.isVote
       ? `🗳️ Vote #${evt.voteChoice}`
-      : (evt.isAttack ? '✈️ Ném!' : '💬 Chat');
+      : (evt.isBossSkill
+        ? (evt.bossSkillType === 'dodge' ? '☂️ Né Đòn' : '🛡️ Bật Khiên')
+        : (evt.isAttack ? '✈️ Ném!' : '💬 Chat'));
 
     const author = escapeHtml(evt.user?.nickname || 'Khán giả');
     const text = escapeHtml(evt.comment || '');
@@ -2014,6 +2103,29 @@
       `${taunt} • Chơi lại ván mới sau ${resetInSec || 5}s...`,
       4800
     );
+  });
+
+  socket.on('game:boss_crowned', ({ playerBoss, coins, taunt }) => {
+    spawnConfetti(45);
+    playSfx('whoosh');
+    showBossSpeech(taunt, true, 6);
+    pushFeedToast(`👑 ${playerBoss?.nickname || 'VIP'} tặng ${coins} xu đầu tiên — LÊN LÀM SẾP!`, 4);
+    showBigBanner(
+      '👑',
+      `${(playerBoss?.nickname || 'VIP').toUpperCase()} LÊN LÀM SẾP!`,
+      'Comment "khien" hoặc "ne" để bật lá chắn phòng thủ!',
+      2600
+    );
+  });
+
+  socket.on('game:boss_shield', ({ type, shieldHp, taunt }) => {
+    playSfx('whoosh');
+    showBossSpeech(taunt, true, 5);
+    if (type === 'dodge') {
+      pushFeedToast(`☂️ Sếp bật Ô Che Né Đòn (giảm 50% sát thương)!`, 2);
+    } else {
+      pushFeedToast(`🛡️ Sếp bật Lá Chắn (${Number(shieldHp || 0).toLocaleString()} HP)!`, 2);
+    }
   });
 
   socket.on('game:boss_spawn', ({ boss, taunt }) => {

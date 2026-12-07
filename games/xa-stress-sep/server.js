@@ -77,9 +77,9 @@ const io = new Server(server, { cors: { origin: '*' } });
 // 2. GAME ENGINE STATE & BOSS CONFIG
 // ==========================================
 const BOSS_PROFILES = [
-  { level: 1, name: 'Sếp Bụng Bự', title: 'Trưởng Phòng KPI', maxHp: 1000, skin: 'fat_boss' },
-  { level: 2, name: 'Sếp Hói Khó Tính', title: 'Giám Đốc Vận Hành', maxHp: 2500, skin: 'bald_boss' },
-  { level: 3, name: 'Sếp Mặt Lạnh', title: 'Phó Tổng Giám Đốc', maxHp: 5000, skin: 'cold_boss' },
+  { level: 1, name: 'Sếp Bụng Bự', title: 'Trưởng Phòng KPI', maxHp: 10000, skin: 'fat_boss' },
+  { level: 2, name: 'Sếp Hói Khó Tính', title: 'Giám Đốc Vận Hành', maxHp: 10000, skin: 'bald_boss' },
+  { level: 3, name: 'Sếp Mặt Lạnh', title: 'Phó Tổng Giám Đốc', maxHp: 10000, skin: 'cold_boss' },
   { level: 4, name: 'Đại Boss Tập Đoàn', title: 'Tổng Giám Đốc', maxHp: 10000, skin: 'mega_boss' }
 ];
 
@@ -183,7 +183,7 @@ function getBossProfile(level) {
     level,
     name: `Siêu Boss Tập Đoàn Lv.${level}`,
     title: 'Chủ Tịch Hội Đồng KPI',
-    maxHp: 10000 + (level - 4) * 5000,
+    maxHp: 10000,
     skin: 'mega_boss'
   };
 }
@@ -192,13 +192,15 @@ const COMMENT_COOLDOWN_MS = 1500;
 const commentCooldowns = new Map();
 
 const LIKE_GOAL = 100;
+const SHIELD_COOLDOWN_MS = 20000;
+const DODGE_COOLDOWN_MS = 25000;
 
 let rageTimer = null;
 let knockoutTimer = null;
 let voteInterval = null;
 let roundInterval = null;
 let timeoutResetTimer = null;
-const VOTE_DURATION_SEC = 60;
+const VOTE_DURATION_SEC = 40;
 const ROUND_DURATION_SEC = 420; // 7 phút
 
 const bossVoteState = {
@@ -215,10 +217,17 @@ const bossVoteState = {
 const gameState = {
   boss: {
     ...getBossProfile(1),
-    hp: 1000,
+    hp: 10000,
     status: 'NORMAL', // 'NORMAL' | 'RAGE_HEAL' | 'KNOCKOUT'
     rageUsed: false,
-    rageSecondsLeft: 0
+    rageSecondsLeft: 0,
+    playerBoss: null, // { uniqueId, nickname, avatar }
+    shieldHp: 0,
+    maxShieldHp: 0,
+    shieldUntil: 0,
+    dodgeUntil: 0,
+    lastShieldAt: 0,
+    lastDodgeAt: 0
   },
   roundSecondsLeft: ROUND_DURATION_SEC,
   likeMeter: 0,
@@ -355,7 +364,10 @@ function clearTimers() {
 function triggerBossTimeout() {
   clearTimers();
   resetBossVoting();
-  const taunt = pickRandom(BOSS_TAUNTS.timeoutMock);
+  const baseTaunt = pickRandom(BOSS_TAUNTS.timeoutMock);
+  const taunt = gameState.boss.playerBoss
+    ? `👑 Sếp ${gameState.boss.playerBoss.nickname} toàn thắng! ${baseTaunt}`
+    : baseTaunt;
   gameState.roundSecondsLeft = 0;
 
   io.emit('game:timeout_lose', {
@@ -384,6 +396,23 @@ function startRoundTimer() {
 
   roundInterval = setInterval(() => {
     if (bossVoteState.active || gameState.boss.status === 'KNOCKOUT') return;
+
+    const now = Date.now();
+    let shieldExpired = false;
+    if (gameState.boss.shieldHp > 0 && gameState.boss.shieldUntil > 0 && now >= gameState.boss.shieldUntil) {
+      gameState.boss.shieldHp = 0;
+      gameState.boss.maxShieldHp = 0;
+      gameState.boss.shieldUntil = 0;
+      shieldExpired = true;
+    }
+    if (gameState.boss.dodgeUntil > 0 && now >= gameState.boss.dodgeUntil) {
+      gameState.boss.dodgeUntil = 0;
+      shieldExpired = true;
+    }
+    if (shieldExpired) {
+      broadcastState();
+    }
+
     gameState.roundSecondsLeft = Math.max(0, gameState.roundSecondsLeft - 1);
     io.emit('game:round_tick', { roundSecondsLeft: gameState.roundSecondsLeft });
     if (gameState.roundSecondsLeft <= 0) {
@@ -403,25 +432,36 @@ function resetBossVoting() {
   bossVoteState.defeatTaunt = '';
 }
 
+function buildFreshBoss(profile, level) {
+  return {
+    ...profile,
+    level,
+    hp: profile.maxHp,
+    status: 'NORMAL',
+    rageUsed: false,
+    rageSecondsLeft: 0,
+    playerBoss: null,
+    shieldHp: 0,
+    maxShieldHp: 0,
+    shieldUntil: 0,
+    dodgeUntil: 0,
+    lastShieldAt: 0,
+    lastDodgeAt: 0
+  };
+}
+
 function spawnBossByChoice(choice, targetLevel = null) {
   clearTimers();
   resetBossVoting();
   const idx = Math.min(BOSS_PROFILES.length, Math.max(1, Math.round(Number(choice) || 1)));
   const baseProfile = BOSS_PROFILES[idx - 1];
   const level = targetLevel !== null ? targetLevel : gameState.boss.level + 1;
-  gameState.boss = {
-    ...baseProfile,
-    level,
-    hp: baseProfile.maxHp,
-    status: 'NORMAL',
-    rageUsed: false,
-    rageSecondsLeft: 0
-  };
+  gameState.boss = buildFreshBoss(baseProfile, level);
   startRoundTimer();
   broadcastState();
   io.emit('game:boss_spawn', {
     boss: gameState.boss,
-    taunt: `${baseProfile.name} (${baseProfile.title}) đã vào phòng làm việc! Hãy xả stress đi!`
+    taunt: `${baseProfile.name} (${baseProfile.title}) đã vào phòng! Ai tặng 1 xu đầu tiên sẽ lên làm Sếp!`
   });
 }
 
@@ -429,18 +469,12 @@ function startNextBoss(level) {
   clearTimers();
   resetBossVoting();
   const profile = getBossProfile(level);
-  gameState.boss = {
-    ...profile,
-    hp: profile.maxHp,
-    status: 'NORMAL',
-    rageUsed: false,
-    rageSecondsLeft: 0
-  };
+  gameState.boss = buildFreshBoss(profile, level);
   startRoundTimer();
   broadcastState();
   io.emit('game:boss_spawn', {
     boss: gameState.boss,
-    taunt: `${profile.name} (${profile.title}) đã vào phòng làm việc! Hãy xả stress đi!`
+    taunt: `${profile.name} (${profile.title}) đã vào phòng! Ai tặng 1 xu đầu tiên sẽ lên làm Sếp!`
   });
 }
 
@@ -597,6 +631,91 @@ function recordPlayer(user, damage, coins) {
   gameState.players.set(uniqueId, existing);
 }
 
+function isPlayerBoss(user) {
+  if (!gameState.boss.playerBoss || !user) return false;
+  const uid = user.uniqueId || user.nickname;
+  return Boolean(uid && gameState.boss.playerBoss.uniqueId === uid);
+}
+
+function tryCrownPlayerBoss(user, coins = 0) {
+  if (gameState.boss.status === 'KNOCKOUT' || gameState.boss.playerBoss || coins < 1) {
+    return false;
+  }
+  const uid = user.uniqueId || user.nickname || 'vip_boss';
+  gameState.boss.playerBoss = {
+    uniqueId: uid,
+    nickname: user.nickname || uid,
+    avatar: user.avatar || ''
+  };
+  const taunt = `👑 ${gameState.boss.playerBoss.nickname} vừa tặng ${coins} xu đầu tiên và chính thức lên làm SẾP! Gõ "khien" hoặc "ne" để phòng thủ!`;
+  io.emit('game:boss_crowned', {
+    playerBoss: gameState.boss.playerBoss,
+    coins,
+    taunt
+  });
+  broadcastState();
+  return true;
+}
+
+function activateBossShield(amount, durationMs, sourceLabel = 'Lá Chắn Văn Phòng') {
+  if (gameState.boss.status === 'KNOCKOUT') return;
+  const now = Date.now();
+  const nextShield = Math.min(2500, (gameState.boss.shieldHp || 0) + amount);
+  gameState.boss.shieldHp = nextShield;
+  gameState.boss.maxShieldHp = Math.max(gameState.boss.maxShieldHp || 0, nextShield);
+  gameState.boss.shieldUntil = Math.max(gameState.boss.shieldUntil || 0, now + durationMs);
+
+  const bossName = gameState.boss.playerBoss?.nickname || gameState.boss.name;
+  const taunt = `🛡️ Sếp ${bossName} bật ${sourceLabel} (+${amount} Khiên)! Đừng hòng đụng vào sếp!`;
+  io.emit('game:boss_shield', {
+    type: 'shield',
+    shieldHp: gameState.boss.shieldHp,
+    maxShieldHp: gameState.boss.maxShieldHp,
+    shieldUntil: gameState.boss.shieldUntil,
+    taunt
+  });
+  broadcastState();
+}
+
+function activateBossDodge(durationMs = 6000) {
+  if (gameState.boss.status === 'KNOCKOUT') return;
+  gameState.boss.dodgeUntil = Date.now() + durationMs;
+  const bossName = gameState.boss.playerBoss?.nickname || gameState.boss.name;
+  const taunt = `☂️ Sếp ${bossName} bật Ô Che Né Đòn! Giảm 50% sát thương trong 6 giây!`;
+  io.emit('game:boss_shield', {
+    type: 'dodge',
+    dodgeUntil: gameState.boss.dodgeUntil,
+    taunt
+  });
+  broadcastState();
+}
+
+function handlePlayerBossChatSkill(user, rawComment) {
+  if (!isPlayerBoss(user) || gameState.boss.status === 'KNOCKOUT') return null;
+  const norm = normalizeText(rawComment);
+  const now = Date.now();
+
+  if (norm.includes('khien') || norm.includes('chan') || norm.includes('shield') || norm.includes('bao ve')) {
+    if (now - (gameState.boss.lastShieldAt || 0) >= SHIELD_COOLDOWN_MS) {
+      gameState.boss.lastShieldAt = now;
+      activateBossShield(600, 10000, 'Lá Chắn Văn Phòng');
+      return 'shield';
+    }
+    return 'cooldown';
+  }
+
+  if (norm === 'ne' || norm.startsWith('ne ') || norm.includes(' ne') || norm.includes('dodge')) {
+    if (now - (gameState.boss.lastDodgeAt || 0) >= DODGE_COOLDOWN_MS) {
+      gameState.boss.lastDodgeAt = now;
+      activateBossDodge(6000);
+      return 'dodge';
+    }
+    return 'cooldown';
+  }
+
+  return 'boss_chat';
+}
+
 function applyAttack({ user, weapon, tier, damage, coins = 0, count = 1, label, tauntCategory, giftName = '' }) {
   if (gameState.boss.status === 'KNOCKOUT') return;
 
@@ -604,7 +723,34 @@ function applyAttack({ user, weapon, tier, damage, coins = 0, count = 1, label, 
   gameState.totalHits += count;
   gameState.totalCoins += coins;
 
-  gameState.boss.hp = Math.max(0, gameState.boss.hp - damage);
+  const now = Date.now();
+  const isDodging = gameState.boss.dodgeUntil > now;
+  const effectiveDamage = isDodging ? Math.max(1, Math.round(damage * 0.5)) : damage;
+
+  let absorbed = 0;
+  let hpDamage = effectiveDamage;
+  let shieldBroken = false;
+
+  if (gameState.boss.shieldHp > 0 && gameState.boss.shieldUntil > now) {
+    if (gameState.boss.shieldHp >= effectiveDamage) {
+      absorbed = effectiveDamage;
+      gameState.boss.shieldHp -= effectiveDamage;
+      hpDamage = 0;
+    } else {
+      absorbed = gameState.boss.shieldHp;
+      hpDamage = effectiveDamage - gameState.boss.shieldHp;
+      gameState.boss.shieldHp = 0;
+      gameState.boss.maxShieldHp = 0;
+      gameState.boss.shieldUntil = 0;
+      shieldBroken = true;
+    }
+  } else if (gameState.boss.shieldHp > 0) {
+    gameState.boss.shieldHp = 0;
+    gameState.boss.maxShieldHp = 0;
+    gameState.boss.shieldUntil = 0;
+  }
+
+  gameState.boss.hp = Math.max(0, gameState.boss.hp - hpDamage);
 
   const rawTaunt = tauntCategory && BOSS_TAUNTS[tauntCategory]
     ? pickRandom(BOSS_TAUNTS[tauntCategory])
@@ -621,14 +767,19 @@ function applyAttack({ user, weapon, tier, damage, coins = 0, count = 1, label, 
     },
     weapon,
     tier,
-    damage,
+    damage: effectiveDamage,
+    absorbed,
+    hpDamage,
+    shieldBroken,
+    isDodging,
     coins,
     count,
     label,
     taunt,
     priority,
     bossHp: gameState.boss.hp,
-    bossMaxHp: gameState.boss.maxHp
+    bossMaxHp: gameState.boss.maxHp,
+    shieldHp: gameState.boss.shieldHp
   });
 
   if (gameState.boss.hp <= 0) {
@@ -727,6 +878,37 @@ function classifyGift(diamondCount, giftName) {
   return classifyGiftByTier(1, giftName);
 }
 
+function processGiftAction(user, totalCoins, count, cfg, giftName = '', labelSuffix = '') {
+  if (gameState.boss.status === 'KNOCKOUT') return;
+
+  if (tryCrownPlayerBoss(user, totalCoins)) {
+    recordPlayer(user, 0, totalCoins);
+    gameState.totalCoins += totalCoins;
+    activateBossShield(500, 10000, 'Khiên Tân Thủ');
+    return;
+  }
+
+  if (isPlayerBoss(user)) {
+    recordPlayer(user, 0, totalCoins);
+    gameState.totalCoins += totalCoins;
+    const bonusShield = Math.min(2500, Math.max(150, totalCoins * 150));
+    activateBossShield(bonusShield, 15000, giftName || 'Siêu Khiên');
+    return;
+  }
+
+  applyAttack({
+    user,
+    weapon: cfg.weapon,
+    tier: cfg.tier,
+    damage: cfg.damagePerUnit * count,
+    coins: totalCoins,
+    count,
+    label: `${cfg.label}${count > 1 ? ` x${count}` : ''}${labelSuffix}`,
+    tauntCategory: cfg.tauntCategory,
+    giftName: giftName || cfg.label
+  });
+}
+
 // ==========================================
 // 3. TIKTOK LIVE CONNECTOR
 // ==========================================
@@ -781,6 +963,21 @@ async function connectTikTok(username) {
       return;
     }
 
+    if (isPlayerBoss(user)) {
+      const skillRes = handlePlayerBossChatSkill(user, rawComment);
+      emitCommentEvent({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        user,
+        comment: rawComment,
+        isAttack: false,
+        isVote: false,
+        isBossSkill: skillRes === 'shield' || skillRes === 'dodge',
+        bossSkillType: skillRes,
+        timestamp: Date.now()
+      });
+      return;
+    }
+
     const now = Date.now();
     const last = commentCooldowns.get(user.uniqueId) || 0;
     const canAttack = (now - last >= COMMENT_COOLDOWN_MS) && gameState.boss.status !== 'KNOCKOUT';
@@ -818,6 +1015,7 @@ async function connectTikTok(username) {
 
   conn.on(WebcastEvent.FOLLOW, (data) => {
     const user = extractUser(data);
+    if (isPlayerBoss(user)) return;
     applyAttack({
       user,
       weapon: 'slipper',
@@ -839,17 +1037,7 @@ async function connectTikTok(username) {
     const totalCoins = diamondPerUnit * count;
     const cfg = classifyGift(diamondPerUnit, giftName);
 
-    applyAttack({
-      user,
-      weapon: cfg.weapon,
-      tier: cfg.tier,
-      damage: cfg.damagePerUnit * count,
-      coins: totalCoins,
-      count,
-      label: `${cfg.label}${count > 1 ? ` x${count}` : ''}`,
-      tauntCategory: cfg.tauntCategory,
-      giftName: giftName || cfg.label
-    });
+    processGiftAction(user, totalCoins, count, cfg, giftName);
   });
 
   conn.on(ControlEvent.DISCONNECTED, () => {
@@ -950,6 +1138,20 @@ app.post('/admin/api/test-action', requireAdmin, (req, res) => {
         'KPI cao quá sếp ơi!!'
       ];
       const testComment = String(req.body?.comment || sampleComments[Math.floor(Math.random() * sampleComments.length)]).trim();
+      if (isPlayerBoss(testUser)) {
+        const skillRes = handlePlayerBossChatSkill(testUser, testComment);
+        emitCommentEvent({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          user: testUser,
+          comment: testComment,
+          isAttack: false,
+          isVote: false,
+          isBossSkill: skillRes === 'shield' || skillRes === 'dodge',
+          bossSkillType: skillRes,
+          timestamp: Date.now()
+        });
+        break;
+      }
       emitCommentEvent({
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         user: testUser,
@@ -974,85 +1176,42 @@ app.post('/admin/api/test-action', requireAdmin, (req, res) => {
       handleLikeEvent(testUser, 100);
       break;
     case 'follow':
-      applyAttack({
-        user: testUser,
-        weapon: 'slipper',
-        tier: 2,
-        damage: 35,
-        coins: 0,
-        count: 1,
-        label: 'Follow Mới Ném Dép Lào! (Test)',
-        tauntCategory: 'slipper'
-      });
+      if (!isPlayerBoss(testUser)) {
+        applyAttack({
+          user: testUser,
+          weapon: 'slipper',
+          tier: 2,
+          damage: 35,
+          coins: 0,
+          count: 1,
+          label: 'Follow Mới Ném Dép Lào! (Test)',
+          tauntCategory: 'slipper'
+        });
+      }
       break;
     case 'gift_t1': {
       const cfg = classifyGift(1);
-      applyAttack({
-        user: testUser,
-        weapon: cfg.weapon,
-        tier: 1,
-        damage: cfg.damagePerUnit,
-        coins: 1,
-        count: 1,
-        label: `${cfg.label} (Test 1 xu)`,
-        tauntCategory: cfg.tauntCategory
-      });
+      processGiftAction(testUser, 1, 1, cfg, '', ' (Test 1 xu)');
       break;
     }
     case 'gift_t2': {
       const cfg = classifyGift(5);
-      applyAttack({
-        user: testUser,
-        weapon: cfg.weapon,
-        tier: 2,
-        damage: cfg.damagePerUnit,
-        coins: 5,
-        count: 1,
-        label: `${cfg.label} (Test 5 xu)`,
-        tauntCategory: cfg.tauntCategory
-      });
+      processGiftAction(testUser, 5, 1, cfg, '', ' (Test 5 xu)');
       break;
     }
     case 'gift_t3': {
       const cfg = classifyGift(20);
-      applyAttack({
-        user: testUser,
-        weapon: cfg.weapon,
-        tier: 3,
-        damage: cfg.damagePerUnit,
-        coins: 20,
-        count: 1,
-        label: `${cfg.label} (Test 20 xu)`,
-        tauntCategory: cfg.tauntCategory
-      });
+      processGiftAction(testUser, 20, 1, cfg, '', ' (Test 20 xu)');
       break;
     }
     case 'gift_t4': {
       const cfg = classifyGift(100);
-      applyAttack({
-        user: testUser,
-        weapon: cfg.weapon,
-        tier: 4,
-        damage: cfg.damagePerUnit,
-        coins: 100,
-        count: 1,
-        label: `${cfg.label} (Test 100 xu)`,
-        tauntCategory: cfg.tauntCategory
-      });
+      processGiftAction(testUser, 100, 1, cfg, '', ' (Test 100 xu)');
       break;
     }
     case 'gift_heart_me': {
       const cfg = classifyGift(1, 'Heart Me');
-      applyAttack({
-        user: testUser,
-        weapon: cfg.weapon,
-        tier: cfg.tier,
-        damage: cfg.damagePerUnit,
-        coins: 1,
-        count: 1,
-        label: `${cfg.label} (Test 1 xu)`,
-        tauntCategory: cfg.tauntCategory
-      });
+      processGiftAction(testUser, 1, 1, cfg, 'Heart Me', ' (Test 1 xu)');
       break;
     }
     default:
