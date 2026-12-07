@@ -27,16 +27,20 @@
         </div>
 
         <!-- BOSS HP CARD -->
-        <div class="boss-card">
+        <div id="boss-card" class="boss-card">
           <div class="boss-meta">
             <span id="boss-level" class="boss-level">LV.1</span>
             <div class="boss-title-wrap">
-              <div id="boss-name" class="boss-name">Sếp Bụng Bự</div>
+              <div class="boss-name-row">
+                <div id="boss-name" class="boss-name">Sếp Bụng Bự</div>
+                <span id="boss-phase-badge" class="boss-phase-badge smug">😏 HỐNG HÁCH</span>
+              </div>
               <div id="boss-title" class="boss-subtitle">Trưởng Phòng KPI</div>
             </div>
             <div class="boss-hp-text"><span id="boss-hp-val">1000</span> / <span id="boss-max-hp">1000</span> HP</div>
           </div>
           <div class="hp-bar-outer">
+            <div id="hp-bar-delay" class="hp-bar-delay" style="width: 100%"></div>
             <div id="hp-bar-fill" class="hp-bar-fill" style="width: 100%"></div>
             <span class="hp-label">CHỈ SỐ BÌNH TĨNH CỦA SẾP</span>
           </div>
