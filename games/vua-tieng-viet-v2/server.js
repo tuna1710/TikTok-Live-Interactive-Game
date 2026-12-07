@@ -231,7 +231,13 @@ let currentStreakWinner = null; // { uniqueId, nickname, avatar, count, multipli
 
 // Quản lý Điểm Quà Tặng (Mặc định 1 Xu = 500 Điểm, có thể chỉnh từ Admin)
 let POINTS_PER_DIAMOND = Number(process.env.POINTS_PER_DIAMOND) || 500; // 1 xu tặng quà = +500 điểm
+let HEART_ME_POINTS = Number(process.env.HEART_ME_POINTS) || 1000; // Thả Tim đội (Heart Me - 1 xu/ngày) = +1000 điểm
 let MAX_GIFT_SCORE = Math.max(0, MILESTONE_SCORE - 200); // Trần điểm từ quà, phải trả lời đúng ít nhất 1 câu mới chạm mốc Win
+
+function isHeartMeGift(giftName = '') {
+  const norm = stripVietnameseAccents(String(giftName || '')).toLowerCase().trim();
+  return norm.includes('heart me') || norm.includes('tim doi') || norm.includes('team heart');
+}
 
 function setPointsPerDiamond(newPoints) {
   const parsed = Math.round(Number(newPoints));
@@ -243,6 +249,18 @@ function setPointsPerDiamond(newPoints) {
   io.emit('pointsPerDiamondUpdated', { pointsPerDiamond: POINTS_PER_DIAMOND });
   io.emit('gameState', getClientGameState());
   return { ok: true, pointsPerDiamond: POINTS_PER_DIAMOND };
+}
+
+function setHeartMePoints(newPoints) {
+  const parsed = Math.round(Number(newPoints));
+  if (!Number.isFinite(parsed) || parsed < 1 || parsed > 100000) {
+    return { ok: false, message: 'Điểm cộng Tim đội phải từ 1 đến 100.000!' };
+  }
+  HEART_ME_POINTS = parsed;
+  console.log(`🧡 [CẬP NHẬT ĐIỂM TIM ĐỘI] Heart Me = +${HEART_ME_POINTS} điểm`);
+  io.emit('heartMePointsUpdated', { heartMePoints: HEART_ME_POINTS });
+  io.emit('gameState', getClientGameState());
+  return { ok: true, heartMePoints: HEART_ME_POINTS };
 }
 
 function setWinScoreTarget(newTarget) {
@@ -788,8 +806,11 @@ function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1, optio
   let currentLeaderboard = getLeaderboardList();
 
   if (!skipLeaderboardScore) {
-    // 1. Cứ 1 xu tặng quà cộng 500 điểm vào bảng xếp hạng (Tối đa từ quà là 1.900đ)
-    pointsFromGift = totalDiamonds * POINTS_PER_DIAMOND;
+    // 1. Tim đội (Heart Me) dùng tham số HEART_ME_POINTS, quà thường dùng POINTS_PER_DIAMOND (Tối đa từ quà là MAX_GIFT_SCORE)
+    const isHeartMe = isHeartMeGift(giftName);
+    pointsFromGift = isHeartMe
+      ? count * HEART_ME_POINTS
+      : totalDiamonds * POINTS_PER_DIAMOND;
     const donorKey = user.uniqueId || key;
     const playerInLeaderboard = leaderboard.get(donorKey) || {
       uniqueId: donorKey,
@@ -2836,6 +2857,18 @@ app.post('/admin/api', (req, res) => {
     return res.json({
       ...result,
       message: `Đã cập nhật: 1 xu quà = +${result.pointsPerDiamond.toLocaleString('vi-VN')} điểm!`
+    });
+  }
+
+  if (action === 'setHeartMePoints') {
+    const pts = req.body.heartMePoints ?? req.body.points ?? req.body.value;
+    const result = setHeartMePoints(pts);
+    if (!result.ok) {
+      return res.status(400).json(result);
+    }
+    return res.json({
+      ...result,
+      message: `Đã cập nhật: Thả Tim đội (Heart Me) = +${result.heartMePoints.toLocaleString('vi-VN')} điểm!`
     });
   }
 
