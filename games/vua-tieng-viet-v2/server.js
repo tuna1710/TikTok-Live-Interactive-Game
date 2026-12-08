@@ -460,7 +460,6 @@ function getLikeChestClientState() {
     targetLikes: (likeChestState.chestsOpened + 1) * likeChestState.milestoneStep,
     chestsOpened: likeChestState.chestsOpened,
     percent,
-    lastChest: likeChestState.lastChestOpened,
   };
 }
 
