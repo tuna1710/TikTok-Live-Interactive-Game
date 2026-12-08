@@ -862,6 +862,30 @@
       white-space: nowrap;
       box-shadow: 0 0 6px rgba(245, 158, 11, 0.35);
     }
+    .hidden-comment-alert {
+      margin: 6px auto 0;
+      max-width: 680px;
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.22), rgba(245, 158, 11, 0.22));
+      border: 1.5px solid rgba(251, 191, 36, 0.8);
+      border-radius: 10px;
+      padding: 7px 14px;
+      text-align: center;
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+      animation: pulseWarn 1.5s infinite alternate;
+    }
+    .hidden-comment-alert .skip-progress {
+      margin-top: 3px;
+      font-size: 11px;
+      color: #fff;
+      font-weight: 700;
+    }
+    @keyframes pulseWarn {
+      from { transform: scale(1); border-color: rgba(251, 191, 36, 0.65); }
+      to { transform: scale(1.015); border-color: rgba(239, 68, 68, 0.95); }
+    }
 
     /* Popup Quà Tặng Mở Chữ Cái (Interactive Gift Hint) */
     .gift-hint-card {
@@ -2995,6 +3019,10 @@
     <div class="target-section">
       <div class="target-title">🎯 ĐIỀN ĐÁP ÁN ĐÚNG:</div>
       <div class="target-slots" id="targetSlots"></div>
+      <div id="hiddenCommentAlert" class="hidden-comment-alert" style="display:none;">
+        <div>⚠️ Nghi ngờ bị TikTok ẩn bình luận! Hãy gõ thêm <b>@</b> (VD: <b>@đáp án</b> hoặc <b>đ@áp án</b>)</div>
+        <div class="skip-progress" id="skipVoteProgress">Nếu vẫn không được, gõ <b>"bỏ qua"</b> hoặc <b>"skip"</b> • Phiếu bỏ qua: 0/3</div>
+      </div>
     </div>
 
     <!-- Đồng hồ đếm ngược (đã xếp gọn lại) -->
@@ -4183,6 +4211,20 @@
       }
     }
 
+    function updateHiddenCommentAlert(active, votes = 0, required = 3) {
+      const alertEl = document.getElementById('hiddenCommentAlert');
+      const progEl = document.getElementById('skipVoteProgress');
+      if (!alertEl) return;
+      if (active) {
+        alertEl.style.display = 'block';
+        if (progEl) {
+          progEl.innerHTML = `Nếu vẫn không được, gõ <b>"bỏ qua"</b> hoặc <b>"skip"</b> • Phiếu bỏ qua: <b>${votes}/${required}</b>`;
+        }
+      } else {
+        alertEl.style.display = 'none';
+      }
+    }
+
     // Socket Events
     socket.on('gameState', state => {
       roundNumber.textContent = state.round || 1;
@@ -4192,6 +4234,7 @@
       channelName.textContent = state.connectedChannel || '@vuatiengviet171095';
       renderScramble(state.scrambledLetters || []);
       renderTargetSlots(state.targetPattern || []);
+      updateHiddenCommentAlert(!!state.hiddenCommentWarning, state.skipVotesCount || 0, state.skipVoteRequired || 3);
       updateLeaderboard(state.leaderboard || []);
       updateTiktokBadge({
         connected: state.tiktokConnected,
@@ -4757,6 +4800,7 @@
       clueText.textContent = state.hint;
       timerSec.textContent = state.timeLeft;
       timerCircle.classList.remove('urgent');
+      updateHiddenCommentAlert(false);
       renderScramble(state.scrambledLetters);
       renderTargetSlots(state.targetPattern);
       updateGiftHintBadge(state.canRevealMore, state.remainingHiddenLetters);
@@ -5145,11 +5189,42 @@
 
     socket.on('roundTimeout', data => {
       soundTimeout();
+      updateHiddenCommentAlert(false);
       updateStreakTicker(null);
       showToast(`⌛ Hết giờ! Đáp án là: ${data.word}`);
       // Lật toàn bộ chữ
       const slots = targetSlots.querySelectorAll('.slot-tile');
       const chars = data.word.replace(/\s+/g, '').split('');
+      slots.forEach((s, i) => {
+        if (chars[i]) {
+          s.textContent = chars[i];
+          s.classList.add('revealed');
+        }
+      });
+
+      if (data.ttsText) {
+        ttsManager.speak(data.ttsText, true);
+      }
+    });
+
+    socket.on('hiddenCommentWarning', data => {
+      updateHiddenCommentAlert(!!data?.active, data?.skipVotesCount || 0, data?.skipVoteRequired || 3);
+      if (data?.ttsText) {
+        ttsManager.speak(data.ttsText, true);
+      }
+    });
+
+    socket.on('skipVoteUpdate', data => {
+      updateHiddenCommentAlert(true, data?.count || 0, data?.required || 3);
+      showToast(`⏭️ ${data?.voter || 'Khán giả'} vote bỏ qua (${data?.count || 0}/${data?.required || 3})`);
+    });
+
+    socket.on('roundSkippedByVote', data => {
+      updateHiddenCommentAlert(false);
+      showToast(`⏭️ Đã bỏ qua (${data?.votes || 3}/${data?.required || 3})! Đáp án là: ${data.word}`);
+      // Lật toàn bộ chữ công bố đáp án trước khi sang câu mới
+      const slots = targetSlots.querySelectorAll('.slot-tile');
+      const chars = (data.word || '').replace(/\s+/g, '').split('');
       slots.forEach((s, i) => {
         if (chars[i]) {
           s.textContent = chars[i];

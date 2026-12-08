@@ -205,6 +205,12 @@ let answerWindowActive = false;
 let answerWindowLeft = 0;
 let answerWindowTimer = null;
 let roundCorrectWinners = [];
+const HIDDEN_COMMENT_DELAY_SECONDS = 20;
+const SKIP_VOTE_REQUIRED_DEFAULT = 3;
+let skipVoteRequired = Number(process.env.SKIP_VOTE_REQUIRED) || SKIP_VOTE_REQUIRED_DEFAULT;
+let nearRevealReachedAt = null;
+let hiddenCommentWarningActive = false;
+let skipVotes = new Set();
 let isLiveEnded = false;
 const DEFAULT_END_LIVE_MESSAGE = 'Phiên live Vua Tiếng Việt hôm nay xin phép tạm dừng tại đây. Cảm ơn tất cả mọi người đã đồng hành, thả tim và bình luận nhiệt tình! Đừng quên bấm Follow kênh để nhận thông báo và hẹn gặp lại cả nhà trong phiên live tiếp theo nhé! Tạm biệt!';
 let liveEndMessage = DEFAULT_END_LIVE_MESSAGE;
@@ -1207,6 +1213,9 @@ function startNewRound() {
   answerWindowActive = false;
   answerWindowLeft = 0;
   roundCorrectWinners = [];
+  nearRevealReachedAt = null;
+  hiddenCommentWarningActive = false;
+  skipVotes.clear();
   if (nextRoundTimer) {
     clearTimeout(nextRoundTimer);
     nextRoundTimer = null;
@@ -1311,6 +1320,28 @@ function startNewRound() {
       idleSecondsCount = 0;
     }
 
+    // Nếu từ đã mở hết hoặc chỉ còn <= 1 chữ cái ẩn mà chưa ai đoán đúng trong 20s -> cảnh báo ẩn comment
+    if (!hiddenCommentWarningActive && roundCorrectWinners.length === 0) {
+      const hiddenCount = getHiddenLettersCount();
+      if (hiddenCount <= 1) {
+        if (!nearRevealReachedAt) {
+          nearRevealReachedAt = Date.now();
+        } else if (Date.now() - nearRevealReachedAt >= HIDDEN_COMMENT_DELAY_SECONDS * 1000) {
+          hiddenCommentWarningActive = true;
+          const warnTts = 'Có vẻ câu này đang bị TikTok ẩn bình luận rồi! Cả nhà thử gõ thêm dấu a còng vào đáp án, hoặc gõ bỏ qua để mình chuyển câu mới nhé!';
+          console.log(`⚠️ [ẨN COMMENT] Đã qua ${HIDDEN_COMMENT_DELAY_SECONDS}s từ khi còn <= 1 chữ cái ẩn mà chưa có đáp án đúng.`);
+          io.emit('hiddenCommentWarning', {
+            active: true,
+            skipVotesCount: skipVotes.size,
+            skipVoteRequired,
+            ttsText: warnTts,
+          });
+        }
+      } else {
+        nearRevealReachedAt = null;
+      }
+    }
+
     io.emit('timerTick', { timeLeft: gameState.timeLeft });
 
     if (gameState.timeLeft <= 0) {
@@ -1340,6 +1371,30 @@ function handleTimeout() {
   io.emit('roundTimeout', {
     word: gameState.currentWord.word,
     hint: gameState.currentWord.hint,
+    ttsText,
+  });
+
+  if (nextRoundTimer) clearTimeout(nextRoundTimer);
+  nextRoundTimer = setTimeout(() => {
+    scheduleNextRound();
+  }, 5000);
+}
+
+function handleViewerSkip() {
+  if (gameState.roundState !== 'PLAYING' || !gameState.currentWord) return;
+  gameState.roundState = 'TIMEOUT';
+  if (timerInterval) clearInterval(timerInterval);
+
+  console.log(`⏭️ [KHÁN GIẢ BỎ QUA] Đủ ${skipVotes.size}/${skipVoteRequired} phiếu! Đáp án là: "${gameState.currentWord?.word}"`);
+  gameState.revealedMask = gameState.currentWord.word.split('').map(() => true);
+
+  const ttsText = `Khán giả đã chọn bỏ qua câu này! Đáp án chính xác là: ${gameState.currentWord?.word}.`;
+
+  io.emit('roundSkippedByVote', {
+    word: gameState.currentWord.word,
+    hint: gameState.currentWord.hint,
+    votes: skipVotes.size,
+    required: skipVoteRequired,
     ttsText,
   });
 
@@ -1421,6 +1476,28 @@ function checkGuess(user, text) {
   }
 
   if (gameState.roundState !== 'PLAYING' || !gameState.currentWord) return;
+
+  // Vote bỏ qua chỉ có hiệu lực khi nghi ngờ comment bị ẩn (đã qua 20s từ lúc còn <= 1 chữ cái)
+  if (hiddenCommentWarningActive) {
+    const normSkip = stripVietnameseAccents(normalizeAnswer(text));
+    const isSkipCmd = ['bo qua', 'skip', 'dau hang', 'chiu thua', 'qua cau'].includes(normSkip);
+    if (isSkipCmd) {
+      const voterKey = user.uniqueId || user.nickname;
+      if (!skipVotes.has(voterKey)) {
+        skipVotes.add(voterKey);
+        console.log(`⏭️ [VOTE BỎ QUA] ${user.nickname} (@${user.uniqueId}) vote bỏ qua (${skipVotes.size}/${skipVoteRequired})`);
+        io.emit('skipVoteUpdate', {
+          count: skipVotes.size,
+          required: skipVoteRequired,
+          voter: user.nickname || user.uniqueId,
+        });
+        if (skipVotes.size >= skipVoteRequired) {
+          handleViewerSkip();
+        }
+      }
+      return;
+    }
+  }
 
   const target = gameState.currentWord.word;
   const normTarget = normalizeAnswer(target);
@@ -2017,6 +2094,9 @@ function getClientGameState() {
     sabotageConfig: { ...sabotageConfig },
     remainingHiddenLetters: hiddenCount,
     canRevealMore: hiddenCount > giftHintConfig.keepLastLettersSecret,
+    hiddenCommentWarning: hiddenCommentWarningActive,
+    skipVotesCount: skipVotes.size,
+    skipVoteRequired,
     currentStreak: currentStreakWinner,
     likeChest: getLikeChestClientState(),
     isCelebratingChest,
