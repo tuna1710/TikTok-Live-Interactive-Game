@@ -452,22 +452,27 @@
     /* Header Tabs cho Panel bên phải */
     .panel-tabs {
       display: flex;
+      align-items: center;
       gap: 4px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       padding-bottom: 4px;
     }
     .panel-tab {
       flex: 1;
+      min-width: 0;
       text-align: center;
-      padding: 4px 6px;
-      font-size: 10px;
+      padding: 3px 4px;
+      font-size: 9.5px;
       font-weight: 700;
       color: #9ca3af;
       background: rgba(255, 255, 255, 0.03);
       border-radius: 6px;
       cursor: pointer;
       border: 1px solid transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       transition: all 0.2s;
     }
     .panel-tab.active {
@@ -1932,15 +1937,15 @@
        MỤC 6: RƯƠNG KHO BÁU & MỐC THẢ TIM (LIKE MILESTONE CHEST)
        ======================================================== */
     .like-chest-bar {
-      margin: 2px 0 4px;
-      padding: 5px 10px;
+      margin: 1px 0 2px;
+      padding: 3px 8px;
       background: linear-gradient(135deg, rgba(30, 10, 48, 0.95), rgba(58, 12, 54, 0.92));
-      border: 1.5px solid rgba(255, 215, 0, 0.45);
-      border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(255, 20, 147, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(255, 20, 147, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
       position: relative;
       overflow: hidden;
       cursor: pointer;
@@ -1951,17 +1956,17 @@
     }
     .lcb-chest-icon-wrap {
       position: relative;
-      width: 36px;
-      height: 36px;
+      width: 24px;
+      height: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
     .lcb-chest-icon {
-      font-size: 26px;
+      font-size: 16px;
       animation: chestWiggle 2.4s infinite ease-in-out;
-      filter: drop-shadow(0 2px 6px rgba(255, 215, 0, 0.7));
+      filter: drop-shadow(0 1px 4px rgba(255, 215, 0, 0.7));
       display: inline-block;
     }
     @keyframes chestWiggle {
@@ -1981,39 +1986,39 @@
     }
     .lcb-chest-badge {
       position: absolute;
-      bottom: -3px;
-      right: -4px;
+      bottom: -2px;
+      right: -3px;
       background: linear-gradient(135deg, #ffd700, #ff8c00);
       color: #000;
-      font-size: 8.5px;
+      font-size: 7.5px;
       font-weight: 900;
-      padding: 1px 4px;
-      border-radius: 6px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+      padding: 0 3px;
+      border-radius: 4px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.5);
     }
     .lcb-content {
       flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
     .lcb-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 9.5px;
     }
     .lcb-title {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       font-weight: 800;
       color: #ff70a6;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
     }
     .lcb-heart-pulse {
-      font-size: 12px;
+      font-size: 10px;
       animation: heartBeat 1.2s infinite ease-in-out;
       display: inline-block;
     }
@@ -2024,13 +2029,13 @@
     .lcb-stats {
       font-weight: 800;
       color: #ffd700;
-      font-size: 11px;
+      font-size: 9.5px;
     }
     .lcb-progress-track {
       width: 100%;
-      height: 9px;
+      height: 4px;
       background: rgba(0, 0, 0, 0.45);
-      border-radius: 8px;
+      border-radius: 4px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.12);
       position: relative;
@@ -2875,10 +2880,6 @@
         </div>
         <div class="live-clock-badge" id="liveClockBadge">🔴 LIVE • --:--:--</div>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <button id="btnSoundToggle" style="background:rgba(255,215,0,0.15);border:1px solid rgba(255,215,0,0.3);color:#ffd700;padding:3px 8px;border-radius:12px;font-size:11px;cursor:pointer;font-weight:700;">🔊 Âm thanh</button>
-        <button id="btnTtsToggle" class="btn-tts-toggle">🎙️ Giọng đọc: BẬT</button>
-      </div>
     </div>
 
     <!-- TTS Speaking Indicator -->
@@ -2887,20 +2888,6 @@
         <span></span><span></span><span></span>
       </div>
       <span id="ttsIndicatorText">🎙️ Đang đọc gợi ý...</span>
-    </div>
-
-    <!-- Thanh vinh danh Top 1 Nhà Hảo Tâm -->
-    <div class="top-donor-ticker" id="topDonorTicker" onclick="switchRightTab('donor', true)">
-      <div class="ticker-left">
-        <span class="ticker-badge">👑 TOP 1 QUÀ:</span>
-        <img id="topDonorTickerAvt" class="top-donor-ticker-avt" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%236366f1'/><circle cx='32' cy='24' r='12' fill='%23fbbf24'/><path d='M14 54 C14 42, 50 42, 50 54 Z' fill='%23fbbf24'/></svg>" alt="" />
-        <span id="topDonorTickerName" class="top-donor-ticker-name">Chưa có người tặng quà</span>
-        <span class="ticker-mult-pill">🔥 x1.5 ĐIỂM</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <span class="ticker-perk-note">Top Quà: #1 x1.5 • #2 x1.2 • #3 x1.1</span>
-        <div id="topDonorTickerVal" class="top-donor-ticker-val">💎 0 điểm quà</div>
-      </div>
     </div>
 
     <!-- Popup Cảm Ơn Follow -->
@@ -3837,16 +3824,15 @@
 
     function updateDonorLeaderboard(list) {
       if (!donorList) return;
-      const perkBanner = '<div class="donor-perk-banner">🎁 Đặc quyền Top Quà: Top 1 (x1.5) • Top 2 (x1.2) • Top 3 (x1.1) điểm đoán đúng</div>';
       if (!list || list.length === 0) {
-        donorList.innerHTML = perkBanner + '<div style="font-size:10px;color:#888;text-align:center;margin-top:10px;">Chưa có người tặng quà</div>';
+        donorList.innerHTML = '<div style="font-size:10px;color:#888;text-align:center;margin-top:15px;">Chưa có người tặng quà</div>';
         updateTopDonorTicker(null);
         return;
       }
       updateTopDonorTicker(list[0]);
       const donorBadges = ['👑', '💎', '⭐', '4', '5', '6', '7', '8', '9', '10'];
       const donorMultLabels = ['x1.5', 'x1.2', 'x1.1'];
-      donorList.innerHTML = perkBanner + list.slice(0, 7).map((u, idx) => {
+      donorList.innerHTML = list.slice(0, 7).map((u, idx) => {
         const fallbackAvt = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(u.uniqueId || 'donor')}`;
         const avtSrc = u.avatar || fallbackAvt;
         const multBadge = (idx < 3 && (u.diamonds || 0) > 0)
