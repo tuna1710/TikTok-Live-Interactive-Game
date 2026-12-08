@@ -150,7 +150,7 @@
         <option value="day_5">📅 Gói Ngày 5: Hot Trend & Đời Sống Xã Hội (300 câu)</option>
         <option value="day_6">📅 Gói Ngày 6: Ca Dao Tục Ngữ & Trí Tuệ Dân Gian (300 câu)</option>
         <option value="day_7">📅 Gói Ngày 7: Đố Vui Hài Hước & Trend Mạng Xã Hội (300 câu)</option>
-        <option value="day_8">🟢 Gói Ngày 8: Từ Ngắn Dễ Đoán & Đời Sống Quen Thuộc (300 câu)</option>
+        <option value="day_8">🟢 Gói Ngày 8: Từ Ngắn Dễ Đoán & Đời Sống Quen Thuộc (4.154 câu)</option>
         <option value="day_9">🟢 Gói Ngày 9: Từ Ngắn Dễ Đoán & Thế Giới Xung Quanh (300 câu)</option>
         <option value="day_10">🟢 Gói Ngày 10: Từ Ngắn Dễ Đoán & Khám Phá Cuộc Sống (300 câu)</option>
         <option value="day_11">🟢 Gói Ngày 11: Từ Ngắn Dễ Đoán & Nét Đẹp Quê Hương (300 câu)</option>
@@ -256,7 +256,7 @@
     <div id="wordSearchTab">
       <div style="display:grid;grid-template-columns: 1fr 1fr;gap:6px;margin-bottom:6px;">
         <select id="wordPackFilterSelect" style="margin:0;padding:8px;font-size:12px;" onchange="onWordPackFilterChange()">
-          <option value="all">🌐 Toàn bộ kho (7.260 câu)</option>
+          <option value="all">🌐 Toàn bộ kho (11.114 câu)</option>
           <option value="current">📦 Gói đang phát hiện tại</option>
           <option value="special">🌟 Gói Đặc Biệt (2.160 câu)</option>
           <option value="day_1">📅 Gói Ngày 1 (300 câu)</option>
@@ -266,7 +266,7 @@
           <option value="day_5">📅 Gói Ngày 5 (300 câu)</option>
           <option value="day_6">📅 Gói Ngày 6 (300 câu)</option>
           <option value="day_7">📅 Gói Ngày 7 (300 câu)</option>
-          <option value="day_8">🟢 Gói Ngày 8 (300 câu)</option>
+          <option value="day_8">🟢 Gói Ngày 8 (4.154 câu)</option>
           <option value="day_9">🟢 Gói Ngày 9 (300 câu)</option>
           <option value="day_10">🟢 Gói Ngày 10 (300 câu)</option>
           <option value="day_11">🟢 Gói Ngày 11 (300 câu)</option>
@@ -614,9 +614,27 @@
             const cpName = document.getElementById('currentPackName');
             if (cpName) cpName.textContent = json.state.currentPackName;
             const pSel = document.getElementById('packSelect');
-            if (pSel && Array.isArray(json.state.availablePacks) && json.state.availablePacks.length > 0) {
-              if (pSel.children.length !== json.state.availablePacks.length) {
+            const fSel = document.getElementById('wordPackFilterSelect');
+            if (Array.isArray(json.state.availablePacks) && json.state.availablePacks.length > 0) {
+              const masterTotal = json.state.masterTotalWords || json.state.availablePacks.reduce((s, p) => s + (Number(p.totalWords) || 0), 0);
+              const packsSig = json.state.availablePacks.map(p => `${p.id}:${p.totalWords}:${p.name}`).join('|') + `|M:${masterTotal}`;
+              if (pSel && pSel.dataset.packsSig !== packsSig) {
                 pSel.innerHTML = json.state.availablePacks.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+                pSel.dataset.packsSig = packsSig;
+              }
+              if (fSel && fSel.dataset.packsSig !== packsSig) {
+                const prevFilter = fSel.value || 'all';
+                const packOpts = json.state.availablePacks.map(p => {
+                  const shortTitle = p.name.split(':')[0].replace(/\([\d.,]+\s*câu.*\)/i, '').trim();
+                  const countStr = (Number(p.totalWords) || 0).toLocaleString('vi-VN');
+                  return `<option value="${p.id}">${shortTitle} (${countStr} câu)</option>`;
+                }).join('');
+                fSel.innerHTML =
+                  `<option value="all">🌐 Toàn bộ kho (${masterTotal.toLocaleString('vi-VN')} câu)</option>` +
+                  `<option value="current">📦 Gói đang phát hiện tại</option>` +
+                  packOpts;
+                fSel.value = prevFilter;
+                fSel.dataset.packsSig = packsSig;
               }
             }
             if (pSel && json.state.currentPackId && pSel.value !== json.state.currentPackId) {

@@ -92,7 +92,7 @@ const AVAILABLE_PACKS = [
   { id: 'day_5', name: '📅 Gói Ngày 5: Hot Trend & Đời Sống Xã Hội (300 câu)', file: './data/packs/day_5.json', totalWords: 300 },
   { id: 'day_6', name: '📅 Gói Ngày 6: Ca Dao Tục Ngữ & Trí Tuệ Dân Gian (300 câu)', file: './data/packs/day_6.json', totalWords: 300 },
   { id: 'day_7', name: '📅 Gói Ngày 7: Đố Vui Hài Hước & Trend Mạng Xã Hội (300 câu)', file: './data/packs/day_7.json', totalWords: 300 },
-  { id: 'day_8', name: '🟢 Gói Ngày 8: Từ Ngắn Dễ Đoán & Đời Sống Quen Thuộc (300 câu)', file: './data/packs/day_8.json', totalWords: 300 },
+  { id: 'day_8', name: '🟢 Gói Ngày 8: Từ Ngắn Dễ Đoán & Đời Sống Quen Thuộc (4.154 câu)', file: './data/packs/day_8.json', totalWords: 4154 },
   { id: 'day_9', name: '🟢 Gói Ngày 9: Từ Ngắn Dễ Đoán & Thế Giới Xung Quanh (300 câu)', file: './data/packs/day_9.json', totalWords: 300 },
   { id: 'day_10', name: '🟢 Gói Ngày 10: Từ Ngắn Dễ Đoán & Khám Phá Cuộc Sống (300 câu)', file: './data/packs/day_10.json', totalWords: 300 },
   { id: 'day_11', name: '🟢 Gói Ngày 11: Từ Ngắn Dễ Đoán & Nét Đẹp Quê Hương (300 câu)', file: './data/packs/day_11.json', totalWords: 300 },
@@ -118,6 +118,9 @@ function loadAllWordsMaster() {
       if (fs.existsSync(pFile)) {
         const raw = JSON.parse(fs.readFileSync(pFile, 'utf-8'));
         if (Array.isArray(raw)) {
+          p.totalWords = raw.length;
+          const formattedCount = raw.length.toLocaleString('vi-VN');
+          p.name = p.name.replace(/\([\d.,]+\s*câu(\s+tổng hợp)?\)/i, (_, suffix) => `(${formattedCount} câu${suffix || ''})`);
           for (const item of raw) {
             if (item && item.word) {
               list.push({
@@ -312,7 +315,9 @@ const IDLE_ENGAGING_LINES = [
   "Tiếng Việt mình phong phú lắm nhé, thử ghép lại các âm tiết xem ra từ gì nào cả nhà!",
   "Có ai nhìn phát ra luôn đáp án không ạ? Gõ ngay cho phòng live trầm trồ đi nào!",
   "Đừng để đối thủ vượt mặt nhé, chỉ cần nhanh tay một chút là có điểm ngay!",
-  "Cả phòng mình cùng tập trung cao độ nào, ai sẽ là người giải mã thành công câu này đây?"
+  "Cả phòng mình cùng tập trung cao độ nào, ai sẽ là người giải mã thành công câu này đây?",
+  "Bật mí quyền lợi VIP: Top 1, Top 2, Top 3 Tấm Lòng Vàng sẽ được nhân 1.5, 1.2 và 1.1 lần điểm mỗi khi đoán đúng nhé cả nhà!",
+  "Đua Top Tấm Lòng Vàng ngay hôm nay để nhận đặc quyền nhân điểm cực khủng khi trả lời đúng câu hỏi!"
 ];
 
 function resetIdleTimer() {
@@ -964,13 +969,45 @@ function shuffle(array) {
   return arr;
 }
 
+function getPlayedKey(wordId, packId = currentPackId) {
+  return `${packId}:${wordId}`;
+}
+
+function isWordPlayed(wordId, packId = currentPackId) {
+  if (playedWordIds.has(getPlayedKey(wordId, packId))) return true;
+  // Tương thích ngược với file played_words.json cũ chỉ lưu id số cho gói special
+  return packId === 'special' && playedWordIds.has(wordId);
+}
+
+function markWordPlayed(wordId, packId = currentPackId) {
+  playedWordIds.add(getPlayedKey(wordId, packId));
+}
+
+function getCurrentPackPlayedCount() {
+  return wordsData.filter(w => isWordPlayed(w.id, currentPackId)).length;
+}
+
+function clearPackPlayedWords(packId = currentPackId) {
+  const prefix = `${packId}:`;
+  for (const key of Array.from(playedWordIds)) {
+    if (typeof key === 'string' && key.startsWith(prefix)) {
+      playedWordIds.delete(key);
+    }
+  }
+  if (packId === 'special') {
+    for (const w of wordsData) {
+      playedWordIds.delete(w.id);
+    }
+  }
+}
+
 function loadPlayedWords() {
   try {
     if (fs.existsSync(PLAYED_WORDS_FILE)) {
       const data = JSON.parse(fs.readFileSync(PLAYED_WORDS_FILE, 'utf-8'));
       if (Array.isArray(data)) {
         playedWordIds = new Set(data);
-        console.log(`[Deck] Đã nạp ${playedWordIds.size}/${wordsData.length} câu đã chơi từ ${PLAYED_WORDS_FILE}`);
+        console.log(`[Deck] Đã nạp ${getCurrentPackPlayedCount()}/${wordsData.length} câu đã chơi của gói "${currentPackId}" từ ${PLAYED_WORDS_FILE}`);
       }
     }
   } catch (err) {
@@ -988,19 +1025,19 @@ function savePlayedWords() {
 }
 
 function buildDeck() {
-  let unplayed = wordsData.filter(w => !playedWordIds.has(w.id));
+  let unplayed = wordsData.filter(w => !isWordPlayed(w.id, currentPackId));
 
-  // Nếu đã chơi hết sạch toàn bộ kho câu -> Tự động xáo lại từ đầu
+  // Nếu đã chơi hết sạch toàn bộ kho câu trong gói hiện tại -> Tự động xáo lại từ đầu
   if (unplayed.length === 0) {
-    console.log(`[Deck] 🎉 ĐÃ CHƠI HẾT TOÀN BỘ ${wordsData.length} CÂU HỎI! Đang làm mới bộ bài...`);
-    playedWordIds.clear();
+    console.log(`[Deck] 🎉 ĐÃ CHƠI HẾT TOÀN BỘ ${wordsData.length} CÂU HỎI CỦA GÓI "${currentPackId}"! Đang làm mới bộ bài...`);
+    clearPackPlayedWords(currentPackId);
     savePlayedWords();
     unplayed = [...wordsData];
   }
 
   // Fisher-Yates Shuffle
   wordDeck = shuffle(unplayed);
-  console.log(`[Deck] Đã xáo bộ bài mới: ${wordDeck.length} câu sẵn sàng (Đã chơi: ${playedWordIds.size}/${wordsData.length})`);
+  console.log(`[Deck] Đã xáo bộ bài mới (${currentPackId}): ${wordDeck.length} câu sẵn sàng (Đã chơi: ${getCurrentPackPlayedCount()}/${wordsData.length})`);
 }
 
 // Khởi tạo deck ban đầu
@@ -1013,7 +1050,7 @@ function pickNextWord() {
   }
 
   const picked = wordDeck.pop();
-  playedWordIds.add(picked.id);
+  markWordPlayed(picked.id, currentPackId);
   savePlayedWords();
 
   console.log(`[Deck] Rút câu id=${picked.id}: "${picked.word}" (Còn lại trong bộ bài: ${wordDeck.length}/${wordsData.length} câu)`);
@@ -1028,13 +1065,13 @@ function pickBossWord() {
     return wordCount >= 4 || (isBossCategory && w.word.length >= 10);
   });
 
-  let unplayedBoss = bossCandidates.filter(w => !playedWordIds.has(w.id));
+  let unplayedBoss = bossCandidates.filter(w => !isWordPlayed(w.id, currentPackId));
   if (unplayedBoss.length === 0) {
     unplayedBoss = bossCandidates;
   }
 
   const picked = unplayedBoss[Math.floor(Math.random() * unplayedBoss.length)] || pickNextWord();
-  playedWordIds.add(picked.id);
+  markWordPlayed(picked.id, currentPackId);
   savePlayedWords();
 
   const deckIdx = wordDeck.findIndex(w => w.id === picked.id);
@@ -1053,6 +1090,8 @@ function loadPack(packId) {
     if (Array.isArray(raw)) {
       wordsData = [...raw];
       pack.totalWords = wordsData.length;
+      const formattedCount = wordsData.length.toLocaleString('vi-VN');
+      pack.name = pack.name.replace(/\([\d.,]+\s*câu(\s+tổng hợp)?\)/i, (_, suffix) => `(${formattedCount} câu${suffix || ''})`);
       console.log(`📦 [GÓI CÂU HỎI] Đã nạp "${pack.name}": ${wordsData.length} câu.`);
       buildDeck();
       io.emit('packChanged', {
@@ -1060,7 +1099,7 @@ function loadPack(packId) {
         packName: pack.name,
         totalWords: wordsData.length,
         remainingInDeck: wordDeck.length,
-        playedCount: playedWordIds.size,
+        playedCount: getCurrentPackPlayedCount(),
       });
       return true;
     }
@@ -1180,7 +1219,7 @@ function startNewRound() {
     wordObj = { ...pendingStreamerWord };
     pendingStreamerWord = null;
     if (wordObj.id) {
-      playedWordIds.add(wordObj.id);
+      markWordPlayed(wordObj.id, wordObj.packId || currentPackId);
       savePlayedWords();
       const deckIdx = wordDeck.findIndex(w => w.id === wordObj.id);
       if (deckIdx !== -1) wordDeck.splice(deckIdx, 1);
@@ -1192,7 +1231,7 @@ function startNewRound() {
       wordObj = candidates[Math.floor(Math.random() * candidates.length)];
       const idx = wordDeck.findIndex(w => w.id === wordObj.id);
       if (idx !== -1) wordDeck.splice(idx, 1);
-      playedWordIds.add(wordObj.id);
+      markWordPlayed(wordObj.id, currentPackId);
       savePlayedWords();
     } else {
       wordObj = pickNextWord();
@@ -1402,10 +1441,13 @@ function checkGuess(user, text) {
 
   console.log(`[Bình luận] ${user.nickname} (@${user.uniqueId}): "${text}" => ${isCorrect ? '🎯 ĐÚNG!' : 'Chưa đúng'}`);
 
-  // Kiểm tra đặc quyền VIP / Top 1 Đại Gia cho bình luận
+  // Kiểm tra đặc quyền VIP / Top 1–3 Đại Gia cho bình luận
   const donorEntry = donorLeaderboard.get(user.uniqueId);
-  const currentTopDonor = getDonorLeaderboardList()[0];
-  const isTop1Donor = Boolean(currentTopDonor && currentTopDonor.uniqueId === user.uniqueId && currentTopDonor.diamonds > 0);
+  const donorTopListForChat = getDonorLeaderboardList().filter(d => d.diamonds > 0);
+  const donorIdxForChat = donorTopListForChat.findIndex(d => d.uniqueId === user.uniqueId);
+  const chatDonorRank = donorIdxForChat >= 0 && donorIdxForChat < 3 ? donorIdxForChat + 1 : 0;
+  const chatDonorMultiplier = chatDonorRank === 1 ? 1.5 : (chatDonorRank === 2 ? 1.2 : (chatDonorRank === 3 ? 1.1 : 1.0));
+  const isTop1Donor = chatDonorRank === 1;
   const isDonorVip = Boolean(donorEntry && donorEntry.diamonds > 0);
 
   // Thêm vào danh sách bình luận gần đây (ẩn nội dung đáp án đúng trong lúc đang giữ bí mật 7s)
@@ -1417,6 +1459,8 @@ function checkGuess(user, text) {
     isCorrect,
     isTop1Donor,
     isDonorVip,
+    donorRank: chatDonorRank,
+    donorMultiplier: chatDonorMultiplier,
     donorDiamonds: donorEntry ? donorEntry.diamonds : 0,
     time: Date.now(),
   };
@@ -1953,8 +1997,9 @@ function getClientGameState() {
     connectedChannel: gameState.connectedChannel,
     totalCommentsReceived: gameState.totalCommentsReceived,
     ttsEnabled: gameState.ttsEnabled,
-    playedWordsCount: playedWordIds.size,
+    playedWordsCount: getCurrentPackPlayedCount(),
     totalWordsCount: wordsData.length,
+    masterTotalWords: allWordsMaster.length,
     remainingInDeck: wordDeck.length,
     isCelebratingMilestone,
     activeMilestone: activeMilestone ? {
@@ -2894,12 +2939,16 @@ app.post('/admin/api', (req, res) => {
   }
 
   if (action === 'resetPlayedWords') {
-    playedWordIds.clear();
+    if (req.body.allPacks) {
+      playedWordIds.clear();
+    } else {
+      clearPackPlayedWords(currentPackId);
+    }
     savePlayedWords();
     buildDeck();
     return res.json({
       ok: true,
-      message: `Đã làm mới toàn bộ kho câu hỏi (${wordsData.length} câu sẵn sàng)`
+      message: `Đã làm mới kho câu hỏi gói hiện tại (${wordsData.length.toLocaleString('vi-VN')} câu sẵn sàng)`
     });
   }
 
@@ -2955,7 +3004,8 @@ app.post('/admin/api', (req, res) => {
       ok: true,
       currentPackId,
       availablePacks: AVAILABLE_PACKS.map(p => ({ id: p.id, name: p.name, totalWords: p.totalWords })),
-      playedCount: playedWordIds.size,
+      masterTotalWords: allWordsMaster.length,
+      playedCount: getCurrentPackPlayedCount(),
       remainingInDeck: wordDeck.length,
     });
   }

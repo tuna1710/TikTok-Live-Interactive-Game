@@ -818,8 +818,49 @@
       white-space: nowrap;
       display: flex;
       align-items: center;
-      gap: 2px;
+      gap: 4px;
       font-size: 11px;
+    }
+    .ticker-mult-pill {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.45);
+      white-space: nowrap;
+    }
+    .ticker-perk-note {
+      font-size: 9.5px;
+      color: #fde047;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0.92;
+    }
+    .donor-perk-banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(236, 72, 153, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 6px;
+      padding: 4px 6px;
+      margin-bottom: 6px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #fde68a;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .donor-mult-badge {
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 999px;
+      margin-left: 4px;
+      white-space: nowrap;
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.35);
     }
 
     /* Popup Quà Tặng Mở Chữ Cái (Interactive Gift Hint) */
@@ -2830,8 +2871,12 @@
         <span class="ticker-badge">👑 TOP 1 QUÀ:</span>
         <img id="topDonorTickerAvt" class="top-donor-ticker-avt" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%236366f1'/><circle cx='32' cy='24' r='12' fill='%23fbbf24'/><path d='M14 54 C14 42, 50 42, 50 54 Z' fill='%23fbbf24'/></svg>" alt="" />
         <span id="topDonorTickerName" class="top-donor-ticker-name">Chưa có người tặng quà</span>
+        <span class="ticker-mult-pill">🔥 x1.5 ĐIỂM</span>
       </div>
-      <div id="topDonorTickerVal" class="top-donor-ticker-val">💎 0 điểm quà</div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="ticker-perk-note">Top Quà: #1 x1.5 • #2 x1.2 • #3 x1.1</span>
+        <div id="topDonorTickerVal" class="top-donor-ticker-val">💎 0 điểm quà</div>
+      </div>
     </div>
 
     <!-- Popup Cảm Ơn Follow -->
@@ -3764,21 +3809,26 @@
 
     function updateDonorLeaderboard(list) {
       if (!donorList) return;
+      const perkBanner = '<div class="donor-perk-banner">🎁 Đặc quyền Top Quà: Top 1 (x1.5) • Top 2 (x1.2) • Top 3 (x1.1) điểm đoán đúng</div>';
       if (!list || list.length === 0) {
-        donorList.innerHTML = '<div style="font-size:10px;color:#888;text-align:center;margin-top:15px;">Chưa có người tặng quà</div>';
+        donorList.innerHTML = perkBanner + '<div style="font-size:10px;color:#888;text-align:center;margin-top:10px;">Chưa có người tặng quà</div>';
         updateTopDonorTicker(null);
         return;
       }
       updateTopDonorTicker(list[0]);
       const donorBadges = ['👑', '💎', '⭐', '4', '5', '6', '7', '8', '9', '10'];
-      donorList.innerHTML = list.slice(0, 7).map((u, idx) => {
+      const donorMultLabels = ['x1.5', 'x1.2', 'x1.1'];
+      donorList.innerHTML = perkBanner + list.slice(0, 7).map((u, idx) => {
         const fallbackAvt = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(u.uniqueId || 'donor')}`;
         const avtSrc = u.avatar || fallbackAvt;
+        const multBadge = (idx < 3 && (u.diamonds || 0) > 0)
+          ? `<span class="donor-mult-badge">${donorMultLabels[idx]}</span>`
+          : '';
         return `
           <div class="donor-item">
             <span class="rank-medal">${donorBadges[idx]}</span>
             <img class="donor-avatar" src="${avtSrc}" onerror="this.src='${fallbackAvt}'" alt="avt" />
-            <span class="donor-name">${u.nickname || u.uniqueId}</span>
+            <span class="donor-name">${u.nickname || u.uniqueId}${multBadge}</span>
             <span class="donor-diamonds">💎 ${(u.diamonds || 0).toLocaleString('vi-VN')}</span>
           </div>
         `;
@@ -4071,9 +4121,16 @@
       else if (guess.isDonorVip) cls += ' vip-donor';
       item.className = cls;
 
-      const vipBadge = guess.isTop1Donor
-        ? '<span class="vip-badge top1">👑 TOP 1</span>'
-        : (guess.isDonorVip ? '<span class="vip-badge donor">💎 VIP</span>' : '');
+      let vipBadge = '';
+      if (guess.donorRank === 1 || guess.isTop1Donor) {
+        vipBadge = '<span class="vip-badge top1">👑 TOP 1 • x1.5</span>';
+      } else if (guess.donorRank === 2) {
+        vipBadge = '<span class="vip-badge donor">💎 TOP 2 • x1.2</span>';
+      } else if (guess.donorRank === 3) {
+        vipBadge = '<span class="vip-badge donor">⭐ TOP 3 • x1.1</span>';
+      } else if (guess.isDonorVip) {
+        vipBadge = '<span class="vip-badge donor">💎 VIP</span>';
+      }
 
       item.innerHTML = `
         ${vipBadge}<span class="chat-user">${guess.nickname}:</span>
