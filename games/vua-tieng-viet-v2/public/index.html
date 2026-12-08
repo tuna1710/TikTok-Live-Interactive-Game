@@ -4225,6 +4225,27 @@
       }
     }
 
+    let currentRoundIsSpecial1000 = false;
+    function updateSpecialRoundBanner(isSpecial1000, isSpecial500, priorityLeft = 0) {
+      currentRoundIsSpecial1000 = !!isSpecial1000;
+      const s500 = document.getElementById('special500Banner');
+      if (!s500) return;
+      const t = s500.querySelector('.special-title');
+      if (isSpecial1000) {
+        s500.style.display = 'flex';
+        if (t) {
+          t.textContent = priorityLeft > 0
+            ? `🔒 10s ƯU TIÊN TẤM LÒNG VÀNG (còn ${priorityLeft}s — Chỉ người tặng quà được đoán trước!)`
+            : `🔥 VÒNG SIÊU THƯỞNG 1.000 ĐIỂM! (Tấm Lòng Vàng tối thiểu 500đ • Top 2: 200đ • Top 3+: 100đ)`;
+        }
+      } else if (isSpecial500) {
+        s500.style.display = 'flex';
+        if (t) t.textContent = 'CÂU HỎI ĐẶC BIỆT BÌNH CHỌN: THƯỞNG 500 ĐIỂM!';
+      } else {
+        s500.style.display = 'none';
+      }
+    }
+
     // Socket Events
     socket.on('gameState', state => {
       roundNumber.textContent = state.round || 1;
@@ -4286,21 +4307,7 @@
       updateStreakTicker(state.currentStreak);
       if (state.likeChest) updateLikeChestBar(state.likeChest);
       if (state.giftGoal) updateGiftGoalBar(state.giftGoal);
-
-      const s500 = document.getElementById('special500Banner');
-      if (s500) {
-        if (state.isSpecial1000) {
-          s500.style.display = 'flex';
-          const t = s500.querySelector('.special-title');
-          if (t) t.textContent = '🔥 VÒNG SIÊU THƯỞNG 1.000 ĐIỂM! (Top 2: 200 điểm • Top 3+: 100 điểm)';
-        } else if (state.isSpecial500) {
-          s500.style.display = 'flex';
-          const t = s500.querySelector('.special-title');
-          if (t) t.textContent = 'CÂU HỎI ĐẶC BIỆT BÌNH CHỌN: THƯỞNG 500 ĐIỂM!';
-        } else {
-          s500.style.display = 'none';
-        }
-      }
+      updateSpecialRoundBanner(state.isSpecial1000, state.isSpecial500, state.special1000PriorityLeft || 0);
       if (state.topicVoteState && state.roundState === 'TOPIC_VOTING') {
         renderTopicVoting(state.topicVoteState.options, state.topicVoteState.timeLeft);
       } else {
@@ -4780,20 +4787,7 @@
       closeDonorHonorOverlay();
       closeTopicVoteOverlay();
 
-      const s500 = document.getElementById('special500Banner');
-      if (s500) {
-        if (state.isSpecial1000) {
-          s500.style.display = 'flex';
-          const t = s500.querySelector('.special-title');
-          if (t) t.textContent = '🔥 VÒNG SIÊU THƯỞNG 1.000 ĐIỂM! (Top 2: 200 điểm • Top 3+: 100 điểm)';
-        } else if (state.isSpecial500) {
-          s500.style.display = 'flex';
-          const t = s500.querySelector('.special-title');
-          if (t) t.textContent = 'CÂU HỎI ĐẶC BIỆT BÌNH CHỌN: THƯỞNG 500 ĐIỂM!';
-        } else {
-          s500.style.display = 'none';
-        }
-      }
+      updateSpecialRoundBanner(state.isSpecial1000, state.isSpecial500, state.special1000PriorityLeft || 0);
 
       roundNumber.textContent = state.round;
       categoryLabel.textContent = state.category;
@@ -4979,6 +4973,9 @@
 
     socket.on('timerTick', data => {
       timerSec.textContent = data.timeLeft;
+      if (currentRoundIsSpecial1000 && data.special1000PriorityLeft !== undefined) {
+        updateSpecialRoundBanner(true, false, data.special1000PriorityLeft);
+      }
       if (data.timeLeft <= 10 && data.timeLeft > 0) {
         timerCircle.classList.add('urgent');
         soundTick(data.timeLeft <= 3);

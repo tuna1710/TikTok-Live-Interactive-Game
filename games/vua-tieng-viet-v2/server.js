@@ -211,6 +211,12 @@ let skipVoteRequired = Number(process.env.SKIP_VOTE_REQUIRED) || SKIP_VOTE_REQUI
 let nearRevealReachedAt = null;
 let hiddenCommentWarningActive = false;
 let skipVotes = new Set();
+const SPECIAL1000_PRIORITY_SECONDS = 10;
+let special1000PriorityUntil = 0;
+function getSpecial1000PriorityLeft() {
+  if (!gameState.isSpecial1000 || !special1000PriorityUntil) return 0;
+  return Math.max(0, Math.ceil((special1000PriorityUntil - Date.now()) / 1000));
+}
 let isLiveEnded = false;
 const DEFAULT_END_LIVE_MESSAGE = 'Phiên live Vua Tiếng Việt hôm nay xin phép tạm dừng tại đây. Cảm ơn tất cả mọi người đã đồng hành, thả tim và bình luận nhiệt tình! Đừng quên bấm Follow kênh để nhận thông báo và hẹn gặp lại cả nhà trong phiên live tiếp theo nhé! Tạm biệt!';
 let liveEndMessage = DEFAULT_END_LIVE_MESSAGE;
@@ -1277,15 +1283,18 @@ function startNewRound() {
     gameState.isSpecial1000 = true;
     gameState.isSpecial500 = false;
     gameState.pointsReward = 1000;
+    special1000PriorityUntil = Date.now() + SPECIAL1000_PRIORITY_SECONDS * 1000;
     io.emit('giftGoalUpdate', getGiftGoalClientState());
   } else if (isSpecial500Round) {
     gameState.isSpecial1000 = false;
     gameState.isSpecial500 = true;
     gameState.pointsReward = 500;
+    special1000PriorityUntil = 0;
   } else {
     gameState.isSpecial1000 = false;
     gameState.isSpecial500 = false;
     gameState.pointsReward = 100;
+    special1000PriorityUntil = 0;
   }
   isSpecial500Round = false;
   nextSpecialCategory = null;
@@ -1294,7 +1303,7 @@ function startNewRound() {
 
   let ttsText = '';
   if (gameState.isSpecial1000) {
-    ttsText = `Vòng ${gameState.round}. Vòng Siêu Thưởng 1.000 điểm! Chủ đề: ${wordObj.category}. Gợi ý là: ${wordObj.hint}`;
+    ttsText = `Vòng ${gameState.round}. Vòng Siêu Thưởng 1.000 điểm! 10 giây đầu tiên ưu tiên riêng cho các Tấm Lòng Vàng trả lời trước! Chủ đề: ${wordObj.category}. Gợi ý là: ${wordObj.hint}`;
   } else if (gameState.isSpecial500) {
     ttsText = `Vòng ${gameState.round}. Câu hỏi đặc biệt 500 điểm! Chủ đề: ${wordObj.category}. Gợi ý là: ${wordObj.hint}`;
   } else {
@@ -1342,7 +1351,10 @@ function startNewRound() {
       }
     }
 
-    io.emit('timerTick', { timeLeft: gameState.timeLeft });
+    io.emit('timerTick', {
+      timeLeft: gameState.timeLeft,
+      special1000PriorityLeft: getSpecial1000PriorityLeft(),
+    });
 
     if (gameState.timeLeft <= 0) {
       handleTimeout();
@@ -1526,14 +1538,18 @@ function checkGuess(user, text) {
   const chatDonorMultiplier = chatDonorRank === 1 ? 1.5 : (chatDonorRank === 2 ? 1.2 : (chatDonorRank === 3 ? 1.1 : 1.0));
   const isTop1Donor = chatDonorRank === 1;
   const isDonorVip = Boolean(donorEntry && donorEntry.diamonds > 0);
+  const priorityLeft = getSpecial1000PriorityLeft();
+  const blockedByPriority = Boolean(gameState.isSpecial1000 && priorityLeft > 0 && !isDonorVip);
 
-  // Thêm vào danh sách bình luận gần đây (ẩn nội dung đáp án đúng trong lúc đang giữ bí mật 7s)
+  // Thêm vào danh sách bình luận gần đây (ẩn nội dung đáp án đúng trong lúc đang giữ bí mật 7s hoặc đang trong 10s ưu tiên)
   const guessItem = {
     uniqueId: user.uniqueId,
     nickname: user.nickname || user.uniqueId,
     avatar: user.avatar || '',
-    comment: isCorrect ? '🎯 ĐÃ ĐOÁN ĐÚNG! (Đang giữ bí mật...)' : text,
-    isCorrect,
+    comment: isCorrect
+      ? (blockedByPriority ? `⏳ Đang trong ${priorityLeft}s ưu tiên Tấm Lòng Vàng!` : '🎯 ĐÃ ĐOÁN ĐÚNG! (Đang giữ bí mật...)')
+      : text,
+    isCorrect: blockedByPriority ? false : isCorrect,
     isTop1Donor,
     isDonorVip,
     donorRank: chatDonorRank,
@@ -1544,6 +1560,13 @@ function checkGuess(user, text) {
   recentGuesses.unshift(guessItem);
   if (recentGuesses.length > 20) recentGuesses.pop();
   io.emit('newGuess', guessItem);
+
+  if (blockedByPriority) {
+    if (isCorrect) {
+      console.log(`⏳ [ƯU TIÊN 1000Đ] ${user.nickname} chưa tặng quà nên bị giữ lại (${priorityLeft}s ưu tiên Tấm Lòng Vàng)`);
+    }
+    return;
+  }
 
   if (isCorrect) {
     // Mỗi người chỉ tính 1 lần ở thứ hạng đầu tiên họ đoán đúng trong vòng
@@ -1559,6 +1582,10 @@ function checkGuess(user, text) {
       basePoints = gameState.isSpecial1000 ? 200 : 100;
     } else {
       basePoints = gameState.isSpecial1000 ? 100 : 50;
+    }
+    // Phương án B/C: Người đã tặng quà đoán đúng trong Vòng Siêu Thưởng 1.000đ được bảo hiểm tối thiểu 500đ
+    if (gameState.isSpecial1000 && isDonorVip) {
+      basePoints = Math.max(basePoints, 500);
     }
 
     // Chuỗi thắng liên tiếp (giữ nguyên hệ số nhân cho Top 1)
@@ -2109,6 +2136,7 @@ function getClientGameState() {
     roundTimeTotal: gameState.roundTimeTotal || ROUND_TIME_DEFAULT,
     isSpecial500: !!gameState.isSpecial500,
     isSpecial1000: !!gameState.isSpecial1000,
+    special1000PriorityLeft: getSpecial1000PriorityLeft(),
     giftGoal: getGiftGoalClientState(),
     pointsReward: gameState.pointsReward || 100,
     answerWindow: {
