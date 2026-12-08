@@ -567,6 +567,26 @@ function triggerLikeChestOpen(luckyUser = null) {
   return payload;
 }
 
+let likeEmitTimer = null;
+let pendingLikeAdded = 0;
+let pendingLikeUser = null;
+
+function flushLikeUpdate() {
+  likeEmitTimer = null;
+  if (pendingLikeAdded <= 0) return;
+  const added = pendingLikeAdded;
+  const lastUser = pendingLikeUser;
+  pendingLikeAdded = 0;
+  pendingLikeUser = null;
+
+  io.emit('likeUpdate', {
+    totalLikes: likeChestState.currentLikes,
+    addedLikes: added,
+    user: lastUser ? { nickname: lastUser.nickname || lastUser.user, avatar: lastUser.avatar } : null,
+    chestState: getLikeChestClientState(),
+  });
+}
+
 function onLikeReceived(count = 1, user = null) {
   resetIdleTimer();
   const inc = Math.max(1, Number(count) || 1);
@@ -590,12 +610,11 @@ function onLikeReceived(count = 1, user = null) {
     triggerLikeChestOpen(user);
   }
 
-  io.emit('likeUpdate', {
-    totalLikes: likeChestState.currentLikes,
-    addedLikes: inc,
-    user: user ? { nickname: user.nickname || user.user, avatar: user.avatar } : null,
-    chestState: getLikeChestClientState(),
-  });
+  pendingLikeAdded += inc;
+  if (user) pendingLikeUser = user;
+  if (!likeEmitTimer) {
+    likeEmitTimer = setTimeout(flushLikeUpdate, 250);
+  }
 }
 
 function onUserFollow(user) {
@@ -777,9 +796,15 @@ function triggerMilestoneCelebration(user, score = MILESTONE_SCORE, duration = M
 }
 
 function getLeaderboardList() {
-  return Array.from(leaderboard.values())
-    .sort((a, b) => b.score - a.score || b.wins - a.wins)
-    .slice(0, 10);
+  const sorted = Array.from(leaderboard.values())
+    .sort((a, b) => b.score - a.score || b.wins - a.wins);
+  if (sorted.length > 500) {
+    const keepSet = new Set(sorted.slice(0, 250).map(u => u.uniqueId));
+    for (const key of leaderboard.keys()) {
+      if (!keepSet.has(key)) leaderboard.delete(key);
+    }
+  }
+  return sorted.slice(0, 10);
 }
 
 function getDonorLeaderboardList() {
@@ -1028,12 +1053,17 @@ function loadPlayedWords() {
   }
 }
 
+let savePlayedWordsTimer = null;
 function savePlayedWords() {
-  try {
-    fs.writeFileSync(PLAYED_WORDS_FILE, JSON.stringify(Array.from(playedWordIds), null, 2), 'utf-8');
-  } catch (err) {
-    console.error('[Deck] Lỗi lưu file played_words.json:', err.message);
-  }
+  if (savePlayedWordsTimer) clearTimeout(savePlayedWordsTimer);
+  savePlayedWordsTimer = setTimeout(async () => {
+    savePlayedWordsTimer = null;
+    try {
+      await fs.promises.writeFile(PLAYED_WORDS_FILE, JSON.stringify(Array.from(playedWordIds), null, 2), 'utf-8');
+    } catch (err) {
+      console.error('[Deck] Lỗi lưu file played_words.json:', err.message);
+    }
+  }, 500);
 }
 
 function buildDeck() {

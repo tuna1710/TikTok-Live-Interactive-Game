@@ -2081,7 +2081,6 @@
       font-size: 20px;
       will-change: transform, opacity;
       animation: floatHeartAnimation 2.2s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      filter: drop-shadow(0 2px 5px rgba(255, 42, 133, 0.7));
     }
     @keyframes floatHeartAnimation {
       0% {
@@ -3428,8 +3427,12 @@
     }
 
     // 2. Tiếng leng keng khi mở chữ cái gợi ý (Ting Ting)
+    let lastSoundRevealAt = 0;
     function soundReveal() {
       if (!soundEnabled) return;
+      const now = Date.now();
+      if (now - lastSoundRevealAt < 150) return;
+      lastSoundRevealAt = now;
       playTone(659.25, 'triangle', 0.12, 0.25); // E5
       setTimeout(() => playTone(880, 'triangle', 0.15, 0.3), 80); // A5
       setTimeout(() => playTone(1318.51, 'sine', 0.3, 0.35), 160); // E6
@@ -4035,10 +4038,21 @@
       };
     }
 
+    let toastNoticeTimer = null;
     function showToast(msg) {
+      if (!toastNotice) return;
       toastNotice.textContent = msg;
       toastNotice.style.display = 'block';
-      setTimeout(() => { toastNotice.style.display = 'none'; }, 2500);
+      if (toastNoticeTimer) clearTimeout(toastNoticeTimer);
+      toastNoticeTimer = setTimeout(() => { toastNotice.style.display = 'none'; }, 2500);
+    }
+
+    function showToastNotice(htmlMsg) {
+      if (!toastNotice) return;
+      toastNotice.innerHTML = htmlMsg;
+      toastNotice.style.display = 'block';
+      if (toastNoticeTimer) clearTimeout(toastNoticeTimer);
+      toastNoticeTimer = setTimeout(() => { toastNotice.style.display = 'none'; }, 3000);
     }
 
     function renderScramble(letters) {
@@ -5267,9 +5281,21 @@
       if (fill) fill.style.width = `${pct}%`;
     }
 
+    let lastHeartSpawnAt = 0;
+    let lastChestPulseAt = 0;
+    const MAX_FLOATING_HEARTS = 16;
+
     function spawnFloatingHearts(count = 3) {
       const container = document.getElementById('floatingHeartsContainer');
       if (!container) return;
+
+      const now = Date.now();
+      if (now - lastHeartSpawnAt < 180) return;
+      lastHeartSpawnAt = now;
+
+      const activeHearts = container.childElementCount;
+      if (activeHearts >= MAX_FLOATING_HEARTS) return;
+
       const icons = ['❤️', '💖', '💝', '💕', '🔥', '✨'];
       const bar = document.getElementById('likeChestBar');
       let startX = window.innerWidth * 0.5;
@@ -5279,7 +5305,9 @@
         startX = rect.left + rect.width * 0.5;
         startY = rect.bottom;
       }
-      const spawnCount = Math.min(8, Math.max(1, count));
+      const availableSlots = MAX_FLOATING_HEARTS - activeHearts;
+      const spawnCount = Math.min(4, availableSlots, Math.max(1, count));
+      const frag = document.createDocumentFragment();
       for (let i = 0; i < spawnCount; i++) {
         const heart = document.createElement('div');
         heart.className = 'floating-heart-item';
@@ -5291,28 +5319,36 @@
         const rot = (Math.random() - 0.5) * 60;
         heart.style.setProperty('--dx', `${dx}px`);
         heart.style.setProperty('--rot', `${rot}deg`);
-        container.appendChild(heart);
+        frag.appendChild(heart);
         setTimeout(() => heart.remove(), 2200);
       }
+      container.appendChild(frag);
 
-      const icon = document.getElementById('lcbChestIcon');
-      if (icon) {
-        icon.classList.remove('pulse');
-        void icon.offsetWidth;
-        icon.classList.add('pulse');
+      if (now - lastChestPulseAt >= 650) {
+        lastChestPulseAt = now;
+        const icon = document.getElementById('lcbChestIcon');
+        if (icon) {
+          icon.classList.remove('pulse');
+          requestAnimationFrame(() => {
+            icon.classList.add('pulse');
+          });
+        }
       }
     }
 
     let chestOverlayTimer = null;
+    let lastChestConfettiAt = 0;
     function showChestOpenCelebration(data) {
       if (!data) return;
 
       // Âm thanh mở rương
       soundChestOpen();
 
-      // Hiệu ứng pháo hoa nhẹ nhàng ăn mừng
-      if (window.confetti) {
-        confetti({ particleCount: 50, spread: 60, origin: { y: 0.8 } });
+      // Hiệu ứng pháo hoa nhẹ nhàng ăn mừng (có cooldown 5s tránh dồn canvas khi mở rương liên tục)
+      const now = Date.now();
+      if (window.confetti && now - lastChestConfettiAt >= 5000) {
+        lastChestConfettiAt = now;
+        confetti({ particleCount: 40, spread: 60, origin: { y: 0.8 } });
       }
 
       // Thông báo toast nhỏ gọn, không hiện bảng che màn hình
