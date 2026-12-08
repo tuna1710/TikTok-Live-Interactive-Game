@@ -524,16 +524,16 @@ function triggerLikeChestOpen(luckyUser = null) {
     io.emit('leaderboardReset', getLeaderboardList());
   }
 
+  // Chỉ đọc TTS 1 lần sau mỗi 7 rương tim, gợi ý tặng quà để được nhân điểm (tránh cảm ơn thả tim quá nhiều)
   let ttsText = '';
-  if (topLiker && topLiker.nickname) {
-    if (lettersRevealed.length > 0) {
-      ttsText = `Cảm ơn ${topLiker.nickname} đã thả tim nhiều nhất để mở chữ cái ${lettersRevealed.join(', ')}! Bạn được thưởng 50 điểm và cả phòng được cộng thêm 30 giây suy nghĩ!`;
-    } else {
-      ttsText = `Cảm ơn ${topLiker.nickname} đã thả tim nhiều nhất để mở rương! Bạn được thưởng 50 điểm và cả phòng được cộng thêm 30 giây suy nghĩ!`;
-    }
-  } else {
-    const letterDesc = lettersRevealed.length > 0 ? ` để mở chữ cái ${lettersRevealed.join(', ')}` : '';
-    ttsText = `Cảm ơn mọi người đã nhiệt tình thả tim${letterDesc}! Cả phòng được cộng thêm 30 giây suy nghĩ!`;
+  if (likeChestState.chestsOpened % 7 === 0) {
+    const giftSuggestLines = [
+      `Rương tim thứ ${likeChestState.chestsOpened} đã mở! Bật mí cho cả nhà: tặng quà vừa cộng ${POINTS_PER_DIAMOND} điểm mỗi xu, vừa đua Top Tấm Lòng Vàng để được nhân lên tới 1.5 lần điểm khi đoán đúng nhé!`,
+      `Chúc mừng cả phòng mở rương thứ ${likeChestState.chestsOpened}! Đừng quên gửi tặng quà để mở chữ cái nhanh hơn và vào Top 3 Tấm Lòng Vàng nhận đặc quyền nhân điểm mỗi khi trả lời đúng nha!`,
+      `Rương kho báu thứ ${likeChestState.chestsOpened} đã bung! Mẹo nhỏ cho các cao thủ: tặng quà giúp lên Top Tấm Lòng Vàng để được nhân 1.1 đến 1.5 lần điểm mỗi vòng chơi đó cả nhà ơi!`,
+    ];
+    const lineIdx = Math.floor(likeChestState.chestsOpened / 7 - 1) % giftSuggestLines.length;
+    ttsText = giftSuggestLines[lineIdx];
   }
 
   const payload = {
