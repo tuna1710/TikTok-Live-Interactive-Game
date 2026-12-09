@@ -184,17 +184,40 @@ const userOf = (data: any) => data?.user?.displayId || data?.user?.uniqueId || d
 const nickOf = (data: any) => data?.user?.nickname || data?.nickname || data?.uniqueId || 'Bạn';
 const avatarOf = (data: any) => data?.user?.avatarThumb?.urlList?.[0] || '';
 
+let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+let manualDisconnect = false;
+let currentTargetUser = '';
+
+function clearReconnect() {
+  if (reconnectTimer) {
+    clearTimeout(reconnectTimer);
+    reconnectTimer = null;
+  }
+}
+
+function scheduleReconnect(delay = 5000) {
+  clearReconnect();
+  if (manualDisconnect || !currentTargetUser) return;
+  reconnectTimer = setTimeout(() => {
+    void connectToTikTok(currentTargetUser);
+  }, delay);
+}
+
 app.post('/api/tiktok/connect', async (req, res) => {
   const cleanUser = String(req.body?.username || '').replace(/^@/, '').trim();
   if (!cleanUser) return res.status(400).json({ success: false, error: 'Chưa nhập username TikTok' });
+  manualDisconnect = false;
+  currentTargetUser = cleanUser;
   const result = await connectToTikTok(cleanUser);
   return res.status(result.success ? 200 : 400).json(result);
 });
 
 async function connectToTikTok(cleanUser: string): Promise<{ success: boolean; roomId?: string; error?: string }> {
+  clearReconnect();
   if (activeConn) {
     try {
-      activeConn.disconnect();
+      activeConn.removeAllListeners();
+      await activeConn.disconnect();
     } catch {
       // bỏ qua
     }
@@ -206,32 +229,47 @@ async function connectToTikTok(cleanUser: string): Promise<{ success: boolean; r
 
   const conn = new TikTokLiveConnection(cleanUser, {
     processInitialData: true,
+    fetchRoomInfoOnConnect: false,
     // Lấy danh sách quà cần gói trả phí Euler Stream; sự kiện quà đã có tên và kim cương
     enableExtendedGiftInfo: false,
+    ...(process.env.TIKTOK_SESSION_ID ? { sessionId: process.env.TIKTOK_SESSION_ID } : {}),
+    ...(process.env.SIGN_API_KEY ? { signApiKey: process.env.SIGN_API_KEY } : {}),
   });
 
   conn.on(ControlEvent.CONNECTED, (state: { roomId?: string }) => {
-    console.log(`[TikTok] Đã kết nối @${cleanUser}, room ${state?.roomId}`);
-    liveStats = { ...liveStats, isConnected: true, isConnecting: false, roomId: state?.roomId || '', error: '' };
+    const roomId = state?.roomId || (conn as any)?.roomId || '';
+    console.log(`[TikTok] Đã kết nối @${cleanUser}, room ${roomId}`);
+    liveStats = { ...liveStats, isConnected: true, isConnecting: false, roomId, error: '' };
     broadcast('status', liveStats);
   });
 
   conn.on(ControlEvent.DISCONNECTED, () => {
-    console.log(`[TikTok] Mất kết nối @${cleanUser}`);
-    liveStats = { ...liveStats, isConnected: false, isConnecting: false };
+    console.log(`[TikTok] Mất kết nối @${cleanUser}${manualDisconnect ? '' : ' — tự kết nối lại sau 5s...'}`);
+    liveStats = {
+      ...liveStats,
+      isConnected: false,
+      isConnecting: false,
+      error: manualDisconnect ? '' : 'Mất kết nối, đang tự kết nối lại sau 5s...',
+    };
     broadcast('status', liveStats);
+    scheduleReconnect(5000);
   });
 
   conn.on(WebcastEvent.STREAM_END, () => {
+    manualDisconnect = true;
+    clearReconnect();
     liveStats = { ...liveStats, isConnected: false, isConnecting: false, error: 'Phiên live đã kết thúc' };
     broadcast('status', liveStats);
   });
 
   conn.on(WebcastEvent.CHAT, (data: any) => {
+    const comment = data?.content || data?.comment || '';
+    if (!comment) return;
+    console.log(`[TikTok Chat] ${nickOf(data)}: ${comment}`);
     broadcast('chat', {
       username: userOf(data),
       nickname: nickOf(data),
-      comment: data?.content || data?.comment || '', // proto v3: chữ nằm ở `content`
+      comment, // proto v3: chữ nằm ở `content`
       avatar: avatarOf(data),
       timestamp: Date.now(),
     });
@@ -243,7 +281,7 @@ async function connectToTikTok(cleanUser: string): Promise<{ success: boolean; r
     const username = userOf(data);
     const giftId = data?.giftId || 0;
     const key = `${username}_${giftId}`;
-    const total = data?.repeatCount || 1;
+    const total = Number(data?.repeatCount || data?.comboCount || 1);
     const delta = total - (streakCounts.get(key) || 0);
     const isStreakable = (data?.gift?.type ?? data?.giftDetails?.giftType ?? data?.giftType) === 1;
     if (isStreakable && !data?.repeatEnd) streakCounts.set(key, total);
@@ -255,7 +293,7 @@ async function connectToTikTok(cleanUser: string): Promise<{ success: boolean; r
       nickname: nickOf(data),
       giftName: data?.gift?.name || data?.giftDetails?.giftName || data?.giftName || 'Quà',
       giftId,
-      diamondCount: data?.gift?.diamondCount || data?.diamondCount || data?.giftDetails?.diamondCount || 1,
+      diamondCount: Number(data?.gift?.diamondCount || data?.diamondCount || data?.giftDetails?.diamondCount || 1),
       repeatCount: delta,
       avatar: avatarOf(data),
       timestamp: Date.now(),
@@ -266,27 +304,38 @@ async function connectToTikTok(cleanUser: string): Promise<{ success: boolean; r
     broadcast('member', { username: userOf(data), nickname: nickOf(data), avatar: avatarOf(data), timestamp: Date.now() });
   });
 
-  conn.on(WebcastEvent.FOLLOW, (data: any) => {
+  const emitFollow = (data: any) => {
     broadcast('follow', { username: userOf(data), nickname: nickOf(data), avatar: avatarOf(data), timestamp: Date.now() });
-  });
-
-  conn.on(WebcastEvent.SHARE, (data: any) => {
+  };
+  const emitShare = (data: any) => {
     broadcast('share', { username: userOf(data), nickname: nickOf(data), avatar: avatarOf(data), timestamp: Date.now() });
+  };
+
+  conn.on(WebcastEvent.FOLLOW, emitFollow);
+  conn.on(WebcastEvent.SHARE, emitShare);
+  conn.on(WebcastEvent.SOCIAL, (data: any) => {
+    const action = String(data?.action || '');
+    const disp = String(data?.common?.displayText?.displayType || data?.displayType || '').toLowerCase();
+    if (action === '1' || disp.includes('follow')) emitFollow(data);
+    else if (disp.includes('share')) emitShare(data);
   });
 
   conn.on(WebcastEvent.ROOM_USER, (data: any) => {
-    if (typeof data?.viewerCount === 'number') {
-      liveStats.viewerCount = data.viewerCount;
-      broadcast('roomUser', { viewerCount: data.viewerCount });
+    const viewers = Number(data?.total ?? data?.viewerCount);
+    if (!Number.isNaN(viewers)) {
+      liveStats.viewerCount = viewers;
+      broadcast('roomUser', { viewerCount: viewers });
     }
   });
 
   conn.on(WebcastEvent.LIKE, (data: any) => {
-    if (typeof data?.totalLikeCount === 'number') liveStats.totalLikes = data.totalLikeCount;
+    const count = Number(data?.count ?? data?.likeCount ?? 1) || 1;
+    const total = Number(data?.total ?? data?.totalLikeCount ?? 0);
+    if (total > 0) liveStats.totalLikes = total;
     broadcast('like', {
       username: userOf(data),
       nickname: nickOf(data),
-      likeCount: data?.likeCount || 1,
+      likeCount: count,
       totalLikes: liveStats.totalLikes,
     });
   });
@@ -301,9 +350,6 @@ async function connectToTikTok(cleanUser: string): Promise<{ success: boolean; r
   activeConn = conn;
 
   try {
-    // Chưa LIVE thì thư viện có thể treo mãi ở "Đang kết nối": hỏi TikTok trước, báo lỗi ngay
-    const live = await conn.fetchIsLive().catch(() => true); // hỏi lỗi thì cứ thử kết nối
-    if (!live) throw new Error('TikTok báo tài khoản này CHƯA LIVE. Bấm Phát trực tiếp trong LIVE Studio trước rồi mới kết nối');
     let timer: ReturnType<typeof setTimeout> | undefined;
     const state = await Promise.race([
       conn.connect(),
@@ -311,19 +357,20 @@ async function connectToTikTok(cleanUser: string): Promise<{ success: boolean; r
         timer = setTimeout(() => reject(new Error('quá 30 giây không vào được phòng live')), 30_000);
       }),
     ]).finally(() => clearTimeout(timer));
-    return { success: true, roomId: state?.roomId };
+    return { success: true, roomId: state?.roomId || (conn as any)?.roomId };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     // chỉ dọn nếu chưa có lần bấm Kết nối mới hơn thay chỗ
     if (activeConn === conn) {
       try {
-        conn.disconnect();
+        await conn.disconnect();
       } catch {
         // bỏ qua
       }
       activeConn = null;
       liveStats = { ...liveStats, isConnected: false, isConnecting: false, error: msg };
       broadcast('status', liveStats);
+      scheduleReconnect(5000);
     }
     return {
       success: false,
@@ -332,9 +379,12 @@ async function connectToTikTok(cleanUser: string): Promise<{ success: boolean; r
   }
 }
 
-app.post('/api/tiktok/disconnect', (_req, res) => {
+app.post('/api/tiktok/disconnect', async (_req, res) => {
+  manualDisconnect = true;
+  clearReconnect();
   try {
-    activeConn?.disconnect();
+    activeConn?.removeAllListeners();
+    await activeConn?.disconnect();
   } catch {
     // bỏ qua
   }
@@ -578,6 +628,8 @@ async function start() {
   const autoUser = String(process.env.TIKTOK_USERNAME || '').replace(/^@/, '').trim();
   if (autoUser) {
     console.log(`[TikTok] Tự động kết nối tới @${autoUser}...`);
+    manualDisconnect = false;
+    currentTargetUser = autoUser;
     connectToTikTok(autoUser).then((r) => {
       if (!r.success) console.warn(`[TikTok] Tự động kết nối thất bại: ${r.error}`);
     });
