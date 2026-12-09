@@ -249,9 +249,16 @@ let POINTS_PER_DIAMOND = Number(process.env.POINTS_PER_DIAMOND) || 500; // 1 xu 
 let HEART_ME_POINTS = Number(process.env.HEART_ME_POINTS) || 1000; // Thả Tim đội (Heart Me - 1 xu/ngày) = +1000 điểm
 let MAX_GIFT_SCORE = Math.max(0, MILESTONE_SCORE - 200); // Trần điểm từ quà, phải trả lời đúng ít nhất 1 câu mới chạm mốc Win
 
-function isHeartMeGift(giftName = '') {
+function isHeartMeGift(giftName = '', giftId = 0) {
+  const id = Number(giftId || 0);
+  if (id === 7934) return true;
   const norm = stripVietnameseAccents(String(giftName || '')).toLowerCase().trim();
-  return norm.includes('heart me') || norm.includes('tim doi') || norm.includes('team heart');
+  return (
+    norm.includes('heart me') ||
+    norm.includes('heartme') ||
+    norm.includes('tim doi') ||
+    norm.includes('team heart')
+  );
 }
 
 function setPointsPerDiamond(newPoints) {
@@ -848,7 +855,7 @@ function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1, optio
 
   if (!skipLeaderboardScore) {
     // 1. Tim đội (Heart Me) dùng tham số HEART_ME_POINTS, quà thường dùng POINTS_PER_DIAMOND (Tối đa từ quà là MAX_GIFT_SCORE)
-    const isHeartMe = isHeartMeGift(giftName);
+    const isHeartMe = isHeartMeGift(giftName, options?.giftId);
     pointsFromGift = isHeartMe
       ? count * HEART_ME_POINTS
       : totalDiamonds * POINTS_PER_DIAMOND;
@@ -2333,13 +2340,15 @@ async function connectTikTokLive(usernameOrUrl) {
   tiktokConn.on(WebcastEvent.GIFT, (data) => {
     const { user, uniqueId, avatar } = extractUserFromEvent(data);
     const giftObj = data?.gift || data?.giftDetails || {};
-    const giftName = giftObj?.name || data?.giftName || 'Hoa Hồng';
+    const giftId = Number(data?.giftId || giftObj?.id || 0);
+    const giftName = giftObj?.name || data?.giftName || (giftId === 7934 ? 'Heart Me' : 'Hoa Hồng');
     const diamondCount = Math.max(1, Number(giftObj?.diamondCount || data?.diamondCount || 1));
     const repeatCount = Math.max(1, Number(data?.repeatCount || data?.comboCount || giftObj?.repeat_count || 1));
 
-    // Nhận diện quà tặng dạng combo/streakable (Hoa Hồng 1 xu hoặc quà có cờ combo)
+    // Nhận diện quà tặng dạng combo/streakable (chỉ theo giftType === 1 hoặc cờ combo; không ép mọi quà 1 xu như Heart Me thành combo)
     const giftType = Number(data?.giftDetails?.giftType ?? giftObj?.type ?? giftObj?.gift_type ?? data?.giftType ?? 0);
-    const isStreakable = giftType === 1 || giftObj?.combo === true || diamondCount <= 1;
+    const isHeartMe = isHeartMeGift(giftName, giftId);
+    const isStreakable = !isHeartMe && (giftType === 1 || giftObj?.combo === true);
     const rawRepeatEnd = data?.repeatEnd ?? data?.repeat_end ?? giftObj?.repeat_end;
     const isRepeatEnd = rawRepeatEnd === true || rawRepeatEnd === 1 || rawRepeatEnd === '1';
 
@@ -2352,16 +2361,16 @@ async function connectTikTokLive(usernameOrUrl) {
     const totalDiamonds = diamondCount * repeatCount;
     const displayGiftName = repeatCount > 1 ? `${repeatCount}x ${giftName}` : giftName;
 
-    console.log(`[Quà tặng] ${user} gửi ${displayGiftName} (${totalDiamonds} xu)`);
+    console.log(`[Quà tặng] ${user} gửi ${displayGiftName} (${totalDiamonds} xu, giftId=${giftId}, giftType=${giftType}, repeatEnd=${isRepeatEnd})`);
 
     if (sabotageConfig.enabled && isSabotageCraneGift(giftName, diamondCount)) {
       const giftUser = { uniqueId, nickname: user, avatar };
-      recordGiftDonation(giftUser, giftName, diamondCount, repeatCount, { skipLeaderboardScore: true });
+      recordGiftDonation(giftUser, giftName, diamondCount, repeatCount, { skipLeaderboardScore: true, giftId });
       triggerSabotageResetLeaderboard(giftUser, giftName, totalDiamonds);
       return;
     }
 
-    recordGiftDonation({ uniqueId, nickname: user, avatar }, giftName, diamondCount, repeatCount);
+    recordGiftDonation({ uniqueId, nickname: user, avatar }, giftName, diamondCount, repeatCount, { giftId });
 
     if (giftHintConfig.enabled && totalDiamonds >= giftHintConfig.minDiamonds) {
       revealGiftHints({ uniqueId, nickname: user, avatar, diamonds: totalDiamonds }, giftName, totalDiamonds, false);
