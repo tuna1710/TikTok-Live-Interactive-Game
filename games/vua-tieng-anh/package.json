@@ -1,0 +1,17 @@
+{
+  "name": "vua-tieng-anh-tiktok-live",
+  "version": "1.0.0",
+  "description": "Interactive English Word Puzzle TikTok Live Game - Vua Tiếng Anh",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "socket.io-client": "^4.8.4",
+    "tiktok-live-connector": "^2.1.0"
+  }
+}

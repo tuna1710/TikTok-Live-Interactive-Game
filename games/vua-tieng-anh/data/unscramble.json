@@ -1,0 +1,23 @@
+[
+  {
+    "id": "uns_001",
+    "scrambled": "P - P - A - L - E",
+    "answer": "APPLE",
+    "hint": "Quả táo - Một loại quả rất quen thuộc",
+    "level": "easy"
+  },
+  {
+    "id": "uns_002",
+    "scrambled": "B - A - N - A - N - A",
+    "answer": "BANANA",
+    "hint": "Quả chuối - Loài quả khỉ rất thích",
+    "level": "easy"
+  },
+  {
+    "id": "uns_003",
+    "scrambled": "C - O - M - P - U - T - E - R",
+    "answer": "COMPUTER",
+    "hint": "Máy tính - Thiết bị làm việc và giải trí",
+    "level": "medium"
+  }
+]

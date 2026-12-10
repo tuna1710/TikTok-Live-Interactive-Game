@@ -1,0 +1,16 @@
+[
+  {
+    "id": "idiom_001",
+    "phrase": "Piece of cake",
+    "meaning": "Dễ như ăn bánh / Việc cực kỳ dễ dàng",
+    "example": "The exam was a piece of cake.",
+    "level": "easy"
+  },
+  {
+    "id": "idiom_002",
+    "phrase": "Break a leg",
+    "meaning": "Chúc may mắn (thường dùng trước khi lên sân khấu/thi đấu)",
+    "example": "Break a leg in your presentation!",
+    "level": "medium"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "fb_001",
+    "question": "I am interested _____ learning English.",
+    "options": ["in", "on", "at", "with"],
+    "answer": "in",
+    "hint": "Giới từ đi sau tính từ 'interested'",
+    "level": "medium"
+  },
+  {
+    "id": "fb_002",
+    "question": "She _____ to the gym every morning.",
+    "options": ["go", "goes", "going", "gone"],
+    "answer": "goes",
+    "hint": "Thì hiện tại đơn, chủ ngữ ngôi thứ 3 số ít",
+    "level": "easy"
+  }
+]

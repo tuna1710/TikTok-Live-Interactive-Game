@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vua Tiếng Anh - TikTok Live Interactive Game</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Montserrat', sans-serif; background: transparent; overflow: hidden; }
+    .glass { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+    .glow-text { text-shadow: 0 0 20px rgba(59, 130, 246, 0.8); }
+    @keyframes pulse-slow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+    .animate-pulse-slow { animation: pulse-slow 3s infinite; }
+  </style>
+</head>
+<body class="text-white h-screen w-screen flex flex-col justify-between p-6">
+
+  <!-- TOP BAR: Title & Timer & TikTok Status -->
+  <header class="flex justify-between items-center w-full">
+    <div class="glass px-6 py-3 rounded-2xl flex items-center space-x-4 shadow-2xl">
+      <span class="text-3xl">👑</span>
+      <div>
+        <h1 class="text-2xl font-black tracking-wider bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-500 bg-clip-text text-transparent">VUA TIẾNG ANH</h1>
+        <p class="text-xs text-gray-400">Tương tác TikTok Live</p>
+      </div>
+    </div>
+
+    <!-- Timer / Round Status -->
+    <div id="timer-box" class="glass px-8 py-3 rounded-2xl flex items-center space-x-3 shadow-2xl hidden">
+      <span class="text-xl">⏳</span>
+      <span id="timer-display" class="text-3xl font-black text-yellow-400">30s</span>
+    </div>
+
+    <!-- TikTok Connection Status -->
+    <div id="tiktok-status" class="glass px-5 py-3 rounded-2xl text-sm font-semibold flex items-center space-x-2">
+      <span class="w-3 h-3 rounded-full bg-red-500 animate-ping" id="status-dot"></span>
+      <span id="status-text">Chưa kết nối TikTok</span>
+    </div>
+  </header>
+
+  <!-- MAIN GAME AREA -->
+  <main class="flex flex-col items-center justify-center my-auto w-full max-w-4xl mx-auto">
+    <!-- IDLE STATE -->
+    <div id="state-idle" class="glass p-10 rounded-3xl text-center shadow-2xl animate-pulse-slow w-full">
+      <h2 class="text-4xl font-bold mb-4">🇬🇧 Chào mừng đến với Vua Tiếng Anh!</h2>
+      <p class="text-gray-300 mb-6">Gõ đáp án vào khung chat TikTok Live để ghi điểm và leo bảng xếp hạng.</p>
+      <div class="flex justify-center space-x-4">
+        <button onclick="startGame()" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 px-8 py-4 rounded-xl font-bold text-lg shadow-lg cursor-pointer transition">Bắt Đầu Game</button>
+        <button onclick="connectTikTok()" class="bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 px-8 py-4 rounded-xl font-bold text-lg shadow-lg cursor-pointer transition">Kết Nối TikTok</button>
+      </div>
+    </div>
+
+    <!-- PLAYING STATE / QUESTION CARD -->
+    <div id="state-playing" class="glass p-8 rounded-3xl w-full shadow-2xl hidden border-2 border-blue-500/40">
+      <div class="flex justify-between items-center mb-4">
+        <span id="q-type" class="bg-blue-600/50 text-blue-300 text-xs px-3 py-1 rounded-full uppercase font-bold tracking-wider">Vòng Chơi</span>
+        <span id="q-level" class="text-xs uppercase font-bold text-yellow-400">Cấp độ</span>
+      </div>
+
+      <div class="text-center my-6">
+        <div id="q-prompt" class="text-5xl font-black tracking-widest text-yellow-300 mb-4 glow-text">LOADING...</div>
+        <p id="q-hint" class="text-gray-300 text-lg italic">Gợi ý: Đang tải...</p>
+      </div>
+
+      <!-- Winner announcement banner -->
+      <div id="winner-banner" class="bg-green-600/30 border border-green-500 text-green-300 px-4 py-3 rounded-xl text-center font-bold text-lg hidden animate-bounce">
+        🎉 Chúc mừng <span id="winner-name" class="text-white underline"></span> đã trả lời chính xác (+10 điểm)!
+      </div>
+    </div>
+  </main>
+
+  <!-- BOTTOM: LEADERBOARD & CHAT FEED -->
+  <footer class="grid grid-cols-2 gap-6 w-full max-w-6xl mx-auto">
+    <!-- LEADERBOARD -->
+    <div class="glass p-4 rounded-2xl shadow-xl">
+      <h3 class="text-sm font-bold text-yellow-400 mb-2 uppercase tracking-wider">🏆 Bảng Xếp Hạng Top</h3>
+      <div id="leaderboard-list" class="space-y-2 max-h-28 overflow-y-auto text-sm">
+        <p class="text-gray-400 italic">Chưa có điểm số...</p>
+      </div>
+    </div>
+
+    <!-- LIVE CHAT STREAM -->
+    <div class="glass p-4 rounded-2xl shadow-xl">
+      <h3 class="text-sm font-bold text-pink-400 mb-2 uppercase tracking-wider">💬 TikTok Live Chat</h3>
+      <div id="chat-stream" class="space-y-1 max-h-28 overflow-y-auto text-xs font-mono text-gray-300 flex flex-col-reverse">
+        <div>Đang chờ tin nhắn...</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const socket = io();
+
+    socket.on('gameState', (state) => {
+      const idleBox = document.getElementById('state-idle');
+      const playingBox = document.getElementById('state-playing');
+      const timerBox = document.getElementById('timer-box');
+      const winnerBanner = document.getElementById('winner-banner');
+
+      if (state.status === 'IDLE') {
+        idleBox.classList.remove('hidden');
+        playingBox.classList.add('hidden');
+        timerBox.classList.add('hidden');
+      } else {
+        idleBox.classList.add('hidden');
+        playingBox.classList.remove('hidden');
+        timerBox.classList.remove('hidden');
+
+        if (state.currentQuestion) {
+          document.getElementById('q-type').innerText = `Vòng: ${state.currentQuestion.type}`;
+          document.getElementById('q-level').innerText = `Độ khó: ${state.currentQuestion.level}`;
+          document.getElementById('q-prompt').innerText = state.currentQuestion.prompt;
+          document.getElementById('q-hint').innerText = `Gợi ý: ${state.currentQuestion.hint || state.currentQuestion.meaning || 'Không có gợi ý'}`;
+        }
+
+        if (state.winnerThisRound) {
+          winnerBanner.classList.remove('hidden');
+          document.getElementById('winner-name').innerText = state.winnerThisRound;
+        } else {
+          winnerBanner.classList.add('hidden');
+        }
+
+        updateLeaderboard(state.scores);
+      }
+    });
+
+    socket.on('timer', (time) => {
+      document.getElementById('timer-display').innerText = time + 's';
+    });
+
+    socket.on('correctAnswer', (data) => {
+      // Play sound or TTS if needed
+    });
+
+    socket.on('chatMessage', (msg) => {
+      const chatStream = document.getElementById('chat-stream');
+      const div = document.createElement('div');
+      div.innerHTML = `<span class="text-blue-400 font-bold">@${msg.username}</span>: ${msg.comment}`;
+      chatStream.prepend(div);
+      if (chatStream.children.length > 20) chatStream.lastChild.remove();
+    });
+
+    socket.on('tiktokStatus', (status) => {
+      const statusText = document.getElementById('status-text');
+      const statusDot = document.getElementById('status-dot');
+      if (status.connected) {
+        statusText.innerText = `Đã kết nối @${status.username}`;
+        statusDot.className = "w-3 h-3 rounded-full bg-green-500";
+      } else {
+        statusText.innerText = `Lỗi kết nối TikTok`;
+        statusDot.className = "w-3 h-3 rounded-full bg-red-500";
+      }
+    });
+
+    function startGame() {
+      fetch('/api/game/start', { method: 'POST' });
+    }
+
+    function connectTikTok() {
+      const username = prompt("Nhập TikTok Username (ví dụ: @vuatienganh):", "@vuatienganh");
+      if (username) {
+        fetch('/api/tiktok/connect', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username })
+        });
+      }
+    }
+
+    function updateLeaderboard(scores) {
+      const list = document.getElementById('leaderboard-list');
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      if (sorted.length === 0) {
+        list.innerHTML = `<p class="text-gray-400 italic">Chưa có điểm số...</p>`;
+        return;
+      }
+      list.innerHTML = sorted.slice(0, 5).map(([user, pts], idx) => `
+        <div class="flex justify-between items-center bg-gray-800/60 px-3 py-1.5 rounded-lg">
+          <span class="font-bold text-yellow-300">#${idx+1} @${user}</span>
+          <span class="font-extrabold text-blue-400">${pts} pts</span>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
