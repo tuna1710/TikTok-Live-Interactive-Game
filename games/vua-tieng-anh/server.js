@@ -360,7 +360,7 @@ function triggerIdleReminder(force = false) {
   let ttsText = '';
 
   if (idleReminderToggle && gameState.currentWord) {
-    ttsText = `Xin nhắc lại câu hỏi vòng ${gameState.round}. Chủ đề: ${gameState.currentWord.category}. Gợi ý là: ${gameState.currentWord.hint}`;
+    ttsText = `Round ${gameState.round}! English Challenge! Topic: ${gameState.currentWord.category}. Hint: ${gameState.currentWord.hint}. Let's type your answer in the chat!`
   } else {
     ttsText = getNextIdleLine();
   }
@@ -1343,7 +1343,7 @@ function startNewRound() {
   } else if (gameState.isSpecial500) {
     ttsText = `Vòng ${gameState.round}. Câu hỏi đặc biệt 500 điểm! Chủ đề: ${wordObj.category}. Gợi ý là: ${wordObj.hint}`;
   } else {
-    ttsText = `Vòng ${gameState.round}. Chủ đề ${wordObj.category}. Gợi ý: ${wordObj.hint}`;
+    ttsText = `Round ${gameState.round}! English Challenge! Topic: ${wordObj.category}. Hint: ${wordObj.hint}. Let's guess the word!`
   }
 
   const roundPayload = {
@@ -1414,7 +1414,7 @@ function handleTimeout() {
   console.log(`[Hết giờ] Đáp án là: "${gameState.currentWord?.word}"`);
   gameState.revealedMask = gameState.currentWord.word.split('').map(() => true);
 
-  const ttsText = `Hết giờ! Đáp án chính xác là: ${gameState.currentWord?.word}.`;
+  const ttsText = `Time is up! Hết giờ! Đáp án chính xác là: ${gameState.currentWord?.word}.`
 
   io.emit('roundTimeout', {
     word: gameState.currentWord.word,
@@ -1860,7 +1860,7 @@ function finalizeRoundWinners() {
   } else if (top1.streakCount === 2) {
     ttsText = `Tuyệt vời! ${winnerName} về nhất mở chuỗi 2 câu thắng liên tiếp, nhận ${top1.totalPoints} điểm! Đáp án là: ${target}!`;
   } else {
-    ttsText = `Chúc mừng ${winnerName} về nhất nhận ${top1.totalPoints} điểm! Đáp án chính xác là: ${target}!`;
+    ttsText = `Fantastic! Chúc mừng ${winnerName} đã trả lời đúng từ "${target}" và nhận ${top1.totalPoints} điểm! Great job!`
   }
   if (roundCorrectWinners.length > 1) {
     ttsText += ` Có tất cả ${roundCorrectWinners.length} bạn trả lời đúng vòng này!`;
