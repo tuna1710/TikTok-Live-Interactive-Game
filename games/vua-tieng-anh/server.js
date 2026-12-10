@@ -84,24 +84,7 @@ const io = new Server(server, { cors: { origin: '*' } });
 
 // Quản lý Gói Câu Hỏi (Packs: Gói Đặc Biệt 2.160 câu, Gói Ngày 1 đến Ngày 7 mỗi gói 300 câu...)
 const AVAILABLE_PACKS = [
-  { id: 'special', name: '🌟 Gói Đặc Biệt (2.160 câu tổng hợp)', file: './data/words.json', totalWords: 2160 },
-  { id: 'day_1', name: '📅 Gói Ngày 1: Đời Sống & Thành Ngữ Mới (300 câu)', file: './data/packs/day_1.json', totalWords: 300 },
-  { id: 'day_2', name: '📅 Gói Ngày 2: Ẩm Thực 3 Miền & Quê Hương (300 câu)', file: './data/packs/day_2.json', totalWords: 300 },
-  { id: 'day_3', name: '📅 Gói Ngày 3: Tục Ngữ Dân Gian & Tự Nhiên (300 câu)', file: './data/packs/day_3.json', totalWords: 300 },
-  { id: 'day_4', name: '📅 Gói Ngày 4: Danh Lam Cổ Tích & Con Người (300 câu)', file: './data/packs/day_4.json', totalWords: 300 },
-  { id: 'day_5', name: '📅 Gói Ngày 5: Hot Trend & Đời Sống Xã Hội (300 câu)', file: './data/packs/day_5.json', totalWords: 300 },
-  { id: 'day_6', name: '📅 Gói Ngày 6: Ca Dao Tục Ngữ & Trí Tuệ Dân Gian (300 câu)', file: './data/packs/day_6.json', totalWords: 300 },
-  { id: 'day_7', name: '📅 Gói Ngày 7: Đố Vui Hài Hước & Trend Mạng Xã Hội (300 câu)', file: './data/packs/day_7.json', totalWords: 300 },
-  { id: 'day_8', name: '🟢 Gói Ngày 8: Từ Ngắn Dễ Đoán & Đời Sống Quen Thuộc (4.154 câu)', file: './data/packs/day_8.json', totalWords: 4154 },
-  { id: 'day_9', name: '🟢 Gói Ngày 9: Từ Ngắn Dễ Đoán & Thế Giới Xung Quanh (300 câu)', file: './data/packs/day_9.json', totalWords: 300 },
-  { id: 'day_10', name: '🟢 Gói Ngày 10: Từ Ngắn Dễ Đoán & Khám Phá Cuộc Sống (300 câu)', file: './data/packs/day_10.json', totalWords: 300 },
-  { id: 'day_11', name: '🟢 Gói Ngày 11: Từ Ngắn Dễ Đoán & Nét Đẹp Quê Hương (300 câu)', file: './data/packs/day_11.json', totalWords: 300 },
-  { id: 'day_12', name: '🟢 Gói Ngày 12: Từ Ngắn Dễ Đoán & Ký Ức Tuổi Thơ – Văn Hóa – Nghề Nghiệp (300 câu)', file: './data/packs/day_12.json', totalWords: 300 },
-  { id: 'day_13', name: '🟢 Gói Ngày 13: Từ Ngắn Dễ Đoán & Thể Thao – Du Lịch – Đời Sống Năng Động (300 câu)', file: './data/packs/day_13.json', totalWords: 300 },
-  { id: 'day_14', name: '🟢 Gói Ngày 14: Từ Ngắn Dễ Đoán & Khoa Học – Vũ Trụ – Âm Nhạc – Sáng Tạo (300 câu)', file: './data/packs/day_14.json', totalWords: 300 },
-  { id: 'day_15', name: '🟢 Gói Ngày 15: Từ Ngắn Dễ Đoán & Y Tế – Sức Khỏe – Gia Đình – Đời Sống (300 câu)', file: './data/packs/day_15.json', totalWords: 300 },
-  { id: 'day_16', name: '🟢 Gói Ngày 16: Từ Ngắn Dễ Đoán & Biển Đảo – Đặc Sản – Phong Tục – Cuộc Sống (300 câu)', file: './data/packs/day_16.json', totalWords: 300 },
-  { id: 'day_17', name: '🟢 Gói Ngày 17: Từ Ngắn Dễ Đoán & Từ Láy – Thành Ngữ Ngắn – Đời Sống Quê Hương (300 câu)', file: './data/packs/day_17.json', totalWords: 300 },
+  { id: 'english_core', name: '🇬🇧 English Core Quiz & Vocabulary (Trắc nghiệm & Từ vựng)', file: './data/words.json', totalWords: 10 }
 ];
 let currentPackId = 'special';
 let wordsData = [...require('./data/words.json')];
