@@ -4055,15 +4055,29 @@
       toastNoticeTimer = setTimeout(() => { toastNotice.style.display = 'none'; }, 3000);
     }
 
-    function renderScramble(letters) {
+    function renderScramble(letters, options) {
       scrambleTiles.innerHTML = '';
-      letters.forEach((l, i) => {
-        const div = document.createElement('div');
-        div.className = 'letter-tile';
-        div.textContent = l;
-        div.style.animationDelay = `${(i * 0.15).toFixed(2)}s`;
-        scrambleTiles.appendChild(div);
-      });
+      const scrambleTitleElem = document.querySelector('.scramble-title');
+      
+      if (options && options.length > 0) {
+        if (scrambleTitleElem) scrambleTitleElem.textContent = '🎯 CÁC LỰA CHỌN TRẮC NGHIỆM (A, B, C, D):';
+        options.forEach((opt, i) => {
+          const div = document.createElement('div');
+          div.className = 'option-tile';
+          div.style.cssText = 'background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 12px 18px; border-radius: 12px; font-weight: bold; font-size: 16px; margin-bottom: 8px; border: 1px solid #93c5fd; box-shadow: 0 4px 12px rgba(59,130,246,0.3); text-align: left;';
+          div.textContent = opt;
+          scrambleTiles.appendChild(div);
+        });
+      } else {
+        if (scrambleTitleElem) scrambleTitleElem.textContent = '🔀 TỪ VỰNG HOẶC CÂU HỎI:';
+        (letters || []).forEach((l, i) => {
+          const div = document.createElement('div');
+          div.className = 'letter-tile';
+          div.textContent = l;
+          div.style.animationDelay = `${(i * 0.15).toFixed(2)}s`;
+          scrambleTiles.appendChild(div);
+        });
+      }
     }
 
     function renderTargetSlots(pattern) {
@@ -4253,7 +4267,7 @@
       clueText.textContent = state.hint || 'Hãy nhìn kỹ các chữ cái bị xáo trộn và bình luận!';
       timerSec.textContent = state.timeLeft;
       channelName.textContent = state.connectedChannel || '@vuatiengviet171095';
-      renderScramble(state.scrambledLetters || []);
+      renderScramble(state.scrambledLetters || [], state.options || []);
       renderTargetSlots(state.targetPattern || []);
       updateHiddenCommentAlert(!!state.hiddenCommentWarning, state.skipVotesCount || 0, state.skipVoteRequired || 3);
       updateLeaderboard(state.leaderboard || []);
@@ -4795,7 +4809,7 @@
       timerSec.textContent = state.timeLeft;
       timerCircle.classList.remove('urgent');
       updateHiddenCommentAlert(false);
-      renderScramble(state.scrambledLetters);
+      renderScramble(state.scrambledLetters, state.options);
       renderTargetSlots(state.targetPattern);
       updateGiftHintBadge(state.canRevealMore, state.remainingHiddenLetters);
 
