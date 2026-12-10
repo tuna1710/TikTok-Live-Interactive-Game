@@ -1,158 +1,132 @@
 [
   {
     "id": 1,
-    "word": "APPLE",
-    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
-    "hint": "Gợi ý: Quả táo - Một loại quả rất quen thuộc | Chữ xáo trộn: P - P - A - L - E"
+    "word": "B",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Question: What is the synonym of 'Happy'?\nOptions:\nA. Sad\nB. Joyful\nC. Angry\nD. Tired",
+    "options": [
+      "A. Sad",
+      "B. Joyful",
+      "C. Angry",
+      "D. Tired"
+    ],
+    "answerKey": "B"
   },
   {
     "id": 2,
-    "word": "BANANA",
-    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
-    "hint": "Gợi ý: Quả chuối - Loài quả khỉ rất thích | Chữ xáo trộn: B - A - N - A - N - A"
+    "word": "IN",
+    "category": "Điền Từ Khuyết (Fill in the Blank)",
+    "hint": "Question: I am interested _____ learning English.\nOptions:\nA. on\nB. at\nC. in\nD. with",
+    "options": [
+      "A. on",
+      "B. at",
+      "C. in",
+      "D. with"
+    ],
+    "answerKey": "C"
   },
   {
     "id": 3,
-    "word": "COMPUTER",
-    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
-    "hint": "Gợi ý: Máy tính - Thiết bị làm việc và giải trí | Chữ xáo trộn: C - O - M - P - U - T - E - R"
+    "word": "A",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Question: Which word means 'Cái ô / Dù'?\nOptions:\nA. Umbrella\nB. Computer\nC. Elephant\nD. Banana",
+    "options": [
+      "A. Umbrella",
+      "B. Computer",
+      "C. Elephant",
+      "D. Banana"
+    ],
+    "answerKey": "A"
   },
   {
     "id": 4,
-    "word": "ELEPHANT",
-    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
-    "hint": "Gợi ý: Con voi - Động vật có vòi dài | Chữ xáo trộn: E - L - E - P - H - A - N - T"
+    "word": "GOES",
+    "category": "Điền Từ Khuyết (Fill in the Blank)",
+    "hint": "Question: She _____ to the gym every morning.\nOptions:\nA. go\nB. going\nC. goes\nD. gone",
+    "options": [
+      "A. go",
+      "B. going",
+      "C. goes",
+      "D. gone"
+    ],
+    "answerKey": "C"
   },
   {
     "id": 5,
-    "word": "UMBRELLA",
-    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
-    "hint": "Gợi ý: Cái ô / Dù - Dùng khi trời mưa hoặc nắng | Chữ xáo trộn: U - M - B - R - E - L - L - A"
+    "word": "B",
+    "category": "Thành Ngữ Tiếng Anh (Idioms)",
+    "hint": "Question: What does 'Piece of cake' mean?\nOptions:\nA. Khó khăn\nB. Dễ như ăn bánh\nC. Đắt đỏ\nD. Mệt mỏi",
+    "options": [
+      "A. Khó khăn",
+      "B. Dễ như ăn bánh",
+      "C. Đắt đỏ",
+      "D. Mệt mỏi"
+    ],
+    "answerKey": "B"
   },
   {
     "id": 6,
-    "word": "BUTTERFLY",
-    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
-    "hint": "Gợi ý: Con bướm - Côn trùng có cánh sặc sỡ | Chữ xáo trộn: B - U - T - T - E - R - F - L - Y"
+    "word": "D",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Question: What is the opposite of 'Fast'?\nOptions:\nA. Quick\nB. Rapid\nC. Swift\nD. Slow",
+    "options": [
+      "A. Quick",
+      "B. Rapid",
+      "C. Swift",
+      "D. Slow"
+    ],
+    "answerKey": "D"
   },
   {
     "id": 7,
-    "word": "HELICOPTER",
-    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
-    "hint": "Gợi ý: Máy bay trực thăng | Chữ xáo trộn: H - E - L - I - C - O - P - T - E - R"
+    "word": "FOR",
+    "category": "Điền Từ Khuyết (Fill in the Blank)",
+    "hint": "Question: He has lived in Hanoi _____ 5 years.\nOptions:\nA. since\nB. for\nC. in\nD. at",
+    "options": [
+      "A. since",
+      "B. for",
+      "C. in",
+      "D. at"
+    ],
+    "answerKey": "B"
   },
   {
     "id": 8,
-    "word": "STRAWBERRY",
-    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
-    "hint": "Gợi ý: Quả dâu tây - Quả màu đỏ vị chua ngọt | Chữ xáo trộn: S - T - R - A - W - B - E - R - R - Y"
+    "word": "A",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Question: Choose the correct spelling:\nOptions:\nA. Beautiful\nB. Beautifull\nC. Byutiful\nD. Beautifuly",
+    "options": [
+      "A. Beautiful",
+      "B. Beautifull",
+      "C. Byutiful",
+      "D. Beautifuly"
+    ],
+    "answerKey": "A"
   },
   {
     "id": 9,
-    "word": "CHOCOLATE",
-    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
-    "hint": "Gợi ý: Sô-cô-la - Món ngọt làm từ cacao | Chữ xáo trộn: C - H - O - C - O - L - A - T - E"
+    "word": "C",
+    "category": "Thành Ngữ Tiếng Anh (Idioms)",
+    "hint": "Question: What does 'Under the weather' mean?\nOptions:\nA. Trời đang mưa\nB. Cảm thấy rất vui\nC. Cảm thấy mệt mỏi, không khỏe\nD. Đi du lịch",
+    "options": [
+      "A. Trời đang mưa",
+      "B. Cảm thấy rất vui",
+      "C. Cảm thấy mệt mỏi, không khỏe",
+      "D. Đi du lịch"
+    ],
+    "answerKey": "C"
   },
   {
     "id": 10,
-    "word": "AEROPLANE",
-    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
-    "hint": "Gợi ý: Máy bay - Phương tiện giao thông hàng không | Chữ xáo trộn: A - E - R - O - P - L - A - N - E"
-  },
-  {
-    "id": 11,
-    "word": "IN",
-    "category": "Điền Từ Khuyết (Fill in the Blank)",
-    "hint": "Câu hỏi: I am interested _____ learning English. | Gợi ý: Giới từ đi sau tính từ 'interested'"
-  },
-  {
-    "id": 12,
-    "word": "GOES",
-    "category": "Điền Từ Khuyết (Fill in the Blank)",
-    "hint": "Câu hỏi: She _____ to the gym every morning. | Gợi ý: Thì hiện tại đơn, chủ ngữ ngôi thứ 3 số ít"
-  },
-  {
-    "id": 13,
     "word": "WOULD",
     "category": "Điền Từ Khuyết (Fill in the Blank)",
-    "hint": "Câu hỏi: If I were you, I _____ accept that offer. | Gợi ý: Câu điều kiện loại 2"
-  },
-  {
-    "id": 14,
-    "word": "FOR",
-    "category": "Điền Từ Khuyết (Fill in the Blank)",
-    "hint": "Câu hỏi: He has lived in Hanoi _____ 5 years. | Gợi ý: Dùng với khoảng thời gian trong thì hiện tại hoàn thành"
-  },
-  {
-    "id": 15,
-    "word": "WILL YOU",
-    "category": "Điền Từ Khuyết (Fill in the Blank)",
-    "hint": "Câu hỏi: Open the door, _____? | Gợi ý: Câu mệnh lệnh dạng câu hỏi đuôi"
-  },
-  {
-    "id": 16,
-    "word": "MORE INTERESTING",
-    "category": "Điền Từ Khuyết (Fill in the Blank)",
-    "hint": "Câu hỏi: This book is _____ than that one. | Gợi ý: So sánh hơn với tính từ dài"
-  },
-  {
-    "id": 17,
-    "word": "WERE PLAYING",
-    "category": "Điền Từ Khuyết (Fill in the Blank)",
-    "hint": "Câu hỏi: They _____ football when it started to rain. | Gợi ý: Thì quá khứ tiếp diễn bị hành động khác cắt ngang"
-  },
-  {
-    "id": 18,
-    "word": "AN",
-    "category": "Điền Từ Khuyết (Fill in the Blank)",
-    "hint": "Câu hỏi: My mother is a doctor, and my father is _____ engineer. | Gợi ý: Mạo từ đứng trước danh từ bắt đầu bằng nguyên âm"
-  },
-  {
-    "id": 19,
-    "word": "PIECE OF CAKE",
-    "category": "Thành Ngữ Tiếng Anh (Idioms)",
-    "hint": "Ý nghĩa: Dễ như ăn bánh / Việc cực kỳ dễ dàng | Ví dụ: The exam was a piece of cake."
-  },
-  {
-    "id": 20,
-    "word": "BREAK A LEG",
-    "category": "Thành Ngữ Tiếng Anh (Idioms)",
-    "hint": "Ý nghĩa: Chúc may mắn (thường dùng trước khi lên sân khấu/thi đấu) | Ví dụ: Break a leg in your presentation!"
-  },
-  {
-    "id": 21,
-    "word": "UNDER THE WEATHER",
-    "category": "Thành Ngữ Tiếng Anh (Idioms)",
-    "hint": "Ý nghĩa: Cảm thấy mệt mỏi, không khỏe | Ví dụ: I'm feeling a bit under the weather today."
-  },
-  {
-    "id": 22,
-    "word": "COST AN ARM AND A LEG",
-    "category": "Thành Ngữ Tiếng Anh (Idioms)",
-    "hint": "Ý nghĩa: Đắt cắt cổ / Giá rất đắt đỏ | Ví dụ: That new smartphone costs an arm and a leg."
-  },
-  {
-    "id": 23,
-    "word": "BITE THE BULLET",
-    "category": "Thành Ngữ Tiếng Anh (Idioms)",
-    "hint": "Ý nghĩa: Cắn răng chịu đựng khó khăn / Chấp nhận đương đầu | Ví dụ: We have to bite the bullet and finish this task."
-  },
-  {
-    "id": 24,
-    "word": "HIT THE NAIL ON THE HEAD",
-    "category": "Thành Ngữ Tiếng Anh (Idioms)",
-    "hint": "Ý nghĩa: Nói chuẩn không cần chỉnh / Đoán trúng phóc | Ví dụ: You hit the nail on the head with that answer."
-  },
-  {
-    "id": 25,
-    "word": "SPILL THE BEANS",
-    "category": "Thành Ngữ Tiếng Anh (Idioms)",
-    "hint": "Ý nghĩa: Lộ bí mật / Bật mí bí mật | Ví dụ: Who spilled the beans about the surprise party?"
-  },
-  {
-    "id": 26,
-    "word": "ONCE IN A BLUE MOON",
-    "category": "Thành Ngữ Tiếng Anh (Idioms)",
-    "hint": "Ý nghĩa: Rất hiếm khi / Cả năm mới có một lần | Ví dụ: He goes to the gym once in a blue moon."
+    "hint": "Question: If I were you, I _____ accept that offer.\nOptions:\nA. will\nB. would\nC. can\nD. shall",
+    "options": [
+      "A. will",
+      "B. would",
+      "C. can",
+      "D. shall"
+    ],
+    "answerKey": "B"
   }
 ]
