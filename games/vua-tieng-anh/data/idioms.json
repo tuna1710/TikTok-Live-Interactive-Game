@@ -12,5 +12,47 @@
     "meaning": "Chúc may mắn (thường dùng trước khi lên sân khấu/thi đấu)",
     "example": "Break a leg in your presentation!",
     "level": "medium"
+  },
+  {
+    "id": "idiom_003",
+    "phrase": "Under the weather",
+    "meaning": "Cảm thấy mệt mỏi, không khỏe",
+    "example": "I'm feeling a bit under the weather today.",
+    "level": "medium"
+  },
+  {
+    "id": "idiom_004",
+    "phrase": "Cost an arm and a leg",
+    "meaning": "Đắt cắt cổ / Giá rất đắt đỏ",
+    "example": "That new smartphone costs an arm and a leg.",
+    "level": "hard"
+  },
+  {
+    "id": "idiom_005",
+    "phrase": "Bite the bullet",
+    "meaning": "Cắn răng chịu đựng khó khăn / Chấp nhận đương đầu",
+    "example": "We have to bite the bullet and finish this task.",
+    "level": "hard"
+  },
+  {
+    "id": "idiom_006",
+    "phrase": "Hit the nail on the head",
+    "meaning": "Nói chuẩn không cần chỉnh / Đoán trúng phóc",
+    "example": "You hit the nail on the head with that answer.",
+    "level": "medium"
+  },
+  {
+    "id": "idiom_007",
+    "phrase": "Spill the beans",
+    "meaning": "Lộ bí mật / Bật mí bí mật",
+    "example": "Who spilled the beans about the surprise party?",
+    "level": "medium"
+  },
+  {
+    "id": "idiom_008",
+    "phrase": "Once in a blue moon",
+    "meaning": "Rất hiếm khi / Cả năm mới có một lần",
+    "example": "He goes to the gym once in a blue moon.",
+    "level": "easy"
   }
 ]

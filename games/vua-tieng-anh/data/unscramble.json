@@ -19,5 +19,54 @@
     "answer": "COMPUTER",
     "hint": "Máy tính - Thiết bị làm việc và giải trí",
     "level": "medium"
+  },
+  {
+    "id": "uns_004",
+    "scrambled": "E - L - E - P - H - A - N - T",
+    "answer": "ELEPHANT",
+    "hint": "Con voi - Động vật có vòi dài",
+    "level": "medium"
+  },
+  {
+    "id": "uns_005",
+    "scrambled": "U - M - B - R - E - L - L - A",
+    "answer": "UMBRELLA",
+    "hint": "Cái ô / Dù - Dùng khi trời mưa hoặc nắng",
+    "level": "medium"
+  },
+  {
+    "id": "uns_006",
+    "scrambled": "B - U - T - T - E - R - F - L - Y",
+    "answer": "BUTTERFLY",
+    "hint": "Con bướm - Côn trùng có cánh sặc sỡ",
+    "level": "hard"
+  },
+  {
+    "id": "uns_007",
+    "scrambled": "H - E - L - I - C - O - P - T - E - R",
+    "answer": "HELICOPTER",
+    "hint": "Máy bay trực thăng",
+    "level": "hard"
+  },
+  {
+    "id": "uns_008",
+    "scrambled": "S - T - R - A - W - B - E - R - R - Y",
+    "answer": "STRAWBERRY",
+    "hint": "Quả dâu tây - Quả màu đỏ vị chua ngọt",
+    "level": "hard"
+  },
+  {
+    "id": "uns_009",
+    "scrambled": "C - H - O - C - O - L - A - T - E",
+    "answer": "CHOCOLATE",
+    "hint": "Sô-cô-la - Món ngọt làm từ cacao",
+    "level": "easy"
+  },
+  {
+    "id": "uns_010",
+    "scrambled": "A - E - R - O - P - L - A - N - E",
+    "answer": "AEROPLANE",
+    "hint": "Máy bay - Phương tiện giao thông hàng không",
+    "level": "medium"
   }
 ]
