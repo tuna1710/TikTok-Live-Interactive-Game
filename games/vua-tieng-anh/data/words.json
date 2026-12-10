@@ -1,0 +1,184 @@
+[
+  {
+    "word": "APPLE",
+    "scrambled": "P - P - A - L - E",
+    "hint": "Quả táo - Một loại quả rất quen thuộc",
+    "level": "easy",
+    "type": "unscramble"
+  },
+  {
+    "word": "BANANA",
+    "scrambled": "B - A - N - A - N - A",
+    "hint": "Quả chuối - Loài quả khỉ rất thích",
+    "level": "easy",
+    "type": "unscramble"
+  },
+  {
+    "word": "COMPUTER",
+    "scrambled": "C - O - M - P - U - T - E - R",
+    "hint": "Máy tính - Thiết bị làm việc và giải trí",
+    "level": "medium",
+    "type": "unscramble"
+  },
+  {
+    "word": "ELEPHANT",
+    "scrambled": "E - L - E - P - H - A - N - T",
+    "hint": "Con voi - Động vật có vòi dài",
+    "level": "medium",
+    "type": "unscramble"
+  },
+  {
+    "word": "UMBRELLA",
+    "scrambled": "U - M - B - R - E - L - L - A",
+    "hint": "Cái ô / Dù - Dùng khi trời mưa hoặc nắng",
+    "level": "medium",
+    "type": "unscramble"
+  },
+  {
+    "word": "BUTTERFLY",
+    "scrambled": "B - U - T - T - E - R - F - L - Y",
+    "hint": "Con bướm - Côn trùng có cánh sặc sỡ",
+    "level": "hard",
+    "type": "unscramble"
+  },
+  {
+    "word": "HELICOPTER",
+    "scrambled": "H - E - L - I - C - O - P - T - E - R",
+    "hint": "Máy bay trực thăng",
+    "level": "hard",
+    "type": "unscramble"
+  },
+  {
+    "word": "STRAWBERRY",
+    "scrambled": "S - T - R - A - W - B - E - R - R - Y",
+    "hint": "Quả dâu tây - Quả màu đỏ vị chua ngọt",
+    "level": "hard",
+    "type": "unscramble"
+  },
+  {
+    "word": "CHOCOLATE",
+    "scrambled": "C - H - O - C - O - L - A - T - E",
+    "hint": "Sô-cô-la - Món ngọt làm từ cacao",
+    "level": "easy",
+    "type": "unscramble"
+  },
+  {
+    "word": "AEROPLANE",
+    "scrambled": "A - E - R - O - P - L - A - N - E",
+    "hint": "Máy bay - Phương tiện giao thông hàng không",
+    "level": "medium",
+    "type": "unscramble"
+  },
+  {
+    "word": "in",
+    "scrambled": "I am interested _____ learning English.",
+    "hint": "Điền từ khuyết: Giới từ đi sau tính từ 'interested' (Đáp án: in)",
+    "level": "medium",
+    "type": "fill_blank"
+  },
+  {
+    "word": "goes",
+    "scrambled": "She _____ to the gym every morning.",
+    "hint": "Điền từ khuyết: Thì hiện tại đơn, chủ ngữ ngôi thứ 3 số ít (Đáp án: goes)",
+    "level": "easy",
+    "type": "fill_blank"
+  },
+  {
+    "word": "would",
+    "scrambled": "If I were you, I _____ accept that offer.",
+    "hint": "Điền từ khuyết: Câu điều kiện loại 2 (Đáp án: would)",
+    "level": "hard",
+    "type": "fill_blank"
+  },
+  {
+    "word": "for",
+    "scrambled": "He has lived in Hanoi _____ 5 years.",
+    "hint": "Điền từ khuyết: Dùng với khoảng thời gian trong thì hiện tại hoàn thành (Đáp án: for)",
+    "level": "medium",
+    "type": "fill_blank"
+  },
+  {
+    "word": "will you",
+    "scrambled": "Open the door, _____?",
+    "hint": "Điền từ khuyết: Câu mệnh lệnh dạng câu hỏi đuôi (Đáp án: will you)",
+    "level": "hard",
+    "type": "fill_blank"
+  },
+  {
+    "word": "more interesting",
+    "scrambled": "This book is _____ than that one.",
+    "hint": "Điền từ khuyết: So sánh hơn với tính từ dài (Đáp án: more interesting)",
+    "level": "medium",
+    "type": "fill_blank"
+  },
+  {
+    "word": "were playing",
+    "scrambled": "They _____ football when it started to rain.",
+    "hint": "Điền từ khuyết: Thì quá khứ tiếp diễn bị hành động khác cắt ngang (Đáp án: were playing)",
+    "level": "hard",
+    "type": "fill_blank"
+  },
+  {
+    "word": "an",
+    "scrambled": "My mother is a doctor, and my father is _____ engineer.",
+    "hint": "Điền từ khuyết: Mạo từ đứng trước danh từ bắt đầu bằng nguyên âm (Đáp án: an)",
+    "level": "easy",
+    "type": "fill_blank"
+  },
+  {
+    "word": "Piece of cake",
+    "scrambled": "P - i - e - c - e -   - o - f -   - c - a - k - e",
+    "hint": "Thành ngữ: Dễ như ăn bánh / Việc cực kỳ dễ dàng - Ví dụ: The exam was a piece of cake.",
+    "level": "easy",
+    "type": "idiom"
+  },
+  {
+    "word": "Break a leg",
+    "scrambled": "B - r - e - a - k -   - a -   - l - e - g",
+    "hint": "Thành ngữ: Chúc may mắn (thường dùng trước khi lên sân khấu/thi đấu) - Ví dụ: Break a leg in your presentation!",
+    "level": "medium",
+    "type": "idiom"
+  },
+  {
+    "word": "Under the weather",
+    "scrambled": "U - n - d - e - r -   - t - h - e -   - w - e - a - t - h - e - r",
+    "hint": "Thành ngữ: Cảm thấy mệt mỏi, không khỏe - Ví dụ: I'm feeling a bit under the weather today.",
+    "level": "medium",
+    "type": "idiom"
+  },
+  {
+    "word": "Cost an arm and a leg",
+    "scrambled": "C - o - s - t -   - a - n -   - a - r - m -   - a - n - d -   - a -   - l - e - g",
+    "hint": "Thành ngữ: Đắt cắt cổ / Giá rất đắt đỏ - Ví dụ: That new smartphone costs an arm and a leg.",
+    "level": "hard",
+    "type": "idiom"
+  },
+  {
+    "word": "Bite the bullet",
+    "scrambled": "B - i - t - e -   - t - h - e -   - b - u - l - l - e - t",
+    "hint": "Thành ngữ: Cắn răng chịu đựng khó khăn / Chấp nhận đương đầu - Ví dụ: We have to bite the bullet and finish this task.",
+    "level": "hard",
+    "type": "idiom"
+  },
+  {
+    "word": "Hit the nail on the head",
+    "scrambled": "H - i - t -   - t - h - e -   - n - a - i - l -   - o - n -   - t - h - e -   - h - e - a - d",
+    "hint": "Thành ngữ: Nói chuẩn không cần chỉnh / Đoán trúng phóc - Ví dụ: You hit the nail on the head with that answer.",
+    "level": "medium",
+    "type": "idiom"
+  },
+  {
+    "word": "Spill the beans",
+    "scrambled": "S - p - i - l - l -   - t - h - e -   - b - e - a - n - s",
+    "hint": "Thành ngữ: Lộ bí mật / Bật mí bí mật - Ví dụ: Who spilled the beans about the surprise party?",
+    "level": "medium",
+    "type": "idiom"
+  },
+  {
+    "word": "Once in a blue moon",
+    "scrambled": "O - n - c - e -   - i - n -   - a -   - b - l - u - e -   - m - o - o - n",
+    "hint": "Thành ngữ: Rất hiếm khi / Cả năm mới có một lần - Ví dụ: He goes to the gym once in a blue moon.",
+    "level": "easy",
+    "type": "idiom"
+  }
+]

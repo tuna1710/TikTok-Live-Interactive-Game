@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng Quản Trị MC - Vua Tiếng Việt V2.0</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f0a1e;
+      color: #eee;
+      padding: 20px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.25rem;
+      text-align: center;
+      color: #ffd700;
+      margin-bottom: 6px;
+    }
+    .sub {
+      text-align: center;
+      font-size: 12px;
+      color: #a78bfa;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: #1b1233;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f472b6;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .stat-label { color: #9ca3af; }
+    .stat-val { font-weight: 700; color: #fff; }
+    .stat-val.gold { color: #ffd700; font-size: 16px; }
+
+    button {
+      width: 100%;
+      padding: 11px;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: filter 0.2s, transform 0.1s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+    .btn-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; }
+    .btn-pink { background: linear-gradient(135deg, #ec4899, #be185d); color: #fff; }
+    .btn-green { background: linear-gradient(135deg, #10b981, #047857); color: #fff; }
+    .btn-red { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: #120926;
+      color: #fff;
+      box-sizing: border-box;
+      margin-top: 6px;
+      font-size: 13px;
+    }
+
+    #log {
+      background: #080411;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #34d399;
+      min-height: 24px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>👑 Bảng Điều Khiển Streamer</h1>
+  <div class="sub">Game "Vua Tiếng Việt V2.0" - TikTok Live Interactive</div>
+
+  <!-- Thông tin câu hiện tại -->
+  <div class="card">
+    <div class="card-title">🎯 Câu Đố Hiện Tại (MC Xem Trước)</div>
+    <div class="stat-row">
+      <span class="stat-label">Đáp án đúng:</span>
+      <span class="stat-val gold" id="currentAnswer" style="font-size:18px;font-weight:900;">Đang tải...</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Chủ đề:</span>
+      <span class="stat-val" id="currentCategory" style="font-size:14px;font-weight:700;color:#c084fc;">-</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Gợi ý:</span>
+      <span class="stat-val" id="currentHint" style="font-size:14px;font-weight:700;color:#fef08a;">-</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Thời gian còn lại:</span>
+      <span class="stat-val" id="currentTime">-</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Tiến độ bộ câu hỏi:</span>
+      <span class="stat-val gold" id="deckProgress">-</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Gợi ý mở chữ cái:</span>
+      <span class="stat-val gold" id="hintCanRevealStat">-</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Chuỗi thắng liên tiếp:</span>
+      <span class="stat-val gold" id="currentStreakStat">Chưa có chuỗi</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Rương Kho Báu Tim:</span>
+      <span class="stat-val gold" id="likeChestStat">-</span>
+    </div>
+  </div>
+
+  <!-- Quản Lý Gói Câu Hỏi Live Hôm Nay -->
+  <div class="card" style="border: 1px solid rgba(255, 215, 0, 0.4); box-shadow: 0 0 15px rgba(255, 215, 0, 0.15);">
+    <div class="card-title" style="color: #ffd700;">📦 Chọn Gói Câu Hỏi Live Hôm Nay</div>
+    <div class="stat-row">
+      <span class="stat-label">Gói đang phát:</span>
+      <span class="stat-val gold" id="currentPackName">Đang tải...</span>
+    </div>
+    <div style="margin-top:6px;">
+      <select id="packSelect" onchange="changePack(this.value)">
+        <option value="special">🌟 Gói Đặc Biệt (2.160 câu tổng hợp)</option>
+        <option value="day_1">📅 Gói Ngày 1: Đời Sống & Thành Ngữ Mới (300 câu)</option>
+        <option value="day_2">📅 Gói Ngày 2: Ẩm Thực 3 Miền & Quê Hương (300 câu)</option>
+        <option value="day_3">📅 Gói Ngày 3: Tục Ngữ Dân Gian & Tự Nhiên (300 câu)</option>
+        <option value="day_4">📅 Gói Ngày 4: Danh Lam Cổ Tích & Con Người (300 câu)</option>
+        <option value="day_5">📅 Gói Ngày 5: Hot Trend & Đời Sống Xã Hội (300 câu)</option>
+        <option value="day_6">📅 Gói Ngày 6: Ca Dao Tục Ngữ & Trí Tuệ Dân Gian (300 câu)</option>
+        <option value="day_7">📅 Gói Ngày 7: Đố Vui Hài Hước & Trend Mạng Xã Hội (300 câu)</option>
+        <option value="day_8">🟢 Gói Ngày 8: Từ Ngắn Dễ Đoán & Đời Sống Quen Thuộc (4.154 câu)</option>
+        <option value="day_9">🟢 Gói Ngày 9: Từ Ngắn Dễ Đoán & Thế Giới Xung Quanh (300 câu)</option>
+        <option value="day_10">🟢 Gói Ngày 10: Từ Ngắn Dễ Đoán & Khám Phá Cuộc Sống (300 câu)</option>
+        <option value="day_11">🟢 Gói Ngày 11: Từ Ngắn Dễ Đoán & Nét Đẹp Quê Hương (300 câu)</option>
+        <option value="day_12">🟢 Gói Ngày 12: Từ Ngắn Dễ Đoán & Ký Ức Tuổi Thơ – Văn Hóa – Nghề Nghiệp (300 câu)</option>
+        <option value="day_13">🟢 Gói Ngày 13: Từ Ngắn Dễ Đoán & Thể Thao – Du Lịch – Đời Sống Năng Động (300 câu)</option>
+        <option value="day_14">🟢 Gói Ngày 14: Từ Ngắn Dễ Đoán & Khoa Học – Vũ Trụ – Âm Nhạc – Sáng Tạo (300 câu)</option>
+        <option value="day_15">🟢 Gói Ngày 15: Từ Ngắn Dễ Đoán & Y Tế – Sức Khỏe – Gia Đình – Đời Sống (300 câu)</option>
+        <option value="day_16">🟢 Gói Ngày 16: Từ Ngắn Dễ Đoán & Biển Đảo – Đặc Sản – Phong Tục – Cuộc Sống (300 câu)</option>
+        <option value="day_17">🟢 Gói Ngày 17: Từ Ngắn Dễ Đoán & Từ Láy – Thành Ngữ Ngắn – Đời Sống Quê Hương (300 câu)</option>
+      </select>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;margin-top:6px;">
+      💡 Mỗi ngày live chọn 1 gói riêng biệt (300 câu) để người xem không bị lặp lại câu hỏi!
+    </div>
+  </div>
+
+  <!-- Nút Thao Tác Nhanh -->
+  <div class="card">
+    <div class="card-title">⚡ Thao Tác Trận Đấu</div>
+    <button class="btn-gold" onclick="sendAction('skip')">⏭️ Đổi Sang Câu Đố Khác Ngay</button>
+    <button class="btn-purple" onclick="sendAction('reveal')">💡 Mở Ngay 1 Chữ Cái Gợi Ý</button>
+    <button class="btn-pink" onclick="sendAction('addTime', { seconds: 30 })">⏱️ Cộng Thêm 30 Giây</button>
+    <button class="btn-green" style="margin-top:8px;" onclick="sendAction('triggerTopicVote')">🗳️ Kích Hoạt Bình Chọn Chủ Đề (Vòng 500đ)</button>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.15);">
+      <div style="font-size:12px;color:#fde047;font-weight:700;margin-bottom:6px;">🎯 Tham Số Điểm Để Win (Mặc định 2.000đ):</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="number" id="winScoreInput" min="200" max="1000000" step="100" value="2000" style="margin:0;flex:1;" />
+        <button class="btn-gold" style="margin:0;padding:10px 14px;width:auto;white-space:nowrap;" onclick="saveWinScore()">💾 Lưu Mốc Win</button>
+      </div>
+      <div id="winScoreInfo" style="font-size:11px;color:#94a3b8;margin-top:4px;">Mốc Win: 2.000đ • Trần điểm quà: 1.800đ</div>
+    </div>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.15);">
+      <div style="font-size:12px;color:#38bdf8;font-weight:700;margin-bottom:6px;">🌹 Điểm Quy Đổi Quà Tặng (1 xu = ? điểm):</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input type="number" id="pointsPerDiamondInput" min="1" max="100000" step="50" value="500" style="margin:0;flex:1;" />
+        <button class="btn-purple" style="margin:0;padding:10px 10px;width:auto;" onclick="savePointsPerDiamond(100)">100</button>
+        <button class="btn-purple" style="margin:0;padding:10px 10px;width:auto;" onclick="savePointsPerDiamond(200)">200</button>
+        <button class="btn-purple" style="margin:0;padding:10px 10px;width:auto;" onclick="savePointsPerDiamond(500)">500</button>
+        <button class="btn-gold" style="margin:0;padding:10px 14px;width:auto;white-space:nowrap;" onclick="savePointsPerDiamond()">💾 Lưu</button>
+      </div>
+      <div id="pointsPerDiamondInfo" style="font-size:11px;color:#94a3b8;margin-top:4px;">Hiện tại: 1 xu = +500 điểm</div>
+    </div>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.15);">
+      <div style="font-size:12px;color:#fb923c;font-weight:700;margin-bottom:6px;">🧡 Điểm Thả Tim Đội (Heart Me - 1 xu/ngày):</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input type="number" id="heartMePointsInput" min="1" max="100000" step="100" value="1000" style="margin:0;flex:1;" />
+        <button class="btn-purple" style="margin:0;padding:10px 10px;width:auto;" onclick="saveHeartMePoints(500)">500</button>
+        <button class="btn-purple" style="margin:0;padding:10px 10px;width:auto;" onclick="saveHeartMePoints(1000)">1000</button>
+        <button class="btn-purple" style="margin:0;padding:10px 10px;width:auto;" onclick="saveHeartMePoints(1500)">1500</button>
+        <button class="btn-gold" style="margin:0;padding:10px 14px;width:auto;white-space:nowrap;" onclick="saveHeartMePoints()">💾 Lưu</button>
+      </div>
+      <div id="heartMePointsInfo" style="font-size:11px;color:#94a3b8;margin-top:4px;">Hiện tại: Tim đội = +1.000 điểm</div>
+    </div>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.15);">
+      <div style="font-size:12px;color:#f472b6;font-weight:700;margin-bottom:6px;">🎯 Mục Tiêu Quà (Xu ➜ Vòng Siêu Thưởng 1.000đ):</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="number" id="giftGoalInput" min="1" max="100000" step="5" value="20" style="margin:0;flex:1;" />
+        <button class="btn-pink" style="margin:0;padding:10px 12px;width:auto;white-space:nowrap;" onclick="saveGiftGoal()">💾 Lưu Xu</button>
+        <button class="btn-red" style="margin:0;padding:10px 10px;width:auto;white-space:nowrap;" onclick="sendAction('resetGiftGoal')">🔄</button>
+      </div>
+      <div id="giftGoalInfo" style="font-size:11px;color:#94a3b8;margin-top:4px;">Tiến độ: 0 / 20 xu</div>
+    </div>
+  </div>
+
+  <!-- Kết Thúc Phiên Live (Chào Tạm Biệt & Kêu Gọi Follow) -->
+  <div class="card" style="border: 1px solid rgba(239, 68, 68, 0.45); box-shadow: 0 0 15px rgba(239, 68, 68, 0.12);">
+    <div class="card-title" style="color: #f87171;">👋 Kết Thúc Phiên Live (Chào Tạm Biệt)</div>
+    <label for="endLiveMessageInput" style="font-size:12px;color:#cbd5e1;display:block;margin-bottom:6px;">
+      Lời chào tạm biệt, kêu gọi Follow &amp; hẹn gặp lại (tùy chỉnh trước khi bấm):
+    </label>
+    <textarea id="endLiveMessageInput" rows="3" style="width:100%;box-sizing:border-box;border-radius:8px;border:1px solid rgba(255,255,255,0.18);background:#0f172a;color:#f8fafc;padding:8px 10px;font-size:12px;resize:vertical;">Phiên live Vua Tiếng Việt hôm nay xin phép tạm dừng tại đây. Cảm ơn tất cả mọi người đã đồng hành, thả tim và bình luận nhiệt tình! Đừng quên bấm Follow kênh để nhận thông báo và hẹn gặp lại cả nhà trong phiên live tiếp theo nhé! Tạm biệt!</textarea>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+      <button class="btn-red" style="margin:0;padding:10px;" onclick="endLiveSession()">👋 Kết Thúc Phiên Live</button>
+      <button class="btn-green" style="margin:0;padding:10px;" onclick="resumeLiveSession()">▶️ Tiếp Tục / Mở Lại</button>
+    </div>
+  </div>
+
+  <!-- Streamer Chủ Động Chọn Câu Hỏi -->
+  <div class="card" style="border: 1px solid rgba(16, 185, 129, 0.4); box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);">
+    <div class="card-title" style="color: #34d399;">🎯 Chọn Câu Hỏi Theo Ý Streamer</div>
+
+    <!-- Thông báo kết quả thao tác trực tiếp của Streamer -->
+    <div id="streamerPickAlert" style="display:none;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:700;margin-bottom:10px;text-align:center;"></div>
+
+    <!-- Banner câu hỏi đang chờ phát ở vòng kế -->
+    <div id="pendingWordBanner" style="display:none;background:rgba(16,185,129,0.15);border:1px solid #10b981;padding:10px 12px;border-radius:8px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:11px;color:#34d399;font-weight:700;">⏳ ĐÃ ĐẶT CHO VÒNG KẾ TIẾP:</span>
+        <button class="btn-red" style="margin:0;padding:2px 8px;font-size:11px;width:auto;" onclick="clearPendingWord()">❌ Hủy Đặt</button>
+      </div>
+      <div style="font-size:15px;font-weight:900;color:#fff;margin:4px 0;" id="pendingWordText">-</div>
+      <div style="font-size:12px;color:#cbd5e1;" id="pendingWordHint">-</div>
+      <button class="btn-gold" style="margin-top:6px;padding:6px;font-size:12px;" onclick="playPendingWordNow()">▶️ Phát Câu Này Ngay Bây Giờ</button>
+    </div>
+
+    <!-- 2 Tab Chế Độ -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;">
+      <button id="tabSearchBtn" class="btn-green" style="margin:0;padding:7px;font-size:12px;" onclick="switchWordPickerTab('search')">🔍 Tìm Trong Kho (7.260 câu)</button>
+      <button id="tabCustomBtn" class="btn-purple" style="margin:0;padding:7px;font-size:12px;opacity:0.6;" onclick="switchWordPickerTab('custom')">✍️ Tự Nhập Câu Mới</button>
+    </div>
+
+    <!-- Tab 1: Tra cứu từ kho -->
+    <div id="wordSearchTab">
+      <div style="display:grid;grid-template-columns: 1fr 1fr;gap:6px;margin-bottom:6px;">
+        <select id="wordPackFilterSelect" style="margin:0;padding:8px;font-size:12px;" onchange="onWordPackFilterChange()">
+          <option value="all">🌐 Toàn bộ kho (11.114 câu)</option>
+          <option value="current">📦 Gói đang phát hiện tại</option>
+          <option value="special">🌟 Gói Đặc Biệt (2.160 câu)</option>
+          <option value="day_1">📅 Gói Ngày 1 (300 câu)</option>
+          <option value="day_2">📅 Gói Ngày 2 (300 câu)</option>
+          <option value="day_3">📅 Gói Ngày 3 (300 câu)</option>
+          <option value="day_4">📅 Gói Ngày 4 (300 câu)</option>
+          <option value="day_5">📅 Gói Ngày 5 (300 câu)</option>
+          <option value="day_6">📅 Gói Ngày 6 (300 câu)</option>
+          <option value="day_7">📅 Gói Ngày 7 (300 câu)</option>
+          <option value="day_8">🟢 Gói Ngày 8 (4.154 câu)</option>
+          <option value="day_9">🟢 Gói Ngày 9 (300 câu)</option>
+          <option value="day_10">🟢 Gói Ngày 10 (300 câu)</option>
+          <option value="day_11">🟢 Gói Ngày 11 (300 câu)</option>
+          <option value="day_12">🟢 Gói Ngày 12 (300 câu)</option>
+          <option value="day_13">🟢 Gói Ngày 13 (300 câu)</option>
+          <option value="day_14">🟢 Gói Ngày 14 (300 câu)</option>
+          <option value="day_15">🟢 Gói Ngày 15 (300 câu)</option>
+          <option value="day_16">🟢 Gói Ngày 16 (300 câu)</option>
+          <option value="day_17">🟢 Gói Ngày 17 (300 câu)</option>
+        </select>
+        <select id="wordCategorySelect" style="margin:0;padding:8px;font-size:12px;" onchange="searchWords()">
+          <option value="all">-- Tất cả thể loại --</option>
+        </select>
+      </div>
+      <input type="text" id="wordSearchInput" placeholder="Gõ từ khóa, gợi ý hoặc ID (vd: MÈO, 12, hoa hồng)..." style="margin:0;" oninput="debounceSearchWords()" />
+      <div style="display:flex;justify-content:flex-end;align-items:center;margin-top:6px;font-size:12px;color:#94a3b8;">
+        <span id="wordSearchCount" style="font-size:11px;color:#38bdf8;">Đang tải...</span>
+      </div>
+
+      <div id="wordSearchResults" style="max-height:230px;overflow-y:auto;margin-top:8px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:4px;background:rgba(0,0,0,0.3);">
+        <div style="text-align:center;font-size:12px;color:#64748b;padding:12px;">Đang tải danh sách câu hỏi...</div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Tự tạo câu hỏi thủ công -->
+    <div id="wordCustomTab" style="display:none;">
+      <input type="text" id="customWordInput" placeholder="Từ khóa đáp án (vd: VIỆT NAM VÔ ĐỊCH)" style="margin:0;" />
+      <div style="margin-top:6px;">
+        <input type="text" id="customCategoryInput" placeholder="Thể loại (vd: Thể Thao)" value="Đố Vui" style="margin:0;" />
+      </div>
+      <input type="text" id="customHintInput" placeholder="Gợi ý câu đố (vd: Khẩu hiệu cổ vũ bóng đá rực lửa)" style="margin-top:6px;" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;">
+        <button class="btn-green" style="margin:0;padding:8px;font-size:12px;" onclick="submitCustomWord(true)">▶️ Đố Ngay Câu Này</button>
+        <button class="btn-gold" style="margin:0;padding:8px;font-size:12px;" onclick="submitCustomWord(false)">⏳ Đặt Cho Vòng Sau</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kết Nối Kênh TikTok Live -->
+  <div class="card">
+    <div class="card-title">📡 Kênh TikTok Live Đang Kết Nối</div>
+    <div class="stat-row">
+      <span class="stat-label">Trạng thái Live:</span>
+      <span class="stat-val" id="tiktokStatusText" style="font-size:12px;color:#ffd700;">Đang kiểm tra...</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Số bình luận đã nhận:</span>
+      <span class="stat-val gold" id="totalCommentsCount">0</span>
+    </div>
+    <input type="text" id="channelInput" placeholder="Nhập @username TikTok (vd: @username)" value="@vuatiengviet171095" />
+    <button class="btn-green" style="margin-top:8px;" onclick="changeChannel()">🔗 Kết Nối TikTok Live</button>
+  </div>
+
+  <!-- Thử Nghiệm Giả Lập (Không cần đang Live thật) -->
+  <div class="card">
+    <div class="card-title">🧪 Kiểm Thử Game (Không cần mở Live thật)</div>
+    <input type="text" id="testComment" placeholder="Nhập comment thử (vd: hoa hong)" />
+    <button class="btn-purple" onclick="testComment()">💬 Thử Gửi Comment Đoán</button>
+
+    <!-- Khu vực giả lập Follow -->
+    <div style="margin-top:12px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.15);">
+      <div style="font-size:12px;color:#00f2fe;font-weight:700;margin-bottom:6px;">💖 Giả Lập Follow (Cảm Ơn Follow & Tự Động Mở 3 Ô Chữ):</div>
+      <input type="text" id="followNameInput" placeholder="Tên người follow (vd: Bạn Mới Follow)" style="margin-top:0;" />
+      <button class="btn-pink" style="margin-top:6px;padding:9px;font-size:13px;" onclick="simulateFollowTest()">💖 Thử Follow (Cảm Ơn + Mở 3 Ô Chữ)</button>
+    </div>
+
+    <!-- Khu vực Tặng Quà Mở Chữ Cái (Interactive Gift Hint) -->
+    <div style="margin-top:12px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.15);">
+      <div style="font-size:12px;color:#f59e0b;font-weight:700;margin-bottom:6px;">🎁 Thử Nghiệm Tặng Quà Mở Chữ (1 Xu = 1 Chữ, 10 Xu = 10 Chữ):</div>
+      <input type="text" id="giftHintUserName" placeholder="Tên người tặng quà mở chữ (vd: Bé Mai 🌸)" value="Bé Mai 🌸" style="margin-top:0;" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+        <button class="btn-pink" style="margin-top:0;padding:8px;font-size:12px;" onclick="simulateGiftHintTest('Hoa Hồng', 1)">🌹 Hoa Hồng (1 xu = 1 chữ)</button>
+        <button class="btn-purple" style="margin-top:0;padding:8px;font-size:12px;" onclick="simulateGiftHintTest('Nước Hoa', 10)">💖 Nước Hoa (10 xu = 10 chữ)</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+        <button class="btn-gold" style="margin-top:0;padding:8px;font-size:12px;" onclick="sendAction('reveal')">💡 MC Ép Mở 1 Chữ</button>
+        <button class="btn-green" style="margin-top:0;padding:8px;font-size:12px;" onclick="toggleAutoGiftHint()">⚙️ Bật Tự Mở Chữ</button>
+      </div>
+    </div>
+
+    <!-- Khu vực tặng quà & Vinh danh nhà hảo tâm -->
+    <div style="margin-top:12px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.15);">
+      <div style="font-size:12px;color:#f472b6;font-weight:700;margin-bottom:6px;">🎁 Thử Nghiệm Bảng Vinh Danh Tặng Quà TikTok (+500đ/Xu, Có Avatar):</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+        <input type="text" id="donorNameInput" placeholder="Tên người tặng (vd: Bé Mai VIP)" style="margin-top:0;" />
+        <input type="number" id="donorRepeatInput" placeholder="Số lượng quà (combo)" value="1" min="1" max="100" style="margin-top:0;" />
+      </div>
+      <input type="text" id="donorAvatarInput" placeholder="URL Avatar (để trống sẽ tự sinh avatar đẹp)" style="margin-top:6px;" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+        <button class="btn-pink" style="margin-top:0;padding:8px;font-size:12px;" onclick="simulateCustomGift('Hoa Hồng', 1)">🌹 Hoa Hồng (1 xu)</button>
+        <button class="btn-pink" style="margin-top:0;padding:8px;font-size:12px;" onclick="simulateCustomGiftWithCount('Hoa Hồng', 1, 10)">🌹 Combo 10x Hoa Hồng</button>
+        <button class="btn-purple" style="margin-top:0;padding:8px;font-size:12px;" onclick="simulateCustomGift('Nước Hoa', 10)">💖 Nước Hoa (10 xu)</button>
+        <button class="btn-gold" style="margin-top:0;padding:8px;font-size:12px;" onclick="simulateCustomGift('Tên Lửa', 100)">🚀 Tên Lửa (100 xu)</button>
+        <button class="btn-green" style="margin-top:0;padding:8px;font-size:12px;" onclick="simulateCustomGift('Sư Tử VIP', 500)">🦁 Sư Tử VIP (500 xu)</button>
+        <button class="btn-gold" style="margin-top:0;padding:8px;font-size:12px;" onclick="simulateDonorHonorTest()">🌟 Siêu Bảng Vàng</button>
+      </div>
+      <div style="margin-top:6px;">
+        <button class="btn-red" style="margin-top:0;padding:8px;font-size:12px;width:100%;" onclick="sendAction('skipDonorHonor')">⏭️ Bỏ Qua Vinh Danh Quà</button>
+      </div>
+    </div>
+
+    <!-- Khu vực thử nghiệm Vinh Danh 2.000 điểm & MC Chống Im Lặng -->
+    <div style="margin-top:12px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.15);">
+      <div style="font-size:12px;color:#ffd700;font-weight:700;margin-bottom:6px;">🏆 Vinh Danh 2.000đ (20s) & MC Chống Im Lặng 10s:</div>
+      <input type="text" id="milestoneTestName" placeholder="Tên người vinh danh (vd: Đại Kiện Tướng Tuấn)" style="margin-top:0;" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+        <button class="btn-gold" style="margin-top:0;padding:8px;font-size:12px;" onclick="simulateMilestoneTest()">🎖️ Kích Hoạt Vinh Danh 2.000đ</button>
+        <button class="btn-purple" style="margin-top:0;padding:8px;font-size:12px;" onclick="setScore1900()">🎯 Đặt Điểm 1.900đ (Chờ Đoán 1 Câu)</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+        <button class="btn-cyan" style="margin-top:0;padding:8px;font-size:12px;" onclick="sendAction('simulateIdleReminder')">🎙️ Test MC Chống Im Lặng 10s</button>
+        <button class="btn-red" style="margin-top:0;padding:8px;font-size:12px;" onclick="sendAction('skipMilestone')">⏭️ Bỏ Qua Vinh Danh</button>
+      </div>
+    </div>
+
+    <!-- Khu vực thử nghiệm Chuỗi Thắng Liên Tiếp (Mục 2) -->
+    <div style="margin-top:12px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.15);">
+      <div style="font-size:12px;color:#f97316;font-weight:700;margin-bottom:6px;">🔥 Thử Nghiệm Chuỗi Thắng Liên Tiếp (Combo Win Streak):</div>
+      <input type="text" id="streakUserName" placeholder="Tên người chơi (vd: Cao Thủ Bất Bại)" value="Cao Thủ Bất Bại" style="margin-top:0;" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+        <button class="btn-gold" style="margin-top:0;padding:8px;font-size:12px;" onclick="simulateStreakTest(2)">🔥 Chuỗi x2 (+120đ, x1.2)</button>
+        <button class="btn-pink" style="margin-top:0;padding:8px;font-size:12px;" onclick="simulateStreakTest(3)">🔥🔥 Chuỗi x3 (+150đ, x1.5)</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+        <button class="btn-purple" style="margin-top:0;padding:8px;font-size:12px;" onclick="simulateStreakTest(5)">⚡ Chuỗi x5 (+200đ, x2.0)</button>
+        <button class="btn-red" style="margin-top:0;padding:8px;font-size:12px;" onclick="sendAction('resetStreak')">❄️ Ngắt Chuỗi Thắng</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;">
+      <button class="btn-red" style="margin-top:0;padding:8px;font-size:12px;" onclick="sendAction('resetLeaderboard')">🗑️ Reset Bảng Điểm</button>
+      <button class="btn-red" style="margin-top:0;padding:8px;font-size:12px;" onclick="sendAction('resetDonorLeaderboard')">🗑️ Reset Bảng Quà</button>
+    </div>
+    <button class="btn-red" style="margin-top:6px;padding:8px;font-size:12px;" onclick="if(confirm('Bạn có chắc muốn xóa lịch sử câu đã chơi và xáo lại toàn bộ kho câu hỏi?')) sendAction('resetPlayedWords')">🔄 Reset Lịch Sử Câu Đố (Chơi lại từ đầu)</button>
+  </div>
+
+  <!-- Rương Kho Báu & Mốc Thả Tim (Mục 6) -->
+  <div class="card">
+    <div class="card-title">🎁 Rương Kho Báu & Mốc Thả Tim (Mục 6)</div>
+    <div class="stat-row">
+      <span class="stat-label">Tổng số tim đã nhận:</span>
+      <span class="stat-val gold" id="totalLikesDisplay">0</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Tiến độ rương hiện tại:</span>
+      <span class="stat-val gold" id="chestProgressDisplay">0 / 200 tim (0%)</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label">Số rương đã mở:</span>
+      <span class="stat-val gold" id="chestsOpenedDisplay">0 rương</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+      <button class="btn-pink" style="margin-top:0;padding:8px;font-size:12px;" onclick="simulateLikeTest(20)">❤️ Thả +20 Tim</button>
+      <button class="btn-purple" style="margin-top:0;padding:8px;font-size:12px;" onclick="simulateLikeTest(50)">💖 Thả +50 Tim</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+      <button class="btn-gold" style="margin-top:0;padding:8px;font-size:12px;" onclick="simulateLikeTest(200)">🔥 Thả +200 Tim (Mở Rương)</button>
+      <button class="btn-green" style="margin-top:0;padding:8px;font-size:12px;" onclick="sendAction('triggerLikeChest')">🎁 Ép Mở Rương Ngay</button>
+    </div>
+
+    <div style="margin-top:8px;display:flex;gap:6px;align-items:center;">
+      <select id="chestStepSelect" style="margin-top:0;padding:8px;font-size:12px;" onchange="changeChestStep()">
+        <option value="50">Mốc 50 Tim / rương (Rất nhanh)</option>
+        <option value="100">Mốc 100 Tim / rương (Nhanh)</option>
+        <option value="200" selected>Mốc 200 Tim / rương (Khuyên dùng)</option>
+        <option value="500">Mốc 500 Tim / rương (Đông khán giả)</option>
+        <option value="1000">Mốc 1.000 Tim / rương</option>
+      </select>
+      <button class="btn-red" style="margin-top:0;padding:8px;font-size:12px;white-space:nowrap;width:auto;" onclick="sendAction('resetLikeChest')">🔄 Reset Tim</button>
+    </div>
+  </div>
+
+  <!-- Điều Khiển Giọng Đọc AI (TTS) -->
+  <div class="card">
+    <div class="card-title">🎙️ Giọng Đọc AI (Text-To-Speech)</div>
+    <div class="stat-row">
+      <span class="stat-label">Trạng thái phát tự động:</span>
+      <span class="stat-val" id="ttsStatusVal" style="color:#00e676;">ĐANG BẬT</span>
+    </div>
+    <button class="btn-purple" id="btnToggleTts" onclick="toggleTtsSetting()">🔊 Bật / Tắt Giọng Đọc Game</button>
+    <div style="margin-top:10px;">
+      <input type="text" id="customTtsInput" placeholder="Nhập câu MC muốn đọc (vd: Chào mừng các bạn vào xem live!)" />
+      <button class="btn-pink" style="margin-top:8px;" onclick="sendCustomTts()">📢 Phát Giọng Đọc Này Ngay</button>
+    </div>
+  </div>
+
+  <!-- Thử nghiệm âm thanh -->
+  <div class="card">
+    <div class="card-title">🔊 Kiểm Thử Âm Thanh Loa Máy Tính</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button class="btn-gold" style="padding:8px;font-size:12px;" onclick="testSound('reveal')">🔔 Tiếng Mở Chữ</button>
+      <button class="btn-pink" style="padding:8px;font-size:12px;" onclick="testSound('tick')">⏱️ Tiếng Đếm Ngược</button>
+      <button class="btn-green" style="padding:8px;font-size:12px;" onclick="testSound('win')">🎺 Kèn Thắng Cuộc</button>
+      <button class="btn-red" style="padding:8px;font-size:12px;" onclick="testSound('timeout')">⌛ Tiếng Hết Giờ</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 Nhật Ký Hoạt Động</div>
+    <div id="log">Sẵn sàng</div>
+  </div>
+
+  <script>
+    const log = document.getElementById('log');
+
+    async function sendAction(action, data = {}) {
+      try {
+        log.textContent = 'Đang gửi lệnh: ' + action + '...';
+        const res = await fetch('/admin/api', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action, ...data })
+        });
+        const json = await res.json();
+        log.textContent = 'Phản hồi: ' + JSON.stringify(json, null, 2);
+        loadCurrentState();
+      } catch (e) {
+        log.textContent = 'Lỗi: ' + e.message;
+      }
+    }
+
+    async function loadCurrentState() {
+      try {
+        const res = await fetch('/api/state');
+        const json = await res.json();
+        if (json.ok && json.state) {
+          document.getElementById('currentAnswer').textContent = json.actualWord || '-';
+          document.getElementById('currentCategory').textContent = json.state.category || '-';
+          document.getElementById('currentHint').textContent = json.state.hint || '-';
+          document.getElementById('currentTime').textContent = json.state.timeLeft + ' giây';
+          if (json.state.totalWordsCount !== undefined) {
+            const dp = document.getElementById('deckProgress');
+            if (dp) {
+              dp.textContent = `Đã ra ${json.state.playedWordsCount || 0}/${json.state.totalWordsCount} câu (còn ${json.state.remainingInDeck || 0} câu)`;
+            }
+          }
+          if (json.state.winScoreTarget !== undefined) {
+            currentWinScoreTarget = json.state.winScoreTarget;
+            const wsInput = document.getElementById('winScoreInput');
+            if (wsInput && document.activeElement !== wsInput) {
+              wsInput.value = json.state.winScoreTarget;
+            }
+            const wsInfo = document.getElementById('winScoreInfo');
+            if (wsInfo) {
+              const maxGift = json.state.maxGiftScore ?? Math.max(0, json.state.winScoreTarget - 200);
+              wsInfo.textContent = `Mốc Win: ${json.state.winScoreTarget.toLocaleString('vi-VN')}đ • Trần điểm quà: ${maxGift.toLocaleString('vi-VN')}đ`;
+            }
+          }
+          if (json.state.pointsPerDiamond !== undefined) {
+            const ppdInput = document.getElementById('pointsPerDiamondInput');
+            if (ppdInput && document.activeElement !== ppdInput) {
+              ppdInput.value = json.state.pointsPerDiamond;
+            }
+            const ppdInfo = document.getElementById('pointsPerDiamondInfo');
+            if (ppdInfo) {
+              ppdInfo.textContent = `Hiện tại: 1 xu = +${Number(json.state.pointsPerDiamond).toLocaleString('vi-VN')} điểm`;
+            }
+          }
+          if (json.state.giftGoal) {
+            const ggInput = document.getElementById('giftGoalInput');
+            if (ggInput && document.activeElement !== ggInput) {
+              ggInput.value = json.state.giftGoal.step;
+            }
+            const ggInfo = document.getElementById('giftGoalInfo');
+            if (ggInfo) {
+              const statusTxt = json.state.giftGoal.pendingSuperRound ? ' • 🌟 ĐÃ MỞ VÒNG 1.000Đ!' : '';
+              ggInfo.textContent = `Tiến độ: ${json.state.giftGoal.currentDiamonds} / ${json.state.giftGoal.step} xu (${json.state.giftGoal.cyclesCompleted} vòng)${statusTxt}`;
+            }
+          }
+          const statText = document.getElementById('tiktokStatusText');
+          if (statText) {
+            statText.textContent = json.state.tiktokStatusMsg || (json.state.tiktokConnected ? '🟢 Đã kết nối' : '🔴 Chưa kết nối');
+            statText.style.color = json.state.tiktokConnected ? '#00e676' : (json.state.tiktokConnecting ? '#ffd700' : '#ef4444');
+          }
+          const hintStat = document.getElementById('hintCanRevealStat');
+          if (hintStat && json.state.remainingHiddenLetters !== undefined) {
+            const remain = json.state.remainingHiddenLetters;
+            const can = json.state.canRevealMore;
+            hintStat.textContent = can ? `Còn ${remain} chữ (có thể mở ${Math.max(0, remain - 1)} chữ)` : `Chỉ còn ${remain} chữ (ĐÃ KHÓA)`;
+            hintStat.style.color = can ? '#00e676' : '#ffd700';
+          }
+          const cntText = document.getElementById('totalCommentsCount');
+          if (cntText) {
+            cntText.textContent = json.state.totalCommentsReceived || 0;
+          }
+          if (json.state.ttsEnabled !== undefined) {
+            const ttsVal = document.getElementById('ttsStatusVal');
+            if (ttsVal) {
+              ttsVal.textContent = json.state.ttsEnabled ? 'ĐANG BẬT' : 'ĐÃ TẮT';
+              ttsVal.style.color = json.state.ttsEnabled ? '#00e676' : '#ef4444';
+            }
+            const btnTts = document.getElementById('btnToggleTts');
+            if (btnTts) {
+              btnTts.textContent = json.state.ttsEnabled ? '🔇 Tắt Giọng Đọc Game' : '🔊 Bật Giọng Đọc Game';
+            }
+          }
+          if (json.state.sabotageConfig) {
+            sabotageEnabled = !!json.state.sabotageConfig.enabled;
+            const sabBadge = document.getElementById('sabotageStatusBadge');
+            if (sabBadge) {
+              sabBadge.textContent = sabotageEnabled ? 'ĐANG BẬT' : 'ĐÃ TẮT';
+              sabBadge.style.color = sabotageEnabled ? '#00e676' : '#ef4444';
+            }
+            const btnSab = document.getElementById('btnToggleSabotage');
+            if (btnSab) {
+              btnSab.textContent = sabotageEnabled ? '🛑 Tắt Phá Hoại' : '✅ Bật Phá Hoại';
+            }
+          }
+          const streakStat = document.getElementById('currentStreakStat');
+          if (streakStat) {
+            if (json.state.currentStreak && json.state.currentStreak.count >= 2) {
+              const s = json.state.currentStreak;
+              streakStat.textContent = `${s.streakBadge} ${s.nickname} (Chuỗi x${s.count} - x${s.multiplier})`;
+              streakStat.style.color = '#ff9800';
+            } else {
+              streakStat.textContent = 'Chưa có chuỗi';
+              streakStat.style.color = '#94a3b8';
+            }
+          }
+          if (json.state.likeChest) {
+            const lc = json.state.likeChest;
+            const cs = document.getElementById('likeChestStat');
+            if (cs) cs.textContent = `${lc.chestLikes}/${lc.milestoneStep} tim (${lc.percent}%) - Đã mở ${lc.chestsOpened} rương`;
+            const tl = document.getElementById('totalLikesDisplay');
+            if (tl) tl.textContent = lc.currentLikes || 0;
+            const cp = document.getElementById('chestProgressDisplay');
+            if (cp) cp.textContent = `${lc.chestLikes} / ${lc.milestoneStep} tim (${lc.percent}%)`;
+            const co = document.getElementById('chestsOpenedDisplay');
+            if (co) co.textContent = `${lc.chestsOpened} rương`;
+          }
+          const pBanner = document.getElementById('pendingWordBanner');
+          if (pBanner) {
+            if (json.state.pendingStreamerWord) {
+              pBanner.style.display = 'block';
+              const pw = json.state.pendingStreamerWord;
+              const bossBadge = pw.isBoss ? '🔥 [TRÙM x2] ' : '';
+              document.getElementById('pendingWordText').textContent = `${bossBadge}#${pw.id || 'Custom'}: ${pw.word} (${pw.category})`;
+              document.getElementById('pendingWordHint').textContent = `Gợi ý: ${pw.hint}`;
+            } else {
+              pBanner.style.display = 'none';
+            }
+          }
+          if (json.state.currentPackName) {
+            const cpName = document.getElementById('currentPackName');
+            if (cpName) cpName.textContent = json.state.currentPackName;
+            const pSel = document.getElementById('packSelect');
+            const fSel = document.getElementById('wordPackFilterSelect');
+            if (Array.isArray(json.state.availablePacks) && json.state.availablePacks.length > 0) {
+              const masterTotal = json.state.masterTotalWords || json.state.availablePacks.reduce((s, p) => s + (Number(p.totalWords) || 0), 0);
+              const packsSig = json.state.availablePacks.map(p => `${p.id}:${p.totalWords}:${p.name}`).join('|') + `|M:${masterTotal}`;
+              if (pSel && pSel.dataset.packsSig !== packsSig) {
+                pSel.innerHTML = json.state.availablePacks.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+                pSel.dataset.packsSig = packsSig;
+              }
+              if (fSel && fSel.dataset.packsSig !== packsSig) {
+                const prevFilter = fSel.value || 'all';
+                const packOpts = json.state.availablePacks.map(p => {
+                  const shortTitle = p.name.split(':')[0].replace(/\([\d.,]+\s*câu.*\)/i, '').trim();
+                  const countStr = (Number(p.totalWords) || 0).toLocaleString('vi-VN');
+                  return `<option value="${p.id}">${shortTitle} (${countStr} câu)</option>`;
+                }).join('');
+                fSel.innerHTML =
+                  `<option value="all">🌐 Toàn bộ kho (${masterTotal.toLocaleString('vi-VN')} câu)</option>` +
+                  `<option value="current">📦 Gói đang phát hiện tại</option>` +
+                  packOpts;
+                fSel.value = prevFilter;
+                fSel.dataset.packsSig = packsSig;
+              }
+            }
+            if (pSel && json.state.currentPackId && pSel.value !== json.state.currentPackId) {
+              pSel.value = json.state.currentPackId;
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    function changePack(packId) {
+      if (!packId) return;
+      sendAction('selectPack', { packId });
+      setTimeout(() => {
+        loadWordCategories();
+        searchWords();
+      }, 350);
+    }
+
+    function simulateLikeTest(count = 20) {
+      sendAction('simulateLike', { count, nickname: 'Khán Giả Thả Tim' });
+    }
+
+    function changeChestStep() {
+      const milestoneStep = Number(document.getElementById('chestStepSelect').value) || 200;
+      sendAction('updateChestConfig', { milestoneStep });
+    }
+
+    function simulateStreakTest(count = 2) {
+      const user = document.getElementById('streakUserName').value.trim() || 'Cao Thủ Bất Bại';
+      sendAction('simulateStreak', { nickname: user, count });
+    }
+
+    function simulateGiftHintTest(giftName = 'Hoa Hồng', diamonds = 1) {
+      const user = document.getElementById('giftHintUserName').value.trim() || 'Bé Mai 🌸';
+      sendAction('simulateGiftHint', { nickname: user, giftName, diamonds });
+    }
+
+    let isAutoGiftHintEnabled = true;
+    function toggleAutoGiftHint() {
+      isAutoGiftHintEnabled = !isAutoGiftHintEnabled;
+      sendAction('updateGiftHintConfig', { enabled: isAutoGiftHintEnabled });
+    }
+
+    function toggleTtsSetting() {
+      sendAction('toggleTts');
+    }
+
+    function sendCustomTts() {
+      const text = document.getElementById('customTtsInput').value.trim();
+      if (!text) return alert('Vui lòng nhập nội dung muốn đọc');
+      sendAction('speak', { text });
+      document.getElementById('customTtsInput').value = '';
+    }
+
+    function changeChannel() {
+      const channel = document.getElementById('channelInput').value.trim();
+      const sessionId = (document.getElementById('sessionIdInput')?.value || '').trim();
+      if (!channel) return alert('Vui lòng nhập username');
+      sendAction('setChannel', { channel, sessionId });
+    }
+
+    function testComment() {
+      const text = document.getElementById('testComment').value.trim();
+      if (!text) return alert('Vui lòng nhập nội dung comment');
+      sendAction('simulateChat', { text, user: 'StreamerTest' });
+      document.getElementById('testComment').value = '';
+    }
+
+    function simulateCustomGift(giftName, diamonds) {
+      const user = document.getElementById('donorNameInput').value.trim() || 'Khán Giả VIP';
+      const repeatCount = Math.max(1, parseInt(document.getElementById('donorRepeatInput')?.value) || 1);
+      const avatar = document.getElementById('donorAvatarInput')?.value.trim() || '';
+      sendAction('simulateGift', { user, giftName, diamonds, repeatCount, avatar });
+    }
+
+    function simulateCustomGiftWithCount(giftName, diamonds, count = 10) {
+      const user = document.getElementById('donorNameInput').value.trim() || 'Khán Giả VIP';
+      const avatar = document.getElementById('donorAvatarInput')?.value.trim() || '';
+      sendAction('simulateGift', { user, giftName, diamonds, repeatCount: count, avatar });
+    }
+
+    function simulateFollowTest() {
+      const nickname = document.getElementById('followNameInput').value.trim() || 'Khán Giả Mới';
+      sendAction('simulateFollow', {
+        nickname: nickname,
+        uniqueId: nickname.toLowerCase().replace(/[\s\W]+/g, '_')
+      });
+    }
+
+    function simulateDonorHonorTest() {
+      const name = document.getElementById('donorNameInput').value.trim() || 'Đại Gia Tuấn';
+      sendAction('simulateDonorHonor', {
+        nickname: name,
+        diamonds: 500,
+        duration: 20
+      });
+    }
+
+    let currentWinScoreTarget = 2000;
+
+    function saveWinScore() {
+      const val = Number(document.getElementById('winScoreInput')?.value);
+      if (!Number.isFinite(val) || val < 200) {
+        return alert('Mốc điểm Win phải >= 200!');
+      }
+      sendAction('setWinScore', { winScore: val });
+    }
+
+    function savePointsPerDiamond(presetVal) {
+      const input = document.getElementById('pointsPerDiamondInput');
+      const val = presetVal !== undefined ? Number(presetVal) : Number(input?.value);
+      if (!Number.isFinite(val) || val < 1 || val > 100000) {
+        return alert('Điểm mỗi 1 xu quà phải từ 1 đến 100.000!');
+      }
+      if (input && presetVal !== undefined) input.value = val;
+      sendAction('setPointsPerDiamond', { pointsPerDiamond: val });
+    }
+
+    function saveHeartMePoints(presetVal) {
+      const input = document.getElementById('heartMePointsInput');
+      const val = presetVal !== undefined ? Number(presetVal) : Number(input?.value);
+      if (!Number.isFinite(val) || val < 1 || val > 100000) {
+        return alert('Điểm cộng Tim đội phải từ 1 đến 100.000!');
+      }
+      if (input && presetVal !== undefined) input.value = val;
+      sendAction('setHeartMePoints', { heartMePoints: val });
+    }
+
+    function saveGiftGoal() {
+      const val = Number(document.getElementById('giftGoalInput')?.value);
+      if (!Number.isFinite(val) || val < 1) {
+        return alert('Mục tiêu xu phải >= 1!');
+      }
+      sendAction('setGiftGoal', { step: val });
+    }
+
+    function simulateMilestoneTest() {
+      const name = document.getElementById('milestoneTestName').value.trim() || 'Đại Kiện Tướng Tuấn';
+      sendAction('simulateMilestone', {
+        nickname: name,
+        uniqueId: name.toLowerCase().replace(/[\s\W]+/g, '_'),
+        score: currentWinScoreTarget,
+        wins: 20,
+        duration: 20
+      });
+    }
+
+    function setScore1900() {
+      const name = document.getElementById('milestoneTestName').value.trim() || 'Người Chơi Test';
+      const nearWin = Math.max(0, currentWinScoreTarget - 200);
+      sendAction('setUserScore', {
+        nickname: name,
+        uniqueId: name.toLowerCase().replace(/[\s\W]+/g, '_'),
+        score: nearWin,
+        wins: 19
+      });
+    }
+
+    // Audio Engine cho trang Admin
+    let adminAudioCtx = null;
+    function getAdminAudio() {
+      if (!adminAudioCtx) adminAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (adminAudioCtx.state === 'suspended') adminAudioCtx.resume();
+      return adminAudioCtx;
+    }
+    function playAdminTone(freq, type = 'sine', dur = 0.15) {
+      try {
+        const ctx = getAdminAudio();
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        g.gain.setValueAtTime(0.2, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+    function testSound(type) {
+      if (type === 'reveal') {
+        playAdminTone(659.25, 'triangle', 0.12);
+        setTimeout(() => playAdminTone(880, 'triangle', 0.15), 80);
+        setTimeout(() => playAdminTone(1318.51, 'sine', 0.3), 160);
+      } else if (type === 'tick') {
+        playAdminTone(880, 'triangle', 0.06);
+      } else if (type === 'win') {
+        playAdminTone(523.25, 'triangle', 0.12);
+        setTimeout(() => playAdminTone(659.25, 'triangle', 0.12), 100);
+        setTimeout(() => playAdminTone(783.99, 'triangle', 0.15), 200);
+        setTimeout(() => playAdminTone(1046.50, 'triangle', 0.4), 320);
+      } else if (type === 'timeout') {
+        playAdminTone(220, 'sawtooth', 0.25);
+        setTimeout(() => playAdminTone(164.81, 'sawtooth', 0.4), 200);
+      }
+    }
+
+    // Streamer Word Picker Logic
+    let searchDebounceTimer = null;
+    let streamerAlertTimer = null;
+
+    function showStreamerAlert(msg, isSuccess = true) {
+      const el = document.getElementById('streamerPickAlert');
+      if (!el) return;
+      clearTimeout(streamerAlertTimer);
+      el.textContent = msg;
+      el.style.display = 'block';
+      el.style.background = isSuccess ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)';
+      el.style.border = isSuccess ? '1px solid #10b981' : '1px solid #ef4444';
+      el.style.color = isSuccess ? '#34d399' : '#f87171';
+      streamerAlertTimer = setTimeout(() => {
+        el.style.display = 'none';
+      }, 4000);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function debounceSearchWords() {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(searchWords, 250);
+    }
+
+    function switchWordPickerTab(tab) {
+      const isSearch = tab === 'search';
+      document.getElementById('wordSearchTab').style.display = isSearch ? 'block' : 'none';
+      document.getElementById('wordCustomTab').style.display = isSearch ? 'none' : 'block';
+      document.getElementById('tabSearchBtn').style.opacity = isSearch ? '1' : '0.6';
+      document.getElementById('tabCustomBtn').style.opacity = isSearch ? '0.6' : '1';
+    }
+
+    function onWordPackFilterChange() {
+      loadWordCategories();
+      searchWords();
+    }
+
+    async function loadWordCategories() {
+      try {
+        const packId = document.getElementById('wordPackFilterSelect')?.value || 'all';
+        const res = await fetch(`/api/words/categories?scope=${encodeURIComponent(packId)}`);
+        const json = await res.json();
+        if (json.ok && Array.isArray(json.categories)) {
+          const sel = document.getElementById('wordCategorySelect');
+          if (sel) {
+            const currentVal = sel.value;
+            sel.innerHTML = '<option value="all">-- Tất cả thể loại (' + json.categories.length + ') --</option>' +
+              json.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+            if (json.categories.includes(currentVal)) {
+              sel.value = currentVal;
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function searchWords() {
+      const q = (document.getElementById('wordSearchInput')?.value || '').trim();
+      const cat = document.getElementById('wordCategorySelect')?.value || 'all';
+      const packId = document.getElementById('wordPackFilterSelect')?.value || 'all';
+      const container = document.getElementById('wordSearchResults');
+      const countLabel = document.getElementById('wordSearchCount');
+
+      if (!container) return;
+
+      try {
+        const params = new URLSearchParams({ q, category: cat, packId, limit: '40' });
+        const res = await fetch(`/api/words/search?${params.toString()}`);
+        const json = await res.json();
+
+        if (!json.ok || !json.words) {
+          container.innerHTML = '<div style="color:#ef4444;padding:8px;text-align:center;">Lỗi tải câu hỏi</div>';
+          return;
+        }
+
+        if (countLabel) {
+          countLabel.textContent = `Tìm thấy ${json.total} câu (hiện ${json.words.length})`;
+        }
+
+        if (json.masterTotal) {
+          const tabBtn = document.getElementById('tabSearchBtn');
+          if (tabBtn) tabBtn.textContent = `🔍 Tìm Trong Kho (${json.masterTotal.toLocaleString('vi-VN')} câu)`;
+        }
+
+        if (json.words.length === 0) {
+          container.innerHTML = '<div style="color:#64748b;padding:12px;text-align:center;">Không tìm thấy câu hỏi phù hợp</div>';
+          return;
+        }
+
+        container.innerHTML = json.words.map(w => {
+          const safeWord = escapeHtml(w.word);
+          const safeCat = escapeHtml(w.category);
+          const safeHint = escapeHtml(w.hint);
+          const safePack = escapeHtml(w.packName || '');
+          const safePackId = escapeHtml(w.packId || '');
+          return `
+            <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:6px 8px;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+                  <span style="font-size:10px;background:#3b82f6;color:#fff;padding:1px 5px;border-radius:3px;font-weight:700;">#${w.id}</span>
+                  <span style="font-size:10px;background:#059669;color:#fff;padding:1px 5px;border-radius:3px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${safePack}">${safePack}</span>
+                  <span style="font-size:10px;background:rgba(255,255,255,0.1);color:#ffd700;padding:1px 5px;border-radius:3px;">${safeCat}</span>
+                  <span style="font-weight:700;font-size:13px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${safeWord}</span>
+                </div>
+                <div style="font-size:11px;color:#94a3b8;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${safeHint}">${safeHint}</div>
+              </div>
+              <div style="display:flex;gap:4px;flex-shrink:0;">
+                <button class="btn-green" style="margin:0;padding:5px 8px;font-size:11px;width:auto;" onclick="selectWord('${w.id}', '${safePackId}', true)" title="Phát câu này ngay lập tức">▶️ Ngay</button>
+                <button class="btn-gold" style="margin:0;padding:5px 8px;font-size:11px;width:auto;" onclick="selectWord('${w.id}', '${safePackId}', false)" title="Đặt cho vòng kế tiếp">⏳ Sau</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (e) {
+        container.innerHTML = `<div style="color:#ef4444;padding:8px;text-align:center;">Lỗi: ${e.message}</div>`;
+      }
+    }
+
+    async function selectWord(wordId, packId, playNow) {
+      try {
+        log.textContent = 'Đang gửi lệnh: ' + (playNow ? 'playWordNow' : 'setNextWord') + '...';
+        const res = await fetch('/admin/api', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: playNow ? 'playWordNow' : 'setNextWord', wordId, packId })
+        });
+        const json = await res.json();
+        log.textContent = 'Phản hồi: ' + JSON.stringify(json, null, 2);
+        if (json.ok) {
+          showStreamerAlert(json.message || (playNow ? '✅ Đã phát câu hỏi ngay lập tức!' : '⏳ Đã đặt cho vòng kế tiếp!'), true);
+        } else {
+          showStreamerAlert('❌ Lỗi: ' + (json.message || 'Không thể chọn câu hỏi'), false);
+        }
+        loadCurrentState();
+      } catch (e) {
+        log.textContent = 'Lỗi: ' + e.message;
+        showStreamerAlert('❌ Lỗi: ' + e.message, false);
+      }
+    }
+
+    async function submitCustomWord(playNow) {
+      const word = document.getElementById('customWordInput')?.value.trim();
+      const category = document.getElementById('customCategoryInput')?.value.trim() || 'Tự Chọn';
+      const hint = document.getElementById('customHintInput')?.value.trim() || 'Câu đố do Streamer tạo';
+
+      if (!word) {
+        showStreamerAlert('⚠️ Vui lòng nhập từ khóa đáp án!', false);
+        alert('Vui lòng nhập từ khóa đáp án!');
+        return;
+      }
+
+      try {
+        log.textContent = 'Đang gửi câu hỏi tự nhập...';
+        const res = await fetch('/admin/api', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: playNow ? 'playWordNow' : 'setNextWord', word, category, hint })
+        });
+        const json = await res.json();
+        log.textContent = 'Phản hồi: ' + JSON.stringify(json, null, 2);
+        if (json.ok) {
+          showStreamerAlert(json.message || (playNow ? `✅ Đã phát: "${word}"!` : `⏳ Đã xếp: "${word}" vào vòng sau!`), true);
+          document.getElementById('customWordInput').value = '';
+          document.getElementById('customHintInput').value = '';
+        } else {
+          showStreamerAlert('❌ Lỗi: ' + (json.message || 'Không thể tạo câu hỏi'), false);
+        }
+        loadCurrentState();
+      } catch (e) {
+        log.textContent = 'Lỗi: ' + e.message;
+        showStreamerAlert('❌ Lỗi: ' + e.message, false);
+      }
+    }
+
+    async function playPendingWordNow() {
+      try {
+        const res = await fetch('/admin/api', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'playPendingWordNow' })
+        });
+        const json = await res.json();
+        log.textContent = 'Phản hồi: ' + JSON.stringify(json, null, 2);
+        if (json.ok) {
+          showStreamerAlert(json.message || '✅ Đã phát câu hỏi đặt trước ngay lập tức!', true);
+        } else {
+          showStreamerAlert('❌ ' + (json.message || 'Lỗi phát câu đặt trước'), false);
+        }
+        loadCurrentState();
+      } catch (e) {
+        showStreamerAlert('❌ Lỗi: ' + e.message, false);
+      }
+    }
+
+    async function clearPendingWord() {
+      try {
+        const res = await fetch('/admin/api', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'clearPendingWord' })
+        });
+        const json = await res.json();
+        log.textContent = 'Phản hồi: ' + JSON.stringify(json, null, 2);
+        showStreamerAlert(json.message || '❌ Đã hủy câu hỏi đặt trước.', true);
+        loadCurrentState();
+      } catch (e) {
+        showStreamerAlert('❌ Lỗi: ' + e.message, false);
+      }
+    }
+
+    loadWordCategories();
+    searchWords();
+
+    function endLiveSession() {
+      const msgEl = document.getElementById('endLiveMessageInput');
+      const message = msgEl ? msgEl.value.trim() : '';
+      sendAction('endLive', { message });
+    }
+
+    function resumeLiveSession() {
+      sendAction('resumeLive');
+    }
+
+    setInterval(loadCurrentState, 2000);
+    loadCurrentState();
+  </script>
+</body>
+</html>
