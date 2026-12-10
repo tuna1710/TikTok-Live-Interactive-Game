@@ -1,24 +1,23 @@
 const fs = require('fs');
 const path = require('path');
 
-// Normalize and load English question files into vua-tieng-anh server format
 const dataDir = path.join(__dirname, 'data');
 const unscrambleFile = path.join(dataDir, 'unscramble.json');
 const fillBlankFile = path.join(dataDir, 'fill_blank.json');
 const idiomsFile = path.join(dataDir, 'idioms.json');
 
-// We can create a unified words.json or load them dynamically
 let allEnglishWords = [];
+let idCounter = 1;
+
 try {
   if (fs.existsSync(unscrambleFile)) {
     const raw = JSON.parse(fs.readFileSync(unscrambleFile, 'utf8'));
     for (const item of raw) {
       allEnglishWords.push({
-        word: item.answer,
-        scrambled: item.scrambled,
-        hint: item.hint || 'Giải mã từ tiếng Anh',
-        level: item.level || 'medium',
-        type: 'unscramble'
+        id: idCounter++,
+        word: (item.answer || '').toUpperCase().trim(),
+        category: 'Đảo Chữ Tiếng Anh (Unscramble)',
+        hint: `Gợi ý: ${item.hint} | Chữ xáo trộn: ${item.scrambled}`
       });
     }
   }
@@ -26,11 +25,10 @@ try {
     const raw = JSON.parse(fs.readFileSync(fillBlankFile, 'utf8'));
     for (const item of raw) {
       allEnglishWords.push({
-        word: item.answer,
-        scrambled: item.question,
-        hint: `Điền từ khuyết: ${item.hint || ''} (Đáp án: ${item.answer})`,
-        level: item.level || 'medium',
-        type: 'fill_blank'
+        id: idCounter++,
+        word: (item.answer || '').toUpperCase().trim(),
+        category: 'Điền Từ Khuyết (Fill in the Blank)',
+        hint: `Câu hỏi: ${item.question} | Gợi ý: ${item.hint}`
       });
     }
   }
@@ -38,21 +36,25 @@ try {
     const raw = JSON.parse(fs.readFileSync(idiomsFile, 'utf8'));
     for (const item of raw) {
       allEnglishWords.push({
-        word: item.phrase,
-        scrambled: item.phrase.split('').join(' - '),
-        hint: `Thành ngữ: ${item.meaning} - Ví dụ: ${item.example}`,
-        level: item.level || 'hard',
-        type: 'idiom'
+        id: idCounter++,
+        word: (item.phrase || '').toUpperCase().trim(),
+        category: 'Thành Ngữ Tiếng Anh (Idioms)',
+        hint: `Ý nghĩa: ${item.meaning} | Ví dụ: ${item.example}`
       });
     }
   }
   
   if (allEnglishWords.length === 0) {
-    allEnglishWords.push({ word: 'APPLE', scrambled: 'P - P - A - L - E', hint: 'Quả táo', level: 'easy', type: 'unscramble' });
+    allEnglishWords.push({
+      id: 1,
+      word: 'APPLE',
+      category: 'Đảo Chữ Tiếng Anh',
+      hint: 'Quả táo'
+    });
   }
 
   fs.writeFileSync(path.join(dataDir, 'words.json'), JSON.stringify(allEnglishWords, null, 2), 'utf8');
-  console.log(`Successfully generated words.json with ${allEnglishWords.length} English questions.`);
+  console.log(`Successfully generated valid words.json with ${allEnglishWords.length} questions.`);
 } catch (e) {
-  console.error('Error generating English words.json:', e);
+  console.error('Error generating words.json:', e);
 }

@@ -1,184 +1,158 @@
 [
   {
+    "id": 1,
     "word": "APPLE",
-    "scrambled": "P - P - A - L - E",
-    "hint": "Quả táo - Một loại quả rất quen thuộc",
-    "level": "easy",
-    "type": "unscramble"
+    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
+    "hint": "Gợi ý: Quả táo - Một loại quả rất quen thuộc | Chữ xáo trộn: P - P - A - L - E"
   },
   {
+    "id": 2,
     "word": "BANANA",
-    "scrambled": "B - A - N - A - N - A",
-    "hint": "Quả chuối - Loài quả khỉ rất thích",
-    "level": "easy",
-    "type": "unscramble"
+    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
+    "hint": "Gợi ý: Quả chuối - Loài quả khỉ rất thích | Chữ xáo trộn: B - A - N - A - N - A"
   },
   {
+    "id": 3,
     "word": "COMPUTER",
-    "scrambled": "C - O - M - P - U - T - E - R",
-    "hint": "Máy tính - Thiết bị làm việc và giải trí",
-    "level": "medium",
-    "type": "unscramble"
+    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
+    "hint": "Gợi ý: Máy tính - Thiết bị làm việc và giải trí | Chữ xáo trộn: C - O - M - P - U - T - E - R"
   },
   {
+    "id": 4,
     "word": "ELEPHANT",
-    "scrambled": "E - L - E - P - H - A - N - T",
-    "hint": "Con voi - Động vật có vòi dài",
-    "level": "medium",
-    "type": "unscramble"
+    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
+    "hint": "Gợi ý: Con voi - Động vật có vòi dài | Chữ xáo trộn: E - L - E - P - H - A - N - T"
   },
   {
+    "id": 5,
     "word": "UMBRELLA",
-    "scrambled": "U - M - B - R - E - L - L - A",
-    "hint": "Cái ô / Dù - Dùng khi trời mưa hoặc nắng",
-    "level": "medium",
-    "type": "unscramble"
+    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
+    "hint": "Gợi ý: Cái ô / Dù - Dùng khi trời mưa hoặc nắng | Chữ xáo trộn: U - M - B - R - E - L - L - A"
   },
   {
+    "id": 6,
     "word": "BUTTERFLY",
-    "scrambled": "B - U - T - T - E - R - F - L - Y",
-    "hint": "Con bướm - Côn trùng có cánh sặc sỡ",
-    "level": "hard",
-    "type": "unscramble"
+    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
+    "hint": "Gợi ý: Con bướm - Côn trùng có cánh sặc sỡ | Chữ xáo trộn: B - U - T - T - E - R - F - L - Y"
   },
   {
+    "id": 7,
     "word": "HELICOPTER",
-    "scrambled": "H - E - L - I - C - O - P - T - E - R",
-    "hint": "Máy bay trực thăng",
-    "level": "hard",
-    "type": "unscramble"
+    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
+    "hint": "Gợi ý: Máy bay trực thăng | Chữ xáo trộn: H - E - L - I - C - O - P - T - E - R"
   },
   {
+    "id": 8,
     "word": "STRAWBERRY",
-    "scrambled": "S - T - R - A - W - B - E - R - R - Y",
-    "hint": "Quả dâu tây - Quả màu đỏ vị chua ngọt",
-    "level": "hard",
-    "type": "unscramble"
+    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
+    "hint": "Gợi ý: Quả dâu tây - Quả màu đỏ vị chua ngọt | Chữ xáo trộn: S - T - R - A - W - B - E - R - R - Y"
   },
   {
+    "id": 9,
     "word": "CHOCOLATE",
-    "scrambled": "C - H - O - C - O - L - A - T - E",
-    "hint": "Sô-cô-la - Món ngọt làm từ cacao",
-    "level": "easy",
-    "type": "unscramble"
+    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
+    "hint": "Gợi ý: Sô-cô-la - Món ngọt làm từ cacao | Chữ xáo trộn: C - H - O - C - O - L - A - T - E"
   },
   {
+    "id": 10,
     "word": "AEROPLANE",
-    "scrambled": "A - E - R - O - P - L - A - N - E",
-    "hint": "Máy bay - Phương tiện giao thông hàng không",
-    "level": "medium",
-    "type": "unscramble"
+    "category": "Đảo Chữ Tiếng Anh (Unscramble)",
+    "hint": "Gợi ý: Máy bay - Phương tiện giao thông hàng không | Chữ xáo trộn: A - E - R - O - P - L - A - N - E"
   },
   {
-    "word": "in",
-    "scrambled": "I am interested _____ learning English.",
-    "hint": "Điền từ khuyết: Giới từ đi sau tính từ 'interested' (Đáp án: in)",
-    "level": "medium",
-    "type": "fill_blank"
+    "id": 11,
+    "word": "IN",
+    "category": "Điền Từ Khuyết (Fill in the Blank)",
+    "hint": "Câu hỏi: I am interested _____ learning English. | Gợi ý: Giới từ đi sau tính từ 'interested'"
   },
   {
-    "word": "goes",
-    "scrambled": "She _____ to the gym every morning.",
-    "hint": "Điền từ khuyết: Thì hiện tại đơn, chủ ngữ ngôi thứ 3 số ít (Đáp án: goes)",
-    "level": "easy",
-    "type": "fill_blank"
+    "id": 12,
+    "word": "GOES",
+    "category": "Điền Từ Khuyết (Fill in the Blank)",
+    "hint": "Câu hỏi: She _____ to the gym every morning. | Gợi ý: Thì hiện tại đơn, chủ ngữ ngôi thứ 3 số ít"
   },
   {
-    "word": "would",
-    "scrambled": "If I were you, I _____ accept that offer.",
-    "hint": "Điền từ khuyết: Câu điều kiện loại 2 (Đáp án: would)",
-    "level": "hard",
-    "type": "fill_blank"
+    "id": 13,
+    "word": "WOULD",
+    "category": "Điền Từ Khuyết (Fill in the Blank)",
+    "hint": "Câu hỏi: If I were you, I _____ accept that offer. | Gợi ý: Câu điều kiện loại 2"
   },
   {
-    "word": "for",
-    "scrambled": "He has lived in Hanoi _____ 5 years.",
-    "hint": "Điền từ khuyết: Dùng với khoảng thời gian trong thì hiện tại hoàn thành (Đáp án: for)",
-    "level": "medium",
-    "type": "fill_blank"
+    "id": 14,
+    "word": "FOR",
+    "category": "Điền Từ Khuyết (Fill in the Blank)",
+    "hint": "Câu hỏi: He has lived in Hanoi _____ 5 years. | Gợi ý: Dùng với khoảng thời gian trong thì hiện tại hoàn thành"
   },
   {
-    "word": "will you",
-    "scrambled": "Open the door, _____?",
-    "hint": "Điền từ khuyết: Câu mệnh lệnh dạng câu hỏi đuôi (Đáp án: will you)",
-    "level": "hard",
-    "type": "fill_blank"
+    "id": 15,
+    "word": "WILL YOU",
+    "category": "Điền Từ Khuyết (Fill in the Blank)",
+    "hint": "Câu hỏi: Open the door, _____? | Gợi ý: Câu mệnh lệnh dạng câu hỏi đuôi"
   },
   {
-    "word": "more interesting",
-    "scrambled": "This book is _____ than that one.",
-    "hint": "Điền từ khuyết: So sánh hơn với tính từ dài (Đáp án: more interesting)",
-    "level": "medium",
-    "type": "fill_blank"
+    "id": 16,
+    "word": "MORE INTERESTING",
+    "category": "Điền Từ Khuyết (Fill in the Blank)",
+    "hint": "Câu hỏi: This book is _____ than that one. | Gợi ý: So sánh hơn với tính từ dài"
   },
   {
-    "word": "were playing",
-    "scrambled": "They _____ football when it started to rain.",
-    "hint": "Điền từ khuyết: Thì quá khứ tiếp diễn bị hành động khác cắt ngang (Đáp án: were playing)",
-    "level": "hard",
-    "type": "fill_blank"
+    "id": 17,
+    "word": "WERE PLAYING",
+    "category": "Điền Từ Khuyết (Fill in the Blank)",
+    "hint": "Câu hỏi: They _____ football when it started to rain. | Gợi ý: Thì quá khứ tiếp diễn bị hành động khác cắt ngang"
   },
   {
-    "word": "an",
-    "scrambled": "My mother is a doctor, and my father is _____ engineer.",
-    "hint": "Điền từ khuyết: Mạo từ đứng trước danh từ bắt đầu bằng nguyên âm (Đáp án: an)",
-    "level": "easy",
-    "type": "fill_blank"
+    "id": 18,
+    "word": "AN",
+    "category": "Điền Từ Khuyết (Fill in the Blank)",
+    "hint": "Câu hỏi: My mother is a doctor, and my father is _____ engineer. | Gợi ý: Mạo từ đứng trước danh từ bắt đầu bằng nguyên âm"
   },
   {
-    "word": "Piece of cake",
-    "scrambled": "P - i - e - c - e -   - o - f -   - c - a - k - e",
-    "hint": "Thành ngữ: Dễ như ăn bánh / Việc cực kỳ dễ dàng - Ví dụ: The exam was a piece of cake.",
-    "level": "easy",
-    "type": "idiom"
+    "id": 19,
+    "word": "PIECE OF CAKE",
+    "category": "Thành Ngữ Tiếng Anh (Idioms)",
+    "hint": "Ý nghĩa: Dễ như ăn bánh / Việc cực kỳ dễ dàng | Ví dụ: The exam was a piece of cake."
   },
   {
-    "word": "Break a leg",
-    "scrambled": "B - r - e - a - k -   - a -   - l - e - g",
-    "hint": "Thành ngữ: Chúc may mắn (thường dùng trước khi lên sân khấu/thi đấu) - Ví dụ: Break a leg in your presentation!",
-    "level": "medium",
-    "type": "idiom"
+    "id": 20,
+    "word": "BREAK A LEG",
+    "category": "Thành Ngữ Tiếng Anh (Idioms)",
+    "hint": "Ý nghĩa: Chúc may mắn (thường dùng trước khi lên sân khấu/thi đấu) | Ví dụ: Break a leg in your presentation!"
   },
   {
-    "word": "Under the weather",
-    "scrambled": "U - n - d - e - r -   - t - h - e -   - w - e - a - t - h - e - r",
-    "hint": "Thành ngữ: Cảm thấy mệt mỏi, không khỏe - Ví dụ: I'm feeling a bit under the weather today.",
-    "level": "medium",
-    "type": "idiom"
+    "id": 21,
+    "word": "UNDER THE WEATHER",
+    "category": "Thành Ngữ Tiếng Anh (Idioms)",
+    "hint": "Ý nghĩa: Cảm thấy mệt mỏi, không khỏe | Ví dụ: I'm feeling a bit under the weather today."
   },
   {
-    "word": "Cost an arm and a leg",
-    "scrambled": "C - o - s - t -   - a - n -   - a - r - m -   - a - n - d -   - a -   - l - e - g",
-    "hint": "Thành ngữ: Đắt cắt cổ / Giá rất đắt đỏ - Ví dụ: That new smartphone costs an arm and a leg.",
-    "level": "hard",
-    "type": "idiom"
+    "id": 22,
+    "word": "COST AN ARM AND A LEG",
+    "category": "Thành Ngữ Tiếng Anh (Idioms)",
+    "hint": "Ý nghĩa: Đắt cắt cổ / Giá rất đắt đỏ | Ví dụ: That new smartphone costs an arm and a leg."
   },
   {
-    "word": "Bite the bullet",
-    "scrambled": "B - i - t - e -   - t - h - e -   - b - u - l - l - e - t",
-    "hint": "Thành ngữ: Cắn răng chịu đựng khó khăn / Chấp nhận đương đầu - Ví dụ: We have to bite the bullet and finish this task.",
-    "level": "hard",
-    "type": "idiom"
+    "id": 23,
+    "word": "BITE THE BULLET",
+    "category": "Thành Ngữ Tiếng Anh (Idioms)",
+    "hint": "Ý nghĩa: Cắn răng chịu đựng khó khăn / Chấp nhận đương đầu | Ví dụ: We have to bite the bullet and finish this task."
   },
   {
-    "word": "Hit the nail on the head",
-    "scrambled": "H - i - t -   - t - h - e -   - n - a - i - l -   - o - n -   - t - h - e -   - h - e - a - d",
-    "hint": "Thành ngữ: Nói chuẩn không cần chỉnh / Đoán trúng phóc - Ví dụ: You hit the nail on the head with that answer.",
-    "level": "medium",
-    "type": "idiom"
+    "id": 24,
+    "word": "HIT THE NAIL ON THE HEAD",
+    "category": "Thành Ngữ Tiếng Anh (Idioms)",
+    "hint": "Ý nghĩa: Nói chuẩn không cần chỉnh / Đoán trúng phóc | Ví dụ: You hit the nail on the head with that answer."
   },
   {
-    "word": "Spill the beans",
-    "scrambled": "S - p - i - l - l -   - t - h - e -   - b - e - a - n - s",
-    "hint": "Thành ngữ: Lộ bí mật / Bật mí bí mật - Ví dụ: Who spilled the beans about the surprise party?",
-    "level": "medium",
-    "type": "idiom"
+    "id": 25,
+    "word": "SPILL THE BEANS",
+    "category": "Thành Ngữ Tiếng Anh (Idioms)",
+    "hint": "Ý nghĩa: Lộ bí mật / Bật mí bí mật | Ví dụ: Who spilled the beans about the surprise party?"
   },
   {
-    "word": "Once in a blue moon",
-    "scrambled": "O - n - c - e -   - i - n -   - a -   - b - l - u - e -   - m - o - o - n",
-    "hint": "Thành ngữ: Rất hiếm khi / Cả năm mới có một lần - Ví dụ: He goes to the gym once in a blue moon.",
-    "level": "easy",
-    "type": "idiom"
+    "id": 26,
+    "word": "ONCE IN A BLUE MOON",
+    "category": "Thành Ngữ Tiếng Anh (Idioms)",
+    "hint": "Ý nghĩa: Rất hiếm khi / Cả năm mới có một lần | Ví dụ: He goes to the gym once in a blue moon."
   }
 ]
