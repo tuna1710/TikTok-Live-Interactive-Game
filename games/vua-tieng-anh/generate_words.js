@@ -3,21 +3,20 @@ const path = require('path');
 
 const dataDir = path.join(__dirname, 'data');
 
-// High engagement English Speed Quiz questions (Multiple Choice & Fill in the Blank)
 const englishQuizQuestions = [
   {
     id: 1,
     word: "B",
     category: "Trắc Nghiệm Tốc Độ (A/B/C/D)",
-    hint: "Question: What is the synonym of 'Happy'?\nOptions:\nA. Sad\nB. Joyful\nC. Angry\nD. Tired",
+    hint: "What is the synonym of 'Happy'?",
     options: ["A. Sad", "B. Joyful", "C. Angry", "D. Tired"],
     answerKey: "B"
   },
   {
     id: 2,
-    word: "IN",
-    category: "Điền Từ Khuyết (Fill in the Blank)",
-    hint: "Question: I am interested _____ learning English.\nOptions:\nA. on\nB. at\nC. in\nD. with",
+    word: "C",
+    category: "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    hint: "I am interested _____ learning English.",
     options: ["A. on", "B. at", "C. in", "D. with"],
     answerKey: "C"
   },
@@ -25,15 +24,15 @@ const englishQuizQuestions = [
     id: 3,
     word: "A",
     category: "Trắc Nghiệm Tốc Độ (A/B/C/D)",
-    hint: "Question: Which word means 'Cái ô / Dù'?\nOptions:\nA. Umbrella\nB. Computer\nC. Elephant\nD. Banana",
+    hint: "Which word means 'Cái ô / Dù'?",
     options: ["A. Umbrella", "B. Computer", "C. Elephant", "D. Banana"],
     answerKey: "A"
   },
   {
     id: 4,
-    word: "GOES",
-    category: "Điền Từ Khuyết (Fill in the Blank)",
-    hint: "Question: She _____ to the gym every morning.\nOptions:\nA. go\nB. going\nC. goes\nD. gone",
+    word: "C",
+    category: "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    hint: "She _____ to the gym every morning.",
     options: ["A. go", "B. going", "C. goes", "D. gone"],
     answerKey: "C"
   },
@@ -41,7 +40,7 @@ const englishQuizQuestions = [
     id: 5,
     word: "B",
     category: "Thành Ngữ Tiếng Anh (Idioms)",
-    hint: "Question: What does 'Piece of cake' mean?\nOptions:\nA. Khó khăn\nB. Dễ như ăn bánh\nC. Đắt đỏ\nD. Mệt mỏi",
+    hint: "What does 'Piece of cake' mean?",
     options: ["A. Khó khăn", "B. Dễ như ăn bánh", "C. Đắt đỏ", "D. Mệt mỏi"],
     answerKey: "B"
   },
@@ -49,15 +48,15 @@ const englishQuizQuestions = [
     id: 6,
     word: "D",
     category: "Trắc Nghiệm Tốc Độ (A/B/C/D)",
-    hint: "Question: What is the opposite of 'Fast'?\nOptions:\nA. Quick\nB. Rapid\nC. Swift\nD. Slow",
+    hint: "What is the opposite of 'Fast'?",
     options: ["A. Quick", "B. Rapid", "C. Swift", "D. Slow"],
     answerKey: "D"
   },
   {
     id: 7,
-    word: "FOR",
-    category: "Điền Từ Khuyết (Fill in the Blank)",
-    hint: "Question: He has lived in Hanoi _____ 5 years.\nOptions:\nA. since\nB. for\nC. in\nD. at",
+    word: "B",
+    category: "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    hint: "He has lived in Hanoi _____ 5 years.",
     options: ["A. since", "B. for", "C. in", "D. at"],
     answerKey: "B"
   },
@@ -65,7 +64,7 @@ const englishQuizQuestions = [
     id: 8,
     word: "A",
     category: "Trắc Nghiệm Tốc Độ (A/B/C/D)",
-    hint: "Question: Choose the correct spelling:\nOptions:\nA. Beautiful\nB. Beautifull\nC. Byutiful\nD. Beautifuly",
+    hint: "Choose the correct spelling:",
     options: ["A. Beautiful", "B. Beautifull", "C. Byutiful", "D. Beautifuly"],
     answerKey: "A"
   },
@@ -73,15 +72,15 @@ const englishQuizQuestions = [
     id: 9,
     word: "C",
     category: "Thành Ngữ Tiếng Anh (Idioms)",
-    hint: "Question: What does 'Under the weather' mean?\nOptions:\nA. Trời đang mưa\nB. Cảm thấy rất vui\nC. Cảm thấy mệt mỏi, không khỏe\nD. Đi du lịch",
+    hint: "What does 'Under the weather' mean?",
     options: ["A. Trời đang mưa", "B. Cảm thấy rất vui", "C. Cảm thấy mệt mỏi, không khỏe", "D. Đi du lịch"],
     answerKey: "C"
   },
   {
     id: 10,
-    word: "WOULD",
-    category: "Điền Từ Khuyết (Fill in the Blank)",
-    hint: "Question: If I were you, I _____ accept that offer.\nOptions:\nA. will\nB. would\nC. can\nD. shall",
+    word: "B",
+    category: "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    hint: "If I were you, I _____ accept that offer.",
     options: ["A. will", "B. would", "C. can", "D. shall"],
     answerKey: "B"
   }
@@ -89,7 +88,7 @@ const englishQuizQuestions = [
 
 try {
   fs.writeFileSync(path.join(dataDir, 'words.json'), JSON.stringify(englishQuizQuestions, null, 2), 'utf8');
-  console.log(`Successfully generated English Quiz words.json with ${englishQuizQuestions.length} questions.`);
+  console.log(`Successfully generated clean words.json with ${englishQuizQuestions.length} questions.`);
 } catch (e) {
   console.error('Error generating words.json:', e);
 }

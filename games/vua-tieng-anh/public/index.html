@@ -4061,10 +4061,11 @@
       
       if (options && options.length > 0) {
         if (scrambleTitleElem) scrambleTitleElem.textContent = '🎯 CÁC LỰA CHỌN TRẮC NGHIỆM (A, B, C, D):';
+        scrambleTiles.style.cssText = 'display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%;';
         options.forEach((opt, i) => {
           const div = document.createElement('div');
           div.className = 'option-tile';
-          div.style.cssText = 'background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 12px 18px; border-radius: 12px; font-weight: bold; font-size: 16px; margin-bottom: 8px; border: 1px solid #93c5fd; box-shadow: 0 4px 12px rgba(59,130,246,0.3); text-align: left;';
+          div.style.cssText = 'background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: #fff; padding: 14px 16px; border-radius: 12px; font-weight: bold; font-size: 16px; border: 2px solid #60a5fa; box-shadow: 0 4px 15px rgba(37,99,235,0.4); text-align: left; display: flex; align-items: center;';
           div.textContent = opt;
           scrambleTiles.appendChild(div);
         });
@@ -4262,6 +4263,7 @@
 
     // Socket Events
     socket.on('gameState', state => {
+      window._hasOptions = (state.options && state.options.length > 0);
       roundNumber.textContent = state.round || 1;
       categoryLabel.textContent = state.category || 'Đố Vui';
       clueText.textContent = state.hint || 'Hãy nhìn kỹ các chữ cái bị xáo trộn và bình luận!';
