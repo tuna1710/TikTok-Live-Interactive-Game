@@ -3902,6 +3902,53 @@
         this.hideIndicator();
       }
 
+      splitIntoChunks(text, maxLen = 160) {
+        if (text.length <= maxLen) return [text];
+        const rawParts = text.split(/(?<=[.!?;—])\s+/);
+        const chunks = [];
+        let current = '';
+        for (const part of rawParts) {
+          if (!part) continue;
+          if ((current ? current + ' ' + part : part).length <= maxLen) {
+            current = current ? current + ' ' + part : part;
+          } else {
+            if (current) {
+              chunks.push(current);
+              current = '';
+            }
+            if (part.length <= maxLen) {
+              current = part;
+            } else {
+              // Tách tiếp theo dấu phẩy hoặc khoảng trắng nếu một mệnh đề vẫn quá dài
+              const subParts = part.split(/(?<=,)\s+/);
+              for (const sub of subParts) {
+                if ((current ? current + ' ' + sub : sub).length <= maxLen) {
+                  current = current ? current + ' ' + sub : sub;
+                } else {
+                  if (current) chunks.push(current);
+                  if (sub.length <= maxLen) {
+                    current = sub;
+                  } else {
+                    const words = sub.split(' ');
+                    current = '';
+                    for (const w of words) {
+                      if ((current ? current + ' ' + w : w).length <= maxLen) {
+                        current = current ? current + ' ' + w : w;
+                      } else {
+                        if (current) chunks.push(current);
+                        current = w;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        if (current) chunks.push(current);
+        return chunks;
+      }
+
       speak(text, priority = false) {
         if (!this.enabled || !text) return;
 
@@ -3916,12 +3963,13 @@
           this.stop();
         }
 
-        // Tối đa 3 câu trong hàng đợi
-        if (this.queue.length >= 3) {
-          this.queue.shift();
+        const chunks = this.splitIntoChunks(clean, 160);
+        for (const chunk of chunks) {
+          if (this.queue.length >= 12) {
+            this.queue.shift();
+          }
+          this.queue.push(chunk);
         }
-
-        this.queue.push(clean);
         this.processQueue();
       }
 
