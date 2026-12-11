@@ -226,6 +226,19 @@ function formatVietnameseNameList(names = []) {
   return `${clean[0]}, ${clean[1]} và các bạn khác`;
 }
 
+const mcLastScriptIndex = {};
+function pickVariedScript(key, list) {
+  if (!Array.isArray(list) || list.length === 0) return '';
+  if (list.length === 1) return list[0];
+  const lastIdx = mcLastScriptIndex[key];
+  let idx = Math.floor(Math.random() * list.length);
+  if (idx === lastIdx) {
+    idx = (idx + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+  }
+  mcLastScriptIndex[key] = idx;
+  return list[idx];
+}
+
 function scheduleReadyLobbyReminder() {
   if (readyLobbyState.reminderTimer) {
     clearTimeout(readyLobbyState.reminderTimer);
@@ -311,8 +324,16 @@ function completeReadyLobby(lastJoinedName = '') {
   const thankPart = pending.length > 0
     ? `Cảm ơn ${formatVietnameseNameList(pending)} cùng tất cả các bạn! `
     : '';
-  const ttsText = `${thankPart}Đã đủ ${readyLobbyState.requiredCount} người chơi sẵn sàng rồi! Chuẩn bị 3, 2, 1... Ván game mới chính thức bắt đầu! Chúc cả nhà chơi thật vui!`;
-  console.log(`🚀 [ĐỦ ${readyLobbyState.requiredCount} NGƯỜI SẴN SÀNG] Chuẩn bị vào Vòng 1! -> "${ttsText}"`);
+  const req = readyLobbyState.requiredCount;
+  const completeScripts = [
+    `${thankPart}Đã đủ ${req} người chơi sẵn sàng rồi! Chuẩn bị 3, 2, 1... Ván game mới chính thức bắt đầu! Chúc cả nhà chơi thật vui!`,
+    `${thankPart}Tuyệt vời, đội hình ${req} chiến binh đã điểm danh đầy đủ! Không để mọi người chờ lâu nữa, 3, 2, 1... Bắt đầu Vòng 1 ngay thôi!`,
+    `${thankPart}Chốt đủ ${req} bạn sẵn sàng rồi nhé! Cả nhà chuẩn bị tinh thần, gõ phím thật nhanh! 3, 2, 1... Trận đấu bắt đầu!`,
+    `${thankPart}Quá nhanh quá nguy hiểm! Đã có đủ ${req} người chơi sẵn sàng khai cuộc! Chúc tất cả các bạn bứt phá thật mạnh ở ván mới này!`,
+    `${thankPart}Đủ ${req} thành viên rồi cả nhà ơi! Cuộc đua chinh phục ngôi vương Tiếng Việt chính thức khởi tranh! Cố lên nào!`,
+  ];
+  const ttsText = pickVariedScript('readyComplete', completeScripts);
+  console.log(`🚀 [ĐỦ ${req} NGƯỜI SẴN SÀNG] Chuẩn bị vào Vòng 1! -> "${ttsText}"`);
 
   io.emit('readyLobbyComplete', {
     ...getReadyLobbyClientState(),
@@ -352,9 +373,19 @@ function startReadyLobby(options = {}) {
   readyLobbyState.pendingThankUsers = [];
   readyLobbyState.startedAt = Date.now();
 
+  const milestoneStr = MILESTONE_SCORE.toLocaleString('vi-VN');
+  const req = readyLobbyState.requiredCount;
+  const introScripts = [
+    `Chặng đua vừa rồi đã khép lại, xin chúc mừng người chiến thắng! Bây giờ chúng ta chuẩn bị bắt đầu game mới! Mời cả nhà xem bảng luật trên màn hình: Ghép chữ đoán từ theo gợi ý để nhận 100 điểm, chuỗi thắng liên tiếp được nhân điểm, ai chạm mốc ${milestoneStr} điểm đầu tiên sẽ trở thành Đại Kiện Tướng Tiếng Việt! Cả nhà hãy bình luận Sẵn sàng, SS hoặc số 1 ngay nhé — đủ ${req} bạn sẵn sàng là game sẽ bắt đầu!`,
+    `Ván mới sắp lên sóng rồi cả nhà ơi! Luật chơi cực đơn giản đang hiện trên màn hình: Đúng 1 câu cộng 100 điểm, giữ chuỗi thắng sẽ được nhân điểm cực khủng, và người đầu tiên chạm mốc ${milestoneStr} điểm sẽ lên ngôi Đại Kiện Tướng! Để khai cuộc, cả nhà bình luận Sẵn sàng, SS hoặc số 1 nhé — chỉ cần ${req} bạn sẵn sàng là vào game ngay!`,
+    `Xin chúc mừng nhà vô địch vừa rồi, giờ thì bảng điểm đã làm mới về không cho tất cả mọi người! Cơ hội lật kèo và lên ngôi Đại Kiện Tướng mốc ${milestoneStr} điểm đang mở rộng! Mời các cao thủ đọc nhanh bảng luật trên màn hình và bình luận Sẵn sàng hoặc số 1 — đủ ${req} người chơi là chúng ta xuất phát!`,
+    `Chào mừng các bạn đến với ván đấu mới của Vua Tiếng Việt! Nhắc nhẹ luật chơi: ghép từ đúng được 100 điểm, chuỗi thắng nhân điểm, thả tim mở rương và follow để mở chữ gợi ý! Ai cán mốc ${milestoneStr} điểm trước sẽ chiến thắng! Bình luận Sẵn sàng, SS hoặc số 1 để điểm danh đủ ${req} bạn và bắt đầu nào!`,
+    `Trận chiến mới chuẩn bị nổ súng! Ai sẽ là người đầu tiên chinh phục mốc ${milestoneStr} điểm để trở thành Đại Kiện Tướng Tiếng Việt tiếp theo? Cả nhà hãy xem luật chơi trên màn hình và bình luận ngay chữ Sẵn sàng, SS hoặc số 1! Chỉ cần đủ ${req} bạn điểm danh là Vòng 1 bắt đầu liền tay!`,
+  ];
+
   const ttsText = options.skipIntroTts
     ? ''
-    : `Chặng đua vừa rồi đã khép lại, xin chúc mừng người chiến thắng! Bây giờ chúng ta chuẩn bị bắt đầu game mới! Mời cả nhà xem bảng luật trên màn hình: Ghép chữ đoán từ theo gợi ý để nhận 100 điểm, chuỗi thắng liên tiếp được nhân điểm, ai chạm mốc ${MILESTONE_SCORE.toLocaleString('vi-VN')} điểm đầu tiên sẽ trở thành Đại Kiện Tướng Tiếng Việt! Cả nhà hãy bình luận Sẵn sàng, SS hoặc số 1 ngay nhé — đủ ${readyLobbyState.requiredCount} bạn sẵn sàng là game sẽ bắt đầu!`;
+    : pickVariedScript('readyIntro', introScripts);
 
   console.log(`📋 [BẢNG LUẬT & CHỜ SẴN SÀNG] Mở phòng chờ ${readyLobbyState.requiredCount} người sẵn sàng!`);
   io.emit('readyLobbyStart', {
@@ -1580,6 +1611,15 @@ function startNewRound() {
     ttsText = `Vòng ${gameState.round}. Vòng Siêu Thưởng 1.000 điểm! 10 giây đầu tiên ưu tiên riêng cho các Tấm Lòng Vàng trả lời trước! Chủ đề: ${wordObj.category}. Gợi ý là: ${wordObj.hint}`;
   } else if (gameState.isSpecial500) {
     ttsText = `Vòng ${gameState.round}. Câu hỏi đặc biệt 500 điểm! Chủ đề: ${wordObj.category}. Gợi ý là: ${wordObj.hint}`;
+  } else if (gameState.round === 1) {
+    const round1Scripts = [
+      `Phát súng mở màn Vòng 1! Chủ đề: ${wordObj.category}. Gợi ý là: ${wordObj.hint}`,
+      `Vòng 1 chính thức khai cuộc! Chủ đề đầu tiên: ${wordObj.category}. Gợi ý: ${wordObj.hint}`,
+      `Cùng khởi động Vòng 1 thật bùng nổ nào! Chủ đề: ${wordObj.category}. Gợi ý cho cả nhà: ${wordObj.hint}`,
+      `Câu hỏi mở hàng Vòng 1 đã lên sóng! Chủ đề: ${wordObj.category}. Gợi ý: ${wordObj.hint}`,
+      `Ai sẽ là người ghi 100 điểm đầu tiên ở Vòng 1 đây? Chủ đề: ${wordObj.category}. Gợi ý là: ${wordObj.hint}`,
+    ];
+    ttsText = pickVariedScript('round1Open', round1Scripts);
   } else {
     ttsText = `Vòng ${gameState.round}. Chủ đề ${wordObj.category}. Gợi ý: ${wordObj.hint}`;
   }
