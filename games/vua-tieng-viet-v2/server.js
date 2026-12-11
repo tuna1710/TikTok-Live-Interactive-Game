@@ -226,6 +226,15 @@ function formatVietnameseNameList(names = []) {
   return `${clean[0]}, ${clean[1]} và các bạn khác`;
 }
 
+function sanitizeTtsName(name) {
+  if (!name) return '';
+  return String(name)
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 32);
+}
+
 const mcLastScriptIndex = {};
 function pickVariedScript(key, list) {
   if (!Array.isArray(list) || list.length === 0) return '';
@@ -502,6 +511,7 @@ const MILESTONE_DURATION = Number(process.env.MILESTONE_DURATION) || 20; // 20 g
 const leaderboard = new Map();      // uniqueId -> { uniqueId, nickname, avatar, score, wins, milestones }
 const donorLeaderboard = new Map(); // uniqueId -> { uniqueId, nickname, avatar, diamonds, giftsCount, lastGiftName, lastGiftTime }
 let recentGuesses = [];             // last 15 guesses
+let lastJoinedViewer = null;        // { uniqueId, nickname, time }
 
 // Quản lý Follow & Vinh Danh Nhà Hảo Tâm
 let isCelebratingDonorHonor = false;
@@ -1996,6 +2006,29 @@ function checkGuess(user, text) {
         io.emit('timerTick', { timeLeft: gameState.timeLeft });
       }
 
+      const remainGoalPoints = Math.max(1, giftGoalConfig.step - giftGoalState.currentDiamonds);
+
+      const recentWrongGuess = recentGuesses.find(
+        g => !g.isCorrect && g.uniqueId !== winnerEntry.uniqueId
+      );
+      const playerA = sanitizeTtsName(recentWrongGuess?.nickname);
+
+      const lbList = getLeaderboardList();
+      const nonTopLbPlayer = lbList.find(
+        (p, idx) => idx >= 3 && p.uniqueId !== winnerEntry.uniqueId
+      );
+      const fallbackParticipant = !nonTopLbPlayer
+        ? recentGuesses.find(
+            g => g.uniqueId !== winnerEntry.uniqueId && g.uniqueId !== recentWrongGuess?.uniqueId
+          )
+        : null;
+      const playerB = sanitizeTtsName(nonTopLbPlayer?.nickname || fallbackParticipant?.nickname);
+
+      const playerC =
+        lastJoinedViewer && lastJoinedViewer.uniqueId !== winnerEntry.uniqueId
+          ? sanitizeTtsName(lastJoinedViewer.nickname)
+          : '';
+
       const answerWindowScripts = [
         'Chính xác rồi! Đã có cao thủ mở bát vòng này, cả nhà mau chốt đáp án cùng nhé!',
         'Tuyệt vời! Có người tìm ra từ khóa rồi kìa, ai sẽ là những người tiếp theo ghi điểm đây?',
@@ -2004,9 +2037,37 @@ function checkGuess(user, text) {
         'Chúc mừng bạn đầu tiên đoán đúng! Vẫn còn cơ hội ghi điểm cho cả nhà, nhanh tay lên nào!',
         'Quá đỉnh! Đã có người vượt ải thành công, mời các cao thủ còn lại cùng lên bảng vàng vòng này nhé!',
         'Một đáp án chuẩn xác vừa xuất hiện! Ai sẽ giành thêm vị trí Top hai và Top ba vòng này đây?',
-        'Đúng rồi nha! Cửa sổ chốt đáp án đã mở, cả phòng mình cùng tăng tốc bình luận nào!'
+        'Đúng rồi nha! Cửa sổ chốt đáp án đã mở, cả phòng mình cùng tăng tốc bình luận nào!',
+        // Kịch bản 1: Tiến độ rương tương tác / Vòng Siêu Thưởng 1.000 điểm
+        `Chỉ còn ${remainGoalPoints} điểm nữa thôi là rương tương tác 1.000 điểm dành cho người trả lời nhanh nhất sẽ chính thức mở khóa, cả nhà tăng tốc nhé!`,
+        `Cả phòng ơi, còn thiếu đúng ${remainGoalPoints} điểm nữa là mở rương tương tác 1.000 điểm cho người nhanh tay nhất rồi, cùng đẩy tương tác lên nào!`,
       ];
-      const randomTts = answerWindowScripts[Math.floor(Math.random() * answerWindowScripts.length)];
+
+      // Kịch bản 2: Bạn A trả lời gần đúng
+      if (playerA) {
+        answerWindowScripts.push(
+          `Ôi suýt chút nữa thôi, bạn ${playerA} trả lời gần đúng rồi đó! Chỉnh lại một chút xíu nữa là ăn điểm ngay!`,
+          `Bạn ${playerA} đã đoán rất sát đáp án rồi! Thử suy nghĩ kỹ thêm một nhịp nữa để chốt chuẩn từ khóa nhé!`
+        );
+      }
+
+      // Kịch bản 3: Bạn B trả lời đúng nhưng chưa lọt Top
+      if (playerB) {
+        answerWindowScripts.push(
+          `Bạn ${playerB} trả lời rất chính xác rồi, nhưng tiếc quá vẫn chưa lọt Top! Cố lên nhé, câu sau nhanh tay hơn chút nữa là lên bảng ngay!`,
+          `Quá chuẩn luôn bạn ${playerB} ơi! Tuy chưa kịp chen chân vào Top nhưng bạn đã bắt nhịp rất tốt rồi, giữ phong độ cho vòng tiếp theo nha!`
+        );
+      }
+
+      // Kịch bản 4: Chào bạn C vừa tham gia kênh
+      if (playerC) {
+        answerWindowScripts.push(
+          `Chào mừng bạn ${playerC} vừa ghé thăm phòng live! Nhanh tay xem gợi ý và bình luận đáp án để cùng đua top với cả nhà nhé!`,
+          `Xin chào bạn ${playerC} mới tham gia kênh nha! Đừng ngại ngần, hãy bình luận đáp án ngay để rinh điểm Vua Tiếng Việt cùng mọi người nào!`
+        );
+      }
+
+      const randomTts = pickVariedScript('answerWindowStart', answerWindowScripts);
 
       io.emit('answerWindowStart', {
         secondsLeft: answerWindowLeft,
@@ -2690,6 +2751,17 @@ async function connectTikTokLive(usernameOrUrl) {
     const disp = String(data?.common?.displayText?.displayType || data?.displayType || '').toLowerCase();
     if (action === '1' || disp.includes('follow')) {
       handleFollowEvent(data);
+    }
+  });
+
+  tiktokConn.on(WebcastEvent.MEMBER, (data) => {
+    const { user, uniqueId } = extractUserFromEvent(data);
+    if (user || uniqueId) {
+      lastJoinedViewer = {
+        uniqueId: uniqueId || user,
+        nickname: user || uniqueId,
+        time: Date.now(),
+      };
     }
   });
 
