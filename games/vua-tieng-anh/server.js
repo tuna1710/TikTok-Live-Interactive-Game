@@ -25,9 +25,11 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Endpoint Proxy TTS (Google Translate TTS tiếng Việt có MD5 disk-cache)
+// Endpoint Proxy TTS (Google Translate TTS hỗ trợ vi/en có MD5 disk-cache)
 app.get('/api/tts', (req, res) => {
   const text = (req.query.text || '').toString().trim();
+  const langParam = (req.query.lang || 'vi').toString().trim().toLowerCase();
+  const lang = langParam === 'en' ? 'en' : 'vi';
   if (!text) {
     return res.status(400).send('Missing text parameter');
   }
@@ -41,7 +43,7 @@ app.get('/api/tts', (req, res) => {
     return res.status(400).send('Empty clean text');
   }
 
-  const hash = crypto.createHash('md5').update(cleanText).digest('hex');
+  const hash = crypto.createHash('md5').update(`${lang}:${cleanText}`).digest('hex');
   const cacheFile = path.join(TTS_CACHE_DIR, `${hash}.mp3`);
 
   if (fs.existsSync(cacheFile)) {
@@ -51,7 +53,7 @@ app.get('/api/tts', (req, res) => {
     return fs.createReadStream(cacheFile).pipe(res);
   }
 
-  const googleTtsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${encodeURIComponent(cleanText)}`;
+  const googleTtsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${lang}&client=tw-ob&q=${encodeURIComponent(cleanText)}`;
   const reqOptions = {
     headers: {
       'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
@@ -157,6 +159,275 @@ let topicVoteState = {
   timer: null,
 };
 
+const READY_REQUIRED_DEFAULT = Math.max(1, Math.min(20, Number(process.env.READY_REQUIRED_COUNT) || 5));
+let readyLobbyState = {
+  active: false,
+  requiredCount: READY_REQUIRED_DEFAULT,
+  readyUsers: [],
+  pendingThankUsers: [],
+  thankDebounceTimer: null,
+  reminderTimer: null,
+  startingTimer: null,
+  isStarting: false,
+  startedAt: 0,
+};
+
+function clearReadyLobbyTimers() {
+  if (readyLobbyState.thankDebounceTimer) {
+    clearTimeout(readyLobbyState.thankDebounceTimer);
+    readyLobbyState.thankDebounceTimer = null;
+  }
+  if (readyLobbyState.reminderTimer) {
+    clearTimeout(readyLobbyState.reminderTimer);
+    readyLobbyState.reminderTimer = null;
+  }
+  if (readyLobbyState.startingTimer) {
+    clearTimeout(readyLobbyState.startingTimer);
+    readyLobbyState.startingTimer = null;
+  }
+}
+
+function getReadyLobbyClientState() {
+  const readyCount = readyLobbyState.readyUsers.length;
+  const remainingCount = Math.max(0, readyLobbyState.requiredCount - readyCount);
+  return {
+    active: readyLobbyState.active,
+    requiredCount: readyLobbyState.requiredCount,
+    readyCount,
+    remainingCount,
+    readyUsers: readyLobbyState.readyUsers,
+    isStarting: readyLobbyState.isStarting,
+    winScoreTarget: MILESTONE_SCORE,
+    startedAt: readyLobbyState.startedAt,
+  };
+}
+
+function formatVietnameseNameList(names = []) {
+  const clean = names.filter(Boolean);
+  if (clean.length === 0) return 'các bạn';
+  if (clean.length === 1) return `bạn ${clean[0]}`;
+  if (clean.length === 2) return `${clean[0]} và ${clean[1]}`;
+  return `${clean[0]}, ${clean[1]} và các bạn khác`;
+}
+
+const mcLastScriptIndex = {};
+function pickVariedScript(key, list) {
+  if (!Array.isArray(list) || list.length === 0) return '';
+  if (list.length === 1) return list[0];
+  const lastIdx = mcLastScriptIndex[key];
+  let idx = Math.floor(Math.random() * list.length);
+  if (idx === lastIdx) {
+    idx = (idx + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+  }
+  mcLastScriptIndex[key] = idx;
+  return list[idx];
+}
+
+function scheduleReadyLobbyReminder() {
+  if (readyLobbyState.reminderTimer) {
+    clearTimeout(readyLobbyState.reminderTimer);
+    readyLobbyState.reminderTimer = null;
+  }
+  if (!readyLobbyState.active || readyLobbyState.isStarting || isLiveEnded) return;
+
+  readyLobbyState.reminderTimer = setTimeout(() => {
+    if (!readyLobbyState.active || readyLobbyState.isStarting || isLiveEnded) return;
+    const readyCount = readyLobbyState.readyUsers.length;
+    const remaining = Math.max(0, readyLobbyState.requiredCount - readyCount);
+    if (remaining <= 0) return;
+
+    let ttsText = '';
+    if (readyCount === 0) {
+      ttsText = `Phòng live Vua Tiếng Anh đang chờ ${readyLobbyState.requiredCount} bạn sẵn sàng để bắt đầu game! Cả nhà hãy đọc bảng luật trên màn hình và bình luận Sẵn sàng, SS hoặc số 1 ngay nhé!`;
+    } else {
+      const namesStr = formatVietnameseNameList(readyLobbyState.readyUsers.map(u => u.nickname));
+      const remainPhrase = remaining === 1
+        ? 'Hiện chỉ còn 1 bạn nữa chưa sẵn sàng để bắt đầu game!'
+        : `Hiện còn ${remaining} bạn nữa chưa sẵn sàng để bắt đầu game!`;
+      ttsText = `Cảm ơn ${namesStr} đã sẵn sàng! ${remainPhrase} Các bạn khác hãy bình luận Sẵn sàng hoặc số 1 để vào game nhé!`;
+    }
+
+    console.log(`📢 [NHẮC SẴN SÀNG] (${readyCount}/${readyLobbyState.requiredCount}) -> "${ttsText}"`);
+    io.emit('readyLobbyReminder', {
+      ...getReadyLobbyClientState(),
+      ttsText,
+    });
+    scheduleReadyLobbyReminder();
+  }, 18000);
+}
+
+function flushReadyLobbyThanks() {
+  if (readyLobbyState.thankDebounceTimer) {
+    clearTimeout(readyLobbyState.thankDebounceTimer);
+    readyLobbyState.thankDebounceTimer = null;
+  }
+  if (!readyLobbyState.active || readyLobbyState.isStarting) {
+    readyLobbyState.pendingThankUsers = [];
+    return;
+  }
+
+  const newUsers = [...readyLobbyState.pendingThankUsers];
+  readyLobbyState.pendingThankUsers = [];
+  if (newUsers.length === 0) return;
+
+  const readyCount = readyLobbyState.readyUsers.length;
+  const remaining = Math.max(0, readyLobbyState.requiredCount - readyCount);
+  if (remaining <= 0) return;
+
+  const allNames = readyLobbyState.readyUsers.map(u => u.nickname);
+  const orderedNames = [
+    ...newUsers.slice().reverse(),
+    ...allNames.filter(n => !newUsers.includes(n)),
+  ];
+  const thankPart = `Cảm ơn ${formatVietnameseNameList(orderedNames)} đã sẵn sàng!`;
+
+  const remainPart = remaining === 1
+    ? 'Chỉ còn 1 bạn nữa chưa sẵn sàng để bắt đầu game! Ai sẽ là người cuối cùng đây?'
+    : `Còn ${remaining} bạn nữa chưa sẵn sàng để bắt đầu game! Cả nhà bình luận Sẵn sàng hoặc số 1 nhé!`;
+
+  const ttsText = `${thankPart} ${remainPart}`;
+  console.log(`🎙️ [ĐIỂM DANH SẴN SÀNG] (${readyCount}/${readyLobbyState.requiredCount}) -> "${ttsText}"`);
+
+  io.emit('readyLobbyAnnounce', {
+    ...getReadyLobbyClientState(),
+    thankedNames: newUsers,
+    ttsText,
+  });
+}
+
+function completeReadyLobby(lastJoinedName = '') {
+  if (!readyLobbyState.active || readyLobbyState.isStarting) return;
+  readyLobbyState.isStarting = true;
+  const pending = [...readyLobbyState.pendingThankUsers];
+  readyLobbyState.pendingThankUsers = [];
+  if (lastJoinedName && !pending.includes(lastJoinedName)) {
+    pending.push(lastJoinedName);
+  }
+  clearReadyLobbyTimers();
+
+  const thankPart = pending.length > 0
+    ? `Cảm ơn ${formatVietnameseNameList(pending)} cùng tất cả các bạn! `
+    : '';
+  const req = readyLobbyState.requiredCount;
+  const completeScripts = [
+    `${thankPart}Đã đủ ${req} người chơi sẵn sàng rồi! Chuẩn bị 3, 2, 1... Ván game mới chính thức bắt đầu! Chúc cả nhà chơi thật vui!`,
+    `${thankPart}Tuyệt vời, đội hình ${req} chiến binh đã điểm danh đầy đủ! Không để mọi người chờ lâu nữa, 3, 2, 1... Bắt đầu Vòng 1 ngay thôi!`,
+    `${thankPart}Chốt đủ ${req} bạn sẵn sàng rồi nhé! Cả nhà chuẩn bị tinh thần, gõ phím thật nhanh! 3, 2, 1... Trận đấu bắt đầu!`,
+    `${thankPart}Quá nhanh quá nguy hiểm! Đã có đủ ${req} người chơi sẵn sàng khai cuộc! Chúc tất cả các bạn bứt phá thật mạnh ở ván mới này!`,
+    `${thankPart}Đủ ${req} thành viên rồi cả nhà ơi! Cuộc đua chinh phục ngôi vương Tiếng Anh chính thức khởi tranh! Cố lên nào!`,
+  ];
+  const ttsText = pickVariedScript('readyComplete', completeScripts);
+  console.log(`🚀 [ĐỦ ${req} NGƯỜI SẴN SÀNG] Chuẩn bị vào Vòng 1! -> "${ttsText}"`);
+
+  io.emit('readyLobbyComplete', {
+    ...getReadyLobbyClientState(),
+    countdownSeconds: 4,
+    ttsText,
+  });
+
+  readyLobbyState.startingTimer = setTimeout(() => {
+    readyLobbyState.active = false;
+    readyLobbyState.isStarting = false;
+    clearReadyLobbyTimers();
+    io.emit('readyLobbyEnd');
+    if (!isLiveEnded) {
+      startNewRound();
+    }
+  }, 4000);
+}
+
+function startReadyLobby(options = {}) {
+  if (isLiveEnded) return;
+  if (timerInterval) clearInterval(timerInterval);
+  if (answerWindowTimer) {
+    clearInterval(answerWindowTimer);
+    answerWindowTimer = null;
+  }
+  if (nextRoundTimer) {
+    clearTimeout(nextRoundTimer);
+    nextRoundTimer = null;
+  }
+  clearReadyLobbyTimers();
+
+  gameState.roundState = 'READY_LOBBY';
+  gameState.round = 0;
+  readyLobbyState.active = true;
+  readyLobbyState.isStarting = false;
+  readyLobbyState.readyUsers = [];
+  readyLobbyState.pendingThankUsers = [];
+  readyLobbyState.startedAt = Date.now();
+
+  const milestoneStr = MILESTONE_SCORE.toLocaleString('vi-VN');
+  const req = readyLobbyState.requiredCount;
+  const sessionStartScripts = [
+    `Chào mừng cả nhà đã đến với phiên live Vua Tiếng Anh! Để đảm bảo công bằng ngay từ câu đầu tiên, chúng ta sẽ chờ đủ ${req} bạn sẵn sàng rồi mới mở Vòng 1 nhé! Mời cả nhà xem bảng luật trên màn hình: Trả lời đúng nhận 100 điểm, chuỗi thắng nhân điểm, chạm mốc ${milestoneStr} điểm sẽ thành Đại Kiện Tướng! Hãy bình luận Sẵn sàng, SS hoặc số 1 ngay nào!`,
+    `Xin chào quý khán giả đang có mặt trong phòng live! Phiên chơi Vua Tiếng Anh chuẩn bị khởi tranh! Cả nhà đọc nhanh luật chơi trên màn hình: đoán đúng nhận 100 điểm, giữ chuỗi thắng để nhân điểm, cán mốc ${milestoneStr} điểm để giành chiến thắng! Bình luận Sẵn sàng, SS hoặc số 1 — đủ ${req} bạn sẵn sàng game sẽ bắt đầu công bằng cho tất cả mọi người!`,
+    `Phòng live Vua Tiếng Anh đã mở cửa! Trước khi bước vào câu hỏi đầu tiên, mời cả nhà cùng điểm danh cho thật công bằng nhé! Ai chạm mốc ${milestoneStr} điểm trước sẽ lên ngôi Đại Kiện Tướng Tiếng Anh! Cả nhà hãy bình luận ngay Sẵn sàng, SS hoặc số 1 — đủ ${req} người chơi là Vòng 1 nổ súng liền tay!`,
+  ];
+  const introScripts = [
+    `Chặng đua vừa rồi đã khép lại, xin chúc mừng người chiến thắng! Bây giờ chúng ta chuẩn bị bắt đầu game mới! Mời cả nhà xem bảng luật trên màn hình: Trả lời đúng câu hỏi tiếng Anh nhận 100 điểm, chuỗi thắng liên tiếp được nhân điểm, ai chạm mốc ${milestoneStr} điểm đầu tiên sẽ trở thành Đại Kiện Tướng Tiếng Anh! Cả nhà hãy bình luận Sẵn sàng, SS hoặc số 1 ngay nhé — đủ ${req} bạn sẵn sàng là game sẽ bắt đầu!`,
+    `Ván mới sắp lên sóng rồi cả nhà ơi! Luật chơi cực đơn giản đang hiện trên màn hình: Đúng 1 câu cộng 100 điểm, giữ chuỗi thắng sẽ được nhân điểm cực khủng, và người đầu tiên chạm mốc ${milestoneStr} điểm sẽ lên ngôi Đại Kiện Tướng! Để khai cuộc, cả nhà bình luận Sẵn sàng, SS hoặc số 1 nhé — chỉ cần ${req} bạn sẵn sàng là vào game ngay!`,
+    `Xin chúc mừng nhà vô địch vừa rồi, giờ thì bảng điểm đã làm mới về không cho tất cả mọi người! Cơ hội lật kèo và lên ngôi Đại Kiện Tướng mốc ${milestoneStr} điểm đang mở rộng! Mời các cao thủ đọc nhanh bảng luật trên màn hình và bình luận Sẵn sàng hoặc số 1 — đủ ${req} người chơi là chúng ta xuất phát!`,
+    `Chào mừng các bạn đến với ván đấu mới của Vua Tiếng Anh! Nhắc nhẹ luật chơi: trả lời đúng được 100 điểm, chuỗi thắng nhân điểm, thả tim mở rương và follow để nhận hỗ trợ! Ai cán mốc ${milestoneStr} điểm trước sẽ chiến thắng! Bình luận Sẵn sàng, SS hoặc số 1 để điểm danh đủ ${req} bạn và bắt đầu nào!`,
+    `Trận chiến mới chuẩn bị nổ súng! Ai sẽ là người đầu tiên chinh phục mốc ${milestoneStr} điểm để trở thành Đại Kiện Tướng Tiếng Anh tiếp theo? Cả nhà hãy xem luật chơi trên màn hình và bình luận ngay chữ Sẵn sàng, SS hoặc số 1! Chỉ cần đủ ${req} bạn điểm danh là Vòng 1 bắt đầu liền tay!`,
+  ];
+
+  const ttsText = options.skipIntroTts
+    ? ''
+    : (options.isSessionStart
+        ? pickVariedScript('readySessionStart', sessionStartScripts)
+        : pickVariedScript('readyIntro', introScripts));
+
+  console.log(`📋 [BẢNG LUẬT & CHỜ SẴN SÀNG] Mở phòng chờ ${readyLobbyState.requiredCount} người sẵn sàng!`);
+  io.emit('readyLobbyStart', {
+    ...getReadyLobbyClientState(),
+    ttsText,
+  });
+  io.emit('gameState', getClientGameState());
+  scheduleReadyLobbyReminder();
+}
+
+function handleReadyLobbyComment(user, text) {
+  if (!readyLobbyState.active || readyLobbyState.isStarting) return false;
+  const norm = stripVietnameseAccents(normalizeAnswer(text));
+  const isReadyCmd = (
+    ['san sang', 'ss', 'ready', 'ok', 'oke', 'bat dau', 'choi', 'len', '1', 'co', 'tham gia'].includes(norm) ||
+    norm.startsWith('san sang ') ||
+    norm.startsWith('ss ')
+  );
+  if (!isReadyCmd) return false;
+
+  const userKey = user.uniqueId || user.nickname || ('viewer_' + Date.now());
+  const alreadyReady = readyLobbyState.readyUsers.some(u => (u.uniqueId || u.nickname) === userKey);
+  if (alreadyReady) return true;
+
+  const addedUser = {
+    uniqueId: user.uniqueId || userKey,
+    nickname: user.nickname || user.uniqueId || 'Khán giả',
+    avatar: user.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(userKey)}`,
+    joinedAt: Date.now(),
+  };
+  readyLobbyState.readyUsers.push(addedUser);
+
+  console.log(`✋ [SẴN SÀNG] ${addedUser.nickname} đã sẵn sàng (${readyLobbyState.readyUsers.length}/${readyLobbyState.requiredCount})`);
+  io.emit('readyLobbyUpdate', {
+    ...getReadyLobbyClientState(),
+    newUser: addedUser,
+  });
+
+  if (readyLobbyState.readyUsers.length >= readyLobbyState.requiredCount) {
+    completeReadyLobby(addedUser.nickname);
+  } else {
+    readyLobbyState.pendingThankUsers.push(addedUser.nickname);
+    if (readyLobbyState.thankDebounceTimer) {
+      clearTimeout(readyLobbyState.thankDebounceTimer);
+    }
+    readyLobbyState.thankDebounceTimer = setTimeout(flushReadyLobbyThanks, 1100);
+    scheduleReadyLobbyReminder();
+  }
+  return true;
+}
+
 // Game State
 let gameState = {
   round: 0,
@@ -164,7 +435,7 @@ let gameState = {
   scrambledLetters: [],   // ['H', 'Ồ', 'N', 'G', 'O', 'A']
   revealedMask: [],       // boolean[] for each char in currentWord.word
   timeLeft: ROUND_TIME_DEFAULT,
-  roundState: 'WAITING',   // 'PLAYING' | 'WON' | 'TIMEOUT' | 'TOPIC_VOTING'
+  roundState: 'WAITING',   // 'PLAYING' | 'WON' | 'TIMEOUT' | 'TOPIC_VOTING' | 'READY_LOBBY'
   lastWinner: null,
   totalLikes: 0,
   connectedChannel: TIKTOK_USERNAME.startsWith('@') ? TIKTOK_USERNAME : '@' + TIKTOK_USERNAME,
@@ -729,7 +1000,7 @@ function endMilestoneAndResetLeaderboard() {
   io.emit('leaderboardReset', []);
   io.emit('milestoneEnd');
   io.emit('streakUpdate', null);
-  startNewRound();
+  startReadyLobby();
 }
 
 function triggerMilestoneCelebration(user, score = MILESTONE_SCORE, duration = MILESTONE_DURATION) {
@@ -752,7 +1023,7 @@ function triggerMilestoneCelebration(user, score = MILESTONE_SCORE, duration = M
     topDonorsTts = ` Trân trọng cảm ơn quán quân tương tác ${top1.nickname} cùng tất cả khán giả đã đồng hành hết mình!`;
   }
 
-  const ttsText = `Nhiệt liệt chúc mừng Đại Kiện Tướng ${user.nickname} đã xuất sắc đoán đúng câu quyết định để chạm mốc ${score} điểm!${top5Tts}${topDonorsTts} Chân thành cảm ơn tất cả quý khán giả đã nhiệt tình tham gia và tương tác cùng phòng live! Khán giả có thể bình luận 1 để ném cà chua hoặc 2 để tặng hoa cho người thắng cuộc nhé!`;
+  const ttsText = `Nhiệt liệt chúc mừng Đại Kiện Tướng ${user.nickname} đã xuất sắc đoán đúng câu quyết định để chạm mốc ${score} điểm!${top5Tts}${topDonorsTts} Chân thành cảm ơn tất cả quý khán giả đã nhiệt tình tham gia! Lưu ý: Game chưa kết thúc đâu nhé, mọi người hãy ở lại phòng live để chờ khởi động phiên mới ngay sau đây! Trong lúc chờ, cả nhà có thể bình luận 1 để ném cà chua hoặc 2 để tặng hoa cho nhà vô địch!`;
   console.log(`🌟 ĐẠI VINH DANH CÁN MỐC: ${user.nickname} đạt ${score} điểm! (${duration}s)`);
   console.log(`📢 BẢNG VÀNG TOP 5 CAO THỦ:\n` + top5List.map((p, i) => `   Top ${i + 1}: ${p.nickname} (${p.score}đ)`).join('\n'));
   console.log(`💎 BẢNG VÀNG TOP NHÀ HẢO TÂM:\n` + topDonorsList.map((d, i) => `   Top ${i + 1}: ${d.nickname} (${d.diamonds} xu)`).join('\n'));
@@ -768,7 +1039,7 @@ function triggerMilestoneCelebration(user, score = MILESTONE_SCORE, duration = M
     top5: top5List,
     topDonors: topDonorsList,
     milestone: score,
-    title: 'ĐẠI KIỆN TƯỚNG TIẾNG VIỆT',
+    title: 'ĐẠI KIỆN TƯỚNG TIẾNG ANH',
     duration: duration,
     startedAt: Date.now(),
     tomatoCount: 0,
@@ -1245,6 +1516,12 @@ function startNewRound() {
     clearTimeout(nextRoundTimer);
     nextRoundTimer = null;
   }
+  if (readyLobbyState.active || readyLobbyState.isStarting) {
+    readyLobbyState.active = false;
+    readyLobbyState.isStarting = false;
+    clearReadyLobbyTimers();
+    io.emit('readyLobbyEnd');
+  }
 
   nextRoundIsBoss = false;
 
@@ -1325,8 +1602,17 @@ function startNewRound() {
     ttsText = `Vòng ${gameState.round}. Vòng Siêu Thưởng 1.000 điểm! 10 giây đầu tiên ưu tiên riêng cho các Tấm Lòng Vàng trả lời trước! Chủ đề: ${wordObj.category}. Gợi ý là: ${wordObj.hint}`;
   } else if (gameState.isSpecial500) {
     ttsText = `Vòng ${gameState.round}. Câu hỏi đặc biệt 500 điểm! Chủ đề: ${wordObj.category}. Gợi ý là: ${wordObj.hint}`;
+  } else if (gameState.round === 1) {
+    const round1Scripts = [
+      `Phát súng mở màn Vòng 1! Chủ đề: ${wordObj.category}. Gợi ý là: ${wordObj.hint}`,
+      `Vòng 1 chính thức khai cuộc! Chủ đề đầu tiên: ${wordObj.category}. Gợi ý: ${wordObj.hint}`,
+      `Cùng khởi động Vòng 1 thật bùng nổ nào! Chủ đề: ${wordObj.category}. Gợi ý cho cả nhà: ${wordObj.hint}`,
+      `Câu hỏi mở hàng Vòng 1 đã lên sóng! Chủ đề: ${wordObj.category}. Gợi ý: ${wordObj.hint}`,
+      `Ai sẽ là người ghi 100 điểm đầu tiên ở Vòng 1 đây? Chủ đề: ${wordObj.category}. Gợi ý là: ${wordObj.hint}`,
+    ];
+    ttsText = pickVariedScript('round1Open', round1Scripts);
   } else {
-    ttsText = `Round ${gameState.round}! English Challenge! Topic: ${wordObj.category}. Hint: ${wordObj.hint}. Let's guess the word!`
+    ttsText = `Vòng ${gameState.round}. Chủ đề ${wordObj.category}. Gợi ý: ${wordObj.hint}`;
   }
 
   const roundPayload = {
@@ -1476,6 +1762,12 @@ function checkGuess(user, text) {
         });
       }
     }
+    return;
+  }
+
+  // Xử lý điểm danh Sẵn sàng (READY_LOBBY)
+  if (gameState.roundState === 'READY_LOBBY' && readyLobbyState.active) {
+    handleReadyLobbyComment(user, text);
     return;
   }
 
@@ -1832,18 +2124,29 @@ function finalizeRoundWinners() {
 
   console.log(`🏆 CHỐT VÒNG (${roundCorrectWinners.length} người đúng) | Top 1: ${top1.nickname} (+${top1.totalPoints}đ) | Đáp án: "${target}"`);
 
+  let spokenEnglishWord = target;
+  const wordOpts = gameState.currentWord?.options;
+  if (Array.isArray(wordOpts) && /^[A-D]$/i.test(target)) {
+    const matchedOpt = wordOpts.find(o => String(o).trim().toUpperCase().startsWith(target.toUpperCase() + '.'));
+    if (matchedOpt) {
+      spokenEnglishWord = String(matchedOpt).replace(/^[A-D]\.\s*/i, '').trim() || target;
+    }
+  }
+  const englishMeaning = gameState.currentWord?.meaning || gameState.currentWord?.hint || '';
+  const englishPhonetic = gameState.currentWord?.phonetic || gameState.currentWord?.ipa || '';
+
   const winnerName = top1.nickname;
   let ttsText = '';
   if (top1.basePoints >= 500) {
-    ttsText = `Tuyệt đỉnh! ${winnerName} về nhất câu hỏi đặc biệt và nhận ${top1.totalPoints} điểm! Đáp án là: ${target}!`;
+    ttsText = `Tuyệt đỉnh! ${winnerName} về nhất câu hỏi đặc biệt và nhận ${top1.totalPoints} điểm!`;
   } else if (top1.streakCount >= 5) {
-    ttsText = `Thần tốc bất bại! ${winnerName} về nhất với chuỗi ${top1.streakCount} câu thắng liên tiếp, nhận ${top1.totalPoints} điểm! Đáp án là: ${target}!`;
+    ttsText = `Thần tốc bất bại! ${winnerName} về nhất với chuỗi ${top1.streakCount} câu thắng liên tiếp, nhận ${top1.totalPoints} điểm!`;
   } else if (top1.streakCount >= 3) {
-    ttsText = `Quá bốc lửa! ${winnerName} về nhất chuỗi ${top1.streakCount} câu liên tiếp, nhận ${top1.totalPoints} điểm! Đáp án là: ${target}!`;
+    ttsText = `Quá bốc lửa! ${winnerName} về nhất chuỗi ${top1.streakCount} câu liên tiếp, nhận ${top1.totalPoints} điểm!`;
   } else if (top1.streakCount === 2) {
-    ttsText = `Tuyệt vời! ${winnerName} về nhất mở chuỗi 2 câu thắng liên tiếp, nhận ${top1.totalPoints} điểm! Đáp án là: ${target}!`;
+    ttsText = `Tuyệt vời! ${winnerName} về nhất mở chuỗi 2 câu thắng liên tiếp, nhận ${top1.totalPoints} điểm!`;
   } else {
-    ttsText = `Fantastic! Chúc mừng ${winnerName} đã trả lời đúng từ "${target}" và nhận ${top1.totalPoints} điểm! Great job!`
+    ttsText = `Chúc mừng ${winnerName} đã trả lời đúng và nhận ${top1.totalPoints} điểm!`;
   }
   if (roundCorrectWinners.length > 1) {
     ttsText += ` Có tất cả ${roundCorrectWinners.length} bạn trả lời đúng vòng này!`;
@@ -1853,6 +2156,9 @@ function finalizeRoundWinners() {
     winner: gameState.lastWinner,
     winners: roundCorrectWinners,
     word: target,
+    englishWord: spokenEnglishWord,
+    englishMeaning,
+    englishPhonetic,
     leaderboard: getLeaderboardList(),
     ttsText,
     streak: currentStreakWinner,
@@ -2152,6 +2458,7 @@ function getClientGameState() {
     } : null,
     isBossRound: false,
     bossMultiplier: 1,
+    readyLobby: getReadyLobbyClientState(),
     roundTimeTotal: gameState.roundTimeTotal || ROUND_TIME_DEFAULT,
     isSpecial500: !!gameState.isSpecial500,
     isSpecial1000: !!gameState.isSpecial1000,
@@ -2607,6 +2914,55 @@ app.post('/admin/api', (req, res) => {
     return res.json({ ok: true, message: 'Đã chuyển sang câu tiếp theo' });
   }
 
+  if (action === 'skipReadyLobby') {
+    readyLobbyState.active = false;
+    readyLobbyState.isStarting = false;
+    clearReadyLobbyTimers();
+    io.emit('readyLobbyEnd');
+    startNewRound();
+    return res.json({ ok: true, message: 'Đã bỏ qua phòng chờ sẵn sàng và bắt đầu ngay Vòng 1!' });
+  }
+
+  if (action === 'simulateReadyLobby') {
+    if (isCelebratingMilestone) {
+      endMilestoneAndResetLeaderboard();
+    } else {
+      startReadyLobby();
+    }
+    return res.json({ ok: true, message: `Đã mở Bảng Luật & Phòng Chờ (${readyLobbyState.requiredCount} người sẵn sàng)!` });
+  }
+
+  if (action === 'simulateReadyUser') {
+    if (!readyLobbyState.active) {
+      startReadyLobby({ skipIntroTts: true });
+    }
+    const demoNames = ['Minh Anh', 'Tuấn Kiệt', 'Bé Na', 'Hoàng Nam', 'Thảo Vy', 'Anh Ba', 'Hải Đăng', 'Ngọc Hân'];
+    const customName = String(req.body.nickname || '').trim();
+    const idx = readyLobbyState.readyUsers.length % demoNames.length;
+    const nickname = customName || demoNames[idx];
+    const uniqueId = `demo_ready_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+    handleReadyLobbyComment({ uniqueId, nickname, avatar: '' }, 'Sẵn sàng');
+    return res.json({
+      ok: true,
+      message: `${nickname} đã sẵn sàng (${readyLobbyState.readyUsers.length}/${readyLobbyState.requiredCount})`,
+      readyLobby: getReadyLobbyClientState(),
+    });
+  }
+
+  if (action === 'updateReadyConfig') {
+    const newReq = Math.max(1, Math.min(20, Number(req.body.requiredCount) || 5));
+    readyLobbyState.requiredCount = newReq;
+    io.emit('readyLobbyUpdate', getReadyLobbyClientState());
+    if (readyLobbyState.active && !readyLobbyState.isStarting && readyLobbyState.readyUsers.length >= readyLobbyState.requiredCount) {
+      completeReadyLobby();
+    }
+    return res.json({
+      ok: true,
+      message: `Đã cập nhật số người cần sẵn sàng: ${readyLobbyState.requiredCount} người`,
+      readyLobby: getReadyLobbyClientState(),
+    });
+  }
+
   if (action === 'simulateMilestone') {
     const demoUser = {
       uniqueId: req.body.uniqueId || 'top1_champion',
@@ -3005,7 +3361,7 @@ app.post('/admin/api', (req, res) => {
     isLiveEnded = false;
     console.log(`▶️ [MỞ LẠI PHIÊN LIVE] Tiếp tục trò chơi!`);
     io.emit('liveResumed');
-    startNewRound();
+    startReadyLobby({ isSessionStart: true });
     io.emit('gameState', getClientGameState());
     return res.json({ ok: true, isLiveEnded: false, message: 'Đã tiếp tục phiên Live và bắt đầu vòng mới!' });
   }
@@ -3182,6 +3538,6 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log(`📡 Kênh TikTok mục tiêu: ${gameState.connectedChannel}`);
   console.log(`====================================================`);
 
-  startNewRound();
+  startReadyLobby({ isSessionStart: true });
   connectTikTokLive(TIKTOK_USERNAME);
 });

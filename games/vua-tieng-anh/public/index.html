@@ -2866,6 +2866,178 @@
       filter: drop-shadow(0 4px 10px rgba(244, 63, 94, 0.7));
       animation: craneFlyAcross 2.4s ease-in-out forwards;
     }
+    .ready-lobby-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: radial-gradient(circle at top, rgba(30, 58, 138, 0.92), rgba(7, 10, 24, 0.96));
+      backdrop-filter: blur(8px);
+    }
+    .ready-lobby-overlay.show { display: flex; }
+    .ready-lobby-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(30, 27, 75, 0.96));
+      border: 2px solid rgba(251, 191, 36, 0.75);
+      border-radius: 20px;
+      padding: 16px 15px 14px;
+      text-align: center;
+      box-shadow: 0 0 36px rgba(251, 191, 36, 0.3), inset 0 0 22px rgba(59, 130, 246, 0.16);
+      color: #fff;
+    }
+    .ready-badge-top {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      margin-bottom: 6px;
+    }
+    .ready-main-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 2px 10px rgba(250, 204, 21, 0.35);
+    }
+    .ready-sub-title {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin: 3px 0 10px;
+    }
+    .ready-rules-box {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 14px;
+      padding: 10px 11px;
+      text-align: left;
+      margin-bottom: 10px;
+    }
+    .ready-rules-header {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 6px;
+    }
+    .ready-rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 11px;
+      line-height: 1.38;
+      color: #e2e8f0;
+      margin-bottom: 5px;
+    }
+    .ready-rule-item:last-child { margin-bottom: 0; }
+    .ready-rule-icon { font-size: 13px; flex-shrink: 0; }
+    .ready-cta-banner {
+      background: rgba(234, 179, 8, 0.16);
+      border: 1.5px dashed rgba(250, 204, 21, 0.75);
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 12px;
+      color: #fef08a;
+      margin-bottom: 10px;
+    }
+    .ready-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .ready-count-pill { color: #4ade80; }
+    .ready-remain-pill { color: #fbbf24; }
+    .ready-progress-track {
+      height: 9px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .ready-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #4ade80, #fde047);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .ready-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .ready-slot {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      border-radius: 12px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 62px;
+    }
+    .ready-slot.filled {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1.5px solid #4ade80;
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.28);
+    }
+    .ready-slot-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #4ade80;
+      margin-bottom: 4px;
+    }
+    .ready-slot-wait-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+      animation: pulse 1.6s infinite;
+    }
+    .ready-slot-name {
+      font-size: 10px;
+      font-weight: 700;
+      color: #f8fafc;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .ready-slot:not(.filled) .ready-slot-name {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .ready-starting-banner {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.5);
+    }
+    .ready-starting-banner.show { display: block; animation: zoomIn 0.3s ease; }
   </style>
 </head>
 <body>
@@ -3229,8 +3401,8 @@
         <div class="milestone-screenshot-cta">
           <div class="camera-icon-anim">📸</div>
           <div class="cta-text-group">
-            <div class="cta-title">HÃY CHỤP MÀN HÌNH ĐỂ KHOE NGAY!</div>
-            <div class="cta-sub">Thời gian lưu lại: <span id="milestoneCountdown" class="countdown-highlight">20s</span></div>
+            <div class="cta-title">🔥 GAME CHƯA KẾT THÚC ĐÂU! MỌI NGƯỜI Ở LẠI NHÉ!</div>
+            <div class="cta-sub">Chờ khởi động phiên mới sau: <span id="milestoneCountdown" class="countdown-highlight">20s</span></div>
           </div>
         </div>
       </div>
@@ -3328,6 +3500,58 @@
         </div>
       </div>
     </div>
+
+    <!-- Modal Bảng Luật Chơi & Điểm Danh 5 Người Sẵn Sàng Bắt Đầu Game Mới -->
+    <div id="readyLobbyOverlay" class="ready-lobby-overlay">
+      <div class="ready-lobby-card">
+        <div class="ready-badge-top">📢 VÁN GAME MỚI SẮP BẮT ĐẦU</div>
+        <div class="ready-main-title">📜 BẢNG LUẬT CHƠI VUA TIẾNG ANH</div>
+        <div class="ready-sub-title">Đọc kỹ luật chơi &amp; bình luận để điểm danh sẵn sàng!</div>
+
+        <div class="ready-rules-box">
+          <div class="ready-rules-header">⚡ Luật Chơi Nhanh ⚡</div>
+          <div class="ready-rule-item">
+            <span class="ready-rule-icon">🇬🇧</span>
+            <span><b>Đoán từ &amp; Trắc nghiệm:</b> Bình luận đáp án tiếng Anh (hoặc A/B/C/D) đúng theo Chủ đề &amp; Gợi ý.</span>
+          </div>
+          <div class="ready-rule-item">
+            <span class="ready-rule-icon">🏆</span>
+            <span><b>Điểm &amp; Chuỗi thắng:</b> Đúng được <b>+100đ</b> (câu đặc biệt <b>+500đ / +1.000đ</b>). Trả lời đúng liên tiếp được <b>nhân điểm Chuỗi Thắng</b>!</span>
+          </div>
+          <div class="ready-rule-item">
+            <span class="ready-rule-icon">👑</span>
+            <span><b>Mục tiêu chiến thắng:</b> Người đầu tiên chạm mốc <b id="readyWinTargetLabel" style="color:#fde047;">2.000 điểm</b> sẽ giành ngôi <b>Đại Kiện Tướng</b>!</span>
+          </div>
+          <div class="ready-rule-item">
+            <span class="ready-rule-icon">🎁</span>
+            <span><b>Hỗ trợ &amp; Tương tác:</b> Thả tim mở Rương Kho Báu; Follow hoặc tặng quà để mở gợi ý &amp; ghi danh Bảng Vàng!</span>
+          </div>
+        </div>
+
+        <div class="ready-cta-banner">
+          💬 Bình luận <b>"Sẵn sàng"</b>, <b>"SS"</b> hoặc số <b>"1"</b> để tham gia!
+        </div>
+
+        <div class="ready-progress-head">
+          <span class="ready-count-pill">✋ Đã sẵn sàng: <span id="readyCountNum">0</span> / <span id="readyRequiredNum">5</span></span>
+          <span class="ready-remain-pill" id="readyRemainText">Còn 5 bạn nữa để bắt đầu!</span>
+        </div>
+        <div class="ready-progress-track">
+          <div class="ready-progress-fill" id="readyProgressFill"></div>
+        </div>
+
+        <div id="readyThankStatus" style="font-size:11.5px; font-weight:700; color:#86efac; margin:4px 0 6px; min-height:16px;">
+          ⏳ Đang chờ người chơi đầu tiên bình luận sẵn sàng...
+        </div>
+
+        <div class="ready-slots-grid" id="readySlotsGrid"></div>
+
+        <div id="readyStartingBanner" class="ready-starting-banner">
+          🚀 ĐỦ NGƯỜI SẴN SÀNG! GAME BẮT ĐẦU NGAY...
+        </div>
+      </div>
+    </div>
+
     <div class="policy-disclaimer">🎮 Trò chơi đố chữ giải trí tương tác • Điểm số chỉ dùng xếp hạng vui vẻ, không quy đổi giá trị</div>
   </div>
 
@@ -3651,7 +3875,53 @@
         this.hideIndicator();
       }
 
-      speak(text, priority = false) {
+      splitIntoChunks(text, maxLen = 160) {
+        if (text.length <= maxLen) return [text];
+        const rawParts = text.split(/(?<=[.!?;—])\s+/);
+        const chunks = [];
+        let current = '';
+        for (const part of rawParts) {
+          if (!part) continue;
+          if ((current ? current + ' ' + part : part).length <= maxLen) {
+            current = current ? current + ' ' + part : part;
+          } else {
+            if (current) {
+              chunks.push(current);
+              current = '';
+            }
+            if (part.length <= maxLen) {
+              current = part;
+            } else {
+              const subParts = part.split(/(?<=,)\s+/);
+              for (const sub of subParts) {
+                if ((current ? current + ' ' + sub : sub).length <= maxLen) {
+                  current = current ? current + ' ' + sub : sub;
+                } else {
+                  if (current) chunks.push(current);
+                  if (sub.length <= maxLen) {
+                    current = sub;
+                  } else {
+                    const words = sub.split(' ');
+                    current = '';
+                    for (const w of words) {
+                      if ((current ? current + ' ' + w : w).length <= maxLen) {
+                        current = current ? current + ' ' + w : w;
+                      } else {
+                        if (current) chunks.push(current);
+                        current = w;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        if (current) chunks.push(current);
+        return chunks;
+      }
+
+      speak(text, priority = false, lang = 'vi') {
         if (!this.enabled || !text) return;
 
         // Xóa emoji và khoảng trắng thừa
@@ -3665,19 +3935,23 @@
           this.stop();
         }
 
-        // Tối đa 3 câu trong hàng đợi
-        if (this.queue.length >= 3) {
-          this.queue.shift();
+        const safeLang = lang === 'en' ? 'en' : 'vi';
+        const chunks = this.splitIntoChunks(clean, 160);
+        for (const chunk of chunks) {
+          if (this.queue.length >= 12) {
+            this.queue.shift();
+          }
+          this.queue.push({ text: chunk, lang: safeLang });
         }
-
-        this.queue.push(clean);
         this.processQueue();
       }
 
       processQueue() {
         if (this.isPlaying || this.queue.length === 0 || !this.enabled) return;
 
-        const nextText = this.queue.shift();
+        const item = this.queue.shift();
+        const nextText = typeof item === 'string' ? item : item.text;
+        const nextLang = (typeof item === 'object' && item.lang === 'en') ? 'en' : 'vi';
         this.isPlaying = true;
         this.showIndicator(nextText);
 
@@ -3685,19 +3959,21 @@
           this.isPlaying = false;
           this.currentAudio = null;
           this.hideIndicator();
-          setTimeout(() => this.processQueue(), 250);
+          setTimeout(() => this.processQueue(), 120);
         };
 
-        // 1. Phát qua proxy /api/tts của Server
-        const ttsUrl = '/api/tts?text=' + encodeURIComponent(nextText);
+        // 1. Phát qua proxy /api/tts của Server (hỗ trợ vi / en)
+        const ttsUrl = '/api/tts?lang=' + nextLang + '&text=' + encodeURIComponent(nextText);
         const audio = new Audio(ttsUrl);
+        audio.playbackRate = 1.2;
+        audio.preservesPitch = true;
         this.currentAudio = audio;
 
         let fallbackTriggered = false;
         const triggerFallback = () => {
           if (fallbackTriggered) return;
           fallbackTriggered = true;
-          this.speakWithSpeechSynthesis(nextText, onFinish);
+          this.speakWithSpeechSynthesis(nextText, onFinish, nextLang);
         };
 
         audio.onended = onFinish;
@@ -3725,7 +4001,7 @@
         }
       }
 
-      speakWithSpeechSynthesis(text, callback) {
+      speakWithSpeechSynthesis(text, callback, lang = 'vi') {
         if (!('speechSynthesis' in window)) {
           callback();
           return;
@@ -3733,9 +4009,9 @@
         try {
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = 'vi-VN';
-          utter.rate = 1.05;
-          if (this.viVoice) utter.voice = this.viVoice;
+          utter.lang = lang === 'en' ? 'en-US' : 'vi-VN';
+          utter.rate = 1.2;
+          if (lang !== 'en' && this.viVoice) utter.voice = this.viVoice;
           utter.onend = callback;
           utter.onerror = callback;
           window.speechSynthesis.speak(utter);
@@ -4329,6 +4605,11 @@
       } else {
         closeTopicVoteOverlay();
       }
+      if (state.readyLobby && state.roundState === 'READY_LOBBY' && state.readyLobby.active) {
+        renderReadyLobby(state.readyLobby);
+      } else {
+        closeReadyLobbyOverlay();
+      }
     });
 
     // Cập nhật huy hiệu gợi ý quà tặng
@@ -4797,11 +5078,190 @@
       }
     });
 
+    const readyLobbyOverlay = document.getElementById('readyLobbyOverlay');
+    const readyCountNum = document.getElementById('readyCountNum');
+    const readyRequiredNum = document.getElementById('readyRequiredNum');
+    const readyRemainText = document.getElementById('readyRemainText');
+    const readyProgressFill = document.getElementById('readyProgressFill');
+    const readyThankStatus = document.getElementById('readyThankStatus');
+    const readySlotsGrid = document.getElementById('readySlotsGrid');
+    const readyStartingBanner = document.getElementById('readyStartingBanner');
+    const readyWinTargetLabel = document.getElementById('readyWinTargetLabel');
+    let readyCountdownTimer = null;
+
+    function closeReadyLobbyOverlay() {
+      if (readyCountdownTimer) {
+        clearInterval(readyCountdownTimer);
+        readyCountdownTimer = null;
+      }
+      if (readyLobbyOverlay) readyLobbyOverlay.classList.remove('show');
+    }
+
+    function escapeHtmlSafe(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatReadyNamesText(users) {
+      const names = (users || []).map(u => u && u.nickname).filter(Boolean);
+      if (names.length === 0) return '';
+      if (names.length === 1) return `bạn ${names[0]}`;
+      if (names.length === 2) return `${names[0]} và ${names[1]}`;
+      return `${names[0]}, ${names[1]} và các bạn khác`;
+    }
+
+    function renderReadyLobby(data) {
+      if (!readyLobbyOverlay || !data) return;
+      winnerOverlay.classList.remove('show');
+      closeMilestoneOverlay();
+      closeDonorHonorOverlay();
+      closeTopicVoteOverlay();
+      readyLobbyOverlay.classList.add('show');
+
+      const required = Math.max(1, Number(data.requiredCount) || 5);
+      const users = Array.isArray(data.readyUsers) ? data.readyUsers : [];
+      const readyCount = users.length;
+      const remaining = Math.max(0, required - readyCount);
+      const pct = Math.min(100, Math.round((readyCount / required) * 100));
+
+      if (readyWinTargetLabel && data.winScoreTarget) {
+        readyWinTargetLabel.textContent = `${Number(data.winScoreTarget).toLocaleString('vi-VN')} điểm`;
+      }
+      if (readyCountNum) readyCountNum.textContent = readyCount;
+      if (readyRequiredNum) readyRequiredNum.textContent = required;
+      if (readyProgressFill) readyProgressFill.style.width = `${pct}%`;
+
+      if (readyRemainText) {
+        if (remaining <= 0) {
+          readyRemainText.textContent = 'Đã đủ người! Chuẩn bị vào game!';
+          readyRemainText.style.color = '#4ade80';
+        } else if (remaining === 1) {
+          readyRemainText.textContent = 'Còn 1 bạn nữa chưa sẵn sàng!';
+          readyRemainText.style.color = '#fbbf24';
+        } else {
+          readyRemainText.textContent = `Còn ${remaining} bạn nữa chưa sẵn sàng!`;
+          readyRemainText.style.color = '#fbbf24';
+        }
+      }
+
+      if (readyThankStatus) {
+        if (readyCount === 0) {
+          readyThankStatus.textContent = '⏳ Đang chờ người chơi đầu tiên bình luận sẵn sàng...';
+          readyThankStatus.style.color = '#cbd5e1';
+        } else {
+          const namesText = formatReadyNamesText(users);
+          readyThankStatus.textContent = `✨ Cảm ơn ${namesText} đã sẵn sàng!`;
+          readyThankStatus.style.color = '#86efac';
+        }
+      }
+
+      if (readyStartingBanner) {
+        const isStartingNow = !!data.isStarting || remaining <= 0;
+        readyStartingBanner.classList.toggle('show', isStartingNow);
+        if (!isStartingNow) {
+          readyStartingBanner.textContent = '🚀 ĐỦ NGƯỜI SẴN SÀNG! GAME BẮT ĐẦU NGAY...';
+        }
+      }
+
+      if (readySlotsGrid) {
+        const cols = Math.min(5, Math.max(2, required));
+        readySlotsGrid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+        let slotsHtml = '';
+        for (let i = 0; i < required; i++) {
+          const u = users[i];
+          if (u) {
+            const fallbackAvt = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(u.uniqueId || u.nickname || i)}`;
+            slotsHtml += `
+              <div class="ready-slot filled">
+                <img class="ready-slot-avatar" src="${escapeHtmlSafe(u.avatar || fallbackAvt)}" onerror="this.src='${fallbackAvt}'" alt="avatar" />
+                <div class="ready-slot-name">✅ ${escapeHtmlSafe(u.nickname)}</div>
+              </div>
+            `;
+          } else {
+            slotsHtml += `
+              <div class="ready-slot">
+                <div class="ready-slot-wait-icon">?</div>
+                <div class="ready-slot-name">Chờ #${i + 1}</div>
+              </div>
+            `;
+          }
+        }
+        readySlotsGrid.innerHTML = slotsHtml;
+      }
+    }
+
+    socket.on('readyLobbyStart', data => {
+      if (readyCountdownTimer) {
+        clearInterval(readyCountdownTimer);
+        readyCountdownTimer = null;
+      }
+      renderReadyLobby(data);
+      soundEffects.playVictoryFanfare();
+      if (data?.ttsText) {
+        ttsManager.speak(data.ttsText, true);
+      }
+    });
+
+    socket.on('readyLobbyUpdate', data => {
+      renderReadyLobby(data);
+      if (data?.newUser) {
+        soundEffects.playChime();
+      }
+    });
+
+    socket.on('readyLobbyAnnounce', data => {
+      renderReadyLobby(data);
+      if (data?.ttsText) {
+        ttsManager.speak(data.ttsText, false);
+      }
+    });
+
+    socket.on('readyLobbyReminder', data => {
+      renderReadyLobby(data);
+      if (data?.ttsText) {
+        ttsManager.speak(data.ttsText, false);
+      }
+    });
+
+    socket.on('readyLobbyComplete', data => {
+      renderReadyLobby(data);
+      soundEffects.playCelebrationBells();
+      if (readyCountdownTimer) {
+        clearInterval(readyCountdownTimer);
+        readyCountdownTimer = null;
+      }
+      let sec = Math.max(1, Number(data?.countdownSeconds) || 4);
+      if (readyStartingBanner) {
+        readyStartingBanner.textContent = `🚀 ĐỦ NGƯỜI SẴN SÀNG! BẮT ĐẦU SAU ${sec}s...`;
+        readyCountdownTimer = setInterval(() => {
+          sec--;
+          if (sec > 0) {
+            readyStartingBanner.textContent = `🚀 ĐỦ NGƯỜI SẴN SÀNG! BẮT ĐẦU SAU ${sec}s...`;
+          } else {
+            readyStartingBanner.textContent = '🎮 VÁN GAME MỚI BẮT ĐẦU!';
+            clearInterval(readyCountdownTimer);
+            readyCountdownTimer = null;
+          }
+        }, 1000);
+      }
+      if (data?.ttsText) {
+        ttsManager.speak(data.ttsText, true);
+      }
+    });
+
+    socket.on('readyLobbyEnd', () => {
+      closeReadyLobbyOverlay();
+    });
+
     socket.on('roundStart', state => {
       winnerOverlay.classList.remove('show');
       closeMilestoneOverlay();
       closeDonorHonorOverlay();
       closeTopicVoteOverlay();
+      closeReadyLobbyOverlay();
 
       updateSpecialRoundBanner(state.isSpecial1000, state.isSpecial500, state.special1000PriorityLeft || 0);
 
@@ -5174,11 +5634,21 @@
         }
       }
 
+      if (data.englishWord && typeof winnerAnswer !== 'undefined' && winnerAnswer) {
+        const phoneticPart = data.englishPhonetic ? ` <span style="font-size:13px;color:#fde047;">${escapeHtmlSafe(data.englishPhonetic)}</span>` : '';
+        const meaningPart = data.englishMeaning ? `<div style="font-size:11.5px;color:#e2e8f0;font-weight:600;margin-top:3px;">${escapeHtmlSafe(data.englishMeaning)}</div>` : '';
+        const answerLabel = (data.word && data.word !== data.englishWord) ? `${data.word}: ${data.englishWord}` : data.englishWord;
+        winnerAnswer.innerHTML = `${escapeHtmlSafe(answerLabel)}${phoneticPart}${meaningPart}`;
+      }
+
       winnerOverlay.classList.add('show');
       updateLeaderboard(data.leaderboard);
 
       if (data.ttsText) {
-        ttsManager.speak(data.ttsText, true);
+        ttsManager.speak(data.ttsText, true, 'vi');
+      }
+      if (data.englishWord) {
+        ttsManager.speak(data.englishWord, false, 'en');
       }
     });
     socket.on('donorScoreAdded', data => {
