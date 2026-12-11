@@ -375,6 +375,11 @@ function startReadyLobby(options = {}) {
 
   const milestoneStr = MILESTONE_SCORE.toLocaleString('vi-VN');
   const req = readyLobbyState.requiredCount;
+  const sessionStartScripts = [
+    `Chào mừng cả nhà đã đến với phiên live Vua Tiếng Việt! Để đảm bảo công bằng ngay từ câu đầu tiên, chúng ta sẽ chờ đủ ${req} bạn sẵn sàng rồi mới mở Vòng 1 nhé! Mời cả nhà xem bảng luật trên màn hình: Ghép chữ đoán từ đúng được 100 điểm, chuỗi thắng nhân điểm, chạm mốc ${milestoneStr} điểm sẽ thành Đại Kiện Tướng! Hãy bình luận Sẵn sàng, SS hoặc số 1 ngay nào!`,
+    `Xin chào quý khán giả đang có mặt trong phòng live! Phiên chơi Vua Tiếng Việt chuẩn bị khởi tranh! Cả nhà đọc nhanh luật chơi trên màn hình: đoán đúng nhận 100 điểm, giữ chuỗi thắng để nhân điểm, cán mốc ${milestoneStr} điểm để giành chiến thắng! Bình luận Sẵn sàng, SS hoặc số 1 — đủ ${req} bạn sẵn sàng game sẽ bắt đầu công bằng cho tất cả mọi người!`,
+    `Phòng live Vua Tiếng Việt đã mở cửa! Trước khi bước vào câu hỏi đầu tiên, mời cả nhà cùng điểm danh cho thật công bằng nhé! Ai chạm mốc ${milestoneStr} điểm trước sẽ lên ngôi Đại Kiện Tướng Tiếng Việt! Cả nhà hãy bình luận ngay Sẵn sàng, SS hoặc số 1 — đủ ${req} người chơi là Vòng 1 nổ súng liền tay!`,
+  ];
   const introScripts = [
     `Chặng đua vừa rồi đã khép lại, xin chúc mừng người chiến thắng! Bây giờ chúng ta chuẩn bị bắt đầu game mới! Mời cả nhà xem bảng luật trên màn hình: Ghép chữ đoán từ theo gợi ý để nhận 100 điểm, chuỗi thắng liên tiếp được nhân điểm, ai chạm mốc ${milestoneStr} điểm đầu tiên sẽ trở thành Đại Kiện Tướng Tiếng Việt! Cả nhà hãy bình luận Sẵn sàng, SS hoặc số 1 ngay nhé — đủ ${req} bạn sẵn sàng là game sẽ bắt đầu!`,
     `Ván mới sắp lên sóng rồi cả nhà ơi! Luật chơi cực đơn giản đang hiện trên màn hình: Đúng 1 câu cộng 100 điểm, giữ chuỗi thắng sẽ được nhân điểm cực khủng, và người đầu tiên chạm mốc ${milestoneStr} điểm sẽ lên ngôi Đại Kiện Tướng! Để khai cuộc, cả nhà bình luận Sẵn sàng, SS hoặc số 1 nhé — chỉ cần ${req} bạn sẵn sàng là vào game ngay!`,
@@ -385,7 +390,9 @@ function startReadyLobby(options = {}) {
 
   const ttsText = options.skipIntroTts
     ? ''
-    : pickVariedScript('readyIntro', introScripts);
+    : (options.isSessionStart
+        ? pickVariedScript('readySessionStart', sessionStartScripts)
+        : pickVariedScript('readyIntro', introScripts));
 
   console.log(`📋 [BẢNG LUẬT & CHỜ SẴN SÀNG] Mở phòng chờ ${readyLobbyState.requiredCount} người sẵn sàng!`);
   io.emit('readyLobbyStart', {
@@ -1032,7 +1039,7 @@ function triggerMilestoneCelebration(user, score = MILESTONE_SCORE, duration = M
     topDonorsTts = ` Trân trọng cảm ơn quán quân tương tác ${top1.nickname} cùng tất cả khán giả đã đồng hành hết mình!`;
   }
 
-  const ttsText = `Nhiệt liệt chúc mừng Đại Kiện Tướng ${user.nickname} đã xuất sắc đoán đúng câu quyết định để chạm mốc ${score} điểm!${top5Tts}${topDonorsTts} Chân thành cảm ơn tất cả quý khán giả đã nhiệt tình tham gia và tương tác cùng phòng live! Khán giả có thể bình luận 1 để ném cà chua hoặc 2 để tặng hoa cho người thắng cuộc, và chuẩn bị sẵn sàng cho ván mới ngay sau đây nhé!`;
+  const ttsText = `Nhiệt liệt chúc mừng Đại Kiện Tướng ${user.nickname} đã xuất sắc đoán đúng câu quyết định để chạm mốc ${score} điểm!${top5Tts}${topDonorsTts} Chân thành cảm ơn tất cả quý khán giả đã nhiệt tình tham gia! Lưu ý: Game chưa kết thúc đâu nhé, mọi người hãy ở lại phòng live để chờ khởi động phiên mới ngay sau đây! Trong lúc chờ, cả nhà có thể bình luận 1 để ném cà chua hoặc 2 để tặng hoa cho nhà vô địch!`;
   console.log(`🌟 ĐẠI VINH DANH CÁN MỐC: ${user.nickname} đạt ${score} điểm! (${duration}s)`);
   console.log(`📢 BẢNG VÀNG TOP 5 CAO THỦ:\n` + top5List.map((p, i) => `   Top ${i + 1}: ${p.nickname} (${p.score}đ)`).join('\n'));
   console.log(`💎 BẢNG VÀNG TOP NHÀ HẢO TÂM:\n` + topDonorsList.map((d, i) => `   Top ${i + 1}: ${d.nickname} (${d.diamonds} xu)`).join('\n'));
@@ -3356,7 +3363,7 @@ app.post('/admin/api', (req, res) => {
     isLiveEnded = false;
     console.log(`▶️ [MỞ LẠI PHIÊN LIVE] Tiếp tục trò chơi!`);
     io.emit('liveResumed');
-    startNewRound();
+    startReadyLobby({ isSessionStart: true });
     io.emit('gameState', getClientGameState());
     return res.json({ ok: true, isLiveEnded: false, message: 'Đã tiếp tục phiên Live và bắt đầu vòng mới!' });
   }
@@ -3533,6 +3540,6 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log(`📡 Kênh TikTok mục tiêu: ${gameState.connectedChannel}`);
   console.log(`====================================================`);
 
-  startNewRound();
+  startReadyLobby({ isSessionStart: true });
   connectTikTokLive(TIKTOK_USERNAME);
 });
