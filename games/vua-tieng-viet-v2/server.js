@@ -174,6 +174,238 @@ let topicVoteState = {
   timer: null,
 };
 
+// Quản lý Phòng Chờ Sẵn Sàng & Đọc Luật Chơi (Sau khi có người Win chạm mốc)
+const READY_REQUIRED_DEFAULT = Math.max(1, Number(process.env.READY_REQUIRED_COUNT) || 5);
+let readyLobbyState = {
+  active: false,
+  requiredCount: READY_REQUIRED_DEFAULT,
+  readyUsers: [], // { uniqueId, nickname, avatar, readyAt }
+  pendingThankUsers: [],
+  thankDebounceTimer: null,
+  reminderTimer: null,
+  startingTimer: null,
+  isStarting: false,
+  startedAt: null,
+};
+
+function clearReadyLobbyTimers() {
+  if (readyLobbyState.thankDebounceTimer) {
+    clearTimeout(readyLobbyState.thankDebounceTimer);
+    readyLobbyState.thankDebounceTimer = null;
+  }
+  if (readyLobbyState.reminderTimer) {
+    clearTimeout(readyLobbyState.reminderTimer);
+    readyLobbyState.reminderTimer = null;
+  }
+  if (readyLobbyState.startingTimer) {
+    clearTimeout(readyLobbyState.startingTimer);
+    readyLobbyState.startingTimer = null;
+  }
+}
+
+function getReadyLobbyClientState() {
+  const readyCount = readyLobbyState.readyUsers.length;
+  const remainingCount = Math.max(0, readyLobbyState.requiredCount - readyCount);
+  return {
+    active: readyLobbyState.active,
+    requiredCount: readyLobbyState.requiredCount,
+    readyCount,
+    remainingCount,
+    readyUsers: readyLobbyState.readyUsers,
+    isStarting: readyLobbyState.isStarting,
+    winScoreTarget: MILESTONE_SCORE,
+    startedAt: readyLobbyState.startedAt,
+  };
+}
+
+function formatVietnameseNameList(names = []) {
+  const clean = names.filter(Boolean);
+  if (clean.length === 0) return 'các bạn';
+  if (clean.length === 1) return `bạn ${clean[0]}`;
+  if (clean.length === 2) return `${clean[0]} và ${clean[1]}`;
+  return `${clean[0]}, ${clean[1]} và các bạn khác`;
+}
+
+function scheduleReadyLobbyReminder() {
+  if (readyLobbyState.reminderTimer) {
+    clearTimeout(readyLobbyState.reminderTimer);
+    readyLobbyState.reminderTimer = null;
+  }
+  if (!readyLobbyState.active || readyLobbyState.isStarting || isLiveEnded) return;
+
+  readyLobbyState.reminderTimer = setTimeout(() => {
+    if (!readyLobbyState.active || readyLobbyState.isStarting || isLiveEnded) return;
+    const readyCount = readyLobbyState.readyUsers.length;
+    const remaining = Math.max(0, readyLobbyState.requiredCount - readyCount);
+    if (remaining <= 0) return;
+
+    let ttsText = '';
+    if (readyCount === 0) {
+      ttsText = `Phòng live đang chờ ${readyLobbyState.requiredCount} bạn sẵn sàng để bắt đầu game mới! Cả nhà hãy đọc bảng luật chơi trên màn hình và bình luận Sẵn sàng, SS hoặc số 1 ngay nhé!`;
+    } else {
+      const namesStr = formatVietnameseNameList(readyLobbyState.readyUsers.map(u => u.nickname));
+      const remainPhrase = remaining === 1
+        ? 'Hiện chỉ còn 1 bạn nữa chưa sẵn sàng để bắt đầu game!'
+        : `Hiện còn ${remaining} bạn nữa chưa sẵn sàng để bắt đầu game!`;
+      ttsText = `Cảm ơn ${namesStr} đã sẵn sàng! ${remainPhrase} Các bạn khác hãy bình luận Sẵn sàng hoặc số 1 để vào game nhé!`;
+    }
+
+    console.log(`📢 [NHẮC SẴN SÀNG] (${readyCount}/${readyLobbyState.requiredCount}) -> "${ttsText}"`);
+    io.emit('readyLobbyReminder', {
+      ...getReadyLobbyClientState(),
+      ttsText,
+    });
+    scheduleReadyLobbyReminder();
+  }, 18000);
+}
+
+function flushReadyLobbyThanks() {
+  if (readyLobbyState.thankDebounceTimer) {
+    clearTimeout(readyLobbyState.thankDebounceTimer);
+    readyLobbyState.thankDebounceTimer = null;
+  }
+  if (!readyLobbyState.active || readyLobbyState.isStarting) {
+    readyLobbyState.pendingThankUsers = [];
+    return;
+  }
+
+  const newUsers = [...readyLobbyState.pendingThankUsers];
+  readyLobbyState.pendingThankUsers = [];
+  if (newUsers.length === 0) return;
+
+  const readyCount = readyLobbyState.readyUsers.length;
+  const remaining = Math.max(0, readyLobbyState.requiredCount - readyCount);
+  if (remaining <= 0) return;
+
+  const allNames = readyLobbyState.readyUsers.map(u => u.nickname);
+  const orderedNames = [
+    ...newUsers.slice().reverse(),
+    ...allNames.filter(n => !newUsers.includes(n)),
+  ];
+  const thankPart = `Cảm ơn ${formatVietnameseNameList(orderedNames)} đã sẵn sàng!`;
+
+  const remainPart = remaining === 1
+    ? 'Chỉ còn 1 bạn nữa chưa sẵn sàng để bắt đầu game! Ai sẽ là người cuối cùng đây?'
+    : `Còn ${remaining} bạn nữa chưa sẵn sàng để bắt đầu game! Cả nhà bình luận Sẵn sàng hoặc số 1 nhé!`;
+
+  const ttsText = `${thankPart} ${remainPart}`;
+  console.log(`🎙️ [ĐIỂM DANH SẴN SÀNG] (${readyCount}/${readyLobbyState.requiredCount}) -> "${ttsText}"`);
+
+  io.emit('readyLobbyAnnounce', {
+    ...getReadyLobbyClientState(),
+    thankedNames: newUsers,
+    ttsText,
+  });
+}
+
+function completeReadyLobby(lastJoinedName = '') {
+  if (!readyLobbyState.active || readyLobbyState.isStarting) return;
+  readyLobbyState.isStarting = true;
+  const pending = [...readyLobbyState.pendingThankUsers];
+  readyLobbyState.pendingThankUsers = [];
+  if (lastJoinedName && !pending.includes(lastJoinedName)) {
+    pending.push(lastJoinedName);
+  }
+  clearReadyLobbyTimers();
+
+  const thankPart = pending.length > 0
+    ? `Cảm ơn ${formatVietnameseNameList(pending)} cùng tất cả các bạn! `
+    : '';
+  const ttsText = `${thankPart}Đã đủ ${readyLobbyState.requiredCount} người chơi sẵn sàng rồi! Chuẩn bị 3, 2, 1... Ván game mới chính thức bắt đầu! Chúc cả nhà chơi thật vui!`;
+  console.log(`🚀 [ĐỦ ${readyLobbyState.requiredCount} NGƯỜI SẴN SÀNG] Chuẩn bị vào Vòng 1! -> "${ttsText}"`);
+
+  io.emit('readyLobbyComplete', {
+    ...getReadyLobbyClientState(),
+    countdownSeconds: 4,
+    ttsText,
+  });
+
+  readyLobbyState.startingTimer = setTimeout(() => {
+    readyLobbyState.active = false;
+    readyLobbyState.isStarting = false;
+    clearReadyLobbyTimers();
+    io.emit('readyLobbyEnd');
+    if (!isLiveEnded) {
+      startNewRound();
+    }
+  }, 4000);
+}
+
+function startReadyLobby(options = {}) {
+  if (isLiveEnded) return;
+  if (timerInterval) clearInterval(timerInterval);
+  if (answerWindowTimer) {
+    clearInterval(answerWindowTimer);
+    answerWindowTimer = null;
+  }
+  if (nextRoundTimer) {
+    clearTimeout(nextRoundTimer);
+    nextRoundTimer = null;
+  }
+  clearReadyLobbyTimers();
+
+  gameState.roundState = 'READY_LOBBY';
+  gameState.round = 0;
+  readyLobbyState.active = true;
+  readyLobbyState.isStarting = false;
+  readyLobbyState.readyUsers = [];
+  readyLobbyState.pendingThankUsers = [];
+  readyLobbyState.startedAt = Date.now();
+
+  const ttsText = options.skipIntroTts
+    ? ''
+    : `Chặng đua vừa rồi đã khép lại, xin chúc mừng người chiến thắng! Bây giờ chúng ta chuẩn bị bắt đầu game mới! Mời cả nhà xem bảng luật trên màn hình: Ghép chữ đoán từ theo gợi ý để nhận 100 điểm, chuỗi thắng liên tiếp được nhân điểm, ai chạm mốc ${MILESTONE_SCORE.toLocaleString('vi-VN')} điểm đầu tiên sẽ trở thành Đại Kiện Tướng Tiếng Việt! Cả nhà hãy bình luận Sẵn sàng, SS hoặc số 1 ngay nhé — đủ ${readyLobbyState.requiredCount} bạn sẵn sàng là game sẽ bắt đầu!`;
+
+  console.log(`📋 [BẢNG LUẬT & CHỜ SẴN SÀNG] Mở phòng chờ ${readyLobbyState.requiredCount} người sẵn sàng!`);
+  io.emit('readyLobbyStart', {
+    ...getReadyLobbyClientState(),
+    ttsText,
+  });
+  io.emit('gameState', getClientGameState());
+  scheduleReadyLobbyReminder();
+}
+
+function handleReadyLobbyComment(user, text) {
+  if (!readyLobbyState.active || readyLobbyState.isStarting) return false;
+  const norm = stripVietnameseAccents(normalizeAnswer(text));
+  const isReadyCmd = (
+    ['san sang', 'ss', 'ready', 'ok', 'oke', 'bat dau', 'choi', 'len', '1', 'co', 'tham gia'].includes(norm) ||
+    norm.startsWith('san sang ') ||
+    norm.startsWith('ss ')
+  );
+  if (!isReadyCmd) return false;
+
+  const userKey = user.uniqueId || user.nickname || ('viewer_' + Date.now());
+  const alreadyReady = readyLobbyState.readyUsers.some(u => (u.uniqueId || u.nickname) === userKey);
+  if (alreadyReady) return true;
+
+  const addedUser = {
+    uniqueId: user.uniqueId || userKey,
+    nickname: user.nickname || user.uniqueId || 'Khán giả',
+    avatar: user.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(userKey)}`,
+    readyAt: Date.now(),
+  };
+  readyLobbyState.readyUsers.push(addedUser);
+
+  console.log(`✋ [SẴN SÀNG] ${addedUser.nickname} đã sẵn sàng (${readyLobbyState.readyUsers.length}/${readyLobbyState.requiredCount})`);
+  io.emit('readyLobbyUpdate', {
+    ...getReadyLobbyClientState(),
+    newUser: addedUser,
+  });
+
+  if (readyLobbyState.readyUsers.length >= readyLobbyState.requiredCount) {
+    completeReadyLobby(addedUser.nickname);
+  } else {
+    readyLobbyState.pendingThankUsers.push(addedUser.nickname);
+    if (readyLobbyState.thankDebounceTimer) {
+      clearTimeout(readyLobbyState.thankDebounceTimer);
+    }
+    readyLobbyState.thankDebounceTimer = setTimeout(flushReadyLobbyThanks, 1100);
+    scheduleReadyLobbyReminder();
+  }
+  return true;
+}
+
 // Game State
 let gameState = {
   round: 0,
@@ -181,7 +413,7 @@ let gameState = {
   scrambledLetters: [],   // ['H', 'Ồ', 'N', 'G', 'O', 'A']
   revealedMask: [],       // boolean[] for each char in currentWord.word
   timeLeft: ROUND_TIME_DEFAULT,
-  roundState: 'WAITING',   // 'PLAYING' | 'WON' | 'TIMEOUT' | 'TOPIC_VOTING'
+  roundState: 'WAITING',   // 'PLAYING' | 'WON' | 'TIMEOUT' | 'TOPIC_VOTING' | 'READY_LOBBY'
   lastWinner: null,
   totalLikes: 0,
   connectedChannel: TIKTOK_USERNAME.startsWith('@') ? TIKTOK_USERNAME : '@' + TIKTOK_USERNAME,
@@ -746,7 +978,7 @@ function endMilestoneAndResetLeaderboard() {
   io.emit('leaderboardReset', []);
   io.emit('milestoneEnd');
   io.emit('streakUpdate', null);
-  startNewRound();
+  startReadyLobby();
 }
 
 function triggerMilestoneCelebration(user, score = MILESTONE_SCORE, duration = MILESTONE_DURATION) {
@@ -769,7 +1001,7 @@ function triggerMilestoneCelebration(user, score = MILESTONE_SCORE, duration = M
     topDonorsTts = ` Trân trọng cảm ơn quán quân tương tác ${top1.nickname} cùng tất cả khán giả đã đồng hành hết mình!`;
   }
 
-  const ttsText = `Nhiệt liệt chúc mừng Đại Kiện Tướng ${user.nickname} đã xuất sắc đoán đúng câu quyết định để chạm mốc ${score} điểm!${top5Tts}${topDonorsTts} Chân thành cảm ơn tất cả quý khán giả đã nhiệt tình tham gia và tương tác cùng phòng live! Khán giả có thể bình luận 1 để ném cà chua hoặc 2 để tặng hoa cho người thắng cuộc nhé!`;
+  const ttsText = `Nhiệt liệt chúc mừng Đại Kiện Tướng ${user.nickname} đã xuất sắc đoán đúng câu quyết định để chạm mốc ${score} điểm!${top5Tts}${topDonorsTts} Chân thành cảm ơn tất cả quý khán giả đã nhiệt tình tham gia và tương tác cùng phòng live! Khán giả có thể bình luận 1 để ném cà chua hoặc 2 để tặng hoa cho người thắng cuộc, và chuẩn bị sẵn sàng cho ván mới ngay sau đây nhé!`;
   console.log(`🌟 ĐẠI VINH DANH CÁN MỐC: ${user.nickname} đạt ${score} điểm! (${duration}s)`);
   console.log(`📢 BẢNG VÀNG TOP 5 CAO THỦ:\n` + top5List.map((p, i) => `   Top ${i + 1}: ${p.nickname} (${p.score}đ)`).join('\n'));
   console.log(`💎 BẢNG VÀNG TOP NHÀ HẢO TÂM:\n` + topDonorsList.map((d, i) => `   Top ${i + 1}: ${d.nickname} (${d.diamonds} xu)`).join('\n'));
@@ -1247,6 +1479,12 @@ function scheduleNextRound() {
 }
 
 function startNewRound() {
+  if (readyLobbyState.active || readyLobbyState.isStarting) {
+    readyLobbyState.active = false;
+    readyLobbyState.isStarting = false;
+    clearReadyLobbyTimers();
+    io.emit('readyLobbyEnd');
+  }
   if (timerInterval) clearInterval(timerInterval);
   if (answerWindowTimer) {
     clearInterval(answerWindowTimer);
@@ -1493,6 +1731,12 @@ function checkGuess(user, text) {
         });
       }
     }
+    return;
+  }
+
+  // Xử lý khán giả bình luận Sẵn Sàng để bắt đầu game mới
+  if (gameState.roundState === 'READY_LOBBY' && readyLobbyState.active) {
+    handleReadyLobbyComment(user, text);
     return;
   }
 
@@ -2192,6 +2436,7 @@ function getClientGameState() {
       timeLeft: topicVoteState.timeLeft,
       duration: topicVoteState.duration,
     } : null,
+    readyLobby: getReadyLobbyClientState(),
     currentPackId,
     currentPackName: AVAILABLE_PACKS.find(p => p.id === currentPackId)?.name || 'Gói Hiện Tại',
     availablePacks: AVAILABLE_PACKS.map(p => ({ id: p.id, name: p.name, totalWords: p.totalWords })),
@@ -2622,6 +2867,55 @@ app.post('/admin/api', (req, res) => {
     io.emit('milestoneEnd');
     startNewRound();
     return res.json({ ok: true, message: 'Đã chuyển sang câu tiếp theo' });
+  }
+
+  if (action === 'skipReadyLobby') {
+    readyLobbyState.active = false;
+    readyLobbyState.isStarting = false;
+    clearReadyLobbyTimers();
+    io.emit('readyLobbyEnd');
+    startNewRound();
+    return res.json({ ok: true, message: 'Đã bỏ qua phòng chờ sẵn sàng và bắt đầu ngay Vòng 1!' });
+  }
+
+  if (action === 'simulateReadyLobby') {
+    if (isCelebratingMilestone) {
+      endMilestoneAndResetLeaderboard();
+    } else {
+      startReadyLobby();
+    }
+    return res.json({ ok: true, message: `Đã mở Bảng Luật & Phòng Chờ (${readyLobbyState.requiredCount} người sẵn sàng)!` });
+  }
+
+  if (action === 'simulateReadyUser') {
+    if (!readyLobbyState.active) {
+      startReadyLobby({ skipIntroTts: true });
+    }
+    const demoNames = ['Minh Anh', 'Tuấn Kiệt', 'Bé Na', 'Hoàng Nam', 'Thảo Vy', 'Anh Ba', 'Hải Đăng', 'Ngọc Hân'];
+    const customName = String(req.body.nickname || '').trim();
+    const idx = readyLobbyState.readyUsers.length % demoNames.length;
+    const nickname = customName || demoNames[idx];
+    const uniqueId = `demo_ready_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+    handleReadyLobbyComment({ uniqueId, nickname, avatar: '' }, 'Sẵn sàng');
+    return res.json({
+      ok: true,
+      message: `${nickname} đã sẵn sàng (${readyLobbyState.readyUsers.length}/${readyLobbyState.requiredCount})`,
+      readyLobby: getReadyLobbyClientState(),
+    });
+  }
+
+  if (action === 'updateReadyConfig') {
+    const newReq = Math.max(1, Math.min(20, Number(req.body.requiredCount) || 5));
+    readyLobbyState.requiredCount = newReq;
+    io.emit('readyLobbyUpdate', getReadyLobbyClientState());
+    if (readyLobbyState.active && !readyLobbyState.isStarting && readyLobbyState.readyUsers.length >= readyLobbyState.requiredCount) {
+      completeReadyLobby();
+    }
+    return res.json({
+      ok: true,
+      message: `Đã cập nhật số người cần sẵn sàng: ${readyLobbyState.requiredCount} người`,
+      readyLobby: getReadyLobbyClientState(),
+    });
   }
 
   if (action === 'simulateMilestone') {
