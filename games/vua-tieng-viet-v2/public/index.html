@@ -2490,21 +2490,19 @@
       from { box-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
       to { box-shadow: 0 0 24px rgba(255, 215, 0, 0.95); }
     }
-    /* V2: Banner đếm ngược 7s khi có người đoán đúng đầu tiên */
+    /* V2: Banner đếm ngược khi có người đoán đúng đầu tiên (không che phần gợi ý) */
     .answer-window-banner {
-      position: fixed;
-      top: 90px;
-      left: 50%;
-      transform: translateX(-50%) scale(0.95);
-      z-index: 950;
+      position: relative;
+      z-index: 20;
       display: none;
       align-items: center;
-      gap: 14px;
-      padding: 12px 24px;
-      border-radius: 999px;
+      gap: 10px;
+      margin: 4px 12px 2px;
+      padding: 8px 14px;
+      border-radius: 14px;
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.96), rgba(220, 38, 38, 0.96));
       border: 2px solid #fde047;
-      box-shadow: 0 10px 35px rgba(245, 158, 11, 0.55);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
       color: #fff;
       font-weight: 800;
       animation: awPulse 1s infinite alternate;
@@ -2513,33 +2511,35 @@
       display: flex;
     }
     @keyframes awPulse {
-      from { transform: translateX(-50%) scale(0.98); box-shadow: 0 10px 30px rgba(245, 158, 11, 0.5); }
-      to { transform: translateX(-50%) scale(1.03); box-shadow: 0 12px 42px rgba(250, 204, 21, 0.8); }
+      from { transform: scale(0.99); box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45); }
+      to { transform: scale(1.015); box-shadow: 0 6px 24px rgba(250, 204, 21, 0.75); }
     }
     .aw-countdown {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 44px;
-      height: 44px;
+      min-width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: #111827;
       color: #fde047;
-      font-size: 22px;
+      font-size: 18px;
       font-weight: 900;
       border: 2px solid #fde047;
+      flex-shrink: 0;
     }
     .aw-text-wrap {
       display: flex;
       flex-direction: column;
       line-height: 1.25;
+      min-width: 0;
     }
     .aw-title {
-      font-size: 16px;
+      font-size: 13.5px;
       color: #fef08a;
     }
     .aw-sub {
-      font-size: 13px;
+      font-size: 11.5px;
       color: #fff;
       opacity: 0.95;
     }
@@ -3217,6 +3217,15 @@
       </div>
     </div>
 
+    <!-- V2: Banner đếm ngược khi có người đoán đúng đầu tiên (nằm dưới gợi ý & ô chữ) -->
+    <div class="answer-window-banner" id="answerWindowBanner">
+      <div class="aw-countdown" id="awCountdown">10</div>
+      <div class="aw-text-wrap">
+        <div class="aw-title" id="awTitle">🎯 ĐÃ CÓ NGƯỜI ĐOÁN ĐÚNG!</div>
+        <div class="aw-sub" id="awSub">Nhanh tay bình luận để giành Top 2 (+100 điểm) &amp; Top 3+ (+50 điểm)!</div>
+      </div>
+    </div>
+
     <!-- Hướng dẫn tương tác -->
     <div class="cta-banner">
       <div class="cta-item" style="color:#00f2fe;font-weight:700;">💖 <b>Follow = Mở 3 Ô Chữ</b></div>
@@ -3320,15 +3329,6 @@
 
     <!-- Toast thông báo nổi -->
     <div class="toast-notice" id="toastNotice">Gợi ý mở chữ!</div>
-
-    <!-- V2: Banner đếm ngược 10s khi có người đoán đúng đầu tiên -->
-    <div class="answer-window-banner" id="answerWindowBanner">
-      <div class="aw-countdown" id="awCountdown">10</div>
-      <div class="aw-text-wrap">
-        <div class="aw-title" id="awTitle">🎯 ĐÃ CÓ NGƯỜI ĐOÁN ĐÚNG!</div>
-        <div class="aw-sub" id="awSub">Nhanh tay bình luận để giành Top 2 (+100 điểm) &amp; Top 3+ (+50 điểm)!</div>
-      </div>
-    </div>
 
     <!-- Modal vinh danh người thắng -->
     <div class="winner-overlay" id="winnerOverlay">
