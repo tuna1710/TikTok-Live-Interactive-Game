@@ -3984,12 +3984,14 @@
           this.isPlaying = false;
           this.currentAudio = null;
           this.hideIndicator();
-          setTimeout(() => this.processQueue(), 250);
+          setTimeout(() => this.processQueue(), 120);
         };
 
         // 1. Phát qua proxy /api/tts của Server
         const ttsUrl = '/api/tts?text=' + encodeURIComponent(nextText);
         const audio = new Audio(ttsUrl);
+        audio.playbackRate = 1.2;
+        audio.preservesPitch = true;
         this.currentAudio = audio;
 
         let fallbackTriggered = false;
@@ -4033,7 +4035,7 @@
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(text);
           utter.lang = 'vi-VN';
-          utter.rate = 1.05;
+          utter.rate = 1.2;
           if (this.viVoice) utter.voice = this.viVoice;
           utter.onend = callback;
           utter.onerror = callback;
