@@ -19,5 +19,166 @@
     "category": "Ẩm Thực",
     "hint": "Món ăn trứ danh Sài Gòn với sườn nướng và bì chả",
     "pack": "day_18"
+  },
+  {
+    "id": 4,
+    "word": "BIỂN XANH CÁT TRẮNG",
+    "category": "Thiên nhiên",
+    "hint": "Khung cảnh tuyệt đẹp nơi bờ đại dương với làn nước trong veo.",
+    "pack": "day_18"
+  },
+  {
+    "id": 5,
+    "word": "KỸ SƯ PHẦN MỀM",
+    "category": "Nghề nghiệp",
+    "hint": "Người chuyên viết mã lệnh để tạo ra các ứng dụng trên máy tính.",
+    "pack": "day_18"
+  },
+  {
+    "id": 6,
+    "word": "BÀN CHẢI ĐÁNH RĂNG",
+    "category": "Đời sống",
+    "hint": "Vật dụng cá nhân dùng mỗi sáng tối để làm sạch khoang miệng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 7,
+    "word": "CẦU VỒNG SAU MƯA",
+    "category": "Thiên nhiên",
+    "hint": "Dải bảy sắc rực rỡ xuất hiện trên bầu trời khi cơn giông tan.",
+    "pack": "day_18"
+  },
+  {
+    "id": 8,
+    "word": "BÁC SĨ NHA KHOA",
+    "category": "Nghề nghiệp",
+    "hint": "Người chuyên khám, chữa bệnh và chăm sóc sức khỏe hàm răng cho bạn.",
+    "pack": "day_18"
+  },
+  {
+    "id": 9,
+    "word": "RÓN RÉN",
+    "category": "Từ láy",
+    "hint": "Bước đi thật nhẹ nhàng, chậm rãi vì sợ gây ra tiếng động lớn.",
+    "pack": "day_18"
+  },
+  {
+    "id": 10,
+    "word": "CÁ CHÉP HÓA RỒNG",
+    "category": "Thành ngữ",
+    "hint": "Hình ảnh tượng trưng cho sự nỗ lực vượt khó để đạt thành công lớn.",
+    "pack": "day_18"
+  },
+  {
+    "id": 11,
+    "word": "VƯỜN QUỐC GIA",
+    "category": "Thiên nhiên",
+    "hint": "Khu rừng nguyên sinh được bảo tồn nghiêm ngặt nhằm giữ gìn thiên nhiên.",
+    "pack": "day_18"
+  },
+  {
+    "id": 12,
+    "word": "CHẬU CÂY CẢNH",
+    "category": "Đời sống",
+    "hint": "Vật trang trí mang mảng xanh tươi mát vào không gian phòng khách.",
+    "pack": "day_18"
+  },
+  {
+    "id": 13,
+    "word": "HỘI AN PHỐ CỔ",
+    "category": "Địa danh",
+    "hint": "Điểm đến du lịch nổi tiếng ở Quảng Nam với những ngôi nhà tường vàng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 14,
+    "word": "GÓI CƯỚC DI ĐỘNG",
+    "category": "Công nghệ",
+    "hint": "Dịch vụ viễn thông cung cấp dung lượng truy cập mạng và phút gọi thoại.",
+    "pack": "day_18"
+  },
+  {
+    "id": 15,
+    "word": "TRĂNG RẰM THÁNG TÁM",
+    "category": "Văn hóa",
+    "hint": "Vầng sáng tròn vành vạnh nhất trong năm gắn liền với tết thiếu nhi.",
+    "pack": "day_18"
+  },
+  {
+    "id": 16,
+    "word": "MƯA PHÙN GIÓ BẤC",
+    "category": "Thiên nhiên",
+    "hint": "Kiểu thời tiết ẩm ướt, se lạnh đặc trưng vào cuối đông miền Bắc.",
+    "pack": "day_18"
+  },
+  {
+    "id": 17,
+    "word": "GÓP GIÓ THÀNH BÃO",
+    "category": "Thành ngữ",
+    "hint": "Tích tiểu thành đại, nhiều sức nhỏ hợp lại sẽ tạo nên sức mạnh lớn.",
+    "pack": "day_18"
+  },
+  {
+    "id": 18,
+    "word": "TIỆM SÁCH CŨ",
+    "category": "Đời sống",
+    "hint": "Nơi lưu giữ và trao đổi những cuốn truyện, tài liệu nhuốm màu thời gian.",
+    "pack": "day_18"
+  },
+  {
+    "id": 19,
+    "word": "MÁY GIẶT SẤY",
+    "category": "Đời sống",
+    "hint": "Thiết bị gia dụng giúp làm sạch và khô quần áo thật nhanh chóng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 20,
+    "word": "ĐÁNH RĂNG RỬA MẶT",
+    "category": "Đời sống",
+    "hint": "Thói quen vệ sinh cá nhân thiết yếu mỗi buổi sáng sau khi dậy.",
+    "pack": "day_18"
+  },
+  {
+    "id": 21,
+    "word": "CƠM TẤM SƯỜN BÌ",
+    "category": "Ẩm thực",
+    "hint": "Đặc sản Sài Gòn hấp dẫn với miếng thịt nướng thơm lừng và chả.",
+    "pack": "day_18"
+  },
+  {
+    "id": 22,
+    "word": "BẦU TRỜI ĐẦY SAO",
+    "category": "Thiên nhiên",
+    "hint": "Khung cảnh ban đêm quang đãng lấp lánh hàng ngàn đốm sáng trên cao.",
+    "pack": "day_18"
+  },
+  {
+    "id": 23,
+    "word": "TÀU HỎA CAO TỐC",
+    "category": "Giao thông",
+    "hint": "Phương tiện đường sắt hiện đại di chuyển với vận tốc cực kỳ nhanh.",
+    "pack": "day_18"
+  },
+  {
+    "id": 24,
+    "word": "BÌNH MINH TRÊN BIỂN",
+    "category": "Thiên nhiên",
+    "hint": "Khoảnh khắc mặt trời từ từ nhô lên khỏi mặt nước sáng sớm.",
+    "pack": "day_18"
+  },
+  {
+    "id": 25,
+    "word": "ĐÈN KÉO QUÂN",
+    "category": "Văn hóa",
+    "hint": "Đồ chơi truyền thống dịp Trung thu có hình ảnh xoay tròn nhờ nến.",
+    "pack": "day_18"
+  },
+  {
+    "id": 26,
+    "word": "CÁNH CHIM ÉN",
+    "category": "Động vật",
+    "hint": "Loài vật có lông vũ nhỏ bé bay lượn báo hiệu mùa xuân về.",
+    "pack": "day_18"
   }
 ]
