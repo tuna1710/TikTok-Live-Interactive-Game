@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "word": "ĐOÀN KẾT",
+    "category": "Đời Sống",
+    "hint": "Sức mạnh khi nhiều người đồng lòng gắn bó cùng chung mục tiêu",
+    "pack": "day_20"
+  },
+  {
+    "id": 2,
+    "word": "KIÊN TRÌ",
+    "category": "Đời Sống",
+    "hint": "Đức tính bền bỉ theo đuổi công việc đến cùng không bỏ cuộc",
+    "pack": "day_20"
+  },
+  {
+    "id": 3,
+    "word": "CẦU VỒNG",
+    "category": "Thiên Nhiên",
+    "hint": "Dải ánh sáng bảy sắc rực rỡ thường xuất hiện sau cơn mưa",
+    "pack": "day_20"
+  }
+]

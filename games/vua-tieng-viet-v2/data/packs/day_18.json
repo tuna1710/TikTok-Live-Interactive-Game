@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "word": "BÌNH MINH",
+    "category": "Thiên Nhiên",
+    "hint": "Khoảnh khắc mặt trời vừa ló rạng vào buổi sáng sớm",
+    "pack": "day_18"
+  },
+  {
+    "id": 2,
+    "word": "HOÀNG HÔN",
+    "category": "Thiên Nhiên",
+    "hint": "Thời điểm nắng chiều tắt dần phía chân trời",
+    "pack": "day_18"
+  },
+  {
+    "id": 3,
+    "word": "CƠM TẤM",
+    "category": "Ẩm Thực",
+    "hint": "Món ăn trứ danh Sài Gòn với sườn nướng và bì chả",
+    "pack": "day_18"
+  }
+]

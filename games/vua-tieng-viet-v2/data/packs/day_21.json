@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "word": "TRI ÂN",
+    "category": "Đời Sống",
+    "hint": "Tấm lòng ghi nhớ và đền đáp công ơn của người đã giúp đỡ",
+    "pack": "day_21"
+  },
+  {
+    "id": 2,
+    "word": "TỎA SÁNG",
+    "category": "Đời Sống",
+    "hint": "Thể hiện tài năng nổi bật rực rỡ trước mọi người",
+    "pack": "day_21"
+  },
+  {
+    "id": 3,
+    "word": "ĐỒNG QUÊ",
+    "category": "Quê Hương",
+    "hint": "Vùng nông thôn yên bình với ruộng lúa và lũy tre xanh",
+    "pack": "day_21"
+  }
+]

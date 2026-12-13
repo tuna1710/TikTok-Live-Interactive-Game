@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "word": "NHẸ NHÀNG",
+    "category": "Từ Láy",
+    "hint": "Cảm giác êm ái, thư thái không gây nặng nề hay ồn ào",
+    "pack": "day_19"
+  },
+  {
+    "id": 2,
+    "word": "RỘN RÀNG",
+    "category": "Từ Láy",
+    "hint": "Không khí vui tươi náo nhiệt đầy sức sống",
+    "pack": "day_19"
+  },
+  {
+    "id": 3,
+    "word": "BÁNH XÈO",
+    "category": "Ẩm Thực",
+    "hint": "Món bánh vỏ vàng giòn rụm có nhân tôm thịt giá đỗ",
+    "pack": "day_19"
+  }
+]

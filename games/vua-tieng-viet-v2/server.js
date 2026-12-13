@@ -102,6 +102,10 @@ const AVAILABLE_PACKS = [
   { id: 'day_15', name: '🟢 Gói Ngày 15: Từ Ngắn Dễ Đoán & Y Tế – Sức Khỏe – Gia Đình – Đời Sống (300 câu)', file: './data/packs/day_15.json', totalWords: 300 },
   { id: 'day_16', name: '🟢 Gói Ngày 16: Từ Ngắn Dễ Đoán & Biển Đảo – Đặc Sản – Phong Tục – Cuộc Sống (300 câu)', file: './data/packs/day_16.json', totalWords: 300 },
   { id: 'day_17', name: '🟢 Gói Ngày 17: Từ Ngắn Dễ Đoán & Từ Láy – Thành Ngữ Ngắn – Đời Sống Quê Hương (300 câu)', file: './data/packs/day_17.json', totalWords: 300 },
+  { id: 'day_18', name: '🟢 Gói Ngày 18: Bộ Câu Hỏi Mở Rộng 18 (3 câu)', file: './data/packs/day_18.json', totalWords: 3 },
+  { id: 'day_19', name: '🟢 Gói Ngày 19: Bộ Câu Hỏi Mở Rộng 19 (3 câu)', file: './data/packs/day_19.json', totalWords: 3 },
+  { id: 'day_20', name: '🟢 Gói Ngày 20: Bộ Câu Hỏi Mở Rộng 20 (3 câu)', file: './data/packs/day_20.json', totalWords: 3 },
+  { id: 'day_21', name: '🟢 Gói Ngày 21: Bộ Câu Hỏi Mở Rộng 21 (3 câu)', file: './data/packs/day_21.json', totalWords: 3 },
 ];
 let currentPackId = 'special';
 let wordsData = [...require('./data/words.json')];
