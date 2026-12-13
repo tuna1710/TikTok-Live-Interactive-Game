@@ -596,7 +596,7 @@ function getSpecial1000PriorityLeft() {
   return Math.max(0, Math.ceil((special1000PriorityUntil - Date.now()) / 1000));
 }
 let isLiveEnded = false;
-const DEFAULT_END_LIVE_MESSAGE = 'Phiên live Vua Tiếng Việt hôm nay xin phép tạm dừng tại đây. Cảm ơn tất cả mọi người đã đồng hành, thả tim và bình luận nhiệt tình! Đừng quên bấm Follow kênh để nhận thông báo và hẹn gặp lại cả nhà trong phiên live tiếp theo nhé! Tạm biệt!';
+const DEFAULT_END_LIVE_MESSAGE = 'Cảm ơn tất cả mọi người đã đồng hành, thả tim và bình luận thật nhiệt tình trong buổi live hôm nay! Đừng quên bấm Follow kênh để nhận thông báo và hẹn gặp lại cả nhà ở phiên live tiếp theo nhé! Nếu muốn tiếp thêm động lực cho mình lên sóng đều đặn hơn, mọi người ghé qua bio ủng hộ mình nha. Cảm ơn các bạn rất nhiều ạ! Tạm biệt và moa moa!';
 let liveEndMessage = DEFAULT_END_LIVE_MESSAGE;
 let isCelebratingMilestone = false;
 let activeMilestone = null;
