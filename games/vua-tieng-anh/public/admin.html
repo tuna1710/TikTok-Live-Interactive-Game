@@ -174,6 +174,7 @@
     <button class="btn-purple" onclick="sendAction('reveal')">💡 Mở Ngay 1 Chữ Cái Gợi Ý</button>
     <button class="btn-pink" onclick="sendAction('addTime', { seconds: 30 })">⏱️ Cộng Thêm 30 Giây</button>
     <button class="btn-green" style="margin-top:8px;" onclick="sendAction('triggerTopicVote')">🗳️ Kích Hoạt Bình Chọn Chủ Đề (Vòng 500đ)</button>
+    <button class="btn-cyan" style="margin-top:8px;" onclick="sendAction('triggerListeningRound')">🎧 Phát Câu Nghe Tiếng Anh (Listening)</button>
     <div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.15);">
       <div style="font-size:12px;color:#fde047;font-weight:700;margin-bottom:6px;">🎯 Tham Số Điểm Để Win (Mặc định 2.000đ):</div>
       <div style="display:flex;gap:8px;align-items:center;">
@@ -366,6 +367,23 @@
       <div style="margin-top:6px;">
         <button class="btn-red" style="margin-top:0;padding:8px;font-size:12px;width:100%;" onclick="sendAction('skipDonorHonor')">⏭️ Bỏ Qua Vinh Danh Quà</button>
       </div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.15);">
+        <div style="font-size:12px;color:#fde047;font-weight:700;margin-bottom:4px;">💖 Cảm Ơn Nhanh Top 1 Tặng Quà (MC Đọc Ngay):</div>
+        <div id="topDonorQuickLabel" style="font-size:11px;color:#cbd5e1;margin-bottom:6px;">Top 1 hiện tại: Chưa có (sẽ lấy tên trong ô trên nếu trống)</div>
+        <button class="btn-gold" style="margin-top:0;padding:8px;font-size:12px;width:100%;margin-bottom:6px;" onclick="sendThankTopDonor(-1)">🎲 Đọc Ngẫu Nhiên 1 Câu Cảm Ơn Top 1</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <button class="btn-pink" style="margin-top:0;padding:7px;font-size:11px;" onclick="sendThankTopDonor(0)">1. Rất trân trọng</button>
+          <button class="btn-pink" style="margin-top:0;padding:7px;font-size:11px;" onclick="sendThankTopDonor(1)">2. Cảm ơn đã ủng hộ</button>
+          <button class="btn-purple" style="margin-top:0;padding:7px;font-size:11px;" onclick="sendThankTopDonor(2)">3. Chúc nhiều niềm vui</button>
+          <button class="btn-purple" style="margin-top:0;padding:7px;font-size:11px;" onclick="sendThankTopDonor(3)">4. Chúc rực rỡ &amp; may mắn</button>
+          <button class="btn-cyan" style="margin-top:0;padding:7px;font-size:11px;" onclick="sendThankTopDonor(4)">5. Động lực cho kênh</button>
+          <button class="btn-cyan" style="margin-top:0;padding:7px;font-size:11px;" onclick="sendThankTopDonor(5)">6. Đỉnh cao Top 1</button>
+          <button class="btn-green" style="margin-top:0;padding:7px;font-size:11px;" onclick="sendThankTopDonor(6)">7. Chúc sức khỏe</button>
+          <button class="btn-green" style="margin-top:0;padding:7px;font-size:11px;" onclick="sendThankTopDonor(7)">8. Tri ân ấm áp</button>
+          <button class="btn-gold" style="margin-top:0;padding:7px;font-size:11px;" onclick="sendThankTopDonor(8)">9. Chúc công việc hanh thông</button>
+          <button class="btn-gold" style="margin-top:0;padding:7px;font-size:11px;" onclick="sendThankTopDonor(9)">10. Yêu thương hết nấc</button>
+        </div>
+      </div>
     </div>
 
     <!-- Khu vực thử nghiệm Vinh Danh 2.000 điểm & MC Chống Im Lặng -->
@@ -535,6 +553,16 @@
             if (ggInfo) {
               const statusTxt = json.state.giftGoal.pendingSuperRound ? ' • 🌟 ĐÃ MỞ VÒNG 1.000Đ!' : '';
               ggInfo.textContent = `Tiến độ: ${json.state.giftGoal.currentDiamonds} / ${json.state.giftGoal.step} xu (${json.state.giftGoal.cyclesCompleted} vòng)${statusTxt}`;
+            }
+          }
+          const topDonorEl = document.getElementById('topDonorQuickLabel');
+          if (topDonorEl) {
+            const top1 = Array.isArray(json.state.donorLeaderboard) && json.state.donorLeaderboard[0];
+            if (top1) {
+              const tierTxt = top1.donorTier ? `[${top1.donorTier.title}] ` : '';
+              topDonorEl.textContent = `Top 1 hiện tại: ${tierTxt}${top1.nickname || top1.uniqueId} (${Number(top1.totalDiamonds || 0).toLocaleString('vi-VN')} xu)`;
+            } else {
+              topDonorEl.textContent = 'Top 1 hiện tại: Chưa có (sẽ lấy tên trong ô trên nếu trống)';
             }
           }
           const statText = document.getElementById('tiktokStatusText');
@@ -732,6 +760,11 @@
         diamonds: 500,
         duration: 20
       });
+    }
+
+    function sendThankTopDonor(templateIndex) {
+      const customName = document.getElementById('donorNameInput')?.value.trim() || '';
+      sendAction('thankTopDonor', { templateIndex, nickname: customName });
     }
 
     let currentWinScoreTarget = 2000;

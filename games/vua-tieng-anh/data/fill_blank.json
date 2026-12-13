@@ -2,7 +2,12 @@
   {
     "id": "fb_001",
     "question": "I am interested _____ learning English.",
-    "options": ["in", "on", "at", "with"],
+    "options": [
+      "in",
+      "on",
+      "at",
+      "with"
+    ],
     "answer": "in",
     "hint": "Giới từ đi sau tính từ 'interested'",
     "level": "medium"
@@ -10,7 +15,12 @@
   {
     "id": "fb_002",
     "question": "She _____ to the gym every morning.",
-    "options": ["go", "goes", "going", "gone"],
+    "options": [
+      "go",
+      "goes",
+      "going",
+      "gone"
+    ],
     "answer": "goes",
     "hint": "Thì hiện tại đơn, chủ ngữ ngôi thứ 3 số ít",
     "level": "easy"
@@ -18,7 +28,12 @@
   {
     "id": "fb_003",
     "question": "If I were you, I _____ accept that offer.",
-    "options": ["will", "would", "can", "shall"],
+    "options": [
+      "will",
+      "would",
+      "can",
+      "shall"
+    ],
     "answer": "would",
     "hint": "Câu điều kiện loại 2",
     "level": "hard"
@@ -26,7 +41,12 @@
   {
     "id": "fb_004",
     "question": "He has lived in Hanoi _____ 5 years.",
-    "options": ["since", "for", "in", "at"],
+    "options": [
+      "since",
+      "for",
+      "in",
+      "at"
+    ],
     "answer": "for",
     "hint": "Dùng với khoảng thời gian trong thì hiện tại hoàn thành",
     "level": "medium"
@@ -34,7 +54,12 @@
   {
     "id": "fb_005",
     "question": "Open the door, _____?",
-    "options": ["will you", "do you", "don't you", "are you"],
+    "options": [
+      "will you",
+      "do you",
+      "don't you",
+      "are you"
+    ],
     "answer": "will you",
     "hint": "Câu mệnh lệnh dạng câu hỏi đuôi",
     "level": "hard"
@@ -42,7 +67,12 @@
   {
     "id": "fb_006",
     "question": "This book is _____ than that one.",
-    "options": ["interesting", "more interesting", "most interesting", "interest"],
+    "options": [
+      "interesting",
+      "more interesting",
+      "most interesting",
+      "interest"
+    ],
     "answer": "more interesting",
     "hint": "So sánh hơn với tính từ dài",
     "level": "medium"
@@ -50,7 +80,12 @@
   {
     "id": "fb_007",
     "question": "They _____ football when it started to rain.",
-    "options": ["played", "were playing", "play", "are playing"],
+    "options": [
+      "played",
+      "were playing",
+      "play",
+      "are playing"
+    ],
     "answer": "were playing",
     "hint": "Thì quá khứ tiếp diễn bị hành động khác cắt ngang",
     "level": "hard"
@@ -58,7 +93,12 @@
   {
     "id": "fb_008",
     "question": "My mother is a doctor, and my father is _____ engineer.",
-    "options": ["a", "an", "the", "no article"],
+    "options": [
+      "a",
+      "an",
+      "the",
+      "no article"
+    ],
     "answer": "an",
     "hint": "Mạo từ đứng trước danh từ bắt đầu bằng nguyên âm",
     "level": "easy"
