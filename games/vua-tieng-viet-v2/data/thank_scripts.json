@@ -1,0 +1,66 @@
+{
+  "follow_with_letters": [
+    "Cảm ơn {name} đã follow kênh và mở tặng {count} chữ cái gợi ý: {letters}! Chúc cả nhà đoán đúng nhé!",
+    "Biết ơn {name} thật nhiều vì đã bấm follow ủng hộ kênh, lại còn mở thêm {count} chữ cái {letters} cho cả phòng cùng giải đố!",
+    "Chào mừng {name} gia nhập gia đình Vua Tiếng Việt! Cảm ơn {name} đã follow và mở giúp {count} ô chữ {letters} nhé!",
+    "Thật sự trân quý nút follow của {name}! Nhờ {name} mà bảng chữ vừa sáng thêm {count} gợi ý: {letters}!",
+    "Cảm ơn {name} đã luôn đồng hành và bấm theo dõi kênh! Tặng cả phòng {count} chữ cái {letters}, nhanh tay chốt đáp án nào!",
+    "May mà có {name} ghé thăm và follow đúng lúc! Đã mở thêm {count} chữ cái {letters} rồi đó mọi người ơi!",
+    "Rất vui được {name} bấm follow! Chúc {name} có những phút giây thật thư giãn và rinh nhiều điểm nhé, gợi ý vừa mở: {letters}!",
+    "Cảm ơn tấm lòng của {name} đã theo dõi kênh! Mở ngay {count} chữ cái {letters} để tiếp sức cho cả phòng live!"
+  ],
+  "follow_plain": [
+    "Cảm ơn {name} rất nhiều vì đã follow kênh! Chúc {name} chơi game thật vui và nhiều may mắn nhé!",
+    "Thật sự trân trọng sự xuất hiện và nút follow của {name}! Chào mừng {name} đến với phòng live Vua Tiếng Việt!",
+    "Cảm ơn {name} đã bấm theo dõi kênh nhé! Có {name} đồng hành là phòng live vui hơn hẳn rồi!",
+    "Biết ơn tấm lòng của {name} đã dành một nút follow cho kênh! Chúc {name} hôm nay ghi thật nhiều điểm nhé!",
+    "Chào đón {name} đã follow kênh! Chúc {name} luôn vui vẻ, bình an và giải đố cực đỉnh cùng cả nhà!",
+    "Cảm ơn {name} vì đã luôn ở bên, theo dõi và cổ vũ cho phiên live hôm nay nhé!"
+  ],
+  "gift_gratitude": [
+    "Cảm ơn {name} vì đã luôn ở bên, lắng nghe và san sẻ cùng mình những lúc mệt mỏi nhất.",
+    "Mình thật sự trân trọng sự xuất hiện và giúp đỡ của {name}, điều đó có ý nghĩa rất lớn với mình.",
+    "May mà có {name} bên cạnh nên mọi chuyện mới nhẹ nhàng hơn nhiều. Cảm ơn {name} thật nhiều nhé!",
+    "Mình sẽ luôn nhớ những điều tử tế mà {name} đã làm cho mình. Cảm ơn {name} vì tất cả.",
+    "Cảm ơn {name} nhiều lắm, lúc nào {name} cũng là chỗ dựa tinh thần ấm áp của mình.",
+    "Thật sự biết ơn tấm lòng và sự nhiệt tình của {name} dành cho mình.",
+    "Không có {name} chắc mình chẳng xoay xở nổi. Cảm ơn {name} rất nhiều!",
+    "Cảm ơn {name} vì đã luôn kiên nhẫn và dịu dàng với mình như thế.",
+    "Thật lòng cảm ơn sự ưu ái và tình cảm ấm áp mà {name} vừa gửi đến cho kênh hôm nay.",
+    "Mỗi sự ủng hộ của {name} đều là nguồn động lực rất lớn giúp mình giữ lửa cho phòng live này. Biết ơn {name} thật nhiều!"
+  ],
+  "gift_hint_single": [
+    "Mình thật sự trân trọng sự xuất hiện và giúp đỡ của {name}, vừa mở thêm chữ cái {letter} cho cả phòng rồi nhé!",
+    "Thật sự biết ơn tấm lòng và sự nhiệt tình của {name} dành cho mình! Chữ cái {letter} đã sáng lên rồi cả nhà ơi!",
+    "May mà có {name} bên cạnh nên mọi chuyện mới nhẹ nhàng hơn nhiều! Mở ngay chữ cái {letter}, cảm ơn {name} thật nhiều nhé!",
+    "Cảm ơn {name} nhiều lắm, lúc nào {name} cũng là chỗ dựa tinh thần ấm áp của mình! Gợi ý vừa mở là chữ {letter}!",
+    "Mình sẽ luôn nhớ những điều tử tế mà {name} đã làm cho mình. Cảm ơn {name} vì đã giúp mở chữ cái {letter}!"
+  ],
+  "gift_hint_multi": [
+    "Thật sự biết ơn tấm lòng và sự nhiệt tình của {name} dành cho mình! Nhờ {name} mà {count} chữ cái {letters} đã được mở ra!",
+    "Mình thật sự trân trọng sự xuất hiện và giúp đỡ của {name}, vừa mở tặng cả phòng {count} chữ cái {letters} luôn!",
+    "Không có {name} chắc mình chẳng xoay xở nổi! Cảm ơn {name} rất nhiều vì đã mở {count} gợi ý {letters}!",
+    "May mà có {name} bên cạnh nên mọi chuyện mới nhẹ nhàng hơn nhiều! {count} chữ cái {letters} đã lộ diện rồi nhé!",
+    "Cảm ơn {name} vì đã luôn kiên nhẫn và đồng hành cùng mình! Cả phòng cùng cảm ơn {name} đã mở {count} chữ cái {letters} nào!"
+  ],
+  "quick_thank": [
+    "Cảm ơn {name} vì đã luôn ở bên, lắng nghe và san sẻ cùng mình những lúc mệt mỏi nhất.",
+    "Mình thật sự trân trọng sự xuất hiện và giúp đỡ của {name}, điều đó có ý nghĩa rất lớn với mình.",
+    "May mà có {name} bên cạnh nên mọi chuyện mới nhẹ nhàng hơn nhiều. Cảm ơn {name} thật nhiều nhé!",
+    "Mình sẽ luôn nhớ những điều tử tế mà {name} đã làm cho mình. Cảm ơn {name} vì tất cả.",
+    "Cảm ơn {name} nhiều lắm, lúc nào {name} cũng là chỗ dựa tinh thần ấm áp của mình.",
+    "Thật sự biết ơn tấm lòng và sự nhiệt tình của {name} dành cho mình.",
+    "Không có {name} chắc mình chẳng xoay xở nổi. Cảm ơn {name} rất nhiều!",
+    "Cảm ơn {name} vì đã luôn kiên nhẫn và dịu dàng với mình như thế.",
+    "Hôm nay tôi rất vui vì được {titleName} quan tâm và ủng hộ phiên live! Chân thành cảm ơn tấm lòng của bạn rất nhiều!",
+    "Oa, thật là hạnh phúc khi nhận được tình cảm từ {titleName}! Tôi có thêm rất nhiều động lực để tiếp tục live hết mình cùng cả nhà!",
+    "Xin gửi lời cảm ơn sâu sắc nhất tới {titleName} vì đã đồng hành và ưu ái cho kênh hôm nay nhé!",
+    "Sự ủng hộ từ {titleName} thực sự là nguồn năng lượng cực lớn giúp phòng live của chúng ta sôi động hơn bao giờ hết! Cảm ơn rất nhiều ạ!",
+    "Không biết nói gì hơn ngoài hai chữ biết ơn! Cảm ơn {titleName} đã luôn thương mến, theo dõi và cổ vũ cho mình nhé!",
+    "Nhờ có sự ủng hộ nhiệt tình từ {titleName} mà buổi live hôm nay trở nên cực kỳ đáng nhớ! Chúc {titleName} luôn vui vẻ, may mắn và chơi game thật thắng lớn!",
+    "Thật sự rất trân trọng tình cảm quý giá mà {titleName} vừa gửi gắm! Cảm ơn bạn đã giữ lửa cho phòng live tối nay!",
+    "Một tràng pháo tay thật lớn dành cho {titleName}! Sự hào phóng và ấm áp của bạn khiến mình vô cùng cảm kích!",
+    "Cảm ơn {titleName} rất nhiều vì đã luôn đồng hành ủng hộ! Chúc bạn có những giây phút giải trí thật sảng khoái cùng Vua Tiếng Việt!",
+    "Được {titleName} quan tâm thế này thì dù live muộn hơn nữa mình vẫn thấy tràn đầy năng lượng! Cảm ơn {titleName} thật nhiều nha!"
+  ]
+}

@@ -367,24 +367,26 @@
         <button class="btn-red" style="margin-top:0;padding:8px;font-size:12px;width:100%;" onclick="sendAction('skipDonorHonor')">⏭️ Bỏ Qua Vinh Danh Quà</button>
       </div>
 
-      <!-- Cảm Ơn Nhanh Top 1 Người Tặng Quà (10 câu viết sẵn) -->
+      <!-- Cảm Ơn Nhanh Top 1 Người Tặng Quà / Khán Giả -->
       <div style="margin-top:10px;padding:8px;border-radius:8px;background:rgba(244,114,182,0.1);border:1px solid rgba(244,114,182,0.35);">
-        <div style="font-size:12px;color:#f472b6;font-weight:700;margin-bottom:4px;">💖 Cảm Ơn Nhanh Top 1 Tặng Quà (MC Đọc Ngay):</div>
+        <div style="font-size:12px;color:#f472b6;font-weight:700;margin-bottom:4px;">💖 Cảm Ơn Nhanh Top 1 Tặng Quà (hoặc gõ tên khán giả) (MC Đọc Ngay):</div>
         <div style="font-size:11px;color:#fce7f3;margin-bottom:6px;">
           Top 1 hiện tại: <b id="topDonorQuickLabel" style="color:#fde047;">Chưa có người tặng quà</b>
         </div>
-        <button class="btn-gold" style="margin-top:0;margin-bottom:6px;padding:8px;font-size:12px;width:100%;" onclick="sendThankTopDonor('random')">🎲 Đọc Ngẫu Nhiên 1 Câu Cảm Ơn Top 1</button>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
-          <button class="btn-pink" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(0)">1. Hôm nay rất vui được quan tâm...</button>
-          <button class="btn-pink" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(1)">2. Oa thật hạnh phúc, có động lực...</button>
-          <button class="btn-purple" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(2)">3. Cảm ơn sâu sắc đã đồng hành...</button>
-          <button class="btn-purple" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(3)">4. Nguồn năng lượng cực lớn...</button>
-          <button class="btn-cyan" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(4)">5. Hai chữ biết ơn, cổ vũ mình...</button>
-          <button class="btn-cyan" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(5)">6. Buổi live cực kỳ đáng nhớ...</button>
-          <button class="btn-green" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(6)">7. Trân trọng tình cảm giữ lửa...</button>
-          <button class="btn-green" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(7)">8. Tràng pháo tay Top 1 Tấm Lòng Vàng...</button>
-          <button class="btn-gold" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(8)">9. Chúc giải trí sảng khoái cùng game...</button>
-          <button class="btn-gold" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(9)">10. Live muộn vẫn tràn đầy năng lượng...</button>
+        <div style="display:flex;gap:6px;margin-bottom:6px;">
+          <input type="text" id="quickThankNameInput" placeholder="Gõ tên khán giả (vd: Mây) — bỏ trống = Top 1" style="margin-top:0;flex:1;" />
+          <button class="btn-cyan" style="margin-top:0;padding:8px 10px;font-size:11px;white-space:nowrap;" onclick="reloadQuickThankScripts()" title="Nạp lại từ file JSON">🔄 Nạp Kịch Bản</button>
+        </div>
+        <button class="btn-gold" style="margin-top:0;margin-bottom:6px;padding:8px;font-size:12px;width:100%;" onclick="sendThankTopDonor('random')">🎲 Đọc Ngẫu Nhiên 1 Câu Cảm Ơn</button>
+        <div id="quickThankButtonsGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:5px;max-height:240px;overflow-y:auto;">
+          <button class="btn-pink" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(0)">1. Ở bên, lắng nghe và san sẻ...</button>
+          <button class="btn-pink" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(1)">2. Trân trọng sự xuất hiện & giúp đỡ...</button>
+          <button class="btn-purple" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(2)">3. May mà có bạn, nhẹ nhàng hơn...</button>
+          <button class="btn-purple" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(3)">4. Luôn nhớ những điều tử tế...</button>
+          <button class="btn-cyan" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(4)">5. Chỗ dựa tinh thần ấm áp...</button>
+          <button class="btn-cyan" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(5)">6. Biết ơn tấm lòng & sự nhiệt tình...</button>
+          <button class="btn-green" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(6)">7. Không có bạn chắc chẳng xoay xở nổi...</button>
+          <button class="btn-green" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(7)">8. Luôn kiên nhẫn và dịu dàng...</button>
         </div>
       </div>
     </div>
@@ -811,8 +813,47 @@
       document.getElementById('customTtsInput').value = '';
     }
 
+    function renderQuickThankButtons(list) {
+      const grid = document.getElementById('quickThankButtonsGrid');
+      if (!grid || !Array.isArray(list) || list.length === 0) return;
+      const btnClasses = ['btn-pink', 'btn-pink', 'btn-purple', 'btn-purple', 'btn-cyan', 'btn-cyan', 'btn-green', 'btn-green', 'btn-gold', 'btn-gold'];
+      grid.innerHTML = '';
+      list.forEach((tpl, idx) => {
+        const btn = document.createElement('button');
+        btn.className = btnClasses[idx % btnClasses.length];
+        btn.style.cssText = 'margin-top:0;padding:7px 6px;font-size:11px;text-align:left;';
+        const preview = String(tpl)
+          .replace(/\{name\}|\{titleName\}/g, '...')
+          .slice(0, 38);
+        btn.textContent = `${idx + 1}. ${preview}${tpl.length > 38 ? '...' : ''}`;
+        btn.title = tpl;
+        btn.onclick = () => sendThankTopDonor(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    async function loadQuickThankButtons() {
+      try {
+        const res = await fetch('/api/thank-scripts');
+        const data = await res.json();
+        if (data.ok && data.scripts && Array.isArray(data.scripts.quick_thank)) {
+          renderQuickThankButtons(data.scripts.quick_thank);
+        }
+      } catch (_) {}
+    }
+
+    async function reloadQuickThankScripts() {
+      const data = await sendAction('reloadThankScripts');
+      if (data && data.ok && data.scripts && Array.isArray(data.scripts.quick_thank)) {
+        renderQuickThankButtons(data.scripts.quick_thank);
+      }
+    }
+
+    loadQuickThankButtons();
+
     function sendThankTopDonor(templateIndex) {
-      sendAction('thankTopDonor', { templateIndex });
+      const customName = (document.getElementById('quickThankNameInput')?.value || '').trim();
+      sendAction('thankTopDonor', { templateIndex, customName });
     }
 
     function changeChannel() {

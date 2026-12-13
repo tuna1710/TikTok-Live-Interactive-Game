@@ -452,6 +452,77 @@ function pickVariedScript(key, list) {
   return list[idx];
 }
 
+const THANK_SCRIPTS_FILE = path.join(__dirname, 'data', 'thank_scripts.json');
+const THANK_SCRIPTS_DIR = path.join(__dirname, 'data', 'scripts');
+let thankScripts = {
+  follow_with_letters: [],
+  follow_plain: [],
+  gift_gratitude: [],
+  gift_hint_single: [],
+  gift_hint_multi: [],
+  quick_thank: [],
+};
+
+function loadThankScripts() {
+  const merged = {
+    follow_with_letters: [],
+    follow_plain: [],
+    gift_gratitude: [],
+    gift_hint_single: [],
+    gift_hint_multi: [],
+    quick_thank: [],
+  };
+
+  const mergeFromFile = (filePath) => {
+    try {
+      if (!fs.existsSync(filePath)) return;
+      const raw = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+      if (!raw || typeof raw !== 'object') return;
+      for (const key of Object.keys(merged)) {
+        if (Array.isArray(raw[key])) {
+          for (const line of raw[key]) {
+            if (typeof line === 'string' && line.trim()) {
+              merged[key].push(line.trim());
+            }
+          }
+        }
+      }
+    } catch (err) {
+      console.warn(`[ThankScripts] Lỗi đọc file ${filePath}:`, err.message);
+    }
+  };
+
+  mergeFromFile(THANK_SCRIPTS_FILE);
+  if (fs.existsSync(THANK_SCRIPTS_DIR)) {
+    try {
+      const files = fs.readdirSync(THANK_SCRIPTS_DIR).filter(f => f.endsWith('.json')).sort();
+      for (const f of files) {
+        mergeFromFile(path.join(THANK_SCRIPTS_DIR, f));
+      }
+    } catch (err) {
+      console.warn('[ThankScripts] Lỗi đọc thư mục scripts:', err.message);
+    }
+  }
+
+  thankScripts = merged;
+  console.log(
+    `[ThankScripts] Đã nạp kịch bản cảm ơn: follow(${merged.follow_with_letters.length}+${merged.follow_plain.length}), gift(${merged.gift_gratitude.length}), quick_thank(${merged.quick_thank.length})`
+  );
+  return thankScripts;
+}
+
+function formatThankScript(template, vars = {}) {
+  if (!template) return '';
+  return String(template)
+    .replace(/\{name\}/g, vars.name ?? '')
+    .replace(/\{titleName\}/g, vars.titleName ?? vars.name ?? '')
+    .replace(/\{count\}/g, vars.count ?? '')
+    .replace(/\{letter\}/g, vars.letter ?? '')
+    .replace(/\{letters\}/g, vars.letters ?? '');
+}
+
+loadThankScripts();
+
 function scheduleReadyLobbyReminder() {
   if (readyLobbyState.reminderTimer) {
     clearTimeout(readyLobbyState.reminderTimer);
@@ -1164,11 +1235,20 @@ function onUserFollow(user) {
     }
   }
 
+  const cleanFollowName = sanitizeTtsName(nickname) || nickname;
   let ttsText = '';
   if (revealedLetters.length > 0) {
-    ttsText = `Cảm ơn bạn ${nickname} đã follow kênh và mở tặng ${revealedLetters.length} chữ cái gợi ý! Chúc cả nhà đoán đúng!`;
+    const tpl = pickVariedScript('userFollowLetters', thankScripts.follow_with_letters)
+      || `Cảm ơn {name} đã follow kênh và mở tặng {count} chữ cái gợi ý: {letters}! Chúc cả nhà đoán đúng!`;
+    ttsText = formatThankScript(tpl, {
+      name: cleanFollowName,
+      count: revealedLetters.length,
+      letters: revealedLetters.join(', '),
+    });
   } else {
-    ttsText = `Cảm ơn bạn ${nickname} đã follow kênh! Chúc bạn chơi game vui vẻ!`;
+    const tpl = pickVariedScript('userFollowPlain', thankScripts.follow_plain)
+      || `Cảm ơn {name} đã follow kênh! Chúc bạn chơi game vui vẻ!`;
+    ttsText = formatThankScript(tpl, { name: cleanFollowName });
   }
 
   const payload = {
@@ -1425,6 +1505,16 @@ function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1, optio
   const donorRank = donorRankIndex >= 0 ? donorRankIndex + 1 : donorList.length;
   const donorTier = getDonorTier(existing.diamonds || 0);
 
+  const cleanDonorName = sanitizeTtsName(existing.nickname) || existing.nickname;
+  const giftGratitudeTpl = pickVariedScript('giftGratitude', thankScripts.gift_gratitude)
+    || `Thật sự biết ơn tấm lòng và sự nhiệt tình của {name} dành cho mình.`;
+  const giftGratitudeTts = skipLeaderboardScore
+    ? ''
+    : formatThankScript(giftGratitudeTpl, {
+        name: cleanDonorName,
+        titleName: `${donorTier.titlePrefix} ${cleanDonorName}`,
+      });
+
   const payload = {
     donor: {
       uniqueId: existing.uniqueId,
@@ -1442,7 +1532,7 @@ function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1, optio
     topDonor: newTopDonor || null,
     giftPoints: actualAddedPoints,
     totalScore: totalScoreAfter,
-    ttsText: skipLeaderboardScore ? '' : `Cảm ơn ${donorTier.titlePrefix} ${existing.nickname} đã tặng ${count > 1 ? count + ' ' : ''}${giftName} ủng hộ kênh!`,
+    ttsText: giftGratitudeTts,
     timestamp: Date.now()
   };
 
@@ -2567,7 +2657,10 @@ function revealOneHint(donor = null, giftName = '', force = false, skipTts = fal
     if (donorInfo.nickname.includes('Rương') || giftName.includes('Rương') || giftName.includes('Thả Tim')) {
       ttsText = `Cảm ơn mọi người đã cùng nhau thả tim để mở chữ cái ${rawChars[pickIdx]}!`;
     } else {
-      ttsText = `Cảm ơn ${donorInfo.nickname} đã tặng ${donorInfo.giftName} mở chữ cái ${rawChars[pickIdx]}!`;
+      const cleanName = sanitizeTtsName(donorInfo.nickname) || donorInfo.nickname;
+      const tpl = pickVariedScript('giftHintSingle', thankScripts.gift_hint_single)
+        || `Thật sự biết ơn tấm lòng và sự nhiệt tình của {name} dành cho mình! Chữ cái {letter} đã sáng lên rồi cả nhà ơi!`;
+      ttsText = formatThankScript(tpl, { name: cleanName, letter: rawChars[pickIdx] });
     }
   }
 
@@ -2657,10 +2750,19 @@ function revealGiftHints(donor = null, giftName = '', diamonds = 1, force = fals
   let ttsText = '';
   const lettersJoined = revealedItems.map(item => item.letter).join(', ');
   if (donorInfo && donorInfo.nickname !== 'Streamer') {
+    const cleanName = sanitizeTtsName(donorInfo.nickname) || donorInfo.nickname;
     if (revealedItems.length === 1) {
-      ttsText = `Cảm ơn ${donorInfo.nickname} đã tặng ${donorInfo.giftName} mở chữ cái ${lettersJoined}!`;
+      const tpl = pickVariedScript('giftHintSingle', thankScripts.gift_hint_single)
+        || `Thật sự biết ơn tấm lòng và sự nhiệt tình của {name} dành cho mình! Chữ cái {letter} đã sáng lên rồi cả nhà ơi!`;
+      ttsText = formatThankScript(tpl, { name: cleanName, letter: lettersJoined });
     } else {
-      ttsText = `Cảm ơn ${donorInfo.nickname} đã tặng ${donorInfo.giftName} mở tặng ${revealedItems.length} chữ cái: ${lettersJoined}!`;
+      const tpl = pickVariedScript('giftHintMulti', thankScripts.gift_hint_multi)
+        || `Thật sự biết ơn tấm lòng và sự nhiệt tình của {name} dành cho mình! Nhờ {name} mà {count} chữ cái {letters} đã được mở ra!`;
+      ttsText = formatThankScript(tpl, {
+        name: cleanName,
+        count: revealedItems.length,
+        letters: lettersJoined,
+      });
     }
     if (reachedLimit) {
       ttsText += ` Đã mở tối đa gợi ý, chỉ còn chữ cái bí mật cuối cùng!`;
@@ -3921,28 +4023,46 @@ app.post('/admin/api', (req, res) => {
     return res.json({ ok: true, message: 'Đã kích hoạt bình chọn chủ đề 12s cho khán giả (vòng đặc biệt 500 điểm)!' });
   }
 
+  if (action === 'reloadThankScripts') {
+    const scripts = loadThankScripts();
+    return res.json({
+      ok: true,
+      scripts,
+      message: `Đã nạp lại bộ kịch bản cảm ơn (${scripts.quick_thank.length} câu cảm ơn nhanh, ${scripts.gift_gratitude.length} câu tặng quà, ${scripts.follow_with_letters.length + scripts.follow_plain.length} câu follow)!`,
+    });
+  }
+
   if (action === 'thankTopDonor') {
+    const customNameRaw = String(req.body.customName || req.body.viewerName || '').trim();
     const donorList = getDonorLeaderboardList();
     const top1 = donorList[0];
-    if (!top1) {
-      return res.status(400).json({ ok: false, error: 'Chưa có người tặng quà trong Bảng Tấm Lòng Vàng!' });
-    }
-    const tier = top1.tier || getDonorTier(top1.diamonds || 0);
-    const cleanName = sanitizeTtsName(top1.nickname || top1.uniqueId) || (top1.nickname || top1.uniqueId || 'Nhà Hảo Tâm');
-    const top1Label = `${tier.titlePrefix} ${cleanName}`;
 
-    const templates = [
-      `Hôm nay tôi rất vui vì được ${top1Label} quan tâm và tặng quà ủng hộ phiên live! Chân thành cảm ơn tấm lòng của bạn rất nhiều!`,
-      `Oa, thật là hạnh phúc khi nhận quà từ ${top1Label}! Tôi có thêm rất nhiều động lực để tiếp tục live hết mình cùng cả nhà!`,
-      `Xin gửi lời cảm ơn sâu sắc nhất tới ${top1Label} vì đã đồng hành và ưu ái tặng quà cho kênh hôm nay nhé!`,
-      `Mỗi món quà từ ${top1Label} thực sự là nguồn năng lượng cực lớn giúp phòng live của chúng ta sôi động hơn bao giờ hết! Cảm ơn rất nhiều ạ!`,
-      `Không biết nói gì hơn ngoài hai chữ biết ơn! Cảm ơn ${top1Label} đã luôn thương mến, theo dõi và gửi quà cổ vũ cho mình nhé!`,
-      `Nhờ có sự ủng hộ nhiệt tình từ ${top1Label} mà buổi live hôm nay trở nên cực kỳ đáng nhớ! Chúc ${top1Label} luôn vui vẻ, may mắn và chơi game thật thắng lớn!`,
-      `Thật sự rất trân trọng tình cảm và những món quà quý giá mà ${top1Label} vừa gửi tặng! Cảm ơn bạn đã giữ lửa cho phòng live tối nay!`,
-      `Một tràng pháo tay thật lớn dành cho ${top1Label} — người đang dẫn đầu bảng Tấm Lòng Vàng hôm nay! Sự hào phóng của bạn khiến mình vô cùng cảm kích!`,
-      `Cảm ơn ${top1Label} rất nhiều vì đã không ngần ngại gửi quà ủng hộ! Chúc bạn có những giây phút giải trí thật sảng khoái cùng Vua Tiếng Việt!`,
-      `Được ${top1Label} quan tâm và tặng quà thế này thì dù live muộn hơn nữa mình vẫn thấy tràn đầy năng lượng! Cảm ơn ${top1Label} thật nhiều nha!`,
-    ];
+    let cleanName = '';
+    let targetLabel = '';
+    let tier = null;
+
+    if (customNameRaw) {
+      cleanName = sanitizeTtsName(customNameRaw) || customNameRaw;
+      targetLabel = cleanName;
+    } else {
+      if (!top1) {
+        return res.status(400).json({ ok: false, error: 'Chưa có người tặng quà trong Bảng Tấm Lòng Vàng! Bạn có thể gõ tên khán giả vào ô bên trên để cảm ơn ngay.' });
+      }
+      tier = top1.tier || getDonorTier(top1.diamonds || 0);
+      cleanName = sanitizeTtsName(top1.nickname || top1.uniqueId) || (top1.nickname || top1.uniqueId || 'Nhà Hảo Tâm');
+      targetLabel = `${tier.titlePrefix} ${cleanName}`;
+    }
+
+    const rawTemplates = thankScripts.quick_thank.length > 0
+      ? thankScripts.quick_thank
+      : [
+          `Cảm ơn {name} vì đã luôn ở bên, lắng nghe và san sẻ cùng mình những lúc mệt mỏi nhất.`,
+          `Thật sự biết ơn tấm lòng và sự nhiệt tình của {name} dành cho mình.`,
+        ];
+    const templates = rawTemplates.map(tpl => formatThankScript(tpl, {
+      name: cleanName,
+      titleName: targetLabel,
+    }));
 
     const idxRaw = req.body.templateIndex;
     let ttsText = '';
@@ -3954,16 +4074,21 @@ app.post('/admin/api', (req, res) => {
     }
 
     io.emit('ttsCustom', { ttsText });
-    console.log(`💖 [ADMIN CẢM ƠN TOP 1] ${ttsText}`);
+    console.log(`💖 [ADMIN CẢM ƠN NHANH] (${targetLabel}) ${ttsText}`);
     return res.json({
       ok: true,
-      message: `Đã phát lời cảm ơn ${top1Label}: "${ttsText}"`,
+      message: `Đã phát lời cảm ơn ${targetLabel}: "${ttsText}"`,
       text: ttsText,
-      top1: { nickname: top1.nickname, diamonds: top1.diamonds, tier },
+      targetName: targetLabel,
+      top1: top1 ? { nickname: top1.nickname, diamonds: top1.diamonds, tier } : null,
     });
   }
 
   return res.status(400).json({ ok: false, error: 'Unknown action' });
+});
+
+app.get('/api/thank-scripts', (req, res) => {
+  res.json({ ok: true, scripts: thankScripts });
 });
 
 // Socket.io Connection
