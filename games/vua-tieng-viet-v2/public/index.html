@@ -543,6 +543,117 @@
       gap: 2px;
     }
 
+    /* 5 Cấp Khung Vinh Danh Người Tặng Quà (50, 100, 200, 500, 1000 xu) */
+    .donor-tier-badge {
+      display: inline-block;
+      font-size: 8px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 4px;
+      margin-left: 3px;
+      vertical-align: middle;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+    .donor-tier-badge.tier-thieu-gia {
+      background: rgba(56, 189, 248, 0.22);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+    }
+    .donor-tier-badge.tier-dai-gia {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #451a03;
+      box-shadow: 0 0 6px rgba(251, 191, 36, 0.6);
+    }
+    .donor-tier-badge.tier-dai-phu-ho {
+      background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+      color: #0f172a;
+      box-shadow: 0 0 8px rgba(226, 232, 240, 0.7);
+    }
+    .donor-tier-badge.tier-vuong-gia {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+    }
+    .donor-tier-badge.tier-de-vuong {
+      background: linear-gradient(135deg, #c084fc, #ec4899);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(236, 72, 153, 0.85);
+    }
+    .donor-tier-badge.tier-chi-ton {
+      background: linear-gradient(135deg, #ef4444, #f59e0b, #fde047);
+      color: #450a0a;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.95);
+    }
+
+    .donor-item.frame-gold {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.26), rgba(251, 191, 36, 0.08));
+      border: 1.5px solid #fbbf24;
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.35);
+    }
+    .donor-item.frame-platinum {
+      background: linear-gradient(90deg, rgba(226, 232, 240, 0.24), rgba(148, 163, 184, 0.1));
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 0 10px rgba(226, 232, 240, 0.45);
+    }
+    .donor-item.frame-diamond {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.28), rgba(99, 102, 241, 0.12));
+      border: 1.5px solid #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+    }
+    .donor-item.frame-master {
+      background: linear-gradient(90deg, rgba(192, 132, 252, 0.3), rgba(236, 72, 153, 0.14));
+      border: 1.5px solid #e879f9;
+      box-shadow: 0 0 14px rgba(232, 121, 249, 0.65);
+    }
+    .donor-item.frame-challenger {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.34), rgba(245, 158, 11, 0.22), rgba(253, 224, 71, 0.14));
+      border: 2px solid #fde047;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.8), inset 0 0 8px rgba(239, 68, 68, 0.35);
+      animation: challengerPulse 1.8s infinite alternate;
+    }
+
+    .donor-avatar.frame-gold,
+    .vip-gift-avatar.frame-gold,
+    .ghs-avatar.frame-gold,
+    .donor-honor-avatar.frame-gold {
+      border-color: #fbbf24 !important;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.9) !important;
+    }
+    .donor-avatar.frame-platinum,
+    .vip-gift-avatar.frame-platinum,
+    .ghs-avatar.frame-platinum,
+    .donor-honor-avatar.frame-platinum {
+      border-color: #f1f5f9 !important;
+      box-shadow: 0 0 14px rgba(226, 232, 240, 0.95), 0 0 24px rgba(148, 163, 184, 0.6) !important;
+    }
+    .donor-avatar.frame-diamond,
+    .vip-gift-avatar.frame-diamond,
+    .ghs-avatar.frame-diamond,
+    .donor-honor-avatar.frame-diamond {
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.95), 0 0 28px rgba(99, 102, 241, 0.7) !important;
+    }
+    .donor-avatar.frame-master,
+    .vip-gift-avatar.frame-master,
+    .ghs-avatar.frame-master,
+    .donor-honor-avatar.frame-master {
+      border-color: #e879f9 !important;
+      box-shadow: 0 0 18px rgba(232, 121, 249, 0.95), 0 0 32px rgba(236, 72, 153, 0.75) !important;
+    }
+    .donor-avatar.frame-challenger,
+    .vip-gift-avatar.frame-challenger,
+    .ghs-avatar.frame-challenger,
+    .donor-honor-avatar.frame-challenger {
+      border-color: #fde047 !important;
+      box-shadow: 0 0 20px rgba(253, 224, 71, 1), 0 0 36px rgba(239, 68, 68, 0.9) !important;
+      animation: challengerPulse 1.5s infinite alternate;
+    }
+    @keyframes challengerPulse {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.18) drop-shadow(0 0 8px rgba(253, 224, 71, 0.85)); }
+    }
+
     /* VIP Floating Gift Banner */
     .vip-gift-banner {
       position: absolute;
@@ -4126,6 +4237,26 @@
       }
     }
 
+    function getDonorTierInfo(diamonds = 0, serverTier = null) {
+      if (serverTier && serverTier.tierKey) return serverTier;
+      const total = Number(diamonds) || 0;
+      if (total >= 1000) return { tierKey: 'chi-ton', frameKey: 'challenger', frameName: 'Thách Đấu', titlePrefix: 'Chí Tôn', minDiamonds: 1000 };
+      if (total >= 500) return { tierKey: 'de-vuong', frameKey: 'master', frameName: 'Cao Thủ', titlePrefix: 'Đế Vương', minDiamonds: 500 };
+      if (total >= 200) return { tierKey: 'vuong-gia', frameKey: 'diamond', frameName: 'Kim Cương', titlePrefix: 'Vương Giả', minDiamonds: 200 };
+      if (total >= 100) return { tierKey: 'dai-phu-ho', frameKey: 'platinum', frameName: 'Bạch Kim', titlePrefix: 'Đại Phú Hộ', minDiamonds: 100 };
+      if (total >= 50) return { tierKey: 'dai-gia', frameKey: 'gold', frameName: 'Vàng', titlePrefix: 'Đại Gia', minDiamonds: 50 };
+      if (total >= 20) return { tierKey: 'thieu-gia', frameKey: 'none', frameName: '', titlePrefix: 'Thiếu Gia', minDiamonds: 20 };
+      return { tierKey: 'none', frameKey: 'none', frameName: '', titlePrefix: 'bạn', minDiamonds: 0 };
+    }
+
+    function applyDonorFrameClass(el, frameKey) {
+      if (!el) return;
+      el.classList.remove('frame-gold', 'frame-platinum', 'frame-diamond', 'frame-master', 'frame-challenger');
+      if (frameKey && frameKey !== 'none') {
+        el.classList.add(`frame-${frameKey}`);
+      }
+    }
+
     function updateDonorLeaderboard(list) {
       if (!donorList) return;
       if (!list || list.length === 0) {
@@ -4139,14 +4270,19 @@
       donorList.innerHTML = list.slice(0, 7).map((u, idx) => {
         const fallbackAvt = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(u.uniqueId || 'donor')}`;
         const avtSrc = u.avatar || fallbackAvt;
+        const tier = getDonorTierInfo(u.diamonds || 0, u.tier);
+        const frameClass = tier.frameKey && tier.frameKey !== 'none' ? `frame-${tier.frameKey}` : '';
+        const tierBadge = tier.minDiamonds >= 20
+          ? `<span class="donor-tier-badge tier-${tier.tierKey}">${tier.titlePrefix}</span>`
+          : '';
         const multBadge = (idx < 3 && (u.diamonds || 0) > 0)
           ? `<span class="donor-mult-badge">${donorMultLabels[idx]}</span>`
           : '';
         return `
-          <div class="donor-item">
+          <div class="donor-item ${frameClass}">
             <span class="rank-medal">${donorBadges[idx]}</span>
-            <img class="donor-avatar" src="${avtSrc}" onerror="this.src='${fallbackAvt}'" alt="avt" />
-            <span class="donor-name">${u.nickname || u.uniqueId}${multBadge}</span>
+            <img class="donor-avatar ${frameClass}" src="${avtSrc}" onerror="this.src='${fallbackAvt}'" alt="avt" />
+            <span class="donor-name">${u.nickname || u.uniqueId}${tierBadge}${multBadge}</span>
             <span class="donor-diamonds">💎 ${(u.diamonds || 0).toLocaleString('vi-VN')}</span>
           </div>
         `;
@@ -4159,13 +4295,17 @@
       const donor = data?.donor || {};
       const giftName = data?.giftName || 'Hoa Hồng';
       const diamonds = data?.diamonds || 1;
+      const totalDiamonds = data?.totalDiamonds || diamonds;
       const repeats = data?.repeatCount || 1;
+      const tier = getDonorTierInfo(totalDiamonds, data?.donorTier || donor.tier);
+      const displayDonorName = donor.nickname || donor.uniqueId || 'Nhà Hảo Tâm';
 
-      vipGiftDonor.textContent = donor.nickname || donor.uniqueId || 'Nhà Hảo Tâm';
+      vipGiftDonor.textContent = tier.minDiamonds >= 20 ? `${tier.titlePrefix} ${displayDonorName}` : displayDonorName;
       vipGiftDetails.textContent = `Tặng ${repeats > 1 ? repeats + ' ' : ''}${giftName} (💎 +${diamonds} điểm quà)`;
       const fallbackAvt = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(donor.uniqueId || 'donor')}`;
       vipGiftAvatar.src = donor.avatar || fallbackAvt;
       vipGiftAvatar.onerror = () => { vipGiftAvatar.src = fallbackAvt; };
+      applyDonorFrameClass(vipGiftAvatar, tier.frameKey);
 
       vipGiftBanner.classList.add('show');
       soundGift();
@@ -4249,20 +4389,24 @@
       const fallbackAvt = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(uniqueId)}`;
       const avatarSrc = donor.avatar || fallbackAvt;
 
-      if (avatarEl) {
-        avatarEl.src = avatarSrc;
-        avatarEl.onerror = () => { avatarEl.src = fallbackAvt; };
-      }
-
-      if (donorNameEl) donorNameEl.textContent = nickname;
-      if (donorIdEl) donorIdEl.textContent = `@${String(uniqueId).replace(/^@/, '')}`;
-
       const giftName = data.giftName || 'Hoa Hồng';
       const count = data.repeatCount || 1;
       const diamonds = data.diamonds || 1;
       const totalDiamonds = data.totalDiamonds || diamonds;
       const rank = data.donorRank || 1;
       const giftPoints = data.giftPoints || 0;
+      const tier = getDonorTierInfo(totalDiamonds, data.donorTier || donor.tier);
+
+      if (avatarEl) {
+        avatarEl.src = avatarSrc;
+        avatarEl.onerror = () => { avatarEl.src = fallbackAvt; };
+        applyDonorFrameClass(avatarEl, tier.frameKey);
+      }
+
+      if (donorNameEl) {
+        donorNameEl.textContent = tier.minDiamonds >= 20 ? `${tier.titlePrefix} ${nickname}` : nickname;
+      }
+      if (donorIdEl) donorIdEl.textContent = `@${String(uniqueId).replace(/^@/, '')}`;
 
       if (giftAmountEl) giftAmountEl.textContent = `${count}x`;
       if (giftNameEl) giftNameEl.textContent = giftName;
@@ -4837,11 +4981,14 @@
 
       if (!overlay) return;
 
-      dName.textContent = data.donor.nickname || data.donor.uniqueId;
+      const donorTier = getDonorTierInfo(data.donor.diamonds || 0, data.donor.tier);
+      const rawDonorName = data.donor.nickname || data.donor.uniqueId;
+      dName.textContent = donorTier.minDiamonds >= 20 ? `${donorTier.titlePrefix} ${rawDonorName}` : rawDonorName;
       dUniqueId.textContent = data.donor.uniqueId ? `@${data.donor.uniqueId.replace(/^@/, '')}` : '';
       const fallbackAvt = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(data.donor.uniqueId || 'donor')}`;
       dAvatar.src = data.donor.avatar || fallbackAvt;
       dAvatar.onerror = () => { dAvatar.src = fallbackAvt; };
+      applyDonorFrameClass(dAvatar, donorTier.frameKey);
       dDiamonds.textContent = (data.donor.diamonds || 0).toLocaleString('vi-VN');
       dGiftCount.textContent = `${data.donor.giftsCount || 1}+`;
       if (data.title) dTitle.textContent = data.title;
@@ -4913,6 +5060,12 @@
 
     socket.on('donorHonorEnd', () => {
       closeDonorHonorOverlay();
+    });
+
+    socket.on('highLevelViewerGreet', data => {
+      if (data?.ttsText && typeof ttsManager !== 'undefined' && ttsManager.enabled) {
+        ttsManager.speak(data.ttsText, false);
+      }
     });
 
     socket.on('donorUpdate', data => {

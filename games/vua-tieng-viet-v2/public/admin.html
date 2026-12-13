@@ -366,6 +366,27 @@
       <div style="margin-top:6px;">
         <button class="btn-red" style="margin-top:0;padding:8px;font-size:12px;width:100%;" onclick="sendAction('skipDonorHonor')">⏭️ Bỏ Qua Vinh Danh Quà</button>
       </div>
+
+      <!-- Cảm Ơn Nhanh Top 1 Người Tặng Quà (10 câu viết sẵn) -->
+      <div style="margin-top:10px;padding:8px;border-radius:8px;background:rgba(244,114,182,0.1);border:1px solid rgba(244,114,182,0.35);">
+        <div style="font-size:12px;color:#f472b6;font-weight:700;margin-bottom:4px;">💖 Cảm Ơn Nhanh Top 1 Tặng Quà (MC Đọc Ngay):</div>
+        <div style="font-size:11px;color:#fce7f3;margin-bottom:6px;">
+          Top 1 hiện tại: <b id="topDonorQuickLabel" style="color:#fde047;">Chưa có người tặng quà</b>
+        </div>
+        <button class="btn-gold" style="margin-top:0;margin-bottom:6px;padding:8px;font-size:12px;width:100%;" onclick="sendThankTopDonor('random')">🎲 Đọc Ngẫu Nhiên 1 Câu Cảm Ơn Top 1</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+          <button class="btn-pink" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(0)">1. Hôm nay rất vui được quan tâm...</button>
+          <button class="btn-pink" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(1)">2. Oa thật hạnh phúc, có động lực...</button>
+          <button class="btn-purple" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(2)">3. Cảm ơn sâu sắc đã đồng hành...</button>
+          <button class="btn-purple" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(3)">4. Nguồn năng lượng cực lớn...</button>
+          <button class="btn-cyan" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(4)">5. Hai chữ biết ơn, cổ vũ mình...</button>
+          <button class="btn-cyan" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(5)">6. Buổi live cực kỳ đáng nhớ...</button>
+          <button class="btn-green" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(6)">7. Trân trọng tình cảm giữ lửa...</button>
+          <button class="btn-green" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(7)">8. Tràng pháo tay Top 1 Tấm Lòng Vàng...</button>
+          <button class="btn-gold" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(8)">9. Chúc giải trí sảng khoái cùng game...</button>
+          <button class="btn-gold" style="margin-top:0;padding:7px 6px;font-size:11px;text-align:left;" onclick="sendThankTopDonor(9)">10. Live muộn vẫn tràn đầy năng lượng...</button>
+        </div>
+      </div>
     </div>
 
     <!-- Khu vực thử nghiệm Vinh Danh 2.000 điểm & MC Chống Im Lặng -->
@@ -587,6 +608,18 @@
               streakStat.style.color = '#94a3b8';
             }
           }
+          const topDonorQuickEl = document.getElementById('topDonorQuickLabel');
+          if (topDonorQuickEl) {
+            const top1 = json.state.topDonor;
+            if (top1 && (top1.nickname || top1.uniqueId)) {
+              const tierPrefix = top1.tier?.titlePrefix ? `${top1.tier.titlePrefix} ` : '';
+              topDonorQuickEl.textContent = `${tierPrefix}${top1.nickname || top1.uniqueId} (${(top1.diamonds || 0).toLocaleString('vi-VN')} xu)`;
+              topDonorQuickEl.style.color = '#fde047';
+            } else {
+              topDonorQuickEl.textContent = 'Chưa có người tặng quà';
+              topDonorQuickEl.style.color = '#94a3b8';
+            }
+          }
           if (json.state.likeChest) {
             const lc = json.state.likeChest;
             const cs = document.getElementById('likeChestStat');
@@ -688,6 +721,10 @@
       if (!text) return alert('Vui lòng nhập nội dung muốn đọc');
       sendAction('speak', { text });
       document.getElementById('customTtsInput').value = '';
+    }
+
+    function sendThankTopDonor(templateIndex) {
+      sendAction('thankTopDonor', { templateIndex });
     }
 
     function changeChannel() {
