@@ -761,9 +761,7 @@
         if (badge) badge.textContent = `${cfg.engine} → đang phát: ${cfg.effectiveEngine.toUpperCase()}`;
         const health = document.getElementById('ttsServiceHealth');
         if (health) {
-          const vStatus = cfg.vieneuOnline ? '🟢 VieNeu Online' : '⚪ VieNeu Offline';
-          const eStatus = cfg.edgeOnline ? '🟢 Edge-TTS Online' : '⚪ Edge-TTS Offline';
-          health.textContent = `${vStatus}  |  ${eStatus}`;
+          health.textContent = cfg.vieneuOnline ? '🟢 VieNeu-TTS Online (Cổng 8000)' : '⚪ VieNeu-TTS Offline (Đang dùng Google TTS)';
         }
         const engSel = document.getElementById('ttsEngineSelect');
         if (engSel && cfg.engine) engSel.value = cfg.engine;
