@@ -54,5 +54,1020 @@
     "meaning": "Rất hiếm khi / Cả năm mới có một lần",
     "example": "He goes to the gym once in a blue moon.",
     "level": "easy"
+  },
+  {
+    "phrase": "go viral",
+    "meaning": "lan truyền chóng mặt trên mạng",
+    "example": "Her funny cat video went viral overnight.",
+    "level": "easy",
+    "phonetic": "/ɡoʊ ˈvaɪrəl/"
+  },
+  {
+    "phrase": "pull the plug",
+    "meaning": "ngừng tài trợ hoặc chấm dứt dự án",
+    "example": "They had to pull the plug on the failing app.",
+    "level": "medium",
+    "phonetic": "/pʊl ðə plʌɡ/"
+  },
+  {
+    "phrase": "on the same wavelength",
+    "meaning": "cùng tần số, hiểu ý nhau",
+    "example": "The design team is finally on the same wavelength.",
+    "level": "medium",
+    "phonetic": "/ɑːn ðə seɪm ˈweɪvleŋθ/"
+  },
+  {
+    "phrase": "cutting-edge",
+    "meaning": "tiên tiến, hiện đại nhất",
+    "example": "This startup uses cutting-edge AI technology.",
+    "level": "medium",
+    "phonetic": "/ˌkʌtɪŋ ˈedʒ/"
+  },
+  {
+    "phrase": "ahead of the curve",
+    "meaning": "đi trước thời đại, dẫn đầu xu hướng",
+    "example": "Tech giants must stay ahead of the curve.",
+    "level": "hard",
+    "phonetic": "/əˈhed əv ðə kɜːrv/"
+  },
+  {
+    "phrase": "bells and whistles",
+    "meaning": "những tính năng phụ hào nhoáng",
+    "example": "I want a simple phone without all the bells and whistles.",
+    "level": "hard",
+    "phonetic": "/belz ənd ˈwɪsəlz/"
+  },
+  {
+    "phrase": "reinvent the wheel",
+    "meaning": "làm lại những gì đã có sẵn một cách vô ích",
+    "example": "Use this open-source code instead of reinventing the wheel.",
+    "level": "medium",
+    "phonetic": "/ˌriːɪnˈvent ðə wiːl/"
+  },
+  {
+    "phrase": "light years ahead",
+    "meaning": "đi trước rất xa về trình độ",
+    "example": "Their new processor is light years ahead of the competition.",
+    "level": "medium",
+    "phonetic": "/ˈlaɪt jɪrz əˈhed/"
+  },
+  {
+    "phrase": "silver bullet",
+    "meaning": "giải pháp thần kỳ cho mọi vấn đề",
+    "example": "AI is powerful, but it is not a silver bullet.",
+    "level": "hard",
+    "phonetic": "/ˈsɪlvər ˈbʊlɪt/"
+  },
+  {
+    "phrase": "ghost someone",
+    "meaning": "bơ, cắt đứt liên lạc đột ngột trên mạng",
+    "example": "He seemed nice, then he ghosted me after two days.",
+    "level": "easy",
+    "phonetic": "/ɡoʊst ˈsʌmwʌn/"
+  },
+  {
+    "phrase": "slide into someone's DMs",
+    "meaning": "nhắn tin riêng để làm quen hoặc tán tỉnh",
+    "example": "She slid into his DMs after seeing his travel photos.",
+    "level": "medium",
+    "phonetic": "/slaɪd ˈɪntuː ˈsʌmwʌnz diːˈemz/"
+  },
+  {
+    "phrase": "break the internet",
+    "meaning": "gây bão mạng, thu hút sự chú ý khổng lồ",
+    "example": "The surprise celebrity wedding broke the internet.",
+    "level": "easy",
+    "phonetic": "/breɪk ði ˈɪntərnet/"
+  },
+  {
+    "phrase": "digital detox",
+    "meaning": "cai nghiện thiết bị kỹ thuật số",
+    "example": "I am doing a digital detox this weekend.",
+    "level": "easy",
+    "phonetic": "/ˈdɪdʒɪtəl ˈdiːtɑːks/"
+  },
+  {
+    "phrase": "echo chamber",
+    "meaning": "môi trường chỉ nghe thấy ý kiến giống mình",
+    "example": "Social media algorithms often create an echo chamber.",
+    "level": "hard",
+    "phonetic": "/ˈekoʊ ˈtʃeɪmbər/"
+  },
+  {
+    "phrase": "rabbit hole",
+    "meaning": "sa đà vào việc tìm hiểu sâu trên mạng",
+    "example": "I went down a YouTube rabbit hole at 2 AM.",
+    "level": "medium",
+    "phonetic": "/ˈræbɪt hoʊl/"
+  },
+  {
+    "phrase": "doomscrolling",
+    "meaning": "lướt đọc tin tức tiêu cực liên tục",
+    "example": "Stop doomscrolling before bed or you will not sleep.",
+    "level": "medium",
+    "phonetic": "/ˈduːmskroʊlɪŋ/"
+  },
+  {
+    "phrase": "clickbait",
+    "meaning": "nội dung giật tít câu view",
+    "example": "Don't trust that article; it is just clickbait.",
+    "level": "easy",
+    "phonetic": "/ˈklɪkbeɪt/"
+  },
+  {
+    "phrase": "keyboard warrior",
+    "meaning": "anh hùng bàn phím",
+    "example": "Ignore the keyboard warriors in the comment section.",
+    "level": "medium",
+    "phonetic": "/ˈkiːbɔːrd ˈwɔːriər/"
+  },
+  {
+    "phrase": "tech-savvy",
+    "meaning": "am hiểu, rành về công nghệ",
+    "example": "My grandmother is surprisingly tech-savvy.",
+    "level": "easy",
+    "phonetic": "/tek ˈsævi/"
+  },
+  {
+    "phrase": "glitch in the system",
+    "meaning": "lỗi nhỏ trong hệ thống",
+    "example": "A glitch in the system delayed our online payment.",
+    "level": "medium",
+    "phonetic": "/ɡlɪtʃ ɪn ðə ˈsɪstəm/"
+  },
+  {
+    "phrase": "crash and burn",
+    "meaning": "thất bại thảm hại",
+    "example": "The new social network crashed and burned within months.",
+    "level": "medium",
+    "phonetic": "/kræʃ ənd bɜːrn/"
+  },
+  {
+    "phrase": "on autopilot",
+    "meaning": "hoạt động một cách tự động, không cần nghĩ",
+    "example": "After coding for hours, my brain was on autopilot.",
+    "level": "medium",
+    "phonetic": "/ɑːn ˈɔːtoʊpaɪlət/"
+  },
+  {
+    "phrase": "deep dive",
+    "meaning": "phân tích, tìm hiểu chuyên sâu",
+    "example": "Let's do a deep dive into the user data.",
+    "level": "medium",
+    "phonetic": "/diːp daɪv/"
+  },
+  {
+    "phrase": "game changer",
+    "meaning": "nhân tố làm thay đổi hoàn toàn cuộc chơi",
+    "example": "Generative AI is a total game changer for marketers.",
+    "level": "easy",
+    "phonetic": "/ˈɡeɪm tʃeɪndʒər/"
+  },
+  {
+    "phrase": "double-edged sword",
+    "meaning": "con dao hai lưỡi",
+    "example": "Automation is a double-edged sword for the job market.",
+    "level": "medium",
+    "phonetic": "/ˌdʌbəl edʒd ˈsɔːrd/"
+  },
+  {
+    "phrase": "black box",
+    "meaning": "hệ thống phức tạp khó hiểu bên trong",
+    "example": "Many people view deep learning as a black box.",
+    "level": "hard",
+    "phonetic": "/blæk bɑːks/"
+  },
+  {
+    "phrase": "garbage in, garbage out",
+    "meaning": "dữ liệu đầu vào tệ thì kết quả đầu ra cũng tệ",
+    "example": "Train your AI carefully; remember, garbage in, garbage out.",
+    "level": "hard",
+    "phonetic": "/ˈɡɑːrbɪdʒ ɪn ˈɡɑːrbɪdʒ aʊt/"
+  },
+  {
+    "phrase": "push someone's buttons",
+    "meaning": "chọc tức ai đó",
+    "example": "Internet trolls love to push people's buttons.",
+    "level": "medium",
+    "phonetic": "/pʊʃ ˈsʌmwʌnz ˈbʌtənz/"
+  },
+  {
+    "phrase": "blow a fuse",
+    "meaning": "nổi giận đùng đùng",
+    "example": "My boss blew a fuse when the server went down.",
+    "level": "medium",
+    "phonetic": "/bloʊ ə fjuːz/"
+  },
+  {
+    "phrase": "get one's wires crossed",
+    "meaning": "hiểu lầm nhau trong giao tiếp",
+    "example": "We got our wires crossed about the Zoom meeting time.",
+    "level": "medium",
+    "phonetic": "/ɡet wʌnz ˈwaɪərz krɔːst/"
+  },
+  {
+    "phrase": "out of the loop",
+    "meaning": "không nắm được thông tin cập nhật",
+    "example": "I was offline all week, so I am out of the loop.",
+    "level": "easy",
+    "phonetic": "/aʊt əv ðə luːp/"
+  },
+  {
+    "phrase": "in the loop",
+    "meaning": "được cập nhật thông tin thường xuyên",
+    "example": "Please keep me in the loop via email.",
+    "level": "easy",
+    "phonetic": "/ɪn ðə luːp/"
+  },
+  {
+    "phrase": "up and running",
+    "meaning": "đã sẵn sàng và hoạt động trơn tru",
+    "example": "The new website will be up and running by Friday.",
+    "level": "easy",
+    "phonetic": "/ʌp ənd ˈrʌnɪŋ/"
+  },
+  {
+    "phrase": "state-of-the-art",
+    "meaning": "hiện đại bậc nhất",
+    "example": "They built a state-of-the-art data center.",
+    "level": "medium",
+    "phonetic": "/ˌsteɪt əv ði ˈɑːrt/"
+  },
+  {
+    "phrase": "behind the times",
+    "meaning": "lỗi thời, lạc hậu",
+    "example": "That company's software is way behind the times.",
+    "level": "medium",
+    "phonetic": "/bɪˈhaɪnd ðə taɪmz/"
+  },
+  {
+    "phrase": "touch base",
+    "meaning": "liên lạc nhanh để cập nhật tình hình",
+    "example": "Let's touch base on Slack tomorrow morning.",
+    "level": "easy",
+    "phonetic": "/tʌtʃ beɪs/"
+  },
+  {
+    "phrase": "ping someone",
+    "meaning": "nhắn tin nhanh cho ai đó",
+    "example": "Ping me when you finish uploading the files.",
+    "level": "easy",
+    "phonetic": "/pɪŋ ˈsʌmwʌn/"
+  },
+  {
+    "phrase": "have the bandwidth",
+    "meaning": "có đủ thời gian hoặc sức lực để làm gì",
+    "example": "I don't have the bandwidth for another project right now.",
+    "level": "hard",
+    "phonetic": "/hæv ðə ˈbændwɪdθ/"
+  },
+  {
+    "phrase": "unplug",
+    "meaning": "ngắt kết nối công nghệ để nghỉ ngơi",
+    "example": "It feels great to unplug during a camping trip.",
+    "level": "easy",
+    "phonetic": "/ʌnˈplʌɡ/"
+  },
+  {
+    "phrase": "blow up",
+    "meaning": "nổ tung tin nhắn hoặc nổi tiếng bất ngờ",
+    "example": "My phone blew up after I posted the announcement.",
+    "level": "easy",
+    "phonetic": "/bloʊ ʌp/"
+  },
+  {
+    "phrase": "catfish someone",
+    "meaning": "giả mạo danh tính để lừa đảo trên mạng",
+    "example": "He realized the online profile was fake and he was catfished.",
+    "level": "medium",
+    "phonetic": "/ˈkætfɪʃ ˈsʌmwʌn/"
+  },
+  {
+    "phrase": "cancel culture",
+    "meaning": "văn hóa tẩy chay trên mạng xã hội",
+    "example": "Celebrities often worry about facing cancel culture.",
+    "level": "medium",
+    "phonetic": "/ˈkænsəl ˈkʌltʃər/"
+  },
+  {
+    "phrase": "silver surfer",
+    "meaning": "người lớn tuổi sử dụng internet thành thạo",
+    "example": "My grandpa is a true silver surfer who shops online daily.",
+    "level": "hard",
+    "phonetic": "/ˈsɪlvər ˈsɜːrfər/"
+  },
+  {
+    "phrase": "brick a device",
+    "meaning": "làm hỏng thiết bị điện tử hoàn toàn như cục gạch",
+    "example": "A bad software update can brick your smartphone.",
+    "level": "hard",
+    "phonetic": "/brɪk ə dɪˈvaɪs/"
+  },
+  {
+    "phrase": "beta test",
+    "meaning": "thử nghiệm sản phẩm trước khi ra mắt chính thức",
+    "example": "Thousands of users signed up to beta test the game.",
+    "level": "easy",
+    "phonetic": "/ˈbeɪtə test/"
+  },
+  {
+    "phrase": "plug and play",
+    "meaning": "cắm vào là chạy, dễ dàng sử dụng ngay",
+    "example": "This new webcam is completely plug and play.",
+    "level": "medium",
+    "phonetic": "/plʌɡ ənd pleɪ/"
+  },
+  {
+    "phrase": "throwback",
+    "meaning": "bài đăng hoài niệm quá khứ trên mạng",
+    "example": "She posted a cute throwback photo from college.",
+    "level": "easy",
+    "phonetic": "/ˈθroʊbæk/"
+  },
+  {
+    "phrase": "streamline",
+    "meaning": "tinh giản, tối ưu hóa quy trình",
+    "example": "We use AI tools to streamline our workflow.",
+    "level": "medium",
+    "phonetic": "/ˈstriːmlaɪn/"
+  },
+  {
+    "phrase": "pain point",
+    "meaning": "vấn đề gây khó chịu nhất cho người dùng",
+    "example": "Slow loading speed is our customers' biggest pain point.",
+    "level": "medium",
+    "phonetic": "/peɪn pɔɪnt/"
+  },
+  {
+    "phrase": "digital footprint",
+    "meaning": "dấu chân kỹ thuật số, lịch sử hoạt động mạng",
+    "example": "Be careful what you post; your digital footprint lasts forever.",
+    "level": "medium",
+    "phonetic": "/ˈdɪdʒɪtəl ˈfʊtprɪnt/"
+  },
+  {
+    "phrase": "break the ice",
+    "meaning": "phá vỡ sự ngượng ngùng ban đầu",
+    "example": "He told a joke to break the ice at the party.",
+    "level": "easy",
+    "phonetic": "/breɪk ðə aɪs/"
+  },
+  {
+    "phrase": "catch up",
+    "meaning": "hàn huyên, cập nhật tình hình",
+    "example": "Let's grab coffee and catch up soon.",
+    "level": "easy",
+    "phonetic": "/kætʃ ʌp/"
+  },
+  {
+    "phrase": "small talk",
+    "meaning": "nói chuyện phiếm",
+    "example": "I'm not very good at making small talk with strangers.",
+    "level": "easy",
+    "phonetic": "/smɔːl tɔːk/"
+  },
+  {
+    "phrase": "beat around the bush",
+    "meaning": "nói vòng vo tam quốc",
+    "example": "Stop beating around the bush and tell me the truth.",
+    "level": "medium",
+    "phonetic": "/biːt əˈraʊnd ðə bʊʃ/"
+  },
+  {
+    "phrase": "get straight to the point",
+    "meaning": "đi thẳng vào vấn đề",
+    "example": "I'm busy, so please get straight to the point.",
+    "level": "easy",
+    "phonetic": "/ɡɛt streɪt tuː ðə pɔɪnt/"
+  },
+  {
+    "phrase": "see eye to eye",
+    "meaning": "đồng quan điểm",
+    "example": "We don't always see eye to eye on politics.",
+    "level": "medium",
+    "phonetic": "/siː aɪ tuː aɪ/"
+  },
+  {
+    "phrase": "on the same page",
+    "meaning": "cùng chung suy nghĩ, hiểu biết",
+    "example": "Let's review the plan to make sure we're on the same page.",
+    "level": "easy",
+    "phonetic": "/ɒn ðə seɪm peɪdʒ/"
+  },
+  {
+    "phrase": "speak of the devil",
+    "meaning": "nhắc Tào Tháo, Tào Tháo đến",
+    "example": "Speak of the devil, here comes Sarah now!",
+    "level": "medium",
+    "phonetic": "/spiːk əv ðə ˈdɛvəl/"
+  },
+  {
+    "phrase": "let the cat out of the bag",
+    "meaning": "lỡ miệng tiết lộ bí mật",
+    "example": "I accidentally let the cat out of the bag about the surprise.",
+    "level": "medium",
+    "phonetic": "/lɛt ðə kæt aʊt əv ðə bæɡ/"
+  },
+  {
+    "phrase": "keep someone posted",
+    "meaning": "cập nhật thông tin cho ai đó",
+    "example": "Keep me posted on how the interview goes.",
+    "level": "easy",
+    "phonetic": "/kiːp ˈsʌmwʌn ˈpoʊstɪd/"
+  },
+  {
+    "phrase": "play it by ear",
+    "meaning": "tùy cơ ứng biến",
+    "example": "We don't have a strict plan; we'll just play it by ear.",
+    "level": "medium",
+    "phonetic": "/pleɪ ɪt baɪ ɪər/"
+  },
+  {
+    "phrase": "call it a day",
+    "meaning": "kết thúc công việc trong ngày",
+    "example": "I'm tired, so let's call it a day.",
+    "level": "easy",
+    "phonetic": "/kɔːl ɪt ə deɪ/"
+  },
+  {
+    "phrase": "hang out",
+    "meaning": "đi chơi, tụ tập",
+    "example": "Do you want to hang out this weekend?",
+    "level": "easy",
+    "phonetic": "/hæŋ aʊt/"
+  },
+  {
+    "phrase": "hit it off",
+    "meaning": "hợp cạ ngay từ lần đầu gặp",
+    "example": "They met at a wedding and hit it off immediately.",
+    "level": "medium",
+    "phonetic": "/hɪt ɪt ɒf/"
+  },
+  {
+    "phrase": "get along with",
+    "meaning": "hòa thuận với",
+    "example": "She gets along well with all her coworkers.",
+    "level": "easy",
+    "phonetic": "/ɡɛt əˈlɒŋ wɪð/"
+  },
+  {
+    "phrase": "drop someone a line",
+    "meaning": "viết thư hoặc nhắn tin ngắn cho ai",
+    "example": "Drop me a line when you arrive safely.",
+    "level": "medium",
+    "phonetic": "/drɒp ˈsʌmwʌn ə laɪn/"
+  },
+  {
+    "phrase": "give someone a ring",
+    "meaning": "gọi điện cho ai",
+    "example": "Give me a ring tonight if you're free.",
+    "level": "easy",
+    "phonetic": "/ɡɪv ˈsʌmwʌn ə rɪŋ/"
+  },
+  {
+    "phrase": "long time no see",
+    "meaning": "lâu rồi không gặp",
+    "example": "Hey Mark! Long time no see!",
+    "level": "easy",
+    "phonetic": "/lɒŋ taɪm noʊ siː/"
+  },
+  {
+    "phrase": "take a rain check",
+    "meaning": "hẹn dịp khác",
+    "example": "Thanks for the invite, but I'll have to take a rain check.",
+    "level": "medium",
+    "phonetic": "/teɪk ə reɪn tʃɛk/"
+  },
+  {
+    "phrase": "make oneself at home",
+    "meaning": "cứ tự nhiên như ở nhà",
+    "example": "Please come in and make yourself at home.",
+    "level": "easy",
+    "phonetic": "/meɪk wʌnˈsɛlf æt hoʊm/"
+  },
+  {
+    "phrase": "on the tip of my tongue",
+    "meaning": "trên đầu lưỡi, sắp nhớ ra",
+    "example": "His name is right on the tip of my tongue.",
+    "level": "medium",
+    "phonetic": "/ɒn ðə tɪp əv maɪ tʌŋ/"
+  },
+  {
+    "phrase": "ring a bell",
+    "meaning": "nghe quen quen",
+    "example": "That name rings a bell, but I can't place it.",
+    "level": "easy",
+    "phonetic": "/rɪŋ ə bɛl/"
+  },
+  {
+    "phrase": "read between the lines",
+    "meaning": "hiểu ngầm ý",
+    "example": "If you read between the lines, you'll see she's unhappy.",
+    "level": "medium",
+    "phonetic": "/riːd bɪˈtwiːn ðə laɪnz/"
+  },
+  {
+    "phrase": "get the wrong end of the stick",
+    "meaning": "hiểu lầm hoàn toàn",
+    "example": "No, you got the wrong end of the stick; I meant something else.",
+    "level": "hard",
+    "phonetic": "/ɡɛt ðə rɒŋ ɛnd əv ðə stɪk/"
+  },
+  {
+    "phrase": "clear the air",
+    "meaning": "giải tỏa hiểu lầm, căng thẳng",
+    "example": "We had a long talk to clear the air.",
+    "level": "medium",
+    "phonetic": "/klɪər ðə ɛər/"
+  },
+  {
+    "phrase": "bury the hatchet",
+    "meaning": "làm hòa, bỏ qua chuyện cũ",
+    "example": "After years of arguing, they decided to bury the hatchet.",
+    "level": "hard",
+    "phonetic": "/ˈbɛri ðə ˈhætʃɪt/"
+  },
+  {
+    "phrase": "hold your horses",
+    "meaning": "bình tĩnh, khoan đã",
+    "example": "Hold your horses! We haven't decided yet.",
+    "level": "medium",
+    "phonetic": "/hoʊld jʊər ˈhɔːrsɪz/"
+  },
+  {
+    "phrase": "cut a long story short",
+    "meaning": "nói ngắn gọn là",
+    "example": "To cut a long story short, we missed our flight.",
+    "level": "medium",
+    "phonetic": "/kʌt ə lɒŋ ˈstɔːri ʃɔːrt/"
+  },
+  {
+    "phrase": "by the way",
+    "meaning": "nhân tiện đây",
+    "example": "By the way, did you see the new movie?",
+    "level": "easy",
+    "phonetic": "/baɪ ðə weɪ/"
+  },
+  {
+    "phrase": "for what it's worth",
+    "meaning": "dù sao đi nữa",
+    "example": "For what it's worth, I think you made the right choice.",
+    "level": "medium",
+    "phonetic": "/fɔːr wʌt ɪts wɜːrθ/"
+  },
+  {
+    "phrase": "at the end of the day",
+    "meaning": "suy cho cùng",
+    "example": "At the end of the day, family is what matters most.",
+    "level": "easy",
+    "phonetic": "/æt ði ɛnd əv ðə deɪ/"
+  },
+  {
+    "phrase": "out of the blue",
+    "meaning": "bất ngờ, không báo trước",
+    "example": "She called me out of the blue after five years.",
+    "level": "medium",
+    "phonetic": "/aʊt əv ðə bluː/"
+  },
+  {
+    "phrase": "word of mouth",
+    "meaning": "truyền miệng",
+    "example": "The little café became famous through word of mouth.",
+    "level": "easy",
+    "phonetic": "/wɜːrd əv maʊθ/"
+  },
+  {
+    "phrase": "keep in touch",
+    "meaning": "giữ liên lạc",
+    "example": "Let's keep in touch after graduation.",
+    "level": "easy",
+    "phonetic": "/kiːp ɪn tʌtʃ/"
+  },
+  {
+    "phrase": "lose touch",
+    "meaning": "mất liên lạc",
+    "example": "We used to be close, but we lost touch.",
+    "level": "easy",
+    "phonetic": "/luːz tʌtʃ/"
+  },
+  {
+    "phrase": "bend over backwards",
+    "meaning": "cố gắng hết sức để giúp",
+    "example": "They bent over backwards to make us feel welcome.",
+    "level": "hard",
+    "phonetic": "/bɛnd ˈoʊvər ˈbækwərdz/"
+  },
+  {
+    "phrase": "go the extra mile",
+    "meaning": "nỗ lực hơn mong đợi",
+    "example": "She always goes the extra mile for her friends.",
+    "level": "medium",
+    "phonetic": "/ɡoʊ ði ˈɛkstrə maɪl/"
+  },
+  {
+    "phrase": "sit on the fence",
+    "meaning": "ba phải, không đứng về phe nào",
+    "example": "You can't sit on the fence forever; pick a side.",
+    "level": "medium",
+    "phonetic": "/sɪt ɒn ðə fɛns/"
+  },
+  {
+    "phrase": "bark up the wrong tree",
+    "meaning": "hiểu lầm, tìm nhầm đối tượng",
+    "example": "If you think I took your pen, you're barking up the wrong tree.",
+    "level": "hard",
+    "phonetic": "/bɑːrk ʌp ðə rɒŋ triː/"
+  },
+  {
+    "phrase": "let bygones be bygones",
+    "meaning": "chuyện cũ bỏ qua",
+    "example": "It's time to let bygones be bygones and move on.",
+    "level": "hard",
+    "phonetic": "/lɛt ˈbaɪɡɒnz biː ˈbaɪɡɒnz/"
+  },
+  {
+    "phrase": "put oneself in someone's shoes",
+    "meaning": "đặt mình vào vị trí người khác",
+    "example": "Try to put yourself in his shoes before judging.",
+    "level": "medium",
+    "phonetic": "/pʊt wʌnˈsɛlf ɪn ˈsʌmwʌnz ʃuːz/"
+  },
+  {
+    "phrase": "a shoulder to cry on",
+    "meaning": "người lắng nghe, an ủi",
+    "example": "Thank you for being a shoulder to cry on.",
+    "level": "medium",
+    "phonetic": "/ə ˈʃoʊldər tuː kraɪ ɒn/"
+  },
+  {
+    "phrase": "spill one's guts",
+    "meaning": "dốc bầu tâm sự",
+    "example": "He spilled his guts about his breakup over dinner.",
+    "level": "hard",
+    "phonetic": "/spɪl wʌnz ɡʌts/"
+  },
+  {
+    "phrase": "talk shop",
+    "meaning": "nói chuyện công việc ngoài giờ",
+    "example": "Let's not talk shop at the party tonight.",
+    "level": "medium",
+    "phonetic": "/tɔːk ʃɒp/"
+  },
+  {
+    "phrase": "chew the fat",
+    "meaning": "tán gẫu",
+    "example": "We sat on the porch for hours just chewing the fat.",
+    "level": "hard",
+    "phonetic": "/tʃuː ðə fæt/"
+  },
+  {
+    "phrase": "shoot the breeze",
+    "meaning": "tán gẫu, nói chuyện phiếm",
+    "example": "We had some free time, so we just shot the breeze.",
+    "level": "hard",
+    "phonetic": "/ʃuːt ðə briːz/"
+  },
+  {
+    "phrase": "get off on the wrong foot",
+    "meaning": "khởi đầu không suôn sẻ",
+    "example": "I think we got off on the wrong foot yesterday.",
+    "level": "medium",
+    "phonetic": "/ɡɛt ɒf ɒn ðə rɒŋ fʊt/"
+  },
+  {
+    "phrase": "no hard feelings",
+    "meaning": "không giận dỗi, không để bụng",
+    "example": "I'm sorry I couldn't help, no hard feelings?",
+    "level": "easy",
+    "phonetic": "/noʊ hɑːrd ˈfiːlɪŋz/"
+  },
+  {
+    "phrase": "give someone the cold shoulder",
+    "meaning": "lạnh nhạt, phớt lờ ai đó",
+    "example": "Why is she giving me the cold shoulder today?",
+    "level": "medium",
+    "phonetic": "/ɡɪv ˈsʌmwʌn ðə koʊld ˈʃoʊldər/"
+  },
+  {
+    "phrase": "paint the town red",
+    "meaning": "đi chơi tới bến, tiệc tùng",
+    "example": "We're going out tonight to paint the town red!",
+    "level": "medium",
+    "phonetic": "/peɪnt ðə taʊn rɛd/"
+  },
+  {
+    "phrase": "think outside the box",
+    "meaning": "suy nghĩ sáng tạo, đột phá",
+    "example": "We need to think outside the box to solve this budget issue.",
+    "level": "easy",
+    "phonetic": "/θɪŋk ˌaʊtˈsaɪd ðə bɒks/"
+  },
+  {
+    "phrase": "get the ball rolling",
+    "meaning": "bắt đầu công việc hoặc dự án",
+    "example": "Let's get the ball rolling on the new marketing campaign.",
+    "level": "easy",
+    "phonetic": "/ɡet ðə bɔːl ˈrəʊlɪŋ/"
+  },
+  {
+    "phrase": "burn the midnight oil",
+    "meaning": "làm việc, học tập đến khuya",
+    "example": "She had to burn the midnight oil to finish the report.",
+    "level": "medium",
+    "phonetic": "/bɜːn ðə ˈmɪdnaɪt ɔɪl/"
+  },
+  {
+    "phrase": "climb the corporate ladder",
+    "meaning": "thăng tiến trong sự nghiệp",
+    "example": "He worked hard for years to climb the corporate ladder.",
+    "level": "medium",
+    "phonetic": "/klaɪm ðə ˈkɔːpərət ˈlædər/"
+  },
+  {
+    "phrase": "learn the ropes",
+    "meaning": "học hỏi quy trình, cách làm việc mới",
+    "example": "It took me a month to learn the ropes at my new job.",
+    "level": "medium",
+    "phonetic": "/lɜːn ðə rəʊps/"
+  },
+  {
+    "phrase": "hit the ground running",
+    "meaning": "bắt tay vào việc ngay và hiệu quả",
+    "example": "Our new manager hit the ground running on her first day.",
+    "level": "medium",
+    "phonetic": "/hɪt ðə ɡraʊnd ˈrʌnɪŋ/"
+  },
+  {
+    "phrase": "pull one's weight",
+    "meaning": "làm tròn phần việc của mình",
+    "example": "Everyone in the team needs to pull their weight.",
+    "level": "medium",
+    "phonetic": "/pʊl wʌnz weɪt/"
+  },
+  {
+    "phrase": "on the back burner",
+    "meaning": "tạm gác lại, chưa ưu tiên",
+    "example": "We put the website redesign on the back burner for now.",
+    "level": "medium",
+    "phonetic": "/ɒn ðə bæk ˈbɜːnər/"
+  },
+  {
+    "phrase": "cut corners",
+    "meaning": "làm tắt, làm ẩu để tiết kiệm thời gian hoặc chi phí",
+    "example": "Don't cut corners when testing the new software.",
+    "level": "medium",
+    "phonetic": "/kʌt ˈkɔːnəz/"
+  },
+  {
+    "phrase": "bring to the table",
+    "meaning": "đóng góp (ý tưởng, kỹ năng, giá trị)",
+    "example": "What unique skills can you bring to the table?",
+    "level": "medium",
+    "phonetic": "/brɪŋ tə ðə ˈteɪbl/"
+  },
+  {
+    "phrase": "wear many hats",
+    "meaning": "đảm nhận nhiều vai trò khác nhau",
+    "example": "In a startup, you often have to wear many hats.",
+    "level": "medium",
+    "phonetic": "/weə ˈmeni hæts/"
+  },
+  {
+    "phrase": "pass the buck",
+    "meaning": "đùn đẩy trách nhiệm cho người khác",
+    "example": "Stop passing the buck and own up to your mistake.",
+    "level": "hard",
+    "phonetic": "/pɑːs ðə bʌk/"
+  },
+  {
+    "phrase": "drop the ball",
+    "meaning": "mắc sai lầm, lơ là nhiệm vụ",
+    "example": "We really dropped the ball by missing that deadline.",
+    "level": "medium",
+    "phonetic": "/drɒp ðə bɔːl/"
+  },
+  {
+    "phrase": "back to the drawing board",
+    "meaning": "bắt đầu lại từ đầu sau thất bại",
+    "example": "The client rejected our pitch, so it's back to the drawing board.",
+    "level": "medium",
+    "phonetic": "/bæk tə ðə ˈdrɔːɪŋ bɔːd/"
+  },
+  {
+    "phrase": "ballpark figure",
+    "meaning": "con số ước lượng",
+    "example": "Can you give me a ballpark figure for the project cost?",
+    "level": "medium",
+    "phonetic": "/ˈbɔːlpɑːk ˈfɪɡər/"
+  },
+  {
+    "phrase": "by the book",
+    "meaning": "làm đúng theo quy tắc, luật lệ",
+    "example": "Our accountant always does everything by the book.",
+    "level": "easy",
+    "phonetic": "/baɪ ðə bʊk/"
+  },
+  {
+    "phrase": "call the shots",
+    "meaning": "nắm quyền quyết định, chỉ đạo",
+    "example": "As the director, she calls the shots in this department.",
+    "level": "medium",
+    "phonetic": "/kɔːl ðə ʃɒts/"
+  },
+  {
+    "phrase": "corner the market",
+    "meaning": "độc chiếm thị trường",
+    "example": "They managed to corner the market for eco-friendly packaging.",
+    "level": "hard",
+    "phonetic": "/ˈkɔːnər ðə ˈmɑːkɪt/"
+  },
+  {
+    "phrase": "dead weight",
+    "meaning": "người hoặc thứ gây cản trở, không đóng góp",
+    "example": "The company cut unprofitable branches to shed dead weight.",
+    "level": "hard",
+    "phonetic": "/ded weɪt/"
+  },
+  {
+    "phrase": "elephant in the room",
+    "meaning": "vấn đề hiển nhiên nhưng mọi người né tránh",
+    "example": "The upcoming layoffs were the elephant in the room.",
+    "level": "medium",
+    "phonetic": "/ˈelɪfənt ɪn ðə ruːm/"
+  },
+  {
+    "phrase": "get one's foot in the door",
+    "meaning": "có được cơ hội bước đầu",
+    "example": "An internship is a great way to get your foot in the door.",
+    "level": "medium",
+    "phonetic": "/ɡet wʌnz fʊt ɪn ðə dɔːr/"
+  },
+  {
+    "phrase": "give the green light",
+    "meaning": "bật đèn xanh, cho phép tiến hành",
+    "example": "The board finally gave the green light to the expansion.",
+    "level": "easy",
+    "phonetic": "/ɡɪv ðə ɡriːn laɪt/"
+  },
+  {
+    "phrase": "go down the drain",
+    "meaning": "đổ sông đổ bể (công sức, tiền bạc)",
+    "example": "All our hard work went down the drain when the deal fell through.",
+    "level": "medium",
+    "phonetic": "/ɡəʊ daʊn ðə dreɪn/"
+  },
+  {
+    "phrase": "have a lot on one's plate",
+    "meaning": "có quá nhiều việc phải làm",
+    "example": "I can't take on another project; I have a lot on my plate.",
+    "level": "easy",
+    "phonetic": "/hæv ə lɒt ɒn wʌnz pleɪt/"
+  },
+  {
+    "phrase": "in the driver's seat",
+    "meaning": "nắm quyền kiểm soát tình hình",
+    "example": "With this new contract, we are finally in the driver's seat.",
+    "level": "medium",
+    "phonetic": "/ɪn ðə ˈdraɪvəz siːt/"
+  },
+  {
+    "phrase": "keep one's head above water",
+    "meaning": "xoay sở để không bị quá tải hoặc phá sản",
+    "example": "Small businesses are struggling to keep their heads above water.",
+    "level": "medium",
+    "phonetic": "/kiːp wʌnz hed əˈbʌv ˈwɔːtər/"
+  },
+  {
+    "phrase": "know the ropes",
+    "meaning": "nắm rõ cách thức hoạt động",
+    "example": "Ask Sarah for help; she really knows the ropes around here.",
+    "level": "medium",
+    "phonetic": "/nəʊ ðə rəʊps/"
+  },
+  {
+    "phrase": "make a name for oneself",
+    "meaning": "tạo dựng tên tuổi, danh tiếng",
+    "example": "He made a name for himself as a top sales executive.",
+    "level": "medium",
+    "phonetic": "/meɪk ə neɪm fɔː wʌnˈself/"
+  },
+  {
+    "phrase": "move the goalposts",
+    "meaning": "thay đổi yêu cầu hoặc luật chơi giữa chừng",
+    "example": "It's frustrating when management keeps moving the goalposts.",
+    "level": "hard",
+    "phonetic": "/muːv ðə ˈɡəʊlpəʊsts/"
+  },
+  {
+    "phrase": "no-brainer",
+    "meaning": "quyết định quá dễ dàng, không cần đắn đo",
+    "example": "Accepting that job offer with a 30% raise was a no-brainer.",
+    "level": "easy",
+    "phonetic": "/ˌnəʊ ˈbreɪnər/"
+  },
+  {
+    "phrase": "off the record",
+    "meaning": "không chính thức, không được công bố",
+    "example": "She told me off the record that the CEO is retiring.",
+    "level": "medium",
+    "phonetic": "/ɒf ðə ˈrekɔːd/"
+  },
+  {
+    "phrase": "pull strings",
+    "meaning": "dùng quan hệ cá nhân để giúp đỡ, tác động",
+    "example": "He had to pull some strings to get the permit approved quickly.",
+    "level": "hard",
+    "phonetic": "/pʊl strɪŋz/"
+  },
+  {
+    "phrase": "put all one's eggs in one basket",
+    "meaning": "dồn hết nguồn lực vào một nơi (rủi ro cao)",
+    "example": "Don't put all your eggs in one basket by relying on one client.",
+    "level": "easy",
+    "phonetic": "/pʊt ɔːl wʌnz eɡz ɪn wʌn ˈbɑːskɪt/"
+  },
+  {
+    "phrase": "raise the bar",
+    "meaning": "nâng cao tiêu chuẩn, chất lượng",
+    "example": "Our competitors just raised the bar with their new product.",
+    "level": "medium",
+    "phonetic": "/reɪz ðə bɑːr/"
+  },
+  {
+    "phrase": "red tape",
+    "meaning": "thủ tục hành chính rườm rà",
+    "example": "Too much red tape is slowing down the approval process.",
+    "level": "medium",
+    "phonetic": "/red teɪp/"
+  },
+  {
+    "phrase": "rock the boat",
+    "meaning": "gây xáo trộn, làm mất ổn định",
+    "example": "Things are going well, so please don't rock the boat.",
+    "level": "medium",
+    "phonetic": "/rɒk ðə bəʊt/"
+  },
+  {
+    "phrase": "rule of thumb",
+    "meaning": "quy tắc ngầm, kinh nghiệm thực tế",
+    "example": "As a rule of thumb, always back up your files daily.",
+    "level": "medium",
+    "phonetic": "/ruːl əv θʌm/"
+  },
+  {
+    "phrase": "sell oneself short",
+    "meaning": "tự đánh giá thấp bản thân",
+    "example": "Don't sell yourself short during the salary negotiation.",
+    "level": "medium",
+    "phonetic": "/sel wʌnˈself ʃɔːt/"
+  },
+  {
+    "phrase": "show someone the ropes",
+    "meaning": "hướng dẫn người mới cách làm việc",
+    "example": "Can you show the new intern the ropes this morning?",
+    "level": "medium",
+    "phonetic": "/ʃəʊ ˈsʌmwʌn ðə rəʊps/"
+  },
+  {
+    "phrase": "take the bull by the horns",
+    "meaning": "đối mặt trực tiếp với khó khăn",
+    "example": "It's time to take the bull by the horns and address the conflict.",
+    "level": "hard",
+    "phonetic": "/teɪk ðə bʊl baɪ ðə hɔːnz/"
+  },
+  {
+    "phrase": "the bottom line",
+    "meaning": "kết quả cuối cùng hoặc lợi nhuận ròng",
+    "example": "The bottom line is that we need to increase sales this quarter.",
+    "level": "medium",
+    "phonetic": "/ðə ˈbɒtəm laɪn/"
+  },
+  {
+    "phrase": "throw someone under the bus",
+    "meaning": "đổ lỗi, bán đứng đồng nghiệp để tự cứu mình",
+    "example": "He threw his teammate under the bus when the boss got angry.",
+    "level": "medium",
+    "phonetic": "/θrəʊ ˈsʌmwʌn ˈʌndər ðə bʌs/"
+  },
+  {
+    "phrase": "tighten one's belt",
+    "meaning": "thắt lưng buộc bụng, cắt giảm chi tiêu",
+    "example": "The company had to tighten its belt during the recession.",
+    "level": "medium",
+    "phonetic": "/ˈtaɪtn wʌnz belt/"
+  },
+  {
+    "phrase": "up in the air",
+    "meaning": "chưa chắc chắn, còn bỏ ngỏ",
+    "example": "Our plans for the annual conference are still up in the air.",
+    "level": "easy",
+    "phonetic": "/ʌp ɪn ðə eər/"
+  },
+  {
+    "phrase": "zero in on",
+    "meaning": "tập trung toàn bộ sự chú ý vào",
+    "example": "Let's zero in on the main cause of the production delay.",
+    "level": "medium",
+    "phonetic": "/ˈzɪərəʊ ɪn ɒn/"
   }
 ]
