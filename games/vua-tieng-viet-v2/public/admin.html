@@ -498,6 +498,16 @@
       <option value="Phạm Tuyên">Phạm Tuyên</option>
     </select>
 
+    <div style="margin-top:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#cbd5e1;">
+        <span>Tốc độ giọng đọc:</span>
+        <strong id="ttsRateVal" style="color:#ffd700;">1.20x</strong>
+      </div>
+      <input type="range" id="ttsRateRange" min="0.9" max="1.8" step="0.05" value="1.2"
+        oninput="document.getElementById('ttsRateVal').textContent = parseFloat(this.value).toFixed(2) + 'x';"
+        style="width:100%;margin-top:4px;accent-color:#ffd700;cursor:pointer;" />
+    </div>
+
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
       <button class="btn-green" style="margin-top:0;padding:8px;font-size:12px;" onclick="saveTtsConfig()">💾 Lưu Giọng Đọc</button>
       <button class="btn-gold" style="margin-top:0;padding:8px;font-size:12px;" onclick="previewTtsVoice()">🔊 Nghe Thử Giọng</button>
@@ -767,18 +777,28 @@
         if (engSel && cfg.engine) engSel.value = cfg.engine;
         const vnSel = document.getElementById('ttsVieneuVoiceSelect');
         if (vnSel && cfg.vieneuVoice) vnSel.value = cfg.vieneuVoice;
+        const rateEl = document.getElementById('ttsRateRange');
+        const rateValEl = document.getElementById('ttsRateVal');
+        if (rateEl && cfg.rate) {
+          rateEl.value = cfg.rate;
+          if (rateValEl) rateValEl.textContent = Number(cfg.rate).toFixed(2) + 'x';
+        }
       } catch (_) {}
     }
 
     async function saveTtsConfig() {
       const engine = document.getElementById('ttsEngineSelect')?.value || 'auto';
       const vieneuVoice = document.getElementById('ttsVieneuVoiceSelect')?.value || 'Hải Đăng';
-      await sendAction('setTtsConfig', { engine, vieneuVoice });
+      const rate = parseFloat(document.getElementById('ttsRateRange')?.value || '1.2');
+      await sendAction('setTtsConfig', { engine, vieneuVoice, rate });
       loadTtsStatus();
     }
 
     function previewTtsVoice() {
+      const rate = parseFloat(document.getElementById('ttsRateRange')?.value || '1.2');
       const audio = new Audio('/api/tts?text=' + encodeURIComponent('Xin chào cả nhà! Chào mừng đến với Vua Tiếng Việt V2!'));
+      audio.playbackRate = rate;
+      audio.preservesPitch = true;
       audio.play().catch(err => alert('Không phát được âm thanh thử: ' + err.message));
     }
 

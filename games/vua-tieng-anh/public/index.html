@@ -3906,6 +3906,7 @@
     class TtsManager {
       constructor() {
         this.enabled = localStorage.getItem('vtv_tts_enabled') !== 'false';
+        this.rate = 1.2;
         this.queue = [];
         this.isPlaying = false;
         this.currentAudio = null;
@@ -4112,7 +4113,7 @@
         // 1. Phát qua proxy /api/tts của Server (hỗ trợ vi / en)
         const ttsUrl = '/api/tts?lang=' + nextLang + '&text=' + encodeURIComponent(nextText);
         const audio = new Audio(ttsUrl);
-        audio.playbackRate = 1.2;
+        audio.playbackRate = this.rate || 1.2;
         audio.preservesPitch = true;
         this.currentAudio = audio;
 
@@ -4157,7 +4158,7 @@
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(text);
           utter.lang = lang === 'en' ? 'en-US' : 'vi-VN';
-          utter.rate = 1.2;
+          utter.rate = this.rate || 1.2;
           if (lang !== 'en' && this.viVoice) utter.voice = this.viVoice;
           utter.onend = callback;
           utter.onerror = callback;
@@ -4787,8 +4788,9 @@
       if (state.ttsEnabled !== undefined) {
         ttsManager.toggle(state.ttsEnabled);
       }
-      if (state.ttsConfig && state.ttsConfig.effectiveEngine) {
-        ttsManager.effectiveEngine = state.ttsConfig.effectiveEngine;
+      if (state.ttsConfig) {
+        if (state.ttsConfig.effectiveEngine) ttsManager.effectiveEngine = state.ttsConfig.effectiveEngine;
+        if (state.ttsConfig.rate) ttsManager.rate = Number(state.ttsConfig.rate) || 1.2;
       }
 
       updateDonorLeaderboard(state.donorLeaderboard || []);
@@ -5996,8 +5998,9 @@
       if (config.ttsEnabled !== undefined) {
         ttsManager.toggle(config.ttsEnabled);
       }
-      if (config.ttsConfig && config.ttsConfig.effectiveEngine) {
-        ttsManager.effectiveEngine = config.ttsConfig.effectiveEngine;
+      if (config.ttsConfig) {
+        if (config.ttsConfig.effectiveEngine) ttsManager.effectiveEngine = config.ttsConfig.effectiveEngine;
+        if (config.ttsConfig.rate) ttsManager.rate = Number(config.ttsConfig.rate) || 1.2;
       }
     });
 

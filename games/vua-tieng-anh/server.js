@@ -33,6 +33,7 @@ const ttsConfig = {
   vieneuVoice: process.env.VIENEU_VOICE || 'Hải Đăng',
   edgeUrl: process.env.EDGE_TTS_URL || 'http://127.0.0.1:8001',
   vieneuUrl: process.env.VIENEU_TTS_URL || 'http://127.0.0.1:8000',
+  rate: Math.min(2.0, Math.max(0.8, Number(process.env.TTS_RATE) || 1.2)),
 };
 
 const TTS_VOICE_OPTIONS = {
@@ -129,6 +130,7 @@ function getPublicTtsStatus() {
     vieneuVoice: ttsConfig.vieneuVoice,
     vieneuOnline: ttsHealthCache.vieneuOnline,
     edgeOnline: ttsHealthCache.edgeOnline,
+    rate: ttsConfig.rate,
   };
 }
 
@@ -4024,6 +4026,10 @@ app.post('/admin/api', (req, res) => {
     if (req.body.viVoice) ttsConfig.viVoice = String(req.body.viVoice).trim();
     if (req.body.enVoice) ttsConfig.enVoice = String(req.body.enVoice).trim();
     if (req.body.vieneuVoice) ttsConfig.vieneuVoice = String(req.body.vieneuVoice).trim();
+    if (req.body.rate !== undefined) {
+      const r = Number(req.body.rate);
+      if (Number.isFinite(r)) ttsConfig.rate = Math.round(Math.min(2.0, Math.max(0.8, r)) * 100) / 100;
+    }
     refreshTtsHealth(true).then(() => {
       const status = getPublicTtsStatus();
       io.emit('ttsConfig', { ttsEnabled: gameState.ttsEnabled, ttsConfig: status });

@@ -515,6 +515,16 @@
       <option value="Phạm Tuyên">Phạm Tuyên</option>
     </select>
 
+    <div style="margin-top:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#cbd5e1;">
+        <span>Tốc độ giọng đọc:</span>
+        <strong id="ttsRateVal" style="color:#ffd700;">1.20x</strong>
+      </div>
+      <input type="range" id="ttsRateRange" min="0.9" max="1.8" step="0.05" value="1.2"
+        oninput="document.getElementById('ttsRateVal').textContent = parseFloat(this.value).toFixed(2) + 'x';"
+        style="width:100%;margin-top:4px;accent-color:#ffd700;cursor:pointer;" />
+    </div>
+
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
       <button class="btn-green" style="margin-top:0;padding:8px;font-size:12px;" onclick="saveTtsConfig()">💾 Lưu Giọng Đọc</button>
       <button class="btn-gold" style="margin-top:0;padding:8px;font-size:12px;" onclick="previewTtsVoice()">🔊 Nghe Thử (VI+EN)</button>
@@ -788,6 +798,12 @@
         if (enSel && cfg.enVoice) enSel.value = cfg.enVoice;
         const vnSel = document.getElementById('ttsVieneuVoiceSelect');
         if (vnSel && cfg.vieneuVoice) vnSel.value = cfg.vieneuVoice;
+        const rateEl = document.getElementById('ttsRateRange');
+        const rateValEl = document.getElementById('ttsRateVal');
+        if (rateEl && cfg.rate) {
+          rateEl.value = cfg.rate;
+          if (rateValEl) rateValEl.textContent = Number(cfg.rate).toFixed(2) + 'x';
+        }
       } catch (_) {}
     }
 
@@ -796,14 +812,20 @@
       const viVoice = document.getElementById('ttsViVoiceSelect')?.value || 'vi-VN-HoaiMyNeural';
       const enVoice = document.getElementById('ttsEnVoiceSelect')?.value || 'en-US-AriaNeural';
       const vieneuVoice = document.getElementById('ttsVieneuVoiceSelect')?.value || 'Hải Đăng';
-      await sendAction('setTtsConfig', { engine, viVoice, enVoice, vieneuVoice });
+      const rate = parseFloat(document.getElementById('ttsRateRange')?.value || '1.2');
+      await sendAction('setTtsConfig', { engine, viVoice, enVoice, vieneuVoice, rate });
       loadTtsStatus();
     }
 
     function previewTtsVoice() {
+      const rate = parseFloat(document.getElementById('ttsRateRange')?.value || '1.2');
       const viAudio = new Audio('/api/tts?lang=vi&text=' + encodeURIComponent('Xin chào các bạn! Hãy cùng thử thách tiếng Anh ngay nào!'));
+      viAudio.playbackRate = rate;
+      viAudio.preservesPitch = true;
       viAudio.onended = () => {
         const enAudio = new Audio('/api/tts?lang=en&text=' + encodeURIComponent('What is the meaning of achievement?'));
+        enAudio.playbackRate = rate;
+        enAudio.preservesPitch = true;
         enAudio.play().catch(() => {});
       };
       viAudio.play().catch(err => alert('Không phát được âm thanh thử: ' + err.message));
