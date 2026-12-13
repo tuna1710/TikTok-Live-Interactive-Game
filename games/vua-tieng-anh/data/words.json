@@ -128,5 +128,755 @@
       "D. shall"
     ],
     "answerKey": "B"
+  },
+  {
+    "word": "B",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What does 'commute' mean in daily life?",
+    "options": [
+      "A. Work from home",
+      "B. Travel regularly between home and work",
+      "C. Take a long vacation",
+      "D. Move to a new city"
+    ],
+    "answerKey": "B",
+    "phonetic": "/kəˈmjuːt/",
+    "meaning": "đi lại thường xuyên giữa nhà và nơi làm việc",
+    "example": "I commute to the city center by train every morning."
+  },
+  {
+    "word": "A",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Choose the closest synonym for 'exhausted'.",
+    "options": [
+      "A. Very tired",
+      "B. Very angry",
+      "C. Very hungry",
+      "D. Very excited"
+    ],
+    "answerKey": "A",
+    "phonetic": "/ɪɡˈzɔːstɪd/",
+    "meaning": "kiệt sức, rất mệt mỏi",
+    "example": "She felt exhausted after working twelve hours straight."
+  },
+  {
+    "word": "C",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which verb best completes: 'I need to _____ a dentist appointment.'?",
+    "options": [
+      "A. do",
+      "B. take",
+      "C. make",
+      "D. give"
+    ],
+    "answerKey": "C",
+    "phonetic": "/meɪk/",
+    "meaning": "đặt (lịch hẹn)",
+    "example": "Please call the clinic to make an appointment for Friday."
+  },
+  {
+    "word": "D",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What is the opposite of 'generous'?",
+    "options": [
+      "A. Polite",
+      "B. Honest",
+      "C. Brave",
+      "D. Stingy"
+    ],
+    "answerKey": "D",
+    "phonetic": "/ˈstɪndʒi/",
+    "meaning": "keo kiệt, bủn xỉn",
+    "example": "He is too stingy to leave a tip at the restaurant."
+  },
+  {
+    "word": "B",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which phrasal verb means 'to delay doing something'?",
+    "options": [
+      "A. Put on",
+      "B. Put off",
+      "C. Put out",
+      "D. Put up"
+    ],
+    "answerKey": "B",
+    "phonetic": "/pʊt ɒf/",
+    "meaning": "trì hoãn",
+    "example": "Don't put off your homework until the last minute."
+  },
+  {
+    "word": "A",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What is an 'errand'?",
+    "options": [
+      "A. A short trip to do a specific task",
+      "B. A serious mistake at work",
+      "C. A formal dinner party",
+      "D. A type of household tool"
+    ],
+    "answerKey": "A",
+    "phonetic": "/ˈerənd/",
+    "meaning": "việc vặt (thường phải đi ra ngoài làm)",
+    "example": "I have to run a few errands before picking up the kids."
+  },
+  {
+    "word": "C",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which adjective fits: 'She always keeps her desk _____ and organized.'?",
+    "options": [
+      "A. Messy",
+      "B. Loud",
+      "C. Tidy",
+      "D. Rough"
+    ],
+    "answerKey": "C",
+    "phonetic": "/ˈtaɪdi/",
+    "meaning": "gọn gàng, ngăn nắp",
+    "example": "A tidy workspace helps me focus better."
+  },
+  {
+    "word": "D",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What does 'punctual' mean?",
+    "options": [
+      "A. Speaking very clearly",
+      "B. Working overtime",
+      "C. Dressing neatly",
+      "D. Arriving on time"
+    ],
+    "answerKey": "D",
+    "phonetic": "/ˈpʌŋktʃuəl/",
+    "meaning": "đúng giờ",
+    "example": "She is always punctual for her morning classes."
+  },
+  {
+    "word": "B",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which word describes someone who can be trusted to do what they promise?",
+    "options": [
+      "A. Careless",
+      "B. Reliable",
+      "C. Stubborn",
+      "D. Nervous"
+    ],
+    "answerKey": "B",
+    "phonetic": "/rɪˈlaɪəbl/",
+    "meaning": "đáng tin cậy",
+    "example": "Mark is a reliable friend who always keeps his word."
+  },
+  {
+    "word": "C",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which noun means 'a regular way of doing things in a fixed order'?",
+    "options": [
+      "A. Accident",
+      "B. Surprise",
+      "C. Routine",
+      "D. Rumor"
+    ],
+    "answerKey": "C",
+    "phonetic": "/ruːˈtiːn/",
+    "meaning": "thói quen hằng ngày, nếp sinh hoạt",
+    "example": "Morning exercise has become part of my daily routine."
+  },
+  {
+    "word": "A",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Where do passengers wait at an airport before getting on a plane?",
+    "options": [
+      "A. Departure lounge",
+      "B. Baggage claim",
+      "C. Ticket counter",
+      "D. Parking lot"
+    ],
+    "answerKey": "A",
+    "phonetic": "/dɪˈpɑːrtʃər laʊndʒ/",
+    "meaning": "phòng chờ khởi hành",
+    "example": "We grabbed a coffee in the departure lounge before boarding."
+  },
+  {
+    "word": "D",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What do you call a long journey, especially by sea or in space?",
+    "options": [
+      "A. Commute",
+      "B. Stroll",
+      "C. Detour",
+      "D. Voyage"
+    ],
+    "answerKey": "D",
+    "phonetic": "/ˈvɔɪɪdʒ/",
+    "meaning": "chuyến hải trình, chuyến du hành dài",
+    "example": "The ship set off on a three-week voyage across the Pacific."
+  },
+  {
+    "word": "B",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which official document is required for international travel?",
+    "options": [
+      "A. Receipt",
+      "B. Passport",
+      "C. Menu",
+      "D. Brochure"
+    ],
+    "answerKey": "B",
+    "phonetic": "/ˈpæspɔːrt/",
+    "meaning": "hộ chiếu",
+    "example": "Make sure your passport is valid for at least six months."
+  },
+  {
+    "word": "C",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What does 'itinerary' refer to when planning a trip?",
+    "options": [
+      "A. A heavy suitcase",
+      "B. A travel insurance policy",
+      "C. A detailed travel schedule",
+      "D. A foreign currency"
+    ],
+    "answerKey": "C",
+    "phonetic": "/aɪˈtɪnəreri/",
+    "meaning": "lịch trình du lịch",
+    "example": "Our tour guide sent us the full itinerary for the weekend."
+  },
+  {
+    "word": "A",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Choose the right word: 'The hotel suite was very _____, with plenty of room to walk around.'",
+    "options": [
+      "A. spacious",
+      "B. crowded",
+      "C. narrow",
+      "D. tiny"
+    ],
+    "answerKey": "A",
+    "phonetic": "/ˈspeɪʃəs/",
+    "meaning": "rộng rãi",
+    "example": "We booked a spacious room overlooking the beach."
+  },
+  {
+    "word": "D",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What is 'jet lag'?",
+    "options": [
+      "A. A flight delay caused by rain",
+      "B. Fear of flying in small planes",
+      "C. Lost luggage at the airport",
+      "D. Tiredness after flying across time zones"
+    ],
+    "answerKey": "D",
+    "phonetic": "/ˈdʒet læɡ/",
+    "meaning": "sự mệt mỏi do lệch múi giờ sau chuyến bay dài",
+    "example": "It took me two days to recover from jet lag after flying to London."
+  },
+  {
+    "word": "B",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which word means 'a person who visits places for pleasure'?",
+    "options": [
+      "A. Resident",
+      "B. Tourist",
+      "C. Landlord",
+      "D. Crew"
+    ],
+    "answerKey": "B",
+    "phonetic": "/ˈtʊrɪst/",
+    "meaning": "khách du lịch",
+    "example": "The ancient temple attracts thousands of tourists each year."
+  },
+  {
+    "word": "C",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What happens at 'customs' when you arrive in a new country?",
+    "options": [
+      "A. You exchange local money",
+      "B. You rent a car",
+      "C. Officers check your bags for restricted items",
+      "D. You buy duty-free snacks"
+    ],
+    "answerKey": "C",
+    "phonetic": "/ˈkʌstəmz/",
+    "meaning": "hải quan",
+    "example": "We had to wait twenty minutes to clear customs."
+  },
+  {
+    "word": "A",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which verb means 'to reserve a room or ticket in advance'?",
+    "options": [
+      "A. Book",
+      "B. Cancel",
+      "C. Pack",
+      "D. Land"
+    ],
+    "answerKey": "A",
+    "phonetic": "/bʊk/",
+    "meaning": "đặt trước (phòng, vé)",
+    "example": "You should book your train tickets early during the holidays."
+  },
+  {
+    "word": "D",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What does 'scenic' mean?",
+    "options": [
+      "A. Very expensive",
+      "B. Noisy and busy",
+      "C. Far from the city",
+      "D. Having beautiful natural views"
+    ],
+    "answerKey": "D",
+    "phonetic": "/ˈsiːnɪk/",
+    "meaning": "có phong cảnh đẹp",
+    "example": "We took the scenic route along the coast."
+  },
+  {
+    "word": "B",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "In the workplace, what is a 'deadline'?",
+    "options": [
+      "A. A lunch break schedule",
+      "B. The latest time a task must be finished",
+      "C. A meeting with new clients",
+      "D. A bonus paid at year-end"
+    ],
+    "answerKey": "B",
+    "phonetic": "/ˈdedlaɪn/",
+    "meaning": "hạn chót",
+    "example": "Our team worked late to meet the project deadline."
+  },
+  {
+    "word": "C",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which word means 'a person you work with'?",
+    "options": [
+      "A. Customer",
+      "B. Competitor",
+      "C. Colleague",
+      "D. Candidate"
+    ],
+    "answerKey": "C",
+    "phonetic": "/ˈkɑːliːɡ/",
+    "meaning": "đồng nghiệp",
+    "example": "I am having lunch with a colleague from the marketing team."
+  },
+  {
+    "word": "A",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What does it mean to 'promote' an employee?",
+    "options": [
+      "A. Give them a higher job position",
+      "B. Ask them to leave the company",
+      "C. Reduce their working hours",
+      "D. Send them on a business trip"
+    ],
+    "answerKey": "A",
+    "phonetic": "/prəˈmoʊt/",
+    "meaning": "thăng chức",
+    "example": "After three years of hard work, she was promoted to manager."
+  },
+  {
+    "word": "D",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What is a 'resume' used for?",
+    "options": [
+      "A. Tracking office supplies",
+      "B. Paying monthly taxes",
+      "C. Requesting sick leave",
+      "D. Summarizing your skills and work history for a job"
+    ],
+    "answerKey": "D",
+    "phonetic": "/ˈrezəmeɪ/",
+    "meaning": "sơ yếu lý lịch (CV xin việc)",
+    "example": "Update your resume before applying for the senior role."
+  },
+  {
+    "word": "B",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which verb means 'to stop working permanently because of age'?",
+    "options": [
+      "A. Resign",
+      "B. Retire",
+      "C. Recruit",
+      "D. Review"
+    ],
+    "answerKey": "B",
+    "phonetic": "/rɪˈtaɪər/",
+    "meaning": "nghỉ hưu",
+    "example": "My father plans to retire when he turns sixty-five."
+  },
+  {
+    "word": "C",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What is a 'salary'?",
+    "options": [
+      "A. A free meal at work",
+      "B. A penalty for being late",
+      "C. Fixed regular pay for doing a job",
+      "D. Money borrowed from a bank"
+    ],
+    "answerKey": "C",
+    "phonetic": "/ˈsæləri/",
+    "meaning": "tiền lương cố định hằng tháng/năm",
+    "example": "The company offers a competitive salary and health benefits."
+  },
+  {
+    "word": "A",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which verb means 'to discuss terms in order to reach an agreement'?",
+    "options": [
+      "A. Negotiate",
+      "B. Hesitate",
+      "C. Complain",
+      "D. Ignore"
+    ],
+    "answerKey": "A",
+    "phonetic": "/nɪˈɡoʊʃieɪt/",
+    "meaning": "đàm phán, thương lượng",
+    "example": "Both companies will meet tomorrow to negotiate the contract."
+  },
+  {
+    "word": "D",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What does 'collaborate' mean?",
+    "options": [
+      "A. Work completely alone",
+      "B. Finish a task too quickly",
+      "C. Criticize another department",
+      "D. Work together with others on a shared goal"
+    ],
+    "answerKey": "D",
+    "phonetic": "/kəˈlæbəreɪt/",
+    "meaning": "hợp tác, cộng tác",
+    "example": "Designers and engineers must collaborate closely on this product."
+  },
+  {
+    "word": "B",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Choose the best word: 'Strong _____ helps guide a team through difficult challenges.'",
+    "options": [
+      "A. laziness",
+      "B. leadership",
+      "C. confusion",
+      "D. hesitation"
+    ],
+    "answerKey": "B",
+    "phonetic": "/ˈliːdərʃɪp/",
+    "meaning": "khả năng lãnh đạo",
+    "example": "Her calm leadership kept everyone focused during the crisis."
+  },
+  {
+    "word": "C",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What does 'workload' mean?",
+    "options": [
+      "A. The weight of office furniture",
+      "B. The number of employees in an office",
+      "C. The amount of work a person has to do",
+      "D. The distance from home to work"
+    ],
+    "answerKey": "C",
+    "phonetic": "/ˈwɜːrkloʊd/",
+    "meaning": "khối lượng công việc",
+    "example": "Hiring an assistant will help reduce my heavy workload."
+  },
+  {
+    "word": "A",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What does 'download' mean in technology?",
+    "options": [
+      "A. Copy data from the internet onto your device",
+      "B. Delete old files from your phone",
+      "C. Turn off a computer completely",
+      "D. Send a physical letter by post"
+    ],
+    "answerKey": "A",
+    "phonetic": "/ˈdaʊnloʊd/",
+    "meaning": "tải xuống",
+    "example": "It only took a few seconds to download the PDF document."
+  },
+  {
+    "word": "D",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which word refers to a secret string of characters used to access an account?",
+    "options": [
+      "A. Keyboard",
+      "B. Browser",
+      "C. Screen",
+      "D. Password"
+    ],
+    "answerKey": "D",
+    "phonetic": "/ˈpæswɜːrd/",
+    "meaning": "mật khẩu",
+    "example": "Never share your bank password with anyone."
+  },
+  {
+    "word": "B",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What is 'software'?",
+    "options": [
+      "A. Soft cloth used to clean monitors",
+      "B. Programs and operating information used by a computer",
+      "C. Plastic cables and plugs",
+      "D. A lightweight laptop bag"
+    ],
+    "answerKey": "B",
+    "phonetic": "/ˈsɔːftwer/",
+    "meaning": "phần mềm",
+    "example": "You need photo editing software to resize those images."
+  },
+  {
+    "word": "C",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which phrasal verb means 'to make an extra copy of computer data for safety'?",
+    "options": [
+      "A. Log out",
+      "B. Shut down",
+      "C. Back up",
+      "D. Plug in"
+    ],
+    "answerKey": "C",
+    "phonetic": "/bæk ʌp/",
+    "meaning": "sao lưu (dữ liệu)",
+    "example": "Remember to back up your photos to the cloud every week."
+  },
+  {
+    "word": "A",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What does 'wireless' mean?",
+    "options": [
+      "A. Operating without physical cables",
+      "B. Having no battery inside",
+      "C. Broken and unusable",
+      "D. Very slow to connect"
+    ],
+    "answerKey": "A",
+    "phonetic": "/ˈwaɪərləs/",
+    "meaning": "không dây",
+    "example": "I prefer using wireless headphones while jogging."
+  },
+  {
+    "word": "D",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which term describes unwanted advertising emails sent to many people?",
+    "options": [
+      "A. Draft",
+      "B. Inbox",
+      "C. Attachment",
+      "D. Spam"
+    ],
+    "answerKey": "D",
+    "phonetic": "/spæm/",
+    "meaning": "thư rác",
+    "example": "Check your spam folder if you don't see the confirmation email."
+  },
+  {
+    "word": "B",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Why do people 'update' an app on their phone?",
+    "options": [
+      "A. To remove it permanently",
+      "B. To get new features and security fixes",
+      "C. To lower the screen brightness",
+      "D. To erase all contacts"
+    ],
+    "answerKey": "B",
+    "phonetic": "/ʌpˈdeɪt/",
+    "meaning": "cập nhật",
+    "example": "Please update the app to the latest version."
+  },
+  {
+    "word": "C",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which verb means 'to look through websites casually on the internet'?",
+    "options": [
+      "A. Print",
+      "B. Charge",
+      "C. Browse",
+      "D. Reboot"
+    ],
+    "answerKey": "C",
+    "phonetic": "/braʊz/",
+    "meaning": "duyệt web, lướt xem",
+    "example": "I often browse online stores during my lunch break."
+  },
+  {
+    "word": "A",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What is a 'glitch'?",
+    "options": [
+      "A. A sudden minor technical fault",
+      "B. A new smartphone model",
+      "C. A fast internet connection",
+      "D. A type of touch screen"
+    ],
+    "answerKey": "A",
+    "phonetic": "/ɡlɪtʃ/",
+    "meaning": "trục trặc kỹ thuật nhỏ, lỗi nhỏ",
+    "example": "A software glitch caused the video call to freeze."
+  },
+  {
+    "word": "D",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which adjective describes a device that is light and easy to carry around?",
+    "options": [
+      "A. Fragile",
+      "B. Outdated",
+      "C. Permanent",
+      "D. Portable"
+    ],
+    "answerKey": "D",
+    "phonetic": "/ˈpɔːrtəbl/",
+    "meaning": "di động, dễ mang theo",
+    "example": "This portable speaker fits easily inside a backpack."
+  },
+  {
+    "word": "B",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What does 'anxious' mean?",
+    "options": [
+      "A. Calm and peaceful",
+      "B. Worried and nervous",
+      "C. Bored and sleepy",
+      "D. Proud and confident"
+    ],
+    "answerKey": "B",
+    "phonetic": "/ˈæŋkʃəs/",
+    "meaning": "lo âu, bồn chồn",
+    "example": "He felt anxious before his first job interview."
+  },
+  {
+    "word": "C",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which adjective means 'extremely happy and excited'?",
+    "options": [
+      "A. Disappointed",
+      "B. Confused",
+      "C. Thrilled",
+      "D. Exhausted"
+    ],
+    "answerKey": "C",
+    "phonetic": "/θrɪld/",
+    "meaning": "vô cùng phấn khích, vui sướng",
+    "example": "She was thrilled to hear that she won the scholarship."
+  },
+  {
+    "word": "A",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What is 'empathy'?",
+    "options": [
+      "A. The ability to understand and share someone else's feelings",
+      "B. The habit of forgetting names quickly",
+      "C. A strong desire to win every argument",
+      "D. A feeling of physical pain"
+    ],
+    "answerKey": "A",
+    "phonetic": "/ˈempəθi/",
+    "meaning": "sự đồng cảm, thấu cảm",
+    "example": "Good doctors listen to their patients with empathy."
+  },
+  {
+    "word": "D",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "How do you feel if you are 'embarrassed'?",
+    "options": [
+      "A. Full of energy",
+      "B. Deeply grateful",
+      "C. Completely fearless",
+      "D. Shy or awkward because of a mistake"
+    ],
+    "answerKey": "D",
+    "phonetic": "/ɪmˈbærəst/",
+    "meaning": "ngượng ngùng, xấu hổ",
+    "example": "I felt so embarrassed when I spilled coffee on my shirt."
+  },
+  {
+    "word": "B",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What does 'grateful' mean?",
+    "options": [
+      "A. Feeling jealous of others",
+      "B. Feeling thankful for kindness or help",
+      "C. Feeling doubtful about the future",
+      "D. Feeling angry over small things"
+    ],
+    "answerKey": "B",
+    "phonetic": "/ˈɡreɪtfl/",
+    "meaning": "biết ơn",
+    "example": "I am deeply grateful for your support during this tough time."
+  },
+  {
+    "word": "C",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which noun refers to the state of being in good physical and mental health?",
+    "options": [
+      "A. Stress",
+      "B. Fatigue",
+      "C. Wellness",
+      "D. Fever"
+    ],
+    "answerKey": "C",
+    "phonetic": "/ˈwelnəs/",
+    "meaning": "sức khỏe toàn diện, sự khỏe mạnh",
+    "example": "The company offers yoga classes to promote employee wellness."
+  },
+  {
+    "word": "A",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What does 'frustrated' mean?",
+    "options": [
+      "A. Annoyed because you cannot change or achieve something",
+      "B. Relaxed after a long holiday",
+      "C. Amazed by a magic trick",
+      "D. Satisfied with your results"
+    ],
+    "answerKey": "A",
+    "phonetic": "/ˈfrʌstreɪtɪd/",
+    "meaning": "nản lòng, bực bội (vì không đạt được điều mong muốn)",
+    "example": "She felt frustrated when the printer stopped working again."
+  },
+  {
+    "word": "D",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which verb means 'to become healthy again after an injury or illness'?",
+    "options": [
+      "A. Hurt",
+      "B. Faint",
+      "C. Cough",
+      "D. Heal"
+    ],
+    "answerKey": "D",
+    "phonetic": "/hiːl/",
+    "meaning": "chữa lành, bình phục",
+    "example": "With proper rest, his broken wrist will heal in a few weeks."
+  },
+  {
+    "word": "B",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "What does 'optimistic' mean?",
+    "options": [
+      "A. Always expecting the worst outcome",
+      "B. Hopeful and expecting good things to happen",
+      "C. Unwilling to talk to strangers",
+      "D. Easily distracted by noise"
+    ],
+    "answerKey": "B",
+    "phonetic": "/ˌɑːptɪˈmɪstɪk/",
+    "meaning": "lạc quan",
+    "example": "Despite the setbacks, she remains optimistic about the future."
+  },
+  {
+    "word": "C",
+    "category": "Trắc Nghiệm Tốc Độ (A/B/C/D)",
+    "hint": "Which word describes a bond of mutual trust and support between two people?",
+    "options": [
+      "A. Rivalry",
+      "B. Isolation",
+      "C. Friendship",
+      "D. Argument"
+    ],
+    "answerKey": "C",
+    "phonetic": "/ˈfrendʃɪp/",
+    "meaning": "tình bạn",
+    "example": "Their friendship has lasted for more than twenty years."
   }
 ]
