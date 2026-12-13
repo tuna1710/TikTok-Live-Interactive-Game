@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "word": "ÁNH NẮNG",
+    "category": "Thời Tiết",
+    "hint": "Tia sáng ấm áp chiếu rọi xuống mặt đất vào ban ngày",
+    "pack": "day_24"
+  },
+  {
+    "id": 2,
+    "word": "CHÂN MÂY",
+    "category": "Thiên Nhiên",
+    "hint": "Khoảng không gian xa tít nơi mây như sà xuống đất",
+    "pack": "day_24"
+  },
+  {
+    "id": 3,
+    "word": "GÓC PHỐ",
+    "category": "Đô Thị",
+    "hint": "Điểm giao nhau của hai con đường nhỏ trong thành phố",
+    "pack": "day_24"
+  }
+]

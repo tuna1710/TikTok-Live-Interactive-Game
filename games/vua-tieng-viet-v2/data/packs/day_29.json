@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "word": "MÀN SƯƠNG",
+    "category": "Thời Tiết",
+    "hint": "Lớp hơi ẩm mỏng giăng kín lối đi vào sáng sớm",
+    "pack": "day_29"
+  },
+  {
+    "id": 2,
+    "word": "GIỌT MƯA",
+    "category": "Thời Tiết",
+    "hint": "Hạt nước nhỏ rơi từ trên bầu trời xuống mặt đất",
+    "pack": "day_29"
+  },
+  {
+    "id": 3,
+    "word": "NGỌN LỬA",
+    "category": "Tự Nhiên",
+    "hint": "Phần cháy sáng rực và tỏa nhiệt khi đốt củi",
+    "pack": "day_29"
+  }
+]

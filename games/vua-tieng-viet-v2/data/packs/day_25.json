@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "word": "NGỌN ĐÈN",
+    "category": "Đồ Vật",
+    "hint": "Vật phát sáng giúp xua tan bóng tối trong đêm",
+    "pack": "day_25"
+  },
+  {
+    "id": 2,
+    "word": "BỜ CÁT",
+    "category": "Biển Cả",
+    "hint": "Dải đất mịn màu vàng hoặc trắng nằm dọc mép biển",
+    "pack": "day_25"
+  },
+  {
+    "id": 3,
+    "word": "NẾP NHÀ",
+    "category": "Gia Đình",
+    "hint": "Thói quen sinh hoạt và gia phong tốt đẹp truyền lại",
+    "pack": "day_25"
+  }
+]

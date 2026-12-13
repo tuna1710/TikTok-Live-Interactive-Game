@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "word": "CÁNH DIỀU",
+    "category": "Tuổi Thơ",
+    "hint": "Đồ chơi làm bằng giấy hoặc vải bay cao nhờ sức gió",
+    "pack": "day_27"
+  },
+  {
+    "id": 2,
+    "word": "MÙA GẶT",
+    "category": "Nông Nghiệp",
+    "hint": "Khoảng thời gian nông dân thu hoạch lúa chín trên đồng",
+    "pack": "day_27"
+  },
+  {
+    "id": 3,
+    "word": "CON MƯƠNG",
+    "category": "Nông Nghiệp",
+    "hint": "Đường dẫn nước nhỏ chạy dọc theo bờ ruộng lúa",
+    "pack": "day_27"
+  }
+]

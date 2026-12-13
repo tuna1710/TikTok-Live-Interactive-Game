@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "word": "LÀN SÓNG",
+    "category": "Biển Cả",
+    "hint": "Chuyển động nhấp nhô nối tiếp nhau trên mặt nước biển",
+    "pack": "day_22"
+  },
+  {
+    "id": 2,
+    "word": "MÁI CHÈO",
+    "category": "Sông Nước",
+    "hint": "Dụng cụ bằng gỗ dùng để đẩy thuyền trôi trên mặt nước",
+    "pack": "day_22"
+  },
+  {
+    "id": 3,
+    "word": "RẶNG TRE",
+    "category": "Quê Hương",
+    "hint": "Hàng cây thân đốt mọc san sát quanh bờ ao làng quê",
+    "pack": "day_22"
+  }
+]

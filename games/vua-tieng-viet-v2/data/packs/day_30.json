@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "word": "NGÀY MỚI",
+    "category": "Thời Gian",
+    "hint": "Khởi đầu tươi sáng với nhiều cơ hội và hy vọng",
+    "pack": "day_30"
+  },
+  {
+    "id": 2,
+    "word": "CHẶNG ĐƯỜNG",
+    "category": "Cuộc Sống",
+    "hint": "Khoảng thời gian hoặc quãng đường đã trải qua",
+    "pack": "day_30"
+  },
+  {
+    "id": 3,
+    "word": "DẤU ẤN",
+    "category": "Ký Ức",
+    "hint": "Kỷ niệm sâu sắc hoặc thành tựu khó phai mờ",
+    "pack": "day_30"
+  }
+]

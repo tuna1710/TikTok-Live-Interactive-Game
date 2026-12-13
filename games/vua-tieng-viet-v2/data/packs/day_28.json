@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "word": "SÂN GA",
+    "category": "Giao Thông",
+    "hint": "Khu vực rộng lớn nơi hành khách lên xuống tàu hỏa",
+    "pack": "day_28"
+  },
+  {
+    "id": 2,
+    "word": "BẾN ĐỢI",
+    "category": "Giao Thông",
+    "hint": "Nơi hành khách đứng chờ xe buýt hoặc thuyền đò",
+    "pack": "day_28"
+  },
+  {
+    "id": 3,
+    "word": "TỜ BÁO",
+    "category": "Truyền Thông",
+    "hint": "Ấn phẩm in tin tức hàng ngày cho mọi người đọc",
+    "pack": "day_28"
+  }
+]

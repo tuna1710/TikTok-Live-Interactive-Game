@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "word": "HƯƠNG SEN",
+    "category": "Thực Vật",
+    "hint": "Mùi thơm thanh khiết tỏa ra từ loài hoa mọc trong đầm",
+    "pack": "day_26"
+  },
+  {
+    "id": 2,
+    "word": "ĐÊM TRĂNG",
+    "category": "Thời Gian",
+    "hint": "Buổi tối có vầng sáng tròn vành vạnh trên bầu trời",
+    "pack": "day_26"
+  },
+  {
+    "id": 3,
+    "word": "SẮC TÍM",
+    "category": "Màu Sắc",
+    "hint": "Gam màu dịu dàng thường thấy ở hoa bằng lăng",
+    "pack": "day_26"
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "word": "TẦM NHÌN",
+    "category": "Tư Duy",
+    "hint": "Khả năng quan sát rộng mở và dự đoán tương lai xa",
+    "pack": "day_23"
+  },
+  {
+    "id": 2,
+    "word": "NHỊP CẦU",
+    "category": "Xây Dựng",
+    "hint": "Phần nối liền hai bên bờ sông giúp người qua lại",
+    "pack": "day_23"
+  },
+  {
+    "id": 3,
+    "word": "LUỐNG CẢI",
+    "category": "Nông Nghiệp",
+    "hint": "Hàng đất đắp thẳng tắp để trồng rau xanh trong vườn",
+    "pack": "day_23"
+  }
+]

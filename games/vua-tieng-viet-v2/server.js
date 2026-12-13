@@ -297,6 +297,15 @@ const AVAILABLE_PACKS = [
   { id: 'day_19', name: '🟢 Gói Ngày 19: Bộ Câu Hỏi Mở Rộng 19 (3 câu)', file: './data/packs/day_19.json', totalWords: 3 },
   { id: 'day_20', name: '🟢 Gói Ngày 20: Bộ Câu Hỏi Mở Rộng 20 (3 câu)', file: './data/packs/day_20.json', totalWords: 3 },
   { id: 'day_21', name: '🟢 Gói Ngày 21: Bộ Câu Hỏi Mở Rộng 21 (3 câu)', file: './data/packs/day_21.json', totalWords: 3 },
+  { id: 'day_22', name: '🟢 Gói Ngày 22: Bộ Câu Hỏi Mở Rộng 22 (3 câu)', file: './data/packs/day_22.json', totalWords: 3 },
+  { id: 'day_23', name: '🟢 Gói Ngày 23: Bộ Câu Hỏi Mở Rộng 23 (3 câu)', file: './data/packs/day_23.json', totalWords: 3 },
+  { id: 'day_24', name: '🟢 Gói Ngày 24: Bộ Câu Hỏi Mở Rộng 24 (3 câu)', file: './data/packs/day_24.json', totalWords: 3 },
+  { id: 'day_25', name: '🟢 Gói Ngày 25: Bộ Câu Hỏi Mở Rộng 25 (3 câu)', file: './data/packs/day_25.json', totalWords: 3 },
+  { id: 'day_26', name: '🟢 Gói Ngày 26: Bộ Câu Hỏi Mở Rộng 26 (3 câu)', file: './data/packs/day_26.json', totalWords: 3 },
+  { id: 'day_27', name: '🟢 Gói Ngày 27: Bộ Câu Hỏi Mở Rộng 27 (3 câu)', file: './data/packs/day_27.json', totalWords: 3 },
+  { id: 'day_28', name: '🟢 Gói Ngày 28: Bộ Câu Hỏi Mở Rộng 28 (3 câu)', file: './data/packs/day_28.json', totalWords: 3 },
+  { id: 'day_29', name: '🟢 Gói Ngày 29: Bộ Câu Hỏi Mở Rộng 29 (3 câu)', file: './data/packs/day_29.json', totalWords: 3 },
+  { id: 'day_30', name: '🟢 Gói Ngày 30: Bộ Câu Hỏi Mở Rộng 30 (3 câu)', file: './data/packs/day_30.json', totalWords: 3 },
 ];
 let currentPackId = 'special';
 let wordsData = [...require('./data/words.json')];
