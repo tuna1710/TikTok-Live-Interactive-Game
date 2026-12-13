@@ -7,11 +7,15 @@ const http = require('http');
 const express = require('express');
 const cors = require('cors');
 const { Server } = require('socket.io');
+const { TikTokLiveConnection, WebcastEvent, ControlEvent } = require('tiktok-live-connector');
+
 const PORT = Number(process.env.PORT) || 3015;
-let YOUTUBE_VIDEO_ID = process.env.YOUTUBE_VIDEO_ID || '';
 const YT_WORKER_URL = process.env.YT_WORKER_URL || 'http://127.0.0.1:8002';
-let TIKTOK_USERNAME = YOUTUBE_VIDEO_ID;
-const ROUND_TIME_DEFAULT = Number(process.env.ROUND_TIME) || 300; // 5 minutes (300s)
+let YOUTUBE_VIDEO_ID = process.env.YOUTUBE_VIDEO_ID || '';
+let TIKTOK_USERNAME = process.env.TIKTOK_USERNAME || YOUTUBE_VIDEO_ID || '';
+let TIKTOK_SESSION_ID = process.env.TIKTOK_SESSION_ID || '';
+let tiktokConn = null;
+const ROUND_TIME_DEFAULT = Number(process.env.ROUND_TIME) || 300; // 5 phút (300 giây)
 
 const TTS_CACHE_DIR = path.join(__dirname, 'data', 'tts-cache');
 if (!fs.existsSync(TTS_CACHE_DIR)) {
@@ -228,7 +232,7 @@ app.get('/api/tts/status', async (req, res) => {
 // Endpoint Proxy TTS Đa Engine (VieNeu / Edge / Google) có MD5 disk-cache
 app.get('/api/tts', async (req, res) => {
   const text = (req.query.text || '').toString().trim();
-  const langParam = (req.query.lang || 'vi').toString().trim().toLowerCase();
+  const langParam = (req.query.lang || 'en').toString().trim().toLowerCase();
   const lang = langParam === 'en' ? 'en' : 'vi';
   if (!text) {
     return res.status(400).send('Missing text parameter');
@@ -294,21 +298,12 @@ const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' } });
 
 // Quản lý Gói Câu Hỏi Tiếng Anh (4 dạng: Trắc nghiệm, Ghép từ, Điền chỗ trống, Thành ngữ)
-function hasVietnameseText(str = '') {
-  return /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(String(str || ''));
-}
-
-function safeEnglishText(str = '', fallback = '') {
-  const s = String(str || '').trim();
-  if (!s || hasVietnameseText(s)) return fallback;
-  return s;
-}
-
 function normalizeEnglishWordItem(raw, packId = 'english_core') {
   if (!raw || typeof raw !== 'object') return null;
 
-  // 1. Speed Quiz A/B/C/D (words.json)
+  // Dạng 1: Trắc nghiệm A/B/C/D chuẩn (words.json)
   if (Array.isArray(raw.options) && raw.options.length > 0 && (raw.answerKey || raw.word)) {
+    // Kiểm tra xem options đã có prefix "A. " chưa (fill_blank.json chưa có)
     const hasLetterPrefix = /^[A-D]\.\s*/i.test(String(raw.options[0] || ''));
     if (hasLetterPrefix) {
       const key = String(raw.answerKey || raw.word || 'A').trim().toUpperCase();
@@ -319,31 +314,31 @@ function normalizeEnglishWordItem(raw, packId = 'english_core') {
         word: key,
         answerKey: key,
         answerText,
-        category: safeEnglishText(raw.category, 'Speed Quiz (A/B/C/D)'),
-        hint: safeEnglishText(raw.hint, 'Choose the correct option A, B, C, or D!'),
+        category: raw.category || 'Speed Quiz (A/B/C/D)',
+        hint: raw.hint || '',
         options: raw.options,
         questionType: raw.questionType || 'quiz',
         packId,
       };
     }
 
-    // 3. Fill in the Blank (fill_blank.json)
+    // Dạng 3: Điền vào chỗ trống (fill_blank.json: question, options, answer, hint)
     const letters = ['A', 'B', 'C', 'D'];
     const formattedOpts = raw.options.slice(0, 4).map((opt, idx) => `${letters[idx]}. ${String(opt).trim()}`);
     const ansLower = String(raw.answer || '').trim().toLowerCase();
     const ansIdx = Math.max(0, raw.options.findIndex(o => String(o).trim().toLowerCase() === ansLower));
     const answerKey = letters[ansIdx] || 'A';
     const qText = String(raw.question || '').trim();
-    const extraHint = safeEnglishText(raw.hint, '');
+    const extraHint = String(raw.hint || '').trim();
     const combinedHint = extraHint ? `${qText} (${extraHint})` : qText;
     return {
       id: raw.id,
       word: answerKey,
       answerKey,
       answerText: String(raw.answer || '').trim(),
-      category: safeEnglishText(raw.category, 'Fill in the Blank'),
+      category: raw.category || 'Fill in the Blank',
       hint: combinedHint,
-      meaning: safeEnglishText(raw.meaning, extraHint),
+      meaning: raw.meaning || extraHint || '',
       phonetic: raw.phonetic || raw.ipa || '',
       example: qText,
       options: formattedOpts,
@@ -352,63 +347,58 @@ function normalizeEnglishWordItem(raw, packId = 'english_core') {
     };
   }
 
-  // 2. Word Scramble (unscramble.json)
+  // Dạng 2: Ghép từ hoặc Nghe đoán từ (unscramble.json: scrambled, answer, hint)
   if (raw.answer && !raw.options) {
     const cleanWord = String(raw.answer).trim().toUpperCase();
-    const enHint = safeEnglishText(raw.hint, '');
-    const enMeaning = safeEnglishText(raw.meaning, '');
     return {
       id: raw.id,
       word: cleanWord,
-      category: safeEnglishText(raw.category, 'Word Scramble'),
-      hint: enHint || enMeaning || 'Unscramble the letters to form the correct English word!',
-      meaning: enMeaning,
+      category: raw.category || 'Word Unscramble',
+      hint: raw.hint || 'Unscramble the letters to form the correct English word!',
+      meaning: raw.meaning || raw.hint || '',
       phonetic: raw.phonetic || raw.ipa || '',
-      example: safeEnglishText(raw.example, ''),
+      example: raw.example || '',
       options: [],
       questionType: raw.questionType || 'scramble',
       packId,
     };
   }
 
-  // 4. English Idioms (idioms.json)
+  // Dạng 4: Thành ngữ tiếng Anh (idioms.json: phrase, meaning, example)
   if (raw.phrase) {
     const phrase = String(raw.phrase).trim().toUpperCase();
     const escaped = String(raw.phrase).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const maskedExample = raw.example
       ? String(raw.example).replace(new RegExp(escaped, 'ig'), '_____')
       : '';
-    const enMeaning = safeEnglishText(raw.meaning, '');
-    let hintText = 'Guess the English idiom!';
-    if (enMeaning && maskedExample) hintText = `${enMeaning} | Ex: ${maskedExample}`;
-    else if (enMeaning) hintText = enMeaning;
-    else if (maskedExample) hintText = `Complete the idiom: ${maskedExample}`;
+    const hintText = maskedExample
+      ? `${raw.meaning || ''} | VD: ${maskedExample}`
+      : (raw.meaning || 'Guess the English idiom!');
     return {
       id: raw.id,
       word: phrase,
-      category: safeEnglishText(raw.category, 'English Idioms'),
+      category: raw.category || 'English Idioms',
       hint: hintText,
-      meaning: enMeaning,
+      meaning: raw.meaning || '',
       phonetic: raw.phonetic || raw.ipa || '',
-      example: safeEnglishText(raw.example, ''),
+      example: raw.example || '',
       options: [],
       questionType: raw.questionType || 'idiom',
       packId,
     };
   }
 
-  // Fallback (including Listening)
+  // Fallback chuẩn (bao gồm cả listening)
   if (raw.word) {
     const hasOpts = Array.isArray(raw.options) && raw.options.length > 0;
-    const isListening = raw.questionType === 'listening';
     return {
       id: raw.id,
       word: String(raw.word).trim().toUpperCase(),
-      category: safeEnglishText(raw.category, isListening ? 'Listening Challenge' : 'English Vocabulary'),
-      hint: safeEnglishText(raw.hint, isListening ? 'Listen carefully and type the exact English word!' : 'Guess the English word!'),
-      meaning: safeEnglishText(raw.meaning, ''),
+      category: raw.category || 'English Vocabulary',
+      hint: raw.hint || '',
+      meaning: raw.meaning || '',
       phonetic: raw.phonetic || raw.ipa || '',
-      example: safeEnglishText(raw.example, ''),
+      example: raw.example || '',
       options: hasOpts ? raw.options : [],
       answerKey: raw.answerKey || '',
       questionType: raw.questionType || (hasOpts ? 'quiz' : 'scramble'),
@@ -420,9 +410,9 @@ function normalizeEnglishWordItem(raw, packId = 'english_core') {
 }
 
 const AVAILABLE_PACKS = [
-  { id: 'all_mixed', name: '🌟 All-in-One English Mix (0 questions)', file: null, totalWords: 0 },
-  { id: 'english_core', name: '🇬🇧 Speed Quiz & Listening (0 questions)', file: './data/words.json', totalWords: 0 },
-  { id: 'unscramble', name: '🔀 Word Scramble (0 questions)', file: './data/unscramble.json', totalWords: 0 },
+  { id: 'all_mixed', name: '🌟 All 4 Modes Mixed (0 questions total)', file: null, totalWords: 0 },
+  { id: 'english_core', name: '🇬🇧 Speed Quiz A/B/C/D (10 questions)', file: './data/words.json', totalWords: 10 },
+  { id: 'unscramble', name: '🔀 Word Unscramble (0 questions)', file: './data/unscramble.json', totalWords: 0 },
   { id: 'fill_blank', name: '✍️ Fill in the Blank (0 questions)', file: './data/fill_blank.json', totalWords: 0 },
   { id: 'idioms', name: '💬 English Idioms (0 questions)', file: './data/idioms.json', totalWords: 0 },
 ];
@@ -447,7 +437,7 @@ function loadAllWordsMaster() {
             .filter(Boolean);
           p.totalWords = normalizedItems.length;
           const formattedCount = normalizedItems.length.toLocaleString('vi-VN');
-          p.name = p.name.replace(/\([\d.,]+\s*câu(\s+tổng hợp)?\)/i, (_, suffix) => `(${formattedCount} câu${suffix || ''})`);
+          p.name = p.name.replace(/\([\d.,]+\s*questions?(\s+total)?\)/i, (_, suffix) => `(${formattedCount} questions${suffix || ''})`);
           for (const item of normalizedItems) {
             list.push({
               ...item,
@@ -465,7 +455,7 @@ function loadAllWordsMaster() {
   if (mixedPack) {
     mixedPack.totalWords = list.length;
     const formattedTotal = list.length.toLocaleString('vi-VN');
-    mixedPack.name = mixedPack.name.replace(/\([\d.,]+\s*câu(\s+tổng hợp)?\)/i, (_, suffix) => `(${formattedTotal} câu${suffix || ''})`);
+    mixedPack.name = mixedPack.name.replace(/\([\d.,]+\s*questions?(\s+total)?\)/i, (_, suffix) => `(${formattedTotal} questions${suffix || ''})`);
   }
   return list;
 }
@@ -551,10 +541,10 @@ function getReadyLobbyClientState() {
 
 function formatVietnameseNameList(names = []) {
   const clean = names.filter(Boolean);
-  if (clean.length === 0) return 'các bạn';
-  if (clean.length === 1) return `bạn ${clean[0]}`;
-  if (clean.length === 2) return `${clean[0]} và ${clean[1]}`;
-  return `${clean[0]}, ${clean[1]} và các bạn khác`;
+  if (clean.length === 0) return 'everyone';
+  if (clean.length === 1) return `${clean[0]}`;
+  if (clean.length === 2) return `${clean[0]} and ${clean[1]}`;
+  return `${clean[0]}, ${clean[1]} and others`;
 }
 
 const mcLastScriptIndex = {};
@@ -585,13 +575,13 @@ function scheduleReadyLobbyReminder() {
 
     let ttsText = '';
     if (readyCount === 0) {
-      ttsText = `English Master Live is waiting for ${readyLobbyState.requiredCount} players to get ready! Check the rules on screen and type Ready or 1 in the chat to join!`;
+      ttsText = `Welcome to YouTube English Master! Waiting for ${readyLobbyState.requiredCount} players to get ready! Please read the rules and type Ready or 1 in chat to start!`;
     } else {
       const namesStr = formatVietnameseNameList(readyLobbyState.readyUsers.map(u => u.nickname));
       const remainPhrase = remaining === 1
-        ? 'Hiện chỉ còn 1 bạn nữa chưa sẵn sàng để bắt đầu game!'
-        : `Hiện còn ${remaining} bạn nữa chưa sẵn sàng để bắt đầu game!`;
-      ttsText = `Thank you ${namesStr} for getting ready! Only ${remain} more players needed. Type Ready or 1 in chat to start!`;
+        ? 'Only 1 more player needed to start the game!'
+        : `${remaining} more players needed to start the game!`;
+      ttsText = `Thanks ${namesStr} for getting ready! ${remainPhrase} Type Ready or 1 in chat to join!`;
     }
 
     console.log(`📢 [NHẮC SẴN SÀNG] (${readyCount}/${readyLobbyState.requiredCount}) -> "${ttsText}"`);
@@ -626,11 +616,11 @@ function flushReadyLobbyThanks() {
     ...newUsers.slice().reverse(),
     ...allNames.filter(n => !newUsers.includes(n)),
   ];
-  const thankPart = `Cảm ơn ${formatVietnameseNameList(orderedNames)} đã sẵn sàng!`;
+  const thankPart = `Thanks ${formatVietnameseNameList(orderedNames)} for getting ready!`;
 
   const remainPart = remaining === 1
-    ? 'Chỉ còn 1 bạn nữa chưa sẵn sàng để bắt đầu game! Ai sẽ là người cuối cùng đây?'
-    : `Còn ${remaining} bạn nữa chưa sẵn sàng để bắt đầu game! Cả nhà bình luận Sẵn sàng hoặc số 1 nhé!`;
+    ? 'Only 1 more player needed to start the game! Who will be the last one?'
+    : `${remaining} more players needed to start! Type Ready or 1 in the chat!`;
 
   const ttsText = `${thankPart} ${remainPart}`;
   console.log(`🎙️ [ĐIỂM DANH SẴN SÀNG] (${readyCount}/${readyLobbyState.requiredCount}) -> "${ttsText}"`);
@@ -653,14 +643,14 @@ function completeReadyLobby(lastJoinedName = '') {
   clearReadyLobbyTimers();
 
   const thankPart = pending.length > 0
-    ? `Cảm ơn ${formatVietnameseNameList(pending)} cùng tất cả các bạn! `
+    ? `Thank you ${formatVietnameseNameList(pending)} and everyone! `
     : '';
   const req = readyLobbyState.requiredCount;
   const completeScripts = [
-    `${thankPart}Đã đủ ${req} người chơi sẵn sàng rồi! Chuẩn bị 3, 2, 1... Ván game mới chính thức bắt đầu! Chúc cả nhà chơi thật vui!`,
-    `${thankPart}Tuyệt vời, đội hình ${req} chiến binh đã điểm danh đầy đủ! Không để mọi người chờ lâu nữa, 3, 2, 1... Bắt đầu Vòng 1 ngay thôi!`,
-    `${thankPart}Chốt đủ ${req} bạn sẵn sàng rồi nhé! Cả nhà chuẩn bị tinh thần, gõ phím thật nhanh! 3, 2, 1... Trận đấu bắt đầu!`,
-    `${thankPart}Quá nhanh quá nguy hiểm! Đã có đủ ${req} người chơi sẵn sàng khai cuộc! Chúc tất cả các bạn bứt phá thật mạnh ở ván mới này!`,
+    `${thankPart}All ${req} players are ready! 3, 2, 1... Let the new match begin! Good luck and have fun!`,
+    `${thankPart}Awesome! Our ${req} challengers are locked in! 3, 2, 1... Let's start Round 1!`,
+    `${thankPart}We have ${req} players ready! Get your keyboards ready! 3, 2, 1... Game on!`,
+    `${thankPart}So fast! We have ${req} players ready to go! Good luck everyone in this new match!`,
     `${thankPart}Đủ ${req} thành viên rồi cả nhà ơi! Cuộc đua chinh phục ngôi vương Tiếng Anh chính thức khởi tranh! Cố lên nào!`,
   ];
   const ttsText = pickVariedScript('readyComplete', completeScripts);
@@ -707,13 +697,13 @@ function startReadyLobby(options = {}) {
   const milestoneStr = MILESTONE_SCORE.toLocaleString('vi-VN');
   const req = readyLobbyState.requiredCount;
   const sessionStartScripts = [
-    `Chào mừng cả nhà đã đến với phiên live Vua Tiếng Anh! Để đảm bảo công bằng ngay từ câu đầu tiên, chúng ta sẽ chờ đủ ${req} bạn sẵn sàng rồi mới mở Vòng 1 nhé! Mời cả nhà xem bảng luật trên màn hình: Trả lời đúng nhận 100 điểm, chuỗi thắng nhân điểm, chạm mốc ${milestoneStr} điểm sẽ thành Đại Kiện Tướng! Hãy bình luận Sẵn sàng, SS hoặc số 1 ngay nào!`,
-    `Xin chào quý khán giả đang có mặt trong phòng live! Phiên chơi Vua Tiếng Anh chuẩn bị khởi tranh! Cả nhà đọc nhanh luật chơi trên màn hình: đoán đúng nhận 100 điểm, giữ chuỗi thắng để nhân điểm, cán mốc ${milestoneStr} điểm để giành chiến thắng! Bình luận Sẵn sàng, SS hoặc số 1 — đủ ${req} bạn sẵn sàng game sẽ bắt đầu công bằng cho tất cả mọi người!`,
+    `Welcome everyone to YouTube English Master! To keep it fair, we will wait for ${req} players to get ready before starting Round 1! Check the rules on screen: answer right for 200 points, build win streaks for multipliers, and reach ${milestoneStr} points to become Champion! Type Ready or 1 in chat now!`,
+    `Hello everyone! YouTube English Master is about to begin! Read the rules on screen: answer right to score, keep win streaks for bonus points, and hit ${milestoneStr} points to win the crown! Type Ready or 1—once ${req} players are ready, the game starts!`,
     `Phòng live Vua Tiếng Anh đã mở cửa! Trước khi bước vào câu hỏi đầu tiên, mời cả nhà cùng điểm danh cho thật công bằng nhé! Ai chạm mốc ${milestoneStr} điểm trước sẽ lên ngôi Đại Kiện Tướng Tiếng Anh! Cả nhà hãy bình luận ngay Sẵn sàng, SS hoặc số 1 — đủ ${req} người chơi là Vòng 1 nổ súng liền tay!`,
   ];
   const introScripts = [
-    `Chặng đua vừa rồi đã khép lại, xin chúc mừng người chiến thắng! Bây giờ chúng ta chuẩn bị bắt đầu game mới! Mời cả nhà xem bảng luật trên màn hình: Trả lời đúng câu hỏi tiếng Anh nhận 100 điểm, chuỗi thắng liên tiếp được nhân điểm, ai chạm mốc ${milestoneStr} điểm đầu tiên sẽ trở thành Đại Kiện Tướng Tiếng Anh! Cả nhà hãy bình luận Sẵn sàng, SS hoặc số 1 ngay nhé — đủ ${req} bạn sẵn sàng là game sẽ bắt đầu!`,
-    `Ván mới sắp lên sóng rồi cả nhà ơi! Luật chơi cực đơn giản đang hiện trên màn hình: Đúng 1 câu cộng 100 điểm, giữ chuỗi thắng sẽ được nhân điểm cực khủng, và người đầu tiên chạm mốc ${milestoneStr} điểm sẽ lên ngôi Đại Kiện Tướng! Để khai cuộc, cả nhà bình luận Sẵn sàng, SS hoặc số 1 nhé — chỉ cần ${req} bạn sẵn sàng là vào game ngay!`,
+    `That match was awesome—congrats to our winner! Now get ready for a brand new match! Reach ${milestoneStr} points first to become the English Master Champion! Type Ready or 1 in chat—once ${req} players are ready, we begin!`,
+    `A new match is starting soon! Answer fast, build your streak, and be the first to reach ${milestoneStr} points! Type Ready or 1 in the chat—only ${req} players needed to kick off!`,
     `Xin chúc mừng nhà vô địch vừa rồi, giờ thì bảng điểm đã làm mới về không cho tất cả mọi người! Cơ hội lật kèo và lên ngôi Đại Kiện Tướng mốc ${milestoneStr} điểm đang mở rộng! Mời các cao thủ đọc nhanh bảng luật trên màn hình và bình luận Sẵn sàng hoặc số 1 — đủ ${req} người chơi là chúng ta xuất phát!`,
     `Chào mừng các bạn đến với ván đấu mới của Vua Tiếng Anh! Nhắc nhẹ luật chơi: trả lời đúng được 100 điểm, chuỗi thắng nhân điểm, thả tim mở rương và follow để nhận hỗ trợ! Ai cán mốc ${milestoneStr} điểm trước sẽ chiến thắng! Bình luận Sẵn sàng, SS hoặc số 1 để điểm danh đủ ${req} bạn và bắt đầu nào!`,
     `Trận chiến mới chuẩn bị nổ súng! Ai sẽ là người đầu tiên chinh phục mốc ${milestoneStr} điểm để trở thành Đại Kiện Tướng Tiếng Anh tiếp theo? Cả nhà hãy xem luật chơi trên màn hình và bình luận ngay chữ Sẵn sàng, SS hoặc số 1! Chỉ cần đủ ${req} bạn điểm danh là Vòng 1 bắt đầu liền tay!`,
@@ -819,7 +809,7 @@ function getSpecial1000PriorityLeft() {
   return Math.max(0, Math.ceil((special1000PriorityUntil - Date.now()) / 1000));
 }
 let isLiveEnded = false;
-const DEFAULT_END_LIVE_MESSAGE = "Thank you everyone for joining, liking, and playing so enthusiastically in today's English Master Live! Don't forget to Subscribe and hit the notification bell so you won't miss the next stream! See you all next time!";
+const DEFAULT_END_LIVE_MESSAGE = "Thank you everyone for joining, liking, and chatting in today's English Master Live! Don't forget to Subscribe and hit the notification bell for our next stream! If you'd like to support the channel, check out the bio link. Thanks so much and see you next time!";
 let liveEndMessage = DEFAULT_END_LIVE_MESSAGE;
 let isCelebratingMilestone = false;
 let activeMilestone = null;
@@ -829,37 +819,40 @@ let milestoneReactionState = {
   userCooldowns: new Map(),
 };
 let MILESTONE_SCORE = Math.max(200, Number(process.env.MILESTONE_SCORE) || 2000);
-const MILESTONE_DURATION = Number(process.env.MILESTONE_DURATION) || 20; // 20s celebration
+const MILESTONE_DURATION = Number(process.env.MILESTONE_DURATION) || 20; // 20 giây vinh danh cho khán giả chụp màn hình
 const leaderboard = new Map();      // uniqueId -> { uniqueId, nickname, avatar, score, wins, milestones }
 const donorLeaderboard = new Map(); // uniqueId -> { uniqueId, nickname, avatar, diamonds, giftsCount, lastGiftName, lastGiftTime }
 let recentGuesses = [];             // last 15 guesses
-let recentJoinedViewers = [];       // up to 10 recent joined viewers
-const recentHighLevelGreets = new Map();
+let recentJoinedViewers = [];       // up to 10 recent joined viewers { uniqueId, nickname, time, gifterLevel }
+const recentHighLevelGreets = new Map(); // uniqueId -> timestamp (chống spam chào cấp cao 5 phút)
 const HIGH_LEVEL_VIEWER_MIN = 20;
 const HIGH_LEVEL_GREET_COOLDOWN_MS = 5 * 60 * 1000;
 
+// Quản lý Follow & Vinh Danh Nhà Hảo Tâm
 let isCelebratingDonorHonor = false;
 let donorHonorTimer = null;
 let activeDonorHonor = null;
-const DONOR_HONOR_DURATION = Number(process.env.DONOR_HONOR_DURATION) || 20;
-const recentFollowers = new Map();
+const DONOR_HONOR_DURATION = Number(process.env.DONOR_HONOR_DURATION) || 20; // 20 giây vinh danh nhà hảo tâm
+const recentFollowers = new Map(); // uniqueId -> timestamp (chống spam)
 let lastFollowEvent = null;
 
-let currentStreakWinner = null;
+// Quản lý Chuỗi Thắng Liên Tiếp (Combo Win Streak & Flame - Mục 2)
+let currentStreakWinner = null; // { uniqueId, nickname, avatar, count, multiplier, basePoints, bonusPoints, totalPoints, streakBadge, streakTitle, flameLevel }
 
-let POINTS_PER_DIAMOND = Number(process.env.POINTS_PER_DIAMOND) || 500;
-let HEART_ME_POINTS = Number(process.env.HEART_ME_POINTS) || 1000;
-let MAX_GIFT_SCORE = Math.max(0, MILESTONE_SCORE - 200);
+// Quản lý Điểm Quà Tặng (Mặc định 1 Xu = 500 Điểm, có thể chỉnh từ Admin)
+let POINTS_PER_DIAMOND = Number(process.env.POINTS_PER_DIAMOND) || 500; // 1 xu tặng quà = +500 điểm
+let HEART_ME_POINTS = Number(process.env.HEART_ME_POINTS) || 1000; // Thả Tim đội (Heart Me - 1 xu/ngày) = +1000 điểm
+let MAX_GIFT_SCORE = Math.max(0, MILESTONE_SCORE - 200); // Trần điểm từ quà, phải trả lời đúng ít nhất 1 câu mới chạm mốc Win
 
 function getDonorTier(diamonds = 0) {
   const total = Number(diamonds) || 0;
-  if (total >= 1000) return { tierKey: 'chi-ton', frameKey: 'challenger', frameName: 'Legend', titlePrefix: 'Legend', minDiamonds: 1000 };
-  if (total >= 500) return { tierKey: 'de-vuong', frameKey: 'master', frameName: 'Master', titlePrefix: 'Grandmaster', minDiamonds: 500 };
+  if (total >= 1000) return { tierKey: 'chi-ton', frameKey: 'challenger', frameName: 'Challenger', titlePrefix: 'Grandmaster', minDiamonds: 1000 };
+  if (total >= 500) return { tierKey: 'de-vuong', frameKey: 'master', frameName: 'Master', titlePrefix: 'Master', minDiamonds: 500 };
   if (total >= 200) return { tierKey: 'vuong-gia', frameKey: 'diamond', frameName: 'Diamond', titlePrefix: 'Diamond VIP', minDiamonds: 200 };
   if (total >= 100) return { tierKey: 'dai-phu-ho', frameKey: 'platinum', frameName: 'Platinum', titlePrefix: 'Platinum VIP', minDiamonds: 100 };
   if (total >= 50) return { tierKey: 'dai-gia', frameKey: 'gold', frameName: 'Gold', titlePrefix: 'Gold VIP', minDiamonds: 50 };
-  if (total >= 20) return { tierKey: 'thieu-gia', frameKey: 'none', frameName: '', titlePrefix: 'Supporter', minDiamonds: 20 };
-  return { tierKey: 'none', frameKey: 'none', frameName: '', titlePrefix: 'friend', minDiamonds: 0 };
+  if (total >= 20) return { tierKey: 'thieu-gia', frameKey: 'none', frameName: '', titlePrefix: 'Patron', minDiamonds: 20 };
+  return { tierKey: 'none', frameKey: 'none', frameName: '', titlePrefix: 'Player', minDiamonds: 0 };
 }
 
 function isHeartMeGift(giftName = '', giftId = 0) {
@@ -918,38 +911,12 @@ let idleReminderToggle = false;
 let unusedIdleLines = [];
 
 const IDLE_ENGAGING_LINES = [
-  "Ủa cả phòng mình đi đâu hết rồi? Câu này dễ thế này mà chưa ai đoán ra sao?",
-  "Các cao thủ Tiếng Việt phòng live đâu hết rồi ạ? Mau xuất chiêu cho mọi người trầm trồ nào!",
-  "Đừng bảo với tôi là câu đố này làm khó được các bậc thầy ngôn ngữ ở đây nhé!",
-  "Trầm ngâm lâu quá nha quý vị ơi! Nhanh tay gõ đáp án vào ô bình luận nào!",
-  "Hình như câu này hơi hóc búa thì phải, có ai giải cứu phòng live lúc này không?",
-  "Im ắng thế này là mọi người đang vắt óc suy nghĩ hay là đang đi uống trà sữa vậy ta?",
-  "Ai sẽ là người đầu tiên phá vỡ sự im lặng và rinh ngay một trăm điểm vòng này đây?",
-  "Thời gian đang trôi dần rồi cả nhà ơi, nhìn kỹ các chữ cái bị xáo trộn kìa!",
-  "Chữ cái đã bày ra trước mắt rồi, ghép lại một chút là ra ngay đáp án thôi!",
-  "Gợi ý to đùng ở góc màn hình kìa quý vị, đọc kỹ một chút là thấy ngay đáp án!",
-  "Ai chưa rõ câu hỏi thì nhìn lên góc phải nhé, gợi ý rất rõ ràng luôn đó!",
-  "Chỉ cần một đáp án chính xác thôi, ai sẽ là vị cứu tinh của vòng này nào?",
-  "Nhanh tay lên nào mọi người ơi, đồng hồ đếm ngược không chờ đợi ai đâu nhé!",
-  "Nếu bí từ quá thì cùng nhau chạm nhẹ tay vào màn hình thả tim để mở rương lấy thêm chữ cái gợi ý nhé!",
-  "Mọi người cùng nhau nhấp đôi vào màn hình thả tim nào, rương kho báu sắp mở bung rồi đó!",
-  "Thả tim nhiệt tình lên cả nhà ơi, rương mở ra là có thêm chữ cái gợi ý và cộng thêm thời gian liền!",
-  "Tiến độ rương tim đang tăng rất nhanh, cả nhà cùng chung tay thả tim mở khóa đáp án nào!",
-  "Câu này khó quá thì gửi nhẹ một bông hoa hồng để hệ thống mở gợi ý thêm một chữ cái nhé!",
-  "Bí đáp án thì đừng quên tuyệt chiêu tặng một bông hoa để hé lộ ngay chữ cái bí mật nha!",
-  "Gửi một món quà nhỏ là mở ngay một ô chữ gợi ý, ai sẽ là người tiên phong mở đường vòng này đây?",
-  "Muốn vượt lên top bảng xếp hạng? Tặng quà vừa mở chữ vừa cộng thẳng năm trăm điểm luôn nhé!",
-  "Cố lên nào các bạn ơi, chiến thắng chỉ cách một bình luận chính xác mà thôi!",
-  "Đừng ngại thử vận may, cứ gõ suy đoán của mình vào bình luận, biết đâu lại đúng!",
-  "Không khí đang nóng dần lên rồi, hãy cho tôi thấy cánh tay của các chiến thần đố chữ nào!",
-  "Mọi người tập trung cao độ quá, sắp có đáp án chính xác xuất hiện rồi đúng không?",
-  "Đáp án đang ở ngay trên đầu lưỡi rồi kìa, nhanh tay gõ vào phần chat đi nào!",
-  "Tiếng Việt mình phong phú lắm nhé, thử ghép lại các âm tiết xem ra từ gì nào cả nhà!",
-  "Có ai nhìn phát ra luôn đáp án không ạ? Gõ ngay cho phòng live trầm trồ đi nào!",
-  "Đừng để đối thủ vượt mặt nhé, chỉ cần nhanh tay một chút là có điểm ngay!",
-  "Cả phòng mình cùng tập trung cao độ nào, ai sẽ là người giải mã thành công câu này đây?",
-  "Bật mí quyền lợi VIP: Top 1, Top 2, Top 3 Tấm Lòng Vàng sẽ được nhân 1.5, 1.2 và 1.1 lần điểm mỗi khi đoán đúng nhé cả nhà!",
-  "Đua Top Tấm Lòng Vàng ngay hôm nay để nhận đặc quyền nhân điểm cực khủng khi trả lời đúng câu hỏi!"
+  "Think carefully and type your answer in the YouTube Live chat to earn points!",
+  "Who knows this one? Drop your answer in the chat right now!",
+  "First place gets 200 points, second gets 100, and third and beyond get 50 points!",
+  "Don't forget to Like and Subscribe so you never miss our English challenges!",
+  "VIP Supporters in Top 1, Top 2, and Top 3 get 1.5x, 1.2x, and 1.1x bonus points!",
+  "Type your guess quickly—the 10-second answer window starts as soon as someone gets it right!",
 ];
 
 function resetIdleTimer() {
@@ -1045,7 +1012,7 @@ function addDiamondsToGiftGoal(diamonds = 0, donorName = '') {
     io.emit('giftGoalReached', {
       ...statePayload,
       donorName,
-      ttsText: `Amazing! The room reached the ${giftGoalConfig.step} support goal! The next round will be a 1,000-point Super Bonus Round!`
+      ttsText: `Amazing! We reached the community goal of ${giftGoalConfig.step} points! The next round will be a 1,000-point Super Bonus Round!`,
     });
   }
 }
@@ -1269,9 +1236,9 @@ function onUserFollow(user) {
 
   let ttsText = '';
   if (revealedLetters.length > 0) {
-    ttsText = `Cảm ơn bạn ${nickname} đã follow kênh và mở tặng ${revealedLetters.length} chữ cái gợi ý! Chúc cả nhà đoán đúng!`;
+    ttsText = `Thank you ${nickname} for subscribing and revealing ${revealedLetters.length} hint letters! Good luck everyone!`;
   } else {
-    ttsText = `Cảm ơn bạn ${nickname} đã follow kênh! Chúc bạn chơi game vui vẻ!`;
+    ttsText = `Thank you ${nickname} for subscribing! Enjoy the game!`;
   }
 
   const payload = {
@@ -1298,13 +1265,13 @@ function triggerDonorHonorCelebration(donor = null, duration = DONOR_HONOR_DURAT
 
   let top5Tts = '';
   if (top5Donors.length > 0) {
-    const listDesc = top5Donors.map((d, i) => `Top ${i + 1}: ${d.nickname} ${d.diamonds} điểm quà`).join(', ');
-    top5Tts = ` Cùng bảng vàng Top 5 khán giả đồng hành: ${listDesc}.`;
+    const listDesc = top5Donors.map((d, i) => `Top ${i + 1}: ${d.nickname} with ${d.diamonds} support points`).join(', ');
+    top5Tts = ` Along with our Top 5 Supporters: ${listDesc}.`;
   }
 
   const targetTier = getDonorTier(targetDonor.diamonds || 0);
-  const honorSubject = targetTier.minDiamonds >= 20 ? `${targetTier.titlePrefix} ${targetDonor.nickname}` : `khán giả ${targetDonor.nickname}`;
-  const ttsText = `Nhiệt liệt cảm ơn ${honorSubject} đã đồng hành và gửi tặng ${targetDonor.diamonds} điểm quà cho trò chơi!${top5Tts} Chân thành cảm ơn sự ủng hộ của bạn!`;
+  const honorSubject = targetTier.minDiamonds >= 20 ? `${targetTier.titlePrefix} ${targetDonor.nickname}` : `${targetDonor.nickname}`;
+  const ttsText = `A huge thank you to ${honorSubject} for supporting the stream with ${targetDonor.diamonds} gift points!${top5Tts} We truly appreciate your support!`;
 
   activeDonorHonor = {
     donor: {
@@ -1385,7 +1352,7 @@ function triggerMilestoneCelebration(user, score = MILESTONE_SCORE, duration = M
     topDonorsTts = ` Trân trọng cảm ơn quán quân tương tác ${top1.nickname} cùng tất cả khán giả đã đồng hành hết mình!`;
   }
 
-  const ttsText = `Huge congratulations to our Grand Champion ${user.nickname} for reaching ${score} points! Thank you everyone for playing! Stay tuned, the next match starts right after this celebration! Type 1 to send flowers or 2 to throw a tomato at the champion!`;
+  const ttsText = `Huge congratulations to Champion ${user.nickname} for reaching ${score} points and winning the match!${top5Tts}${topDonorsTts} Thank you everyone for playing! Stay tuned, a brand new match will start right after this! While waiting, type 1 to throw a tomato or 2 to send flowers to our champion!`;
   console.log(`🌟 ĐẠI VINH DANH CÁN MỐC: ${user.nickname} đạt ${score} điểm! (${duration}s)`);
   console.log(`📢 BẢNG VÀNG TOP 5 CAO THỦ:\n` + top5List.map((p, i) => `   Top ${i + 1}: ${p.nickname} (${p.score}đ)`).join('\n'));
   console.log(`💎 BẢNG VÀNG TOP NHÀ HẢO TÂM:\n` + topDonorsList.map((d, i) => `   Top ${i + 1}: ${d.nickname} (${d.diamonds} xu)`).join('\n'));
@@ -1608,7 +1575,7 @@ function triggerSabotageResetLeaderboard(user = {}, giftName = 'Hạc Giấy', t
     giftName: giftName || 'Hạc Giấy',
     diamonds: Number(totalDiamonds) || 99,
     affectedPlayers,
-    ttsText: `Plot twist! ${nickname} just triggered a Leaderboard Reset! All current scores are back to zero! The race starts fresh!`,
+    ttsText: `Plot twist! ${nickname} just triggered a Leaderboard Reset! All scores are reset to zero! The race starts fresh!`,
     timestamp: Date.now(),
   };
 
@@ -1822,7 +1789,7 @@ function startTopicVoting() {
   };
 
   gameState.roundState = 'TOPIC_VOTING';
-  const ttsText = `Cả phòng hãy cùng bình chọn chủ đề cho câu hỏi tiếp theo! Bình luận 1 cho ${options[0].name}, 2 cho ${options[1].name}, hoặc 3 cho ${options[2].name}! Câu hỏi đặc biệt này sẽ được thưởng 500 điểm!`;
+  const ttsText = `Let's vote for the next round's topic! Type 1 for ${options[0].name}, 2 for ${options[1].name}, or 3 for ${options[2].name}! This special question is worth 500 points!`;
   console.log(`🗳️ [BÌNH CHỌN CHỦ ĐỀ] Bắt đầu 12s bình chọn giữa 3 chủ đề: 1: ${options[0].name} | 2: ${options[1].name} | 3: ${options[2].name}`);
 
   io.emit('topicVotingStart', {
@@ -1861,7 +1828,7 @@ function endTopicVoting() {
   nextSpecialCategory = winner.name;
   isSpecial500Round = true;
 
-  const ttsText = `Chủ đề ${winner.name} đã chiến thắng bình chọn với ${winner.votes} phiếu! Xin mời quý vị cùng đến với câu hỏi đặc biệt 500 điểm!`;
+  const ttsText = `Topic ${winner.name} won the vote with ${winner.votes} votes! Here comes the 500-point special question!`;
   console.log(`🎉 [KẾT QUẢ BÌNH CHỌN] Chủ đề chiến thắng: "${winner.name}" (${winner.votes} phiếu) -> Kích hoạt câu hỏi đặc biệt 500đ!`);
 
   io.emit('topicVotingEnd', {
@@ -1999,9 +1966,9 @@ function startNewRound() {
 
   let ttsText = '';
   if (gameState.isSpecial1000) {
-    ttsText = `Vòng ${gameState.round}. Vòng Siêu Thưởng 1.000 điểm! 10 giây đầu tiên ưu tiên riêng cho các Tấm Lòng Vàng trả lời trước! Chủ đề: ${wordObj.category}. Gợi ý là: ${wordObj.hint}`;
+    ttsText = `Round ${gameState.round}. 1,000-point Super Bonus Round! First 10 seconds are reserved for VIP Supporters! Topic: ${wordObj.category}. Hint: ${wordObj.hint}`;
   } else if (gameState.isSpecial500) {
-    ttsText = `Round ${gameState.round}. 500-Point Special Question! Topic: ${wordObj.category}. Hint: ${wordObj.hint}`;
+    ttsText = `Round ${gameState.round}. 500-point Special Question! Topic: ${wordObj.category}. Hint: ${wordObj.hint}`;
   } else if (gameState.round === 1) {
     const round1Scripts = [
       `Phát súng mở màn Vòng 1! Chủ đề: ${wordObj.category}. Gợi ý là: ${wordObj.hint}`,
@@ -2125,7 +2092,7 @@ function handleViewerSkip() {
   const englishMeaningSkip = gameState.currentWord?.meaning || gameState.currentWord?.hint || '';
   const englishPhoneticSkip = gameState.currentWord?.phonetic || gameState.currentWord?.ipa || '';
   const englishExampleSkip = gameState.currentWord?.example || '';
-  const ttsText = `This question has been skipped! The correct answer is: ${fullAnswerSpeak}.`;
+  const ttsText = `Players voted to skip this question! The correct answer is: ${fullAnswerSpeak}.`;
 
   io.emit('roundSkippedByVote', {
     word: gameState.currentWord.word,
@@ -2449,17 +2416,17 @@ function checkGuess(user, text) {
         'Chúc mừng bạn đầu tiên đoán đúng! Vẫn còn cơ hội ghi điểm cho cả nhà, nhanh tay lên nào!',
         'Quá đỉnh! Đã có người vượt ải thành công, mời các cao thủ còn lại cùng lên bảng vàng vòng này nhé!',
         'Một đáp án chuẩn xác vừa xuất hiện! Ai sẽ giành thêm vị trí Top hai và Top ba vòng này đây?',
-        'Đúng rồi nha! Cửa sổ chốt đáp án đã mở, cả phòng mình cùng tăng tốc bình luận nào!'
+        'Correct! The 10-second answer window is open—type your answers fast!'
       ];
       if (playerC1 && playerC2) {
         answerWindowScripts.push(
-          `Chào mừng bạn ${playerC1} và bạn ${playerC2} vừa ghé thăm phòng live! Nhanh tay xem gợi ý và bình luận đáp án để cùng đua top nhé!`,
-          `Xin chào hai bạn ${playerC1} và ${playerC2} mới tham gia kênh nha! Hãy bình luận đáp án ngay để rinh điểm Vua Tiếng Anh cùng mọi người nào!`
+          `Welcome ${playerC1} and ${playerC2} to the stream! Check the hint and type your answer in chat to climb the leaderboard!`,
+          `Hello ${playerC1} and ${playerC2}! Jump right in and comment your answer to earn points!`
         );
       } else if (playerC1) {
         answerWindowScripts.push(
-          `Chào mừng bạn ${playerC1} vừa ghé thăm phòng live! Nhanh tay xem gợi ý và bình luận đáp án để cùng đua top nhé!`,
-          `Xin chào bạn ${playerC1} mới tham gia kênh nha! Hãy bình luận đáp án ngay để rinh điểm Vua Tiếng Anh cùng mọi người nào!`
+          `Welcome ${playerC1} to the live stream! Check the hint and type your answer in chat!`
+          `Hey ${playerC1}, welcome! Comment your answer now to score points!`
         );
       }
       const randomTts = answerWindowScripts[Math.floor(Math.random() * answerWindowScripts.length)];
@@ -2611,18 +2578,18 @@ function finalizeRoundWinners() {
   const winnerName = top1.nickname;
   let ttsText = '';
   if (top1.basePoints >= 500) {
-    ttsText = `Incredible! ${winnerName} took first place on the special question for ${top1.totalPoints} points!`;
+    ttsText = `Unbelievable! ${winnerName} took first place on the special question for ${top1.totalPoints} points!`;
   } else if (top1.streakCount >= 5) {
-    ttsText = `Unstoppable! ${winnerName} leads with a ${top1.streakCount}-win streak, earning ${top1.totalPoints} points!`;
+    ttsText = `Unstoppable! ${winnerName} won with a ${top1.streakCount}-round win streak for ${top1.totalPoints} points!`;
   } else if (top1.streakCount >= 3) {
-    ttsText = `On fire! ${winnerName} hits a ${top1.streakCount}-win streak for ${top1.totalPoints} points!`;
+    ttsText = `On fire! ${winnerName} took first place with a ${top1.streakCount}-round streak and earned ${top1.totalPoints} points!`;
   } else if (top1.streakCount === 2) {
-    ttsText = `Awesome! ${winnerName} starts a 2-win streak and earns ${top1.totalPoints} points!`;
+    ttsText = `Awesome! ${winnerName} won 2 rounds in a row and earned ${top1.totalPoints} points!`;
   } else {
-    ttsText = `Congratulations ${winnerName}! Correct answer for ${top1.totalPoints} points!`;
+    ttsText = `Congratulations ${winnerName} on the correct answer and ${top1.totalPoints} points!`;
   }
   if (roundCorrectWinners.length > 1) {
-    ttsText += ` ${roundCorrectWinners.length} players got it right this round!`;
+    ttsText += ` ${roundCorrectWinners.length} players answered correctly this round!`;
   }
 
   io.emit('roundWon', {
@@ -2699,7 +2666,7 @@ function revealOneHint(donor = null, giftName = '', force = false, skipTts = fal
       giftName: giftName || 'Quà Tặng',
       remainingHidden: unrevealedIndices.length,
       limitReached: true,
-      ttsText: skipTts ? '' : 'Đã mở tối đa gợi ý! Chỉ còn đúng một chữ cái bí mật cuối cùng, ai sẽ là Vua Tiếng Việt?'
+      ttsText: skipTts ? '' : 'Maximum hints revealed! Only one mystery letter remains—who will solve it?'
     };
     console.log(`⚠️ [GIFT HINT] Đã chạm giới hạn giữ chữ bí mật (${unrevealedIndices.length} chữ còn lại)`);
     io.emit('giftHintLimitReached', notifyPayload);
@@ -2724,9 +2691,9 @@ function revealOneHint(donor = null, giftName = '', force = false, skipTts = fal
   let ttsText = '';
   if (!skipTts && donorInfo && donorInfo.nickname !== 'Streamer') {
     if (donorInfo.nickname.includes('Rương') || giftName.includes('Rương') || giftName.includes('Thả Tim')) {
-      ttsText = `Cảm ơn mọi người đã cùng nhau thả tim để mở chữ cái ${rawChars[pickIdx]}!`;
+      ttsText = `Thanks everyone for liking the stream to reveal the letter ${rawChars[pickIdx]}!`;
     } else {
-      ttsText = `Cảm ơn ${donorInfo.nickname} đã tặng ${donorInfo.giftName} mở chữ cái ${rawChars[pickIdx]}!`;
+      ttsText = `Thank you ${donorInfo.nickname} for sending ${donorInfo.giftName} to reveal the letter ${rawChars[pickIdx]}!`;
     }
   }
 
@@ -2799,12 +2766,12 @@ function revealGiftHints(donor = null, giftName = '', diamonds = 1, force = fals
   if (revealedItems.length === 0) {
     if (reachedLimit) {
       const notifyPayload = {
-        message: `Đã mở tối đa gợi ý! Chỉ còn ${remainingHidden} chữ cái bí mật, hãy nhanh tay đoán từ khóa!`,
+        message: `Maximum hints revealed! Only ${remainingHidden} mystery letters remain—guess the word fast!`,
         donor: donorInfo ? donorInfo.nickname : null,
-        giftName: giftName || 'Quà Tặng',
+        giftName: giftName || 'Gift',
         remainingHidden,
         limitReached: true,
-        ttsText: donorInfo ? `Cảm ơn ${donorInfo.nickname} đã tặng ${donorInfo.giftName}! Hiện đã mở tối đa gợi ý, còn đúng ${remainingHidden} chữ cái bí mật cuối cùng!` : 'Đã mở tối đa gợi ý!'
+        ttsText: donorInfo ? `Thank you ${donorInfo.nickname} for sending ${donorInfo.giftName}! Maximum hints reached, ${remainingHidden} mystery letters left!` : 'Maximum hints revealed!'
       };
       console.log(`⚠️ [GIFT HINT] Đã chạm giới hạn giữ chữ bí mật (${remainingHidden} chữ còn lại)`);
       io.emit('giftHintLimitReached', notifyPayload);
@@ -2817,12 +2784,12 @@ function revealGiftHints(donor = null, giftName = '', diamonds = 1, force = fals
   const lettersJoined = revealedItems.map(item => item.letter).join(', ');
   if (donorInfo && donorInfo.nickname !== 'Streamer') {
     if (revealedItems.length === 1) {
-      ttsText = `Cảm ơn ${donorInfo.nickname} đã tặng ${donorInfo.giftName} mở chữ cái ${lettersJoined}!`;
+      ttsText = `Thank you ${donorInfo.nickname} for sending ${donorInfo.giftName} to reveal ${lettersJoined}!`;
     } else {
-      ttsText = `Cảm ơn ${donorInfo.nickname} đã tặng ${donorInfo.giftName} mở tặng ${revealedItems.length} chữ cái: ${lettersJoined}!`;
+      ttsText = `Thank you ${donorInfo.nickname} for sending ${donorInfo.giftName} to reveal ${revealedItems.length} letters: ${lettersJoined}!`;
     }
     if (reachedLimit) {
-      ttsText += ` Đã mở tối đa gợi ý, chỉ còn chữ cái bí mật cuối cùng!`;
+      ttsText += ` Maximum hints reached, only the final mystery letter remains!`;
     }
   }
 
@@ -3042,24 +3009,18 @@ function scheduleReconnect(delay = 5000) {
   }, delay);
 }
 
-function extractYoutubeVideoId(raw = '') {
-  const s = String(raw || '').trim();
-  if (!s) return '';
-  const m = s.match(/(?:v=|\/live\/|\/shorts\/|youtu\.be\/)([A-Za-z0-9_-]{11})/) || s.match(/^([A-Za-z0-9_-]{11})$/);
-  return m ? m[1] : s;
-}
-
-app.post('/api/yt-event', (req, res) => {
+app.post('/api/youtube/event', (req, res) => {
   const ev = req.body || {};
   if (ev.type === 'status') {
+    const vid = String(ev.videoId || '').trim();
+    if (vid) gameState.connectedChannel = `YT:${vid}`;
     gameState.tiktokConnected = !!ev.connected;
-    gameState.tiktokConnecting = false;
-    gameState.tiktokStatusType = ev.connected ? 'connected' : 'offline';
-    gameState.tiktokStatusMsg = ev.message || (ev.connected ? `Connected to YouTube Live (${ev.videoId})` : 'YouTube Live disconnected');
-    if (ev.videoId) gameState.connectedChannel = ev.videoId;
+    gameState.tiktokConnecting = !!ev.connecting;
+    gameState.tiktokStatusType = ev.connected ? 'connected' : (ev.connecting ? 'connecting' : 'disconnected');
+    gameState.tiktokStatusMsg = String(ev.message || (ev.connected ? 'Connected to YouTube Live' : 'YouTube Live disconnected'));
     io.emit('tiktokStatus', {
       connected: gameState.tiktokConnected,
-      connecting: false,
+      connecting: gameState.tiktokConnecting,
       statusType: gameState.tiktokStatusType,
       channel: gameState.connectedChannel,
       msg: gameState.tiktokStatusMsg,
@@ -3067,78 +3028,64 @@ app.post('/api/yt-event', (req, res) => {
     return res.json({ ok: true });
   }
 
-  if (ev.type === 'chat' && ev.comment) {
-    const userObj = {
-      uniqueId: ev.uniqueId || ev.nickname || 'yt_viewer',
-      nickname: ev.nickname || 'YouTube Viewer',
-      avatar: ev.avatar || '',
-    };
-    const txt = String(ev.comment).trim();
-    if (txt.toLowerCase() === '!hint') {
-      // Optional chat hint trigger only if no cooldown spam
-    }
-    checkGuess(userObj, txt);
-    return res.json({ ok: true });
-  }
-
-  if (ev.type === 'gift') {
-    const userObj = {
-      uniqueId: ev.uniqueId || ev.nickname || 'yt_supporter',
-      nickname: ev.nickname || 'Supporter',
-      avatar: ev.avatar || '',
-    };
-    const giftName = ev.giftName || 'Super Chat';
-    const diamondCount = Math.max(1, Number(ev.diamondCount) || 10);
-    const repeatCount = Math.max(1, Number(ev.repeatCount) || 1);
-    const totalDiamonds = diamondCount * repeatCount;
-    recordGiftDonation(userObj, giftName, diamondCount, repeatCount, {});
-    if (giftHintConfig.enabled && totalDiamonds >= giftHintConfig.minDiamonds) {
-      revealGiftHints({ ...userObj, diamonds: totalDiamonds }, giftName, totalDiamonds, false);
-    }
-    if (totalDiamonds >= 10) {
-      addTime(30, `${userObj.nickname} sent ${giftName} (+30s)`);
+  if (ev.type === 'chat') {
+    const uniqueId = String(ev.uniqueId || 'yt_viewer');
+    const nickname = String(ev.nickname || 'YouTube Viewer');
+    const avatar = String(ev.avatar || '');
+    const commentText = String(ev.comment || '').trim();
+    if (commentText) {
+      checkGuess({ uniqueId, nickname, avatar }, commentText);
     }
     return res.json({ ok: true });
   }
 
-  return res.json({ ok: true });
+  if (ev.type === 'superchat') {
+    const uniqueId = String(ev.uniqueId || 'yt_donor');
+    const nickname = String(ev.nickname || 'YouTube Supporter');
+    const avatar = String(ev.avatar || '');
+    const amountStr = String(ev.amountString || 'Super Chat');
+    const amountVal = Math.max(1, Number(ev.amountValue || 1));
+    const diamondCount = Math.max(10, Math.round(amountVal * 50));
+    recordGiftDonation({ uniqueId, nickname, avatar }, `Super Chat (${amountStr})`, diamondCount, 1);
+    return res.json({ ok: true });
+  }
+
+  return res.status(400).json({ ok: false, message: 'Unknown YouTube event type' });
 });
 
-async function connectTikTokLive(videoUrlOrId) {
-  if (reconnectTimer) {
-    clearTimeout(reconnectTimer);
-    reconnectTimer = null;
-  }
-
-  const vid = extractYoutubeVideoId(videoUrlOrId || YOUTUBE_VIDEO_ID || TIKTOK_USERNAME);
-  YOUTUBE_VIDEO_ID = vid;
-  TIKTOK_USERNAME = vid;
-
-  if (!vid) {
+async function connectYouTubeLive(videoUrlOrId) {
+  const raw = String(videoUrlOrId || '').trim();
+  if (!raw) {
     gameState.tiktokConnected = false;
     gameState.tiktokConnecting = false;
     gameState.tiktokStatusType = 'unconfigured';
-    gameState.tiktokStatusMsg = 'YouTube Live URL / Video ID not set';
-    io.emit('tiktokStatus', { connected: false, connecting: false, statusType: 'unconfigured', channel: '', msg: gameState.tiktokStatusMsg });
-    return;
+    gameState.tiktokStatusMsg = 'Waiting for YouTube Live URL / Video ID';
+    io.emit('tiktokStatus', {
+      connected: false,
+      connecting: false,
+      statusType: 'unconfigured',
+      channel: '',
+      msg: gameState.tiktokStatusMsg,
+    });
+    return { ok: false, message: gameState.tiktokStatusMsg };
   }
 
-  gameState.connectedChannel = vid;
+  gameState.connectedChannel = raw;
   gameState.tiktokConnecting = true;
   gameState.tiktokStatusType = 'connecting';
-  gameState.tiktokStatusMsg = `Connecting to YouTube Live (${vid})...`;
+  gameState.tiktokStatusMsg = `Connecting to YouTube Live: ${raw}...`;
   io.emit('tiktokStatus', {
     connected: false,
     connecting: true,
     statusType: 'connecting',
-    channel: vid,
+    channel: gameState.connectedChannel,
     msg: gameState.tiktokStatusMsg,
   });
 
   try {
-    const payload = JSON.stringify({ videoId: vid });
-    await fetchBufferHttp(
-      `${YT_WORKER_URL}/set-video`,
+    const payload = JSON.stringify({ videoInput: raw });
+    const out = await fetchBufferHttp(
+      `${YT_WORKER_URL}/connect`,
       {
         method: 'POST',
         headers: {
@@ -3149,17 +3096,275 @@ async function connectTikTokLive(videoUrlOrId) {
       payload,
       5000
     );
-    console.log(`[YouTube Live] Requested yt_chat_worker to connect to Video ID: ${vid}`);
+    const parsed = JSON.parse(out.buffer.toString('utf8'));
+    if (parsed.videoId) gameState.connectedChannel = `YT:${parsed.videoId}`;
+    return parsed;
   } catch (err) {
+    gameState.tiktokConnecting = false;
+    gameState.tiktokStatusType = 'error';
+    gameState.tiktokStatusMsg = `YouTube worker offline: ${err.message}`;
+    io.emit('tiktokStatus', {
+      connected: false,
+      connecting: false,
+      statusType: 'error',
+      channel: gameState.connectedChannel,
+      msg: gameState.tiktokStatusMsg,
+    });
+    return { ok: false, message: gameState.tiktokStatusMsg };
+  }
+}
+
+async function connectTikTokLive(usernameOrUrl) {
+  return connectYouTubeLive(usernameOrUrl);
+}
+
+async function _legacyConnectTikTokLive(usernameOrUrl) {
+  if (reconnectTimer) {
+    clearTimeout(reconnectTimer);
+    reconnectTimer = null;
+  }
+
+  const cleanUser = resolveTikTokUsername(usernameOrUrl || TIKTOK_USERNAME);
+  if (!cleanUser) {
+    gameState.tiktokStatusType = 'unconfigured';
+    gameState.tiktokStatusMsg = 'Chưa thiết lập kênh TikTok';
+    io.emit('tiktokStatus', { connected: false, connecting: false, statusType: 'unconfigured', channel: '', msg: gameState.tiktokStatusMsg });
+    return;
+  }
+
+  gameState.connectedChannel = '@' + cleanUser;
+  gameState.tiktokConnecting = true;
+  gameState.tiktokStatusType = 'connecting';
+  gameState.tiktokStatusMsg = `Đang kết nối tới @${cleanUser}...`;
+
+  if (tiktokConn) {
+    try {
+      await tiktokConn.disconnect();
+    } catch (_) {}
+    tiktokConn = null;
+  }
+
+  io.emit('tiktokStatus', {
+    connected: false,
+    connecting: true,
+    statusType: 'connecting',
+    channel: gameState.connectedChannel,
+    msg: gameState.tiktokStatusMsg,
+  });
+
+  console.log(`[TikTok Live] Đang kết nối tới phòng @${cleanUser}...`);
+
+  const connectionOptions = {
+    processInitialData: true,
+    fetchRoomInfoOnConnect: false,
+    enableExtendedGiftInfo: false,
+  };
+
+  if (TIKTOK_SESSION_ID) {
+    connectionOptions.sessionId = TIKTOK_SESSION_ID;
+  }
+
+  tiktokConn = new TikTokLiveConnection(cleanUser, connectionOptions);
+
+  tiktokConn.on(ControlEvent.CONNECTED, (roomState) => {
+    gameState.tiktokConnected = true;
+    gameState.tiktokConnecting = false;
+    gameState.tiktokStatusType = 'connected';
+    const roomId = roomState?.roomId || tiktokConn?.roomId || '';
+    gameState.tiktokStatusMsg = `Đã kết nối Live @${cleanUser} (Room ID: ${roomId})`;
+    console.log(`[TikTok Live] ✅ KẾT NỐI THÀNH CÔNG phòng @${cleanUser} (Room ID: ${roomId})! Đang lắng nghe bình luận.`);
+    io.emit('tiktokStatus', {
+      connected: true,
+      connecting: false,
+      statusType: 'connected',
+      channel: gameState.connectedChannel,
+      roomId,
+      msg: gameState.tiktokStatusMsg,
+    });
+  });
+
+  tiktokConn.on(ControlEvent.DISCONNECTED, () => {
     gameState.tiktokConnected = false;
     gameState.tiktokConnecting = false;
     gameState.tiktokStatusType = 'offline';
-    gameState.tiktokStatusMsg = `YouTube worker unavailable (${err.message}). Retrying in 5s...`;
+    gameState.tiktokStatusMsg = `Đã ngắt kết nối @${cleanUser}. Đang kết nối lại sau 5s...`;
+    console.log(`[TikTok Live] Đã ngắt kết nối @${cleanUser}`);
     io.emit('tiktokStatus', {
       connected: false,
       connecting: false,
       statusType: 'offline',
-      channel: vid,
+      channel: gameState.connectedChannel,
+      msg: gameState.tiktokStatusMsg,
+    });
+    scheduleReconnect(5000);
+  });
+
+  tiktokConn.on(ControlEvent.ERROR, (err) => {
+    const errMsg = err?.message || String(err);
+    console.warn(`[TikTok Live Warning]`, errMsg);
+    if (!gameState.tiktokConnected) {
+      gameState.tiktokStatusMsg = `Lỗi kết nối: ${errMsg}`;
+    }
+  });
+
+  tiktokConn.on(WebcastEvent.CHAT, (data) => {
+    const { user, uniqueId, avatar } = extractUserFromEvent(data);
+    const commentText = data?.content || data?.comment || '';
+    if (commentText) {
+      checkGuess({ uniqueId, nickname: user, avatar }, commentText);
+    }
+  });
+
+  tiktokConn.on(WebcastEvent.GIFT, (data) => {
+    const { user, uniqueId, avatar } = extractUserFromEvent(data);
+    const giftObj = data?.gift || data?.giftDetails || {};
+    const giftId = Number(data?.giftId || giftObj?.id || 0);
+    const giftName = giftObj?.name || data?.giftName || (giftId === 7934 ? 'Heart Me' : 'Hoa Hồng');
+    const diamondCount = Math.max(1, Number(giftObj?.diamondCount || data?.diamondCount || 1));
+    const repeatCount = Math.max(1, Number(data?.repeatCount || data?.comboCount || giftObj?.repeat_count || 1));
+
+    // Nhận diện quà tặng dạng combo/streakable (chỉ theo giftType === 1 hoặc cờ combo; không ép mọi quà 1 xu như Heart Me thành combo)
+    const giftType = Number(data?.giftDetails?.giftType ?? giftObj?.type ?? giftObj?.gift_type ?? data?.giftType ?? 0);
+    const isHeartMe = isHeartMeGift(giftName, giftId);
+    const isStreakable = !isHeartMe && (giftType === 1 || giftObj?.combo === true);
+    const rawRepeatEnd = data?.repeatEnd ?? data?.repeat_end ?? giftObj?.repeat_end;
+    const isRepeatEnd = rawRepeatEnd === true || rawRepeatEnd === 1 || rawRepeatEnd === '1';
+
+    // Theo chuẩn tiktok-live-connector:
+    // Nếu là quà combo đang trong tiến trình bấm (chưa kết thúc), bỏ qua để chờ event chốt repeatEnd.
+    if (isStreakable && !isRepeatEnd) {
+      return;
+    }
+
+    const totalDiamonds = diamondCount * repeatCount;
+    const displayGiftName = repeatCount > 1 ? `${repeatCount}x ${giftName}` : giftName;
+
+    console.log(`[Quà tặng] ${user} gửi ${displayGiftName} (${totalDiamonds} xu, giftId=${giftId}, giftType=${giftType}, repeatEnd=${isRepeatEnd})`);
+
+    if (sabotageConfig.enabled && isSabotageCraneGift(giftName, diamondCount)) {
+      const giftUser = { uniqueId, nickname: user, avatar };
+      recordGiftDonation(giftUser, giftName, diamondCount, repeatCount, { skipLeaderboardScore: true, giftId });
+      triggerSabotageResetLeaderboard(giftUser, giftName, totalDiamonds);
+      return;
+    }
+
+    recordGiftDonation({ uniqueId, nickname: user, avatar }, giftName, diamondCount, repeatCount, { giftId });
+
+    if (giftHintConfig.enabled && totalDiamonds >= giftHintConfig.minDiamonds) {
+      revealGiftHints({ uniqueId, nickname: user, avatar, diamonds: totalDiamonds }, giftName, totalDiamonds, false);
+    }
+
+    if (totalDiamonds >= 10) {
+      addTime(30, `${user} tặng ${giftName} (+30s)`);
+    }
+  });
+
+  tiktokConn.on(WebcastEvent.LIKE, (data) => {
+    const count = Number(data?.count || data?.likeCount || 1);
+    const user = extractUserFromEvent(data);
+    onLikeReceived(count, user);
+  });
+
+  const handleFollowEvent = (data) => {
+    const { user, uniqueId, avatar } = extractUserFromEvent(data);
+    onUserFollow({ user, uniqueId, avatar });
+  };
+
+  tiktokConn.on(WebcastEvent.FOLLOW, handleFollowEvent);
+  tiktokConn.on(WebcastEvent.SOCIAL, (data) => {
+    const action = String(data?.action || '');
+    const disp = String(data?.common?.displayText?.displayType || data?.displayType || '').toLowerCase();
+    if (action === '1' || disp.includes('follow')) {
+      handleFollowEvent(data);
+    }
+  });
+
+  tiktokConn.on(WebcastEvent.MEMBER, (data) => {
+    const { user, uniqueId, gifterLevel } = extractUserFromEvent(data);
+    if (user || uniqueId) {
+      const uid = uniqueId || user;
+      const displayName = user || uniqueId;
+      const now = Date.now();
+      recentJoinedViewers = recentJoinedViewers.filter(v => v.uniqueId !== uid);
+      recentJoinedViewers.unshift({
+        uniqueId: uid,
+        nickname: displayName,
+        gifterLevel: gifterLevel || 0,
+        time: now,
+      });
+      if (recentJoinedViewers.length > 10) recentJoinedViewers.pop();
+
+      if (gifterLevel >= HIGH_LEVEL_VIEWER_MIN) {
+        const lastGreet = recentHighLevelGreets.get(uid) || 0;
+        if (now - lastGreet >= HIGH_LEVEL_GREET_COOLDOWN_MS) {
+          recentHighLevelGreets.set(uid, now);
+          if (recentHighLevelGreets.size > 500) {
+            const firstKey = recentHighLevelGreets.keys().next().value;
+            recentHighLevelGreets.delete(firstKey);
+          }
+          const ttsName = sanitizeTtsName(displayName) || displayName;
+          const highLevelScripts = [
+            `Ôi tôi vừa thấy cao thủ cấp ${gifterLevel} bạn ${ttsName} quay lại thì phải! Chào mừng đại cao thủ ghé chơi Vua Tiếng Anh nhé!`,
+            `Á à, phát hiện người chơi hệ kim cương cấp ${gifterLevel} — bạn ${ttsName} vừa bước vào phòng live! Cả nhà cẩn thận kẻo mất top nha!`,
+            `Nhiệt liệt chào đón VIP cấp ${gifterLevel} bạn ${ttsName} đã trở lại phòng live! Nhanh tay gõ đáp án để thể hiện đẳng cấp đi nào!`,
+            `Phòng live hôm nay vinh dự quá, vừa thấy cao thủ cấp ${gifterLevel} bạn ${ttsName} ghé thăm! Thử sức ngay một câu với cả nhà nhé!`,
+            `Ồ hô, hình như đại gia cấp ${gifterLevel} bạn ${ttsName} vừa ghé ngang phòng live! Ngồi xuống làm vài câu Vua Tiếng Anh cùng cả nhà cho vui nhé!`,
+            `Chào mừng nhân vật tầm cỡ cấp ${gifterLevel} bạn ${ttsName} vừa xuất hiện! Hôm nay có định vào lấy luôn ngôi Đại Kiện Tướng không đây?`,
+            `Cả nhà ơi, vừa có cao thủ cấp ${gifterLevel} bạn ${ttsName} đặt chân vào phòng! Ai đang giữ Top một cẩn thận nha, đối thủ nặng ký tới rồi!`,
+            `Xin chào khách quý cấp ${gifterLevel} bạn ${ttsName} vừa quay lại kênh! Mời bạn đọc gợi ý trên màn hình và chốt ngay đáp án đầu tiên nhé!`,
+          ];
+          const ttsText = pickVariedScript('highLevelViewerGreet', highLevelScripts);
+          console.log(`💎 [CHÀO CẤP CAO] ${displayName} (Cấp ${gifterLevel}) vừa vào live -> MC chào ngay!`);
+          io.emit('highLevelViewerGreet', {
+            uniqueId: uid,
+            nickname: displayName,
+            gifterLevel,
+            ttsText,
+          });
+        }
+      }
+    }
+  });
+
+  try {
+    const roomState = await tiktokConn.connect();
+    gameState.tiktokConnected = true;
+    gameState.tiktokConnecting = false;
+    gameState.tiktokStatusType = 'connected';
+    const roomId = roomState?.roomId || tiktokConn?.roomId || '';
+    gameState.tiktokStatusMsg = `Đã kết nối Live @${cleanUser} (Room ID: ${roomId})`;
+    io.emit('tiktokStatus', {
+      connected: true,
+      connecting: false,
+      statusType: 'connected',
+      channel: gameState.connectedChannel,
+      roomId,
+      msg: gameState.tiktokStatusMsg,
+    });
+  } catch (err) {
+    gameState.tiktokConnected = false;
+    gameState.tiktokConnecting = false;
+    const errMsg = err?.message || String(err);
+
+    let statusType = 'offline';
+    if (/sign|403|SignatureError/i.test(errMsg)) {
+      statusType = 'auth_error';
+      gameState.tiktokStatusMsg = `Kênh @${cleanUser} đang phát Live nhưng gặp lỗi bảo mật (403). Đang thử lại sau 5s...`;
+    } else if (/timeout|ECONNRESET|ETIMEDOUT|socket/i.test(errMsg)) {
+      statusType = 'network_error';
+      gameState.tiktokStatusMsg = `Lỗi mạng kết nối @${cleanUser}. Đang thử lại sau 5s...`;
+    } else {
+      gameState.tiktokStatusMsg = `Kênh @${cleanUser} chưa lên sóng Live (${errMsg}). Tự động dò tìm sau 5s...`;
+    }
+
+    gameState.tiktokStatusType = statusType;
+    console.warn(`[TikTok Live] ⚠️ @${cleanUser}: ${errMsg}. Tự động thử lại sau 5s...`);
+    io.emit('tiktokStatus', {
+      connected: false,
+      connecting: false,
+      statusType,
+      channel: gameState.connectedChannel,
+      error: errMsg,
       msg: gameState.tiktokStatusMsg,
     });
     scheduleReconnect(5000);
@@ -3989,16 +4194,11 @@ app.post('/admin/api', (req, res) => {
     const top1Label = `${tier.titlePrefix} ${cleanName}`;
 
     const templates = [
-      `Hôm nay tôi rất vui vì được ${top1Label} quan tâm và tặng quà ủng hộ phiên live! Chân thành cảm ơn tấm lòng của bạn rất nhiều!`,
-      `Oa, thật là hạnh phúc khi nhận quà từ ${top1Label}! Tôi có thêm rất nhiều động lực để tiếp tục live hết mình cùng cả nhà!`,
-      `Xin gửi lời cảm ơn sâu sắc nhất tới ${top1Label} vì đã đồng hành và ưu ái tặng quà cho kênh hôm nay nhé!`,
-      `Mỗi món quà từ ${top1Label} thực sự là nguồn năng lượng cực lớn giúp phòng live của chúng ta sôi động hơn bao giờ hết! Cảm ơn rất nhiều ạ!`,
-      `Không biết nói gì hơn ngoài hai chữ biết ơn! Cảm ơn ${top1Label} đã luôn thương mến, theo dõi và gửi quà cổ vũ cho mình nhé!`,
-      `Nhờ có sự ủng hộ nhiệt tình từ ${top1Label} mà buổi live hôm nay trở nên cực kỳ đáng nhớ! Chúc ${top1Label} luôn vui vẻ, may mắn và chơi game thật thắng lớn!`,
-      `Thật sự rất trân trọng tình cảm và những món quà quý giá mà ${top1Label} vừa gửi tặng! Cảm ơn bạn đã giữ lửa cho phòng live tối nay!`,
-      `Một tràng pháo tay thật lớn dành cho ${top1Label} — người đang dẫn đầu bảng Tấm Lòng Vàng hôm nay! Sự hào phóng của bạn khiến mình vô cùng cảm kích!`,
-      `Cảm ơn ${top1Label} rất nhiều vì đã không ngần ngại gửi quà ủng hộ! Chúc bạn có những giây phút giải trí thật sảng khoái cùng Vua Tiếng Anh!`,
-      `Được ${top1Label} quan tâm và tặng quà thế này thì dù live muộn hơn nữa mình vẫn thấy tràn đầy năng lượng! Cảm ơn ${top1Label} thật nhiều nha!`,
+      `Thank you so much ${top1Label} for your amazing support today!`,
+      `Huge shoutout to ${top1Label} for the generous Super Chat! It keeps the stream going strong!`,
+      `We truly appreciate ${top1Label} for being our #1 Supporter today!`,
+      `Big applause for ${top1Label} at the top of the Supporters Leaderboard!`,
+      `Thanks a ton ${top1Label}! Good luck climbing to #1 on the game leaderboard!`,
     ];
 
     const idxRaw = req.body.templateIndex;
@@ -4047,12 +4247,12 @@ process.on('SIGTERM', cleanupProcess);
 // Start Server & Initial Round
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`====================================================`);
-  console.log(`🎮 Game "Vua Tiếng Việt V2.0" - TikTok Live Interactive`);
+  console.log(`🎮 Game "YouTube English Master" - YouTube Live Interactive`);
   console.log(`📍 Web Display: http://localhost:${PORT}`);
   console.log(`⚙️ Streamer Admin: http://localhost:${PORT}/admin.html`);
-  console.log(`📡 Kênh TikTok mục tiêu: ${gameState.connectedChannel}`);
+  console.log(`📡 YouTube Target: ${YOUTUBE_VIDEO_ID || '(Not configured - set in Admin)'}`);
   console.log(`====================================================`);
 
   startReadyLobby({ isSessionStart: true });
-  connectTikTokLive(TIKTOK_USERNAME);
+  connectYouTubeLive(YOUTUBE_VIDEO_ID || TIKTOK_USERNAME);
 });

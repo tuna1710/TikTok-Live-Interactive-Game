@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Vua Tiếng Việt V2.0 - TikTok Live Interactive Game</title>
+  <title>YouTube English Master - Live Interactive Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -3169,7 +3169,7 @@
       <div class="tts-wave">
         <span></span><span></span><span></span>
       </div>
-      <span id="ttsIndicatorText">🎙️ Đang đọc gợi ý...</span>
+      <span id="ttsIndicatorText">🎙️ Speaking...</span>
     </div>
 
     <!-- Popup Cảm Ơn Follow -->
@@ -3177,9 +3177,9 @@
       <div class="follow-icon-bubble">💖</div>
       <img id="followUserAvatar" class="follow-user-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%23ec4899'/><circle cx='32' cy='24' r='12' fill='%23fef08a'/><path d='M14 54 C14 42, 50 42, 50 54 Z' fill='%23fef08a'/></svg>" alt="" />
       <div class="follow-content">
-        <div class="follow-badge-header">✨ FOLLOWER MỚI ✨</div>
-        <div class="follow-username" id="followUserName">Khán Giả</div>
-        <div class="follow-sub-text">Cảm ơn bạn đã bấm Follow kênh! ❤️</div>
+        <div class="follow-badge-header">✨ NEW SUBSCRIBER ✨</div>
+        <div class="follow-username" id="followUserName">Viewer</div>
+        <div class="follow-sub-text">Thank you for subscribing to the channel! ❤️</div>
       </div>
     </div>
 
@@ -3190,23 +3190,23 @@
         <div class="gh-gift-badge" id="ghGiftBadge">🌹</div>
       </div>
       <div class="gh-info">
-        <div class="gh-tag">🎁 QUÀ TẶNG MỞ CHỮ HINT!</div>
+        <div class="gh-tag">🎁 SUPER CHAT LETTER REVEAL!</div>
         <div class="gh-donor"><span id="ghDonorName">Khán Giả</span> vừa tặng <span id="ghGiftName" style="color:#ffd700;">Hoa Hồng</span></div>
         <div class="gh-unlocked">
-          <span id="ghUnlockedTitle">Đã mở chữ</span>: <span id="ghLetter" class="gh-letter-glow">A</span>
-          <span id="ghRemain" class="gh-remain-badge">(Còn 2 chữ)</span>
+          <span id="ghUnlockedTitle">Revealed</span>: <span id="ghLetter" class="gh-letter-glow">A</span>
+          <span id="ghRemain" class="gh-remain-badge">(2 left)</span>
         </div>
       </div>
     </div>
 
     <div id="audioUnlockBanner" onclick="unlockAudioDirectly()" style="display:none;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg, #ffd700, #ff9800);color:#000;padding:8px 18px;border-radius:24px;font-size:12px;font-weight:800;cursor:pointer;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,0.6);text-align:center;">
-      🔊 Nhấp vào màn hình để BẬT ÂM THANH GAME
+      🔊 Click anywhere on screen to ENABLE GAME AUDIO
     </div>
 
     <!-- Banner Chuỗi Thắng Liên Tiếp (Combo Win Streak) -->
     <div class="streak-ticker-bar" id="streakTickerBar">
       <span id="stbIcon">🔥</span>
-      <span id="stbText">Chuỗi thắng liên tiếp</span>
+      <span id="stbText">Win Streak</span>
     </div>
 
     <!-- Thanh Tiến Trình Rương Kho Báu / Mốc Tim Thả Like (Mục 6) -->
@@ -3219,7 +3219,7 @@
         <div class="lcb-top-row">
           <div class="lcb-title">
             <span class="lcb-heart-pulse">❤️</span>
-            <span>RƯƠNG KHO BÁU TIM</span>
+            <span>COMMUNITY TREASURE CHEST</span>
           </div>
           <div class="lcb-stats" id="lcbStatsText">
             <span id="lcbCurrentLikes">0</span> / <span id="lcbTargetLikes">200</span> tim
@@ -3229,24 +3229,24 @@
           <div class="lcb-progress-fill" id="lcbProgressFill" style="width: 0%;"></div>
         </div>
       </div>
-      <div class="lcb-count-badge" id="lcbCountBadge" title="Số rương đã mở trong phiên">
+      <div class="lcb-count-badge" id="lcbCountBadge" title="Chests opened this session">
         🏆 <span id="lcbChestsOpenedCount">0</span>
       </div>
     </div>
 
-    <!-- V2: Thanh Mục Tiêu Tương Tác Phiên Live (Điểm quà -> Vòng Siêu Thưởng 1.000 pts) -->
+    <!-- V2: Thanh Mục Tiêu Tương Tác Phiên Live (Điểm quà -> Vòng Siêu Thưởng 1.000 điểm) -->
     <div class="gift-goal-bar" id="giftGoalBar">
       <span class="ggb-icon">🎯</span>
       <div class="ggb-content">
         <div class="ggb-top-row">
-          <span>TARGET TƯƠNG TÁC ➜ VÒNG 1.000 ĐIỂM</span>
-          <span><span id="ggbCurrent">0</span> / <span id="ggbTarget">20</span> pts quà</span>
+          <span>COMMUNITY GOAL ➜ 1,000-PT BONUS ROUND</span>
+          <span><span id="ggbCurrent">0</span> / <span id="ggbTarget">20</span> support pts</span>
         </div>
         <div class="ggb-track">
           <div class="ggb-fill" id="ggbFill" style="width: 0%;"></div>
         </div>
       </div>
-      <div class="ggb-badge" id="ggbBadge">🔥 0 vòng</div>
+      <div class="ggb-badge" id="ggbBadge">🔥 0 rounds</div>
     </div>
 
     <!-- Container Tim Bay Khi Thả Like -->
@@ -3258,39 +3258,39 @@
     <div class="info-bar">
       <div class="category-tag">
         <span>🏷️</span>
-        <span id="categoryLabel">Đang tải...</span>
+        <span id="categoryLabel">Loading...</span>
       </div>
       <div class="round-tag">
-        VÒNG <span id="roundNumber">1</span>
+        ROUND <span id="roundNumber">1</span>
       </div>
     </div>
 
     <!-- Huy hiệu Vòng Đặc Biệt 500 Điểm -->
     <div id="special500Banner" class="special-500-banner" style="display:none;">
       <span class="special-star">🌟</span>
-      <span class="special-title">CÂU HỎI ĐẶC BIỆT BÌNH CHỌN: THƯỞNG 500 ĐIỂM!</span>
+      <span class="special-title">VOTED SPECIAL QUESTION: 500 POINTS!</span>
       <span class="special-star">🌟</span>
     </div>
 
     <!-- Gợi ý câu hỏi -->
     <div class="clue-box">
       <span class="clue-icon">💡</span>
-      <span id="clueText">Gợi ý đang tải...</span>
+      <span id="clueText">Loading hint...</span>
     </div>
 
     <!-- Ô Chữ Bị Đảo Lộn -->
     <div class="scramble-section">
-      <div class="scramble-title">🔀 CÁC CHỮ CÁI BỊ ĐẢO LỘN:</div>
+      <div class="scramble-title">🔀 SCRAMBLED LETTERS:</div>
       <div class="scramble-tiles" id="scrambleTiles"></div>
     </div>
 
     <!-- Ô Chữ Cần Đoán (Target Slots) -->
     <div class="target-section">
-      <div class="target-title">🎯 ĐIỀN ĐÁP ÁN ĐÚNG:</div>
+      <div class="target-title">🎯 TYPE YOUR ANSWER IN CHAT:</div>
       <div class="target-slots" id="targetSlots"></div>
       <div id="hiddenCommentAlert" class="hidden-comment-alert" style="display:none;">
-        <div>💡 Câu này hơi khó? Cả nhà có thể đổi sang từ khác nhé!</div>
-        <div class="skip-progress" id="skipVoteProgress">Gõ <b>"bỏ qua"</b> hoặc <b>"skip"</b> để đổi câu • Phiếu bỏ qua: 0/3</div>
+        <div>💡 Too tough? Players can vote to skip to the next question!</div>
+        <div class="skip-progress" id="skipVoteProgress">Type <b>"skip"</b> in chat to vote skip • Votes: 0/3</div>
       </div>
     </div>
 
@@ -3299,15 +3299,15 @@
       <div class="timer-circle" id="timerCircle">
         <span class="timer-icon">⏱️</span>
         <span class="timer-sec" id="timerSec">300</span>
-        <span class="timer-lbl">GIÂY</span>
+        <span class="timer-lbl">SEC</span>
       </div>
     </div>
 
     <!-- Hướng dẫn tương tác -->
     <div class="cta-banner">
-      <div class="cta-item" style="color:#00f2fe;font-weight:700;">💖 <b>Follow = Mở 3 Ô Chữ</b></div>
-      <div class="cta-item highlight-gift">🌹 <b>Flowers = Mở 1 Chữ (<span id="ctaGiftHintPts">+500</span> pts)</b> <span id="giftHintCtaBadge" class="hint-remain-pill">Sẵn sàng</span></div>
-      <div class="cta-item">💬 <b>Bình luận đoán từ</b></div>
+      <div class="cta-item" style="color:#00f2fe;font-weight:700;">🔔 <b>Subscribe &amp; Like!</b></div>
+      <div class="cta-item highlight-gift">💎 <b>Super Chat = Reveal Letters (<span id="ctaGiftHintPts">+500</span> pts)</b> <span id="giftHintCtaBadge" class="hint-remain-pill">Sẵn sàng</span></div>
+      <div class="cta-item">💬 <b>Comment to Guess</b></div>
     </div>
 
     <!-- Khu vực tương tác: Chat guesses & Leaderboard -->
@@ -3316,7 +3316,7 @@
       <div class="panel-box">
         <div class="panel-header">
           <span>💬</span>
-          <span>Bình Luận Trực Tiếp</span>
+          <span>Live Chat</span>
         </div>
         <div class="chat-list" id="chatList"></div>
       </div>
@@ -3324,16 +3324,16 @@
       <!-- Bảng xếp hạng & Vinh danh Tặng Quà (Tabs) -->
       <div class="panel-box">
         <div class="panel-tabs">
-          <div class="panel-tab active" id="tabGuessBtn" onclick="switchRightTab('guess')">🏆 Top Điểm</div>
-          <div class="panel-tab donor-tab" id="tabDonorBtn" onclick="switchRightTab('donor')">💖 Tấm Lòng Vàng</div>
+          <div class="panel-tab active" id="tabGuessBtn" onclick="switchRightTab('guess')">🏆 Top Players</div>
+          <div class="panel-tab donor-tab" id="tabDonorBtn" onclick="switchRightTab('donor')">💖 Supporters</div>
         </div>
         <!-- Tab 1: Top Đoán Đúng -->
         <div class="rank-list" id="rankList">
-          <div style="font-size:10px;color:#888;text-align:center;margin-top:15px;">Chưa có pts</div>
+          <div style="font-size:10px;color:#888;text-align:center;margin-top:15px;">No scores yet</div>
         </div>
         <!-- Tab 2: Top Người Tặng Quà -->
         <div class="donor-list" id="donorList" style="display:none;">
-          <div style="font-size:10px;color:#888;text-align:center;margin-top:15px;">Chưa có người tặng quà</div>
+          <div style="font-size:10px;color:#888;text-align:center;margin-top:15px;">No supporters yet</div>
         </div>
       </div>
     </div>
@@ -3343,14 +3343,14 @@
       <img id="vipGiftAvatar" class="vip-gift-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="avatar" />
       <div>
         <div style="font-size:11px;font-weight:900;color:#ffd700;" id="vipGiftDonor">Tên Khán Giả</div>
-        <div style="font-size:9.5px;color:#fbcfe8;" id="vipGiftDetails">Đã gửi 1 Hoa Hồng (💎 +1 pts quà)</div>
+        <div style="font-size:9.5px;color:#fbcfe8;" id="vipGiftDetails">Đã gửi 1 Hoa Hồng (💎 +1 điểm quà)</div>
       </div>
     </div>
 
     <!-- Bảng Vinh Danh Tặng Quà TikTok (TikTok Live Gift Honor Showcase) -->
     <div id="giftHonorShowcase" class="gift-honor-showcase">
       <div class="ghs-inner-card">
-        <div class="ghs-badge-top">💎 BẢNG VÀNG TRI ÂN TIKTOK 💎</div>
+        <div class="ghs-badge-top">💎 YOUTUBE SUPER CHAT HONOR 💎</div>
         
         <div class="ghs-avatar-area">
           <div class="ghs-avatar-halo"></div>
@@ -3365,7 +3365,7 @@
         </div>
 
         <div class="ghs-gift-announcement" id="ghsGiftAnnouncement">
-          <span>Đã gửi tặng</span>
+          <span>Just sent</span>
           <span class="ghs-highlight" id="ghsGiftAmount">1x</span>
           <span class="ghs-highlight-gold" id="ghsGiftName">Hoa Hồng</span>
         </div>
@@ -3373,11 +3373,11 @@
         <div class="ghs-stats-pills">
           <div class="ghs-pill pill-diamonds" id="ghsDiamondPill">
             <span>💎</span>
-            <span id="ghsDiamondsText">+1 Điểm quà</span>
+            <span id="ghsDiamondsText">+1 Support pt</span>
           </div>
           <div class="ghs-pill pill-rank" id="ghsRankPill">
             <span>🏆</span>
-            <span id="ghsRankText">Top 1 BXH Quà</span>
+            <span id="ghsRankText">Top 1 Supporter</span>
           </div>
           <div class="ghs-pill pill-points" id="ghsPointsPill">
             <span>⭐</span>
@@ -3389,7 +3389,7 @@
 
     <!-- Cảnh báo Phá Hoại: Hạc Giấy 99 xu Reset Bảng Xếp Hạng Điểm -->
     <div id="sabotageAlertBanner" class="sabotage-alert-banner">
-      <div class="sabotage-badge-top">🔄 ĐẢO NGƯỢC LEADERBOARD 🔄</div>
+      <div class="sabotage-badge-top">🔄 LEADERBOARD RESET 🔄</div>
       <div class="sabotage-user-row">
         <img id="sabotageAvatar" class="sabotage-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="Avatar" />
         <div>
@@ -3398,21 +3398,21 @@
         </div>
       </div>
       <div class="sabotage-main-msg">
-        💥 ĐÃ LÀM MỚI TOÀN BỘ LEADERBOARD ĐIỂM VỀ 0!<br/>
-        <span style="font-size:12.5px;color:#fda4af;font-weight:700;">Cuộc đua bắt đầu lại từ đầu!</span>
+        💥 ALL PLAYER SCORES HAVE BEEN RESET TO 0!<br/>
+        <span style="font-size:12.5px;color:#fda4af;font-weight:700;">The race starts fresh!</span>
       </div>
-      <div class="sabotage-sub-note">💎 Bảng Tấm Lòng Vàng vẫn được giữ nguyên!</div>
+      <div class="sabotage-sub-note">💎 Top Supporters leaderboard remains unchanged!</div>
     </div>
 
     <!-- Toast thông báo nổi -->
-    <div class="toast-notice" id="toastNotice">Gợi ý mở chữ!</div>
+    <div class="toast-notice" id="toastNotice">Hint Revealed!</div>
 
     <!-- V2: Banner đếm ngược 10s khi có người đoán đúng đầu tiên -->
     <div class="answer-window-banner" id="answerWindowBanner">
       <div class="aw-countdown" id="awCountdown">10</div>
       <div class="aw-text-wrap">
-        <div class="aw-title" id="awTitle">🎯 ĐÃ CÓ NGƯỜI ĐOÁN ĐÚNG!</div>
-        <div class="aw-sub" id="awSub">Nhanh tay bình luận để giành Top 2 (+100 pts) &amp; Top 3+ (+50 pts)!</div>
+        <div class="aw-title" id="awTitle">🎯 FIRST CORRECT ANSWER!</div>
+        <div class="aw-sub" id="awSub">Type fast for 2nd Place (+100 pts) &amp; 3rd+ (+50 pts)!</div>
       </div>
     </div>
 
@@ -3420,17 +3420,17 @@
     <div class="winner-overlay" id="winnerOverlay">
       <div class="winner-box" id="winnerBox">
         <div class="winner-crown">👑</div>
-        <div class="winner-title" id="winnerTitle">XUẤT SẮC ĐOÁN ĐÚNG!</div>
+        <div class="winner-title" id="winnerTitle">CORRECT ANSWER!</div>
         <div class="winner-name" id="winnerName">Tên Khán Giả</div>
         <div class="winner-answer" id="winnerAnswer">ĐÁP ÁN</div>
-        <div class="winner-pts" id="winnerPts">+200 ĐIỂM CHIẾN THẮNG 🎯</div>
+        <div class="winner-pts" id="winnerPts">+200 VICTORY POINTS 🎯</div>
         <div class="winner-streak-card" id="winnerStreakCard" style="display:none;">
           <div class="ws-header">
             <span id="wsBadge">🔥</span>
             <span id="wsTitle">COMBO THẮNG x2</span>
             <span class="ws-mult-badge" id="wsMult">x1.2</span>
           </div>
-          <div class="ws-detail" id="wsDetail">Gốc 200 pts + Thưởng chuỗi 40 pts</div>
+          <div class="ws-detail" id="wsDetail">Gốc 200 điểm + Thưởng chuỗi 40 điểm</div>
         </div>
         <div class="winner-multi-list" id="winnerMultiList" style="display:none;"></div>
       </div>
@@ -3440,13 +3440,13 @@
     <div class="live-end-overlay" id="liveEndOverlay">
       <div class="live-end-card">
         <div class="live-end-icon">👋👑</div>
-        <div class="live-end-title">CẢM ƠN CẢ NHÀ ĐÃ ĐỒNG HÀNH!</div>
+        <div class="live-end-title">THANK YOU FOR JOINING THE STREAM!</div>
         <div class="live-end-msg" id="liveEndMsg">
           Cảm ơn tất cả mọi người đã đồng hành, thả tim và bình luận thật nhiệt tình trong buổi live hôm nay! Đừng quên bấm Follow kênh để nhận thông báo và hẹn gặp lại cả nhà ở phiên live tiếp theo nhé! Nếu muốn tiếp thêm động lực cho mình lên sóng đều đặn hơn, mọi người ghé qua bio ủng hộ mình nha. Cảm ơn các bạn rất nhiều ạ! Tạm biệt và moa moa!
         </div>
-        <div class="live-end-follow-cta">❤️ BẤM FOLLOW KÊNH &amp; HẸN GẶP LẠI PHIÊN LIVE SAU!</div>
+        <div class="live-end-follow-cta">🔔 SUBSCRIBE &amp; HIT THE BELL FOR THE NEXT LIVE!</div>
         <div class="live-end-top-wrap" id="liveEndTopWrap">
-          <div class="live-end-top-title">🏆 BẢNG VÀNG PHIÊN LIVE HÔM NAY</div>
+          <div class="live-end-top-title">🏆 TODAY'S HALL OF FAME</div>
           <div id="liveEndTopList"></div>
         </div>
       </div>
@@ -3456,9 +3456,9 @@
     <div class="milestone-overlay" id="milestoneOverlay">
       <div class="milestone-fx-layer" id="milestoneFxLayer"></div>
       <div class="milestone-card">
-        <div class="milestone-badge-top">🎖️ BẢNG VÀNG DANH DỰ 🎖️</div>
+        <div class="milestone-badge-top">🎖️ HALL OF FAME 🎖️</div>
         <div class="milestone-trophy">🏆</div>
-        <div class="milestone-honor-title" id="milestoneTitle">GRAND CHAMPION TIẾNG VIỆT</div>
+        <div class="milestone-honor-title" id="milestoneTitle">ENGLISH MASTER CHAMPION</div>
 
         <div class="milestone-avatar-wrap" id="milestoneAvatarWrap">
           <img id="milestoneAvatar" class="milestone-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="avatar" />
@@ -3471,25 +3471,25 @@
         <div class="milestone-stats-box">
           <div class="mstat-item">
             <div class="mstat-val" id="milestoneScore">2.000</div>
-            <div class="mstat-lbl">ĐIỂM CÁN MỐC</div>
+            <div class="mstat-lbl">WINNING SCORE</div>
           </div>
           <div class="mstat-divider"></div>
           <div class="mstat-item">
             <div class="mstat-val" id="milestoneWins">20+</div>
-            <div class="mstat-lbl">CHIẾN THẮNG</div>
+            <div class="mstat-lbl">ROUNDS WON</div>
           </div>
         </div>
 
         <!-- Bảng Vàng Chia Đôi 2 Cột: Top Cao Thủ & Top Nhà Hảo Tâm -->
         <div class="milestone-split-grid">
           <div class="milestone-col-card col-player">
-            <div class="mcol-header">👑 TOP CAO THỦ 👑</div>
+            <div class="mcol-header">👑 TOP PLAYERS 👑</div>
             <div class="mcol-list" id="milestoneTop5List">
               <!-- Render động top 5 cao thủ -->
             </div>
           </div>
           <div class="milestone-col-card col-donor">
-            <div class="mcol-header">💎 TOP NHÀ HẢO TÂM 💎</div>
+            <div class="mcol-header">💎 TOP SUPPORTERS 💎</div>
             <div class="mcol-list" id="milestoneTopDonorsList">
               <!-- Render động top 5 nhà hảo tâm -->
             </div>
@@ -3497,12 +3497,12 @@
         </div>
 
         <div class="milestone-congrats-text">
-          🌟 Chân thành cảm ơn tất cả quý khán giả đã nhiệt tình tham gia và tương tác cùng phòng live! Xin mời mọi người cùng chờ đợi trong sec lát để bước vào màn chơi tiếp theo! 🌟
+          🌟 Thank you everyone for playing and cheering in the chat! A brand new match will start in just a moment! 🌟
         </div>
 
         <!-- Mục 4: Tương tác 1: Ném cà chua, 2: Tặng hoa -->
         <div class="milestone-reaction-bar" id="milestoneReactionBar">
-          <div class="mreact-prompt">💬 Bình luận: <b>1</b> 🍅 Ném cà chua &nbsp;|&nbsp; <b>2</b> 💐 Tặng hoa</div>
+          <div class="mreact-prompt">💬 Comment: <b>1</b> 🍅 Throw Tomato &nbsp;|&nbsp; <b>2</b> 💐 Send Flowers</div>
           <div class="mreact-counters">
             <span class="mreact-pill tomato">🍅 <span id="mTomatoCount">0</span></span>
             <span class="mreact-pill flower">💐 <span id="mFlowerCount">0</span></span>
@@ -3512,8 +3512,8 @@
         <div class="milestone-screenshot-cta">
           <div class="camera-icon-anim">📸</div>
           <div class="cta-text-group">
-            <div class="cta-title">🔥 GAME CHƯA KẾT THÚC ĐÂU! MỌI NGƯỜI Ở LẠI NHÉ!</div>
-            <div class="cta-sub">Chờ khởi động phiên mới sau: <span id="milestoneCountdown" class="countdown-highlight">20s</span></div>
+            <div class="cta-title">🔥 THE STREAM IS NOT OVER! STAY TUNED!</div>
+            <div class="cta-sub">Next match starts in: <span id="milestoneCountdown" class="countdown-highlight">20s</span></div>
           </div>
         </div>
       </div>
@@ -3522,9 +3522,9 @@
     <!-- Siêu Vinh Danh Nhà Hảo Tâm Tặng Quà Nhiều (Bảng Vàng Tri Ân) -->
     <div class="donor-honor-overlay" id="donorHonorOverlay">
       <div class="donor-honor-card">
-        <div class="donor-badge-top">💎 BẢNG VÀNG TRI ÂN NHÀ HẢO TÂM 💎</div>
+        <div class="donor-badge-top">💎 TOP SUPPORTERS HONOR 💎</div>
         <div class="donor-trophy">👑</div>
-        <div class="donor-honor-title" id="donorHonorTitle">QUÁN QUÂN TƯƠNG TÁC</div>
+        <div class="donor-honor-title" id="donorHonorTitle">TOP SUPPORTER</div>
 
         <div class="donor-avatar-wrap">
           <img id="donorHonorAvatar" class="donor-honor-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="avatar" />
@@ -3537,32 +3537,32 @@
         <div class="donor-stats-box">
           <div class="dstat-item">
             <div class="dstat-val" id="donorHonorDiamonds">500</div>
-            <div class="dstat-lbl">ĐIỂM ỦNG HỘ 💎</div>
+            <div class="dstat-lbl">SUPPORT PTS 💎</div>
           </div>
           <div class="dstat-divider"></div>
           <div class="dstat-item">
             <div class="dstat-val" id="donorHonorGiftCount">5+</div>
-            <div class="dstat-lbl">LƯỢT TẶNG QUÀ 🎁</div>
+            <div class="dstat-lbl">SUPER CHATS 🎁</div>
           </div>
         </div>
 
         <!-- Bảng Vàng Top 5 Nhà Hảo Tâm Tặng Quà Nhiều Nhất -->
         <div class="donor-top5-card">
-          <div class="dtop5-header">💖 TOP 5 NHÀ HẢO TÂM HÀNG ĐẦU 💖</div>
+          <div class="dtop5-header">💖 TOP 5 SUPPORTERS 💖</div>
           <div class="dtop5-list" id="donorTop5List">
             <!-- Render động danh sách top 5 donors -->
           </div>
         </div>
 
         <div class="donor-congrats-text">
-          ✨ Tri ân tấm lòng vàng của các nhà hảo tâm đã ủng hộ kênh! ✨
+          ✨ Thank you to our amazing supporters for keeping the stream alive! ✨
         </div>
 
         <div class="donor-screenshot-cta">
           <div class="camera-icon-anim">📸</div>
           <div class="cta-text-group">
-            <div class="cta-title">HÃY CHỤP MÀN HÌNH ĐỂ LƯU KỶ NIỆM!</div>
-            <div class="cta-sub">Thời gian lưu lại: <span id="donorHonorCountdown" class="countdown-highlight">20s</span></div>
+            <div class="cta-title">TAKE A SCREENSHOT TO REMEMBER THIS MOMENT!</div>
+            <div class="cta-sub">Closing in: <span id="donorHonorCountdown" class="countdown-highlight">20s</span></div>
           </div>
         </div>
       </div>
@@ -3573,25 +3573,25 @@
       <div class="chest-open-card" onclick="event.stopPropagation()">
         <div class="chest-rays"></div>
         <div class="chest-emoji-large" id="chestEmojiLarge">🎁</div>
-        <div class="chest-congrats-title">🎉 MỞ RƯƠNG KHO BÁU THÀNH CÔNG! 🎉</div>
+        <div class="chest-congrats-title">🎉 TREASURE CHEST UNLOCKED! 🎉</div>
         <div class="chest-sub-desc">
-          Cả phòng đã chung sức thả đủ <span style="color:#ffd700;font-weight:900;" id="chestLikesThreshold">200</span> Tim!
+          The community reached <span style="color:#ffd700;font-weight:900;" id="chestLikesThreshold">200</span> points!
         </div>
         <div class="chest-rewards-grid" id="chestRewardsGrid">
           <!-- Render danh sách phần thưởng mở rương -->
         </div>
-        <button class="chest-close-btn" onclick="closeChestOverlay()">❤️ TIẾP TỤC THẢ TIM</button>
+        <button class="chest-close-btn" onclick="closeChestOverlay()">❤️ KEEP PLAYING</button>
       </div>
     </div>
 
     <!-- Modal Bình Chọn Chủ Đề (Cứ 15 câu 1 lần -> Thưởng 500đ) -->
     <div id="topicVoteOverlay" class="topic-vote-overlay">
       <div class="topic-vote-card">
-        <div class="vote-badge-top">🗳️ VÒNG KHÁN GIẢ BÌNH CHỌN 🗳️</div>
-        <div class="vote-main-title">CHỌN TOPIC CÂU TIẾP THEO</div>
+        <div class="vote-badge-top">🗳️ AUDIENCE TOPIC VOTE 🗳️</div>
+        <div class="vote-main-title">PICK THE NEXT QUESTION TOPIC</div>
         <div class="vote-sub-desc">
-          Bình luận <b style="color:#00f2fe;">1</b>, <b style="color:#ffd700;">2</b> hoặc <b style="color:#ff007f;">3</b> ngay trên Live!
-          <div><span class="vote-reward-pill">🌟 CÂU HỎI ĐƯỢC CHỌN THƯỞNG 500 ĐIỂM! 🌟</span></div>
+          Comment <b style="color:#00f2fe;">1</b>, <b style="color:#ffd700;">2</b> or <b style="color:#ff007f;">3</b> in the live chat!
+          <div><span class="vote-reward-pill">🌟 BONUS QUESTION WORTH 500 POINTS! 🌟</span></div>
         </div>
         <div class="vote-timer-wrap">
           <div class="vote-timer-circle" id="voteTimerCircle">
@@ -3605,9 +3605,9 @@
         </div>
 
         <div id="voteWinnerBox" class="vote-winner-box" style="display:none;">
-          <div class="vote-winner-cheer">🎉 TOPIC CHIẾN THẮNG 🎉</div>
+          <div class="vote-winner-cheer">🎉 WINNING TOPIC 🎉</div>
           <div class="vote-winner-name" id="voteWinnerName">...</div>
-          <div class="vote-winner-sub">Chuẩn bị đến với câu hỏi đặc biệt 500 pts!</div>
+          <div class="vote-winner-sub">Get ready for the 500-point bonus question!</div>
         </div>
       </div>
     </div>
@@ -3615,55 +3615,55 @@
     <!-- Modal Bảng Luật Chơi & Điểm Danh 5 Người Sẵn Sàng Bắt Đầu Game Mới -->
     <div id="readyLobbyOverlay" class="ready-lobby-overlay">
       <div class="ready-lobby-card">
-        <div class="ready-badge-top">📢 VÁN GAME MỚI SẮP BẮT ĐẦU</div>
-        <div class="ready-main-title">📜 BẢNG HOW TO PLAY ENGLISH MASTER</div>
-        <div class="ready-sub-title">Đọc kỹ luật chơi &amp; bình luận để pts danh sẵn sàng!</div>
+        <div class="ready-badge-top">📢 NEW MATCH STARTING SOON</div>
+        <div class="ready-main-title">📜 ENGLISH MASTER RULES</div>
+        <div class="ready-sub-title">Read the rules &amp; comment to check in!</div>
 
         <div class="ready-rules-box">
-          <div class="ready-rules-header">⚡ Luật Chơi Nhanh ⚡</div>
+          <div class="ready-rules-header">⚡ Quick Rules ⚡</div>
           <div class="ready-rule-item">
             <span class="ready-rule-icon">🇬🇧</span>
-            <span><b>Đoán từ &amp; Trắc nghiệm:</b> Bình luận đáp án tiếng Anh (hoặc A/B/C/D) đúng theo Chủ đề &amp; Gợi ý.</span>
+            <span><b>Guess &amp; Quiz:</b> Type the English word or A/B/C/D answer in chat based on the topic &amp; hint.</span>
           </div>
           <div class="ready-rule-item">
             <span class="ready-rule-icon">🏆</span>
-            <span><b>Điểm &amp; Chuỗi thắng:</b> Đúng được <b>+100đ</b> (câu đặc biệt <b>+500đ / +1.000đ</b>). Trả lời đúng liên tiếp được <b>nhân pts Chuỗi Thắng</b>!</span>
+            <span><b>Points &amp; Streaks:</b> 1st place gets <b>+200 pts</b>, 2nd <b>+100</b>, 3rd+ <b>+50</b>! Win streaks multiply your score!</span>
           </div>
           <div class="ready-rule-item">
             <span class="ready-rule-icon">👑</span>
-            <span><b>Mục tiêu chiến thắng:</b> Người đầu tiên chạm mốc <b id="readyWinTargetLabel" style="color:#fde047;">2.000 pts</b> sẽ giành ngôi <b>Đại Kiện Tướng</b>!</span>
+            <span><b>Victory Goal:</b> First player to reach <b id="readyWinTargetLabel" style="color:#fde047;">2,000 points</b> becomes the <b>English Master Champion</b>!</span>
           </div>
           <div class="ready-rule-item">
             <span class="ready-rule-icon">🎁</span>
-            <span><b>Hỗ trợ &amp; Tương tác:</b> Thả tim mở Rương Kho Báu; Follow hoặc tặng quà để mở gợi ý &amp; ghi danh Bảng Vàng!</span>
+            <span><b>Support &amp; Super Chat:</b> Super Chats reveal hint letters &amp; grant VIP score multipliers!</span>
           </div>
         </div>
 
         <div class="ready-cta-banner">
-          💬 Bình luận <b>"Sẵn sàng"</b>, <b>"SS"</b> hoặc số <b>"1"</b> để tham gia!
+          💬 Type <b>"Ready"</b> or <b>"1"</b> in chat to join!
         </div>
 
         <div class="ready-progress-head">
-          <span class="ready-count-pill">✋ Đã sẵn sàng: <span id="readyCountNum">0</span> / <span id="readyRequiredNum">5</span></span>
-          <span class="ready-remain-pill" id="readyRemainText">Còn 5 bạn nữa để bắt đầu!</span>
+          <span class="ready-count-pill">✋ Ready: <span id="readyCountNum">0</span> / <span id="readyRequiredNum">5</span></span>
+          <span class="ready-remain-pill" id="readyRemainText">5 more players needed to start!</span>
         </div>
         <div class="ready-progress-track">
           <div class="ready-progress-fill" id="readyProgressFill"></div>
         </div>
 
         <div id="readyThankStatus" style="font-size:11.5px; font-weight:700; color:#86efac; margin:4px 0 6px; min-height:16px;">
-          ⏳ Đang chờ người chơi đầu tiên bình luận sẵn sàng...
+          ⏳ Waiting for the first player to type Ready...
         </div>
 
         <div class="ready-slots-grid" id="readySlotsGrid"></div>
 
         <div id="readyStartingBanner" class="ready-starting-banner">
-          🚀 ĐỦ NGƯỜI SẴN SÀNG! GAME BẮT ĐẦU NGAY...
+          🚀 ALL PLAYERS READY! GAME STARTING NOW...
         </div>
       </div>
     </div>
 
-    <div class="policy-disclaimer">🎮 Trò chơi đố chữ giải trí tương tác • Điểm số chỉ dùng xếp hạng vui vẻ, không quy đổi giá trị</div>
+    <div class="policy-disclaimer">🎮 Interactive English Word Game • Points are for fun leaderboard ranking only</div>
   </div>
 
   <script>
@@ -3706,7 +3706,7 @@
       }
       const btn = document.getElementById('btnSoundToggle');
       if (btn) {
-        btn.textContent = soundEnabled ? '🔊 Âm thanh' : '🔇 Tắt tiếng';
+        btn.textContent = soundEnabled ? '🔊 Sound' : '🔇 Muted';
         btn.style.color = soundEnabled ? (unlocked ? '#00e676' : '#ffd700') : '#888';
         btn.style.borderColor = soundEnabled ? (unlocked ? 'rgba(0,230,118,0.4)' : 'rgba(255,215,0,0.4)') : '#555';
       }
@@ -3948,10 +3948,10 @@
         if (!this.toggleBtn) return;
         if (this.enabled) {
           this.toggleBtn.className = 'btn-tts-toggle';
-          this.toggleBtn.textContent = '🎙️ Giọng đọc: BẬT';
+          this.toggleBtn.textContent = '🎙️ Voice: ON';
         } else {
           this.toggleBtn.className = 'btn-tts-toggle off';
-          this.toggleBtn.textContent = '🔇 Giọng đọc: TẮT';
+          this.toggleBtn.textContent = '🔇 Voice: OFF';
         }
       }
 
@@ -4080,7 +4080,7 @@
           this.stop();
         }
 
-        const safeLang = lang === 'vi' ? 'vi' : 'en';
+        const safeLang = lang === 'en' ? 'en' : 'vi';
         const segments = this.splitBilingualSegments(clean, safeLang);
         for (const seg of segments) {
           const chunks = this.splitIntoChunks(seg.text, 160);
@@ -4235,13 +4235,13 @@
       if (!name || !val) return;
 
       if (!topDonor || !topDonor.nickname || topDonor.diamonds <= 0) {
-        name.textContent = 'Chưa có người tặng quà';
-        val.textContent = '💎 0 pts quà';
+        name.textContent = 'No supporters yet';
+        val.textContent = '💎 0 pts';
         return;
       }
 
       name.textContent = topDonor.nickname || topDonor.uniqueId;
-      val.textContent = `💎 ${(topDonor.diamonds || 0).toLocaleString('vi-VN')} pts quà`;
+      val.textContent = `💎 ${(topDonor.diamonds || 0).toLocaleString('en-US')} pts`;
       const fallbackAvt = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(topDonor.uniqueId || 'donor')}`;
       if (avt) {
         avt.src = topDonor.avatar || fallbackAvt;
@@ -4272,7 +4272,7 @@
     function updateDonorLeaderboard(list) {
       if (!donorList) return;
       if (!list || list.length === 0) {
-        donorList.innerHTML = '<div style="font-size:10px;color:#888;text-align:center;margin-top:15px;">Chưa có người tặng quà</div>';
+        donorList.innerHTML = '<div style="font-size:10px;color:#888;text-align:center;margin-top:15px;">No supporters yet</div>';
         updateTopDonorTicker(null);
         return;
       }
@@ -4313,7 +4313,7 @@
       const displayDonorName = donor.nickname || donor.uniqueId || 'Nhà Hảo Tâm';
 
       vipGiftDonor.textContent = tier.minDiamonds >= 20 ? `${tier.titlePrefix} ${displayDonorName}` : displayDonorName;
-      vipGiftDetails.textContent = `Tặng ${repeats > 1 ? repeats + ' ' : ''}${giftName} (💎 +${diamonds} pts quà)`;
+      vipGiftDetails.textContent = `Sent ${repeats > 1 ? repeats + ' ' : ''}${giftName} (💎 +${diamonds} pts)`;
       const fallbackAvt = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(donor.uniqueId || 'donor')}`;
       vipGiftAvatar.src = donor.avatar || fallbackAvt;
       vipGiftAvatar.onerror = () => { vipGiftAvatar.src = fallbackAvt; };
@@ -4429,16 +4429,16 @@
       }
 
       if (diamondsTextEl) {
-        diamondsTextEl.textContent = `+${diamonds.toLocaleString('vi-VN')} Điểm quà (Tổng: ${totalDiamonds.toLocaleString('vi-VN')})`;
+        diamondsTextEl.textContent = `+${diamonds.toLocaleString('en-US')} Support pts (Total: ${totalDiamonds.toLocaleString('en-US')})`;
       }
 
       if (rankTextEl) {
-        rankTextEl.textContent = `Top #${rank} BXH Quà`;
+        rankTextEl.textContent = `Top #${rank} Supporter`;
       }
 
       if (pointsTextEl) {
         if (giftPoints > 0) {
-          pointsTextEl.textContent = `+${giftPoints.toLocaleString('vi-VN')}đ`;
+          pointsTextEl.textContent = `+${giftPoints.toLocaleString('en-US')} pts`;
           if (pointsPill) pointsPill.style.display = 'inline-flex';
         } else if (pointsPill) {
           pointsPill.style.display = 'none';
@@ -4536,11 +4536,11 @@
         });
       } else if (questionType === 'listening') {
         if (scrambleTitleElem) {
-          scrambleTitleElem.textContent = '🎧 NGHE PHÁT ÂM TIẾNG ANH & GÕ LẠI TỪ ĐÚNG:';
+          scrambleTitleElem.textContent = '🎧 LISTEN & TYPE THE ENGLISH WORD:';
         }
         const listenBox = document.createElement('div');
         listenBox.style.cssText = 'padding: 14px 20px; border-radius: 14px; background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(56,189,248,0.18)); border: 1.5px solid #34d399; color: #ecfdf5; font-weight: 800; font-size: 15px; text-align: center; width: 100%; box-shadow: 0 0 18px rgba(16,185,129,0.25);';
-        listenBox.innerHTML = '🔊 Hãy lắng nghe MC phát âm tiếng Anh và gõ lại đáp án chính xác!';
+        listenBox.innerHTML = '🔊 Listen carefully and type the exact English word in chat!';
         scrambleTiles.appendChild(listenBox);
       } else {
         if (scrambleTitleElem) {
@@ -4579,7 +4579,7 @@
       if (options && options.length > 0) {
         const promptPill = document.createElement('div');
         promptPill.style.cssText = 'padding: 10px 18px; border-radius: 12px; background: rgba(37,99,235,0.22); border: 1.5px solid rgba(96,165,250,0.6); color: #dbeafe; font-weight: 800; font-size: 14px; text-align: center;';
-        promptPill.textContent = '🎯 Bình luận A, B, C, D hoặc gõ đáp án đúng!';
+        promptPill.textContent = '🎯 Comment A, B, C, D or the full answer!';
         targetSlots.appendChild(promptPill);
         return;
       }
@@ -4628,13 +4628,13 @@
       }
 
       icon.textContent = streak.streakBadge || '🔥';
-      text.textContent = `CHUỖI BẤT BẠI: ${streak.nickname} thắng x${streak.count} liên tiếp! (x${streak.multiplier} pts)`;
+      text.textContent = `UNSTOPPABLE STREAK: ${streak.nickname} x${streak.count} wins! (x${streak.multiplier} pts)`;
       banner.className = `streak-ticker-bar show streak-${streak.flameLevel || 'hot'}`;
     }
 
     function updateLeaderboard(list) {
       if (!list || list.length === 0) {
-        rankList.innerHTML = '<div style="font-size:10px;color:#888;text-align:center;margin-top:15px;">Chưa có pts</div>';
+        rankList.innerHTML = '<div style="font-size:10px;color:#888;text-align:center;margin-top:15px;">No scores yet</div>';
         return;
       }
       const medals = ['🥇', '🥈', '🥉', '4', '5', '6', '7', '8', '9', '10'];
@@ -4705,7 +4705,7 @@
         channelBadge.style.borderColor = 'rgba(255, 215, 0, 0.5)';
         channelBadge.style.color = '#ffd700';
         if (channelDot) channelDot.style.background = '#ffd700';
-        channelBadge.title = status.msg || 'Đang kết nối...';
+        channelBadge.title = status.msg || 'Connecting...';
       } else if (status.statusType === 'auth_error') {
         channelBadge.style.background = 'rgba(249, 115, 22, 0.2)';
         channelBadge.style.borderColor = 'rgba(249, 115, 22, 0.6)';
@@ -4723,7 +4723,7 @@
         channelBadge.style.borderColor = 'rgba(239, 68, 68, 0.5)';
         channelBadge.style.color = '#ef4444';
         if (channelDot) channelDot.style.background = '#ef4444';
-        channelBadge.title = status.msg || 'Chưa lên sóng Live (Đang tự động thử lại)';
+        channelBadge.title = status.msg || 'Waiting for YouTube Live connection';
       }
     }
 
@@ -4734,7 +4734,7 @@
       if (active) {
         alertEl.style.display = 'block';
         if (progEl) {
-          progEl.innerHTML = `Gõ <b>"bỏ qua"</b> hoặc <b>"skip"</b> để đổi câu • Phiếu bỏ qua: <b>${votes}/${required}</b>`;
+          progEl.innerHTML = `Type <b>"skip"</b> in chat to vote skip • Votes: <b>${votes}/${required}</b>`;
         }
       } else {
         alertEl.style.display = 'none';
@@ -4751,12 +4751,12 @@
         s500.style.display = 'flex';
         if (t) {
           t.textContent = priorityLeft > 0
-            ? `🔒 10s ƯU TIÊN TOP SUPPORTERS (còn ${priorityLeft}s — Chỉ người tặng quà được đoán trước!)`
-            : `🔥 VÒNG SIÊU THƯỞNG 1.000 ĐIỂM! (Tấm Lòng Vàng tối thiểu 500đ • Top 2: 200đ • Top 3+: 100đ)`;
+            ? `🔒 10s ƯU TIÊN TẤM LÒNG VÀNG (còn ${priorityLeft}s — Chỉ người tặng quà được đoán trước!)`
+            : `🔥 1,000-PT SUPER BONUS ROUND! (VIP Supporters min 500 pts • 2nd: 200 • 3rd+: 100)`;
         }
       } else if (isSpecial500) {
         s500.style.display = 'flex';
-        if (t) t.textContent = 'CÂU HỎI ĐẶC BIỆT BÌNH CHỌN: THƯỞNG 500 ĐIỂM!';
+        if (t) t.textContent = 'VOTED SPECIAL QUESTION: 500 POINTS!';
       } else {
         s500.style.display = 'none';
       }
@@ -4766,8 +4766,8 @@
     socket.on('gameState', state => {
       window._hasOptions = (state.options && state.options.length > 0);
       roundNumber.textContent = state.round || 1;
-      categoryLabel.textContent = state.category || 'Đố Vui';
-      clueText.textContent = state.hint || 'Hãy nhìn kỹ các chữ cái bị xáo trộn và bình luận!';
+      categoryLabel.textContent = state.category || 'English Quiz';
+      clueText.textContent = state.hint || 'Check the clue and type your answer in chat!';
       timerSec.textContent = state.timeLeft;
       channelName.textContent = state.connectedChannel || '@vuatiengviet171095';
       renderScramble(state.scrambledLetters || [], state.options || [], state.questionType || '');
@@ -4849,13 +4849,13 @@
       const badge = document.getElementById('giftHintCtaBadge');
       if (!badge) return;
       if (canRevealMore === false || (remainingHidden !== undefined && remainingHidden <= 1)) {
-        badge.textContent = 'Đã mở tối đa!';
+        badge.textContent = 'Max hints!';
         badge.classList.add('limit');
       } else if (remainingHidden !== undefined && remainingHidden > 1) {
-        badge.textContent = `Còn ${remainingHidden - 1} chữ`;
+        badge.textContent = `${remainingHidden - 1} left`;
         badge.classList.remove('limit');
       } else {
-        badge.textContent = 'Sẵn sàng';
+        badge.textContent = 'Ready';
         badge.classList.remove('limit');
       }
     }
@@ -4888,7 +4888,7 @@
       }
 
       const donor = data.donor || {};
-      donorName.textContent = donor.nickname || donor.user || donor.uniqueId || 'Khán Giả';
+      donorName.textContent = donor.nickname || donor.user || donor.uniqueId || 'Supporter';
       const fallbackAvt = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(donor.uniqueId || 'donor')}`;
       avt.src = donor.avatar || fallbackAvt;
       avt.onerror = () => { avt.src = fallbackAvt; };
@@ -4917,9 +4917,9 @@
       }
 
       if (data.canRevealMore && data.remainingHidden >= 1) {
-        remain.textContent = `(Còn ${data.remainingHidden} chữ)`;
+        remain.textContent = `(${data.remainingHidden} left)`;
       } else {
-        remain.textContent = '(Đã mở tối đa!)';
+        remain.textContent = '(Max hints!)';
       }
 
       card.classList.add('show');
@@ -4969,7 +4969,7 @@
         return;
       }
 
-      name.textContent = data.user?.nickname || data.user?.uniqueId || 'Khán Giả';
+      name.textContent = data.user?.nickname || data.user?.uniqueId || 'Viewer';
       const fallbackAvt = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(data.user?.uniqueId || 'follower')}`;
       avt.src = data.user?.avatar || fallbackAvt;
       avt.onerror = () => { avt.src = fallbackAvt; };
@@ -4978,9 +4978,9 @@
       if (sub) {
         const count = data.revealedLetters?.length;
         if (count > 0) {
-          sub.textContent = `Đã mở tặng phòng live ${count} chữ cái gợi ý! 🎁`;
+          sub.textContent = `Revealed ${count} hint letters for everyone! 🎁`;
         } else {
-          sub.textContent = `Cảm ơn bạn đã bấm Follow kênh! ❤️`;
+          sub.textContent = `Thank you for subscribing! ❤️`;
         }
       }
 
@@ -5087,11 +5087,11 @@
                 <span class="dtop5-medal">${medals[idx] || (idx + 1)}</span>
                 <span class="dtop5-name">${p.nickname || p.uniqueId}</span>
               </div>
-              <div class="dtop5-score">💎 ${(p.diamonds || 0).toLocaleString('vi-VN')} pts quà</div>
+              <div class="dtop5-score">💎 ${(p.diamonds || 0).toLocaleString('en-US')} pts</div>
             </div>
           `).join('');
         } else {
-          dTop5List.innerHTML = '<div style="font-size:10px;color:#fce7f3;text-align:center;padding:4px;">Chưa có dữ liệu quà tặng</div>';
+          dTop5List.innerHTML = '<div style="font-size:10px;color:#fce7f3;text-align:center;padding:4px;">No supporters yet</div>';
         }
       }
 
@@ -5309,7 +5309,7 @@
     socket.on('topicVotingEnd', data => {
       if (data.winner) {
         if (voteWinnerBox && voteWinnerName) {
-          voteWinnerName.textContent = `${data.winner.name} (${data.winner.votes} phiếu)`;
+          voteWinnerName.textContent = `${data.winner.name} (${data.winner.votes} votes)`;
           voteWinnerBox.style.display = 'block';
         }
       }
@@ -5369,7 +5369,7 @@
       const pct = Math.min(100, Math.round((readyCount / required) * 100));
 
       if (readyWinTargetLabel && data.winScoreTarget) {
-        readyWinTargetLabel.textContent = `${Number(data.winScoreTarget).toLocaleString('vi-VN')} pts`;
+        readyWinTargetLabel.textContent = `${Number(data.winScoreTarget).toLocaleString('en-US')} points`;
       }
       if (readyCountNum) readyCountNum.textContent = readyCount;
       if (readyRequiredNum) readyRequiredNum.textContent = required;
@@ -5377,24 +5377,24 @@
 
       if (readyRemainText) {
         if (remaining <= 0) {
-          readyRemainText.textContent = 'Đã đủ người! Chuẩn bị vào game!';
+          readyRemainText.textContent = 'All players ready! Starting soon!';
           readyRemainText.style.color = '#4ade80';
         } else if (remaining === 1) {
-          readyRemainText.textContent = 'Còn 1 bạn nữa chưa sẵn sàng!';
+          readyRemainText.textContent = '1 more player needed!';
           readyRemainText.style.color = '#fbbf24';
         } else {
-          readyRemainText.textContent = `Còn ${remaining} bạn nữa chưa sẵn sàng!`;
+          readyRemainText.textContent = `${remaining} more players needed!`;
           readyRemainText.style.color = '#fbbf24';
         }
       }
 
       if (readyThankStatus) {
         if (readyCount === 0) {
-          readyThankStatus.textContent = '⏳ Đang chờ người chơi đầu tiên bình luận sẵn sàng...';
+          readyThankStatus.textContent = '⏳ Waiting for the first player to type Ready...';
           readyThankStatus.style.color = '#cbd5e1';
         } else {
           const namesText = formatReadyNamesText(users);
-          readyThankStatus.textContent = `✨ Cảm ơn ${namesText} đã sẵn sàng!`;
+          readyThankStatus.textContent = `✨ Thanks ${namesText} for getting ready!`;
           readyThankStatus.style.color = '#86efac';
         }
       }
@@ -5403,7 +5403,7 @@
         const isStartingNow = !!data.isStarting || remaining <= 0;
         readyStartingBanner.classList.toggle('show', isStartingNow);
         if (!isStartingNow) {
-          readyStartingBanner.textContent = '🚀 ĐỦ NGƯỜI SẴN SÀNG! GAME BẮT ĐẦU NGAY...';
+          readyStartingBanner.textContent = '🚀 ALL PLAYERS READY! GAME STARTING NOW...';
         }
       }
 
@@ -5425,7 +5425,7 @@
             slotsHtml += `
               <div class="ready-slot">
                 <div class="ready-slot-wait-icon">?</div>
-                <div class="ready-slot-name">Chờ #${i + 1}</div>
+                <div class="ready-slot-name">Slot #${i + 1}</div>
               </div>
             `;
           }
@@ -5476,13 +5476,13 @@
       }
       let sec = Math.max(1, Number(data?.countdownSeconds) || 4);
       if (readyStartingBanner) {
-        readyStartingBanner.textContent = `🚀 ĐỦ NGƯỜI SẴN SÀNG! BẮT ĐẦU SAU ${sec}s...`;
+        readyStartingBanner.textContent = `🚀 ALL READY! STARTING IN ${sec}s...`;
         readyCountdownTimer = setInterval(() => {
           sec--;
           if (sec > 0) {
-            readyStartingBanner.textContent = `🚀 ĐỦ NGƯỜI SẴN SÀNG! BẮT ĐẦU SAU ${sec}s...`;
+            readyStartingBanner.textContent = `🚀 ALL READY! STARTING IN ${sec}s...`;
           } else {
-            readyStartingBanner.textContent = '🎮 VÁN GAME MỚI BẮT ĐẦU!';
+            readyStartingBanner.textContent = '🎮 NEW MATCH STARTING!';
             clearInterval(readyCountdownTimer);
             readyCountdownTimer = null;
           }
@@ -5520,7 +5520,7 @@
       if (awBanner) awBanner.classList.remove('show');
 
       if (state.ttsText) {
-        ttsManager.speak(state.ttsText, true, 'en');
+        ttsManager.speak(state.ttsText, true, 'vi');
       }
       if (state.questionType === 'listening' && state.audioText) {
         setTimeout(() => {
@@ -5577,7 +5577,7 @@
             </div>
           `).join('');
         } else {
-          mTop5List.innerHTML = '<div style="font-size:9px;color:#94a3b8;text-align:center;padding:4px;">Chưa có dữ liệu</div>';
+          mTop5List.innerHTML = '<div style="font-size:9px;color:#94a3b8;text-align:center;padding:4px;">No data yet</div>';
         }
       }
 
@@ -5593,7 +5593,7 @@
                 <span class="mcol-medal">${donorBadges[idx] || '💎'}</span>
                 <span class="mcol-name" title="${d.nickname || d.uniqueId}">${d.nickname || d.uniqueId}</span>
               </div>
-              <div class="mcol-val donor-val">${(d.diamonds || 0).toLocaleString('vi-VN')} pts quà</div>
+              <div class="mcol-val donor-val">${(d.diamonds || 0).toLocaleString('en-US')} pts</div>
             </div>
           `).join('');
         } else {
@@ -5764,10 +5764,10 @@
       const awSub = document.getElementById('awSub');
       if (awCountdown) awCountdown.textContent = data.secondsLeft ?? 10;
       if (awTitle && data.firstWinner) {
-        awTitle.textContent = `🎯 ${data.firstWinner.nickname} ĐÃ ĐOÁN ĐÚNG ĐẦU TIÊN!`;
+        awTitle.textContent = `🎯 ${data.firstWinner.nickname} ANSWERED FIRST!`;
       }
       if (awSub) {
-        awSub.textContent = `Còn ${data.secondsLeft ?? 10}s để giành Top 2 (+100 pts) & Top 3+ (+50 pts)! (Đã có ${data.winnersCount || 1} người đúng)`;
+        awSub.textContent = `${data.secondsLeft ?? 10}s left for 2nd (+100 pts) & 3rd+ (+50 pts)! (${data.winnersCount || 1} correct)`;
       }
       if (awBanner) awBanner.classList.add('show');
       if (data.ttsText) {
@@ -5780,7 +5780,7 @@
       const awSub = document.getElementById('awSub');
       if (awCountdown) awCountdown.textContent = data.secondsLeft;
       if (awSub) {
-        awSub.textContent = `Còn ${data.secondsLeft}s để giành Top 2 (+100 pts) & Top 3+ (+50 pts)! (Đã có ${data.winnersCount || 1} người đúng)`;
+        awSub.textContent = `${data.secondsLeft}s left for 2nd (+100 pts) & 3rd+ (+50 pts)! (${data.winnersCount || 1} correct)`;
       }
     });
 
@@ -5819,15 +5819,15 @@
           winnerBox.classList.add(`streak-${streak.flameLevel || 'hot'}`);
         }
         if (winnerPts) {
-          winnerPts.textContent = `+${streak.totalPoints} ĐIỂM CHIẾN THẮNG 🎯 (Thưởng Chuỗi +${streak.bonusPoints}đ 🔥)`;
+          winnerPts.textContent = `+${streak.totalPoints} VICTORY PTS 🎯 (Streak Bonus +${streak.bonusPoints} 🔥)`;
         }
         if (winnerStreakCard) {
           winnerStreakCard.style.display = 'inline-flex';
           winnerStreakCard.className = `winner-streak-card streak-${streak.flameLevel || 'hot'}`;
           if (wsBadge) wsBadge.textContent = streak.streakBadge || '🔥';
-          if (wsTitle) wsTitle.textContent = `COMBO THẮNG x${streak.count} ${streak.streakTitle || ''}`;
+          if (wsTitle) wsTitle.textContent = `WIN STREAK x${streak.count} ${streak.streakTitle || ''}`;
           if (wsMult) wsMult.textContent = `x${streak.multiplier}`;
-          if (wsDetail) wsDetail.textContent = `Gốc ${streak.basePoints || 200}đ + Thưởng ${streak.bonusPoints || 0}đ`;
+          if (wsDetail) wsDetail.textContent = `Base ${streak.basePoints || 200} + Bonus ${streak.bonusPoints || 0} pts`;
         }
 
         if (window.confetti) {
@@ -5846,9 +5846,9 @@
         soundWin();
         if (winnerPts) {
           const donorBonusTag = data.winner?.donorMultiplier > 1
-            ? ` (Top ${data.winner.donorRank} Quà x${data.winner.donorMultiplier} 🎁)`
+            ? ` (Top ${data.winner.donorRank} Supporter x${data.winner.donorMultiplier} 🎁)`
             : '';
-          winnerPts.textContent = `+${data.winner?.points || 200} ĐIỂM CHIẾN THẮNG 🎯${donorBonusTag}`;
+          winnerPts.textContent = `+${data.winner?.points || 200} VICTORY PTS 🎯${donorBonusTag}`;
         }
         if (winnerStreakCard) {
           winnerStreakCard.style.display = 'none';
@@ -5893,7 +5893,7 @@
       updateLeaderboard(data.leaderboard);
 
       if (data.ttsText) {
-        ttsManager.speak(data.ttsText, true, 'en');
+        ttsManager.speak(data.ttsText, true, 'vi');
       }
       if (data.englishWord) {
         ttsManager.speak(data.englishWord, false, 'en');
@@ -5904,8 +5904,8 @@
         updateLeaderboard(data.leaderboard);
       }
       const capVal = (data.maxGiftScore ?? 1800).toLocaleString('vi-VN');
-      const capText = data.reachCap ? ` • <i>Đã đạt mốc ${capVal} pts (Đoán đúng 1 câu để Thắng!)</i>` : '';
-      showToastNotice(`🎁 <b>${data.nickname}</b> tặng <b>${data.giftName}</b>: <b>+${data.giftPoints} pts</b> (BXH: <b>${data.totalScore} pts</b>)${capText}`);
+      const capText = data.reachCap ? ` • <i>Đã đạt mốc ${capVal} điểm (Đoán đúng 1 câu để Thắng!)</i>` : '';
+      showToastNotice(`🎁 <b>${data.nickname}</b> tặng <b>${data.giftName}</b>: <b>+${data.giftPoints} điểm</b> (BXH: <b>${data.totalScore} điểm</b>)${capText}`);
       soundGift();
     });
 
@@ -5925,7 +5925,7 @@
       const displayAns = data.answerText ? `${data.answerKey || data.word} (${data.answerText})` : data.word;
       const ipaTxt = data.englishPhonetic ? ` ${data.englishPhonetic}` : '';
       const meanTxt = data.englishMeaning ? ` — ${data.englishMeaning}` : '';
-      showToast(`⌛ Hết giờ! Đáp án là: ${displayAns}${ipaTxt}${meanTxt}`);
+      showToast(`⌛ Time is up! Answer: ${displayAns}${ipaTxt}${meanTxt}`);
       highlightWinningOption(data.answerKey || data.word);
       // Lật toàn bộ chữ
       const slots = targetSlots.querySelectorAll('.slot-tile');
@@ -5938,7 +5938,7 @@
       });
 
       if (data.ttsText) {
-        ttsManager.speak(data.ttsText, true, 'en');
+        ttsManager.speak(data.ttsText, true, 'vi');
       }
       if (data.englishWord) {
         ttsManager.speak(data.englishWord, false, 'en');
@@ -5975,7 +5975,7 @@
       });
 
       if (data.ttsText) {
-        ttsManager.speak(data.ttsText, true, 'en');
+        ttsManager.speak(data.ttsText, true, 'vi');
       }
       if (data.englishWord) {
         ttsManager.speak(data.englishWord, false, 'en');
@@ -6109,7 +6109,7 @@
         ? ` mở chữ [ ${data.lettersRevealed.join(', ')} ]`
         : '';
       if (topLiker && topLiker.nickname) {
-        showToastNotice(`💖 Cảm ơn <b>${topLiker.nickname}</b> thả tim nhiều nhất (+50 pts)${lettersStr}!`);
+        showToastNotice(`💖 Cảm ơn <b>${topLiker.nickname}</b> thả tim nhiều nhất (+50 điểm)${lettersStr}!`);
       } else if (lettersStr) {
         showToastNotice(`🎁 RƯƠNG KHO BÁU MỞ:${lettersStr}!`);
       } else {
@@ -6196,7 +6196,7 @@
       if (tgt) tgt.textContent = goal.step ?? 20;
       if (fill) fill.style.width = `${Math.min(100, goal.percent ?? 0)}%`;
       if (badge) {
-        badge.textContent = goal.pendingSuperRound ? '🌟 ĐÃ MỞ 1.000 ĐIỂM!' : `🔥 ${goal.cyclesCompleted ?? 0} vòng`;
+        badge.textContent = goal.pendingSuperRound ? '🌟 1,000-PT ROUND UNLOCKED!' : `🔥 ${goal.cyclesCompleted ?? 0} rounds`;
       }
     }
 
@@ -6206,7 +6206,7 @@
 
     socket.on('giftGoalReached', data => {
       updateGiftGoalBar(data);
-      showToastNotice(`🎯 <b>ĐẠT TARGET ${data.step} ĐIỂM QUÀ!</b> Vòng sau: <b>SIÊU THƯỞNG 1.000 ĐIỂM!</b> 🔥`);
+      showToastNotice(`🎯 <b>ĐẠT MỤC TIÊU ${data.step} ĐIỂM QUÀ!</b> Vòng sau: <b>SIÊU THƯỞNG 1.000 ĐIỂM!</b> 🔥`);
       if (window.confetti) {
         confetti({ particleCount: 70, spread: 75, origin: { y: 0.7 } });
       }

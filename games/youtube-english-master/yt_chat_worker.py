@@ -8,16 +8,16 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytchat
 
-PORT = int(os.environ.get("YT_WORKER_PORT", "8002"))
-GAME_PORT = int(os.environ.get("PORT", "3015"))
-GAME_EVENT_URL = f"http://127.0.0.1:{GAME_PORT}/api/yt-event"
+WORKER_PORT = int(os.environ.get("YT_WORKER_PORT", "8002"))
+GAME_SERVER_URL = os.environ.get("GAME_SERVER_URL", "http://127.0.0.1:3015")
 
 state_lock = threading.Lock()
 worker_state = {
     "video_id": "",
     "connected": False,
-    "status": "Waiting for YouTube Live URL / Video ID",
-    "generation": 0,
+    "status_msg": "Waiting for YouTube Live URL / Video ID",
+    "stop_event": None,
+    "thread": None,
 }
 
 
@@ -26,163 +26,195 @@ def extract_video_id(raw: str) -> str:
     if not s:
         return ""
     patterns = [
-        r"(?:v=|\/live\/|\/shorts\/|youtu\.be\/)([A-Za-z0-9_-]{11})",
+        r"(?:v=|\/live\/|youtu\.be\/|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{11})",
         r"^([A-Za-z0-9_-]{11})$",
     ]
     for pat in patterns:
         m = re.search(pat, s)
         if m:
             return m.group(1)
-    return s
+    return ""
 
 
-def post_to_game(payload: dict):
+def post_event_to_game(payload: dict):
     try:
         data = json.dumps(payload).encode("utf-8")
         req = urllib.request.Request(
-            GAME_EVENT_URL,
+            f"{GAME_SERVER_URL}/api/youtube/event",
             data=data,
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=3) as resp:
+        with urllib.request.urlopen(req, timeout=5) as resp:
             resp.read()
     except Exception:
         pass
 
 
-def chat_loop(video_id: str, gen_id: int):
-    while True:
+def run_chat_loop(video_id: str, stop_event: threading.Event):
+    post_event_to_game({
+        "type": "status",
+        "connected": False,
+        "connecting": True,
+        "videoId": video_id,
+        "message": f"Connecting to YouTube Live: {video_id}...",
+    })
+    chat = None
+    try:
+        chat = pytchat.create(video_id=video_id)
         with state_lock:
-            if worker_state["generation"] != gen_id:
-                return
-        chat = None
-        try:
-            with state_lock:
-                worker_state["status"] = f"Connecting to YouTube Live ({video_id})..."
+            worker_state["connected"] = True
+            worker_state["status_msg"] = f"Connected to YouTube Live ({video_id})"
+        post_event_to_game({
+            "type": "status",
+            "connected": True,
+            "connecting": False,
+            "videoId": video_id,
+            "message": f"Connected to YouTube Live ({video_id})",
+        })
+        while not stop_event.is_set() and chat.is_alive():
+            for c in chat.get().sync_items():
+                if stop_event.is_set():
+                    break
+                author = getattr(c, "author", None)
+                channel_id = getattr(author, "channelId", None) or getattr(author, "name", "yt_viewer")
+                author_name = getattr(author, "name", None) or "YouTube Viewer"
+                avatar = getattr(author, "imageUrl", "") or ""
+                msg = getattr(c, "message", "") or ""
+                ctype = getattr(c, "type", "textMessage")
+
+                if ctype in ("superChat", "superSticker"):
+                    amount_val = float(getattr(c, "amountValue", 1.0) or 1.0)
+                    currency = getattr(c, "currency", "USD") or "USD"
+                    amount_str = getattr(c, "amountString", "") or f"{amount_val} {currency}"
+                    post_event_to_game({
+                        "type": "superchat",
+                        "uniqueId": channel_id,
+                        "nickname": author_name,
+                        "avatar": avatar,
+                        "comment": msg,
+                        "amountValue": amount_val,
+                        "currency": currency,
+                        "amountString": amount_str,
+                    })
+                elif msg.strip():
+                    post_event_to_game({
+                        "type": "chat",
+                        "uniqueId": channel_id,
+                        "nickname": author_name,
+                        "avatar": avatar,
+                        "comment": msg.strip(),
+                    })
+            time.sleep(0.35)
+    except Exception as exc:
+        err_msg = str(exc)
+        with state_lock:
+            worker_state["connected"] = False
+            worker_state["status_msg"] = f"YouTube error: {err_msg}"
+        post_event_to_game({
+            "type": "status",
+            "connected": False,
+            "connecting": False,
+            "videoId": video_id,
+            "message": f"YouTube error: {err_msg}",
+        })
+    finally:
+        if chat is not None:
+            try:
+                chat.terminate()
+            except Exception:
+                pass
+        with state_lock:
+            if worker_state["stop_event"] is stop_event:
                 worker_state["connected"] = False
-            post_to_game({"type": "status", "connected": False, "videoId": video_id, "message": worker_state["status"]})
-
-            chat = pytchat.create(video_id=video_id)
-            with state_lock:
-                if worker_state["generation"] != gen_id:
-                    chat.terminate()
-                    return
-                worker_state["connected"] = True
-                worker_state["status"] = f"Connected to YouTube Live ({video_id})"
-            post_to_game({"type": "status", "connected": True, "videoId": video_id, "message": worker_state["status"]})
-
-            while chat.is_alive():
-                with state_lock:
-                    if worker_state["generation"] != gen_id:
-                        chat.terminate()
-                        return
-                for c in chat.get().sync_items():
-                    author = c.author
-                    unique_id = getattr(author, "channelId", None) or getattr(author, "name", "viewer")
-                    nickname = getattr(author, "name", "Viewer")
-                    avatar = getattr(author, "imageUrl", "")
-                    msg = (getattr(c, "message", "") or "").strip()
-
-                    if msg:
-                        post_to_game({
-                            "type": "chat",
-                            "uniqueId": unique_id,
-                            "nickname": nickname,
-                            "avatar": avatar,
-                            "comment": msg,
-                        })
-
-                    amount_val = getattr(c, "amountValue", 0) or 0
-                    if amount_val > 0 or getattr(c, "type", "") in ("superChat", "superSticker"):
-                        currency = getattr(c, "currency", "USD") or "USD"
-                        amount_str = getattr(c, "amountString", f"{amount_val} {currency}")
-                        diamonds = max(10, int(round(float(amount_val) * 10))) if amount_val else 20
-                        post_to_game({
-                            "type": "gift",
-                            "uniqueId": unique_id,
-                            "nickname": nickname,
-                            "avatar": avatar,
-                            "giftName": f"Super Chat ({amount_str})",
-                            "diamondCount": diamonds,
-                            "repeatCount": 1,
-                        })
-                time.sleep(0.3)
-
-            with state_lock:
-                worker_state["connected"] = False
-                worker_state["status"] = f"YouTube Live chat ended or unavailable ({video_id})"
-            post_to_game({"type": "status", "connected": False, "videoId": video_id, "message": worker_state["status"]})
-            time.sleep(5)
-        except Exception as exc:
-            with state_lock:
-                worker_state["connected"] = False
-                worker_state["status"] = f"YouTube chat error: {str(exc)[:120]}"
-            post_to_game({"type": "status", "connected": False, "videoId": video_id, "message": worker_state["status"]})
-            time.sleep(5)
-        finally:
-            if chat is not None:
-                try:
-                    chat.terminate()
-                except Exception:
-                    pass
+                if not worker_state["status_msg"].startswith("YouTube error"):
+                    worker_state["status_msg"] = "YouTube Live stream ended or disconnected"
+        post_event_to_game({
+            "type": "status",
+            "connected": False,
+            "connecting": False,
+            "videoId": video_id,
+            "message": "YouTube Live disconnected",
+        })
 
 
-def start_video(raw_input: str):
-    vid = extract_video_id(raw_input)
+def start_stream(video_input: str):
+    vid = extract_video_id(video_input)
+    if not vid:
+        return False, "Invalid YouTube Live URL or Video ID (expected 11-char ID)"
     with state_lock:
-        worker_state["generation"] += 1
-        gen_id = worker_state["generation"]
+        if worker_state["stop_event"] is not None:
+            worker_state["stop_event"].set()
+        stop_event = threading.Event()
         worker_state["video_id"] = vid
         worker_state["connected"] = False
-        worker_state["status"] = f"Starting YouTube chat reader for {vid}" if vid else "Waiting for YouTube Live URL / Video ID"
-    if vid:
-        t = threading.Thread(target=chat_loop, args=(vid, gen_id), daemon=True)
+        worker_state["status_msg"] = f"Connecting to {vid}..."
+        worker_state["stop_event"] = stop_event
+        t = threading.Thread(target=run_chat_loop, args=(vid, stop_event), daemon=True)
+        worker_state["thread"] = t
         t.start()
-    return vid
+    return True, f"Connecting to YouTube Live: {vid}"
 
 
-class WorkerHandler(BaseHTTPRequestHandler):
+def stop_stream():
+    with state_lock:
+        if worker_state["stop_event"] is not None:
+            worker_state["stop_event"].set()
+            worker_state["stop_event"] = None
+        worker_state["connected"] = False
+        worker_state["status_msg"] = "Disconnected"
+
+
+class YtWorkerHandler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
         return
 
-    def do_GET(self):
-        if self.path == "/health":
-            with state_lock:
-                body = json.dumps({"ok": True, **worker_state}).encode("utf-8")
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-            return
-        self.send_response(404)
+    def _send_json(self, code: int, obj: dict):
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
         self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if self.path == "/status" or self.path == "/health":
+            with state_lock:
+                self._send_json(200, {
+                    "ok": True,
+                    "videoId": worker_state["video_id"],
+                    "connected": worker_state["connected"],
+                    "statusMsg": worker_state["status_msg"],
+                })
+            return
+        self._send_json(404, {"ok": False})
 
     def do_POST(self):
-        if self.path == "/set-video":
-            length = int(self.headers.get("Content-Length", "0") or 0)
-            raw = self.rfile.read(length) if length > 0 else b"{}"
-            try:
-                data = json.loads(raw.decode("utf-8"))
-            except Exception:
-                data = {}
-            vid = start_video(data.get("videoUrl") or data.get("videoId") or "")
-            body = json.dumps({"ok": True, "videoId": vid}).encode("utf-8")
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
+        length = int(self.headers.get("Content-Length", "0") or 0)
+        raw = self.rfile.read(length) if length > 0 else b"{}"
+        try:
+            body = json.loads(raw.decode("utf-8"))
+        except Exception:
+            body = {}
+
+        if self.path == "/connect":
+            video_input = str(body.get("videoInput") or body.get("channel") or "").strip()
+            ok, msg = start_stream(video_input)
+            self._send_json(200 if ok else 400, {"ok": ok, "message": msg, "videoId": worker_state["video_id"]})
             return
-        self.send_response(404)
-        self.end_headers()
+
+        if self.path == "/disconnect":
+            stop_stream()
+            self._send_json(200, {"ok": True, "message": "Disconnected YouTube Live chat"})
+            return
+
+        self._send_json(404, {"ok": False})
 
 
 if __name__ == "__main__":
     initial_vid = os.environ.get("YOUTUBE_VIDEO_ID", "").strip()
     if initial_vid:
-        start_video(initial_vid)
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), WorkerHandler)
-    print(f"YouTube Chat Worker listening on http://127.0.0.1:{PORT}")
+        start_stream(initial_vid)
+    srv = ThreadingHTTPServer(("127.0.0.1", WORKER_PORT), YtWorkerHandler)
+    print(f"YouTube Live Chat worker listening on http://127.0.0.1:{WORKER_PORT}")
     srv.serve_forever()
