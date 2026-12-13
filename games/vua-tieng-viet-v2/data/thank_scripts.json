@@ -7,7 +7,12 @@
     "Cảm ơn {name} đã luôn đồng hành và bấm theo dõi kênh! Tặng cả phòng {count} chữ cái {letters}, nhanh tay chốt đáp án nào!",
     "May mà có {name} ghé thăm và follow đúng lúc! Đã mở thêm {count} chữ cái {letters} rồi đó mọi người ơi!",
     "Rất vui được {name} bấm follow! Chúc {name} có những phút giây thật thư giãn và rinh nhiều điểm nhé, gợi ý vừa mở: {letters}!",
-    "Cảm ơn tấm lòng của {name} đã theo dõi kênh! Mở ngay {count} chữ cái {letters} để tiếp sức cho cả phòng live!"
+    "Cảm ơn tấm lòng của {name} đã theo dõi kênh! Mở ngay {count} chữ cái {letters} để tiếp sức cho cả phòng live!",
+    "Tuyệt vời ông mặt trời! Cảm ơn {name} đã bấm follow, hệ thống lập tức bung lụa {count} chữ cái {letters} cho cả nhà cùng đoán!",
+    "Ối giồi ôi, {name} vừa bấm follow một phát là {count} chữ cái {letters} tự động hiện hình luôn! Quá đỉnh {name} ơi!",
+    "Cả phòng nổ một tràng pháo tay cho {name} đi nào! Nhờ nút follow của {name} mà chúng ta có thêm {count} gợi ý {letters} siêu chất lượng!",
+    "Hú hồn chưa, {name} vừa follow cái là bảng chữ sáng rực {count} chữ {letters}! Cảm ơn {name} nhiều lắm nha!",
+    "Xin chào người bạn mới {name} đã lên thuyền cùng kênh! Tặng ngay {count} chữ cái {letters} làm quà ra mắt cho cả phòng live nè!"
   ],
   "follow_plain": [
     "Cảm ơn {name} rất nhiều vì đã follow kênh! Chúc {name} chơi game thật vui và nhiều may mắn nhé!",
@@ -15,7 +20,12 @@
     "Cảm ơn {name} đã bấm theo dõi kênh nhé! Có {name} đồng hành là phòng live vui hơn hẳn rồi!",
     "Biết ơn tấm lòng của {name} đã dành một nút follow cho kênh! Chúc {name} hôm nay ghi thật nhiều điểm nhé!",
     "Chào đón {name} đã follow kênh! Chúc {name} luôn vui vẻ, bình an và giải đố cực đỉnh cùng cả nhà!",
-    "Cảm ơn {name} vì đã luôn ở bên, theo dõi và cổ vũ cho phiên live hôm nay nhé!"
+    "Cảm ơn {name} vì đã luôn ở bên, theo dõi và cổ vũ cho phiên live hôm nay nhé!",
+    "Cảm ơn {name} đã bấm follow nhé, từ giờ chúng ta chính thức là người một nhà rồi đó! Chuẩn bị tinh thần leo top cùng cả phòng live nha {name} ơi!",
+    "Hoan hô {name} đã gia nhập hội mê tiếng Việt! Nút follow của {name} làm phòng live hôm nay nóng hơn bao giờ hết luôn!",
+    "Xin cảm ơn {name} vì cú bấm follow cực kỳ chất lượng! Chúc {name} hôm nay tay nhanh hơn não, gõ đâu trúng đó nhé!",
+    "Yêu thương {name} quá đi thôi vì đã tặng kênh một nút theo dõi! Ở lại chơi thật sung và rinh thật nhiều điểm nha {name}!",
+    "Chào mừng {name} lên thuyền cùng Vua Tiếng Việt! Cảm ơn {name} đã follow, chúc bạn có những phút giây giải trí cười thả ga nhé!"
   ],
   "gift_gratitude": [
     "Cảm ơn {name} vì đã luôn ở bên, lắng nghe và san sẻ cùng mình những lúc mệt mỏi nhất.",
