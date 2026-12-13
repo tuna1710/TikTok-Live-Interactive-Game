@@ -2105,5 +2105,810 @@
     "category": "Làng nghề",
     "hint": "Nấu nước cốt trái cây miền Tây với đường mạch nha đến khi dẻo",
     "pack": "day_18"
+  },
+  {
+    "id": 302,
+    "word": "GIẢM GIÁ SỐC",
+    "category": "Mua sắm",
+    "hint": "Chương trình khuyến mãi với mức giá hạ xuống rất thấp.",
+    "pack": "day_18"
+  },
+  {
+    "id": 303,
+    "word": "MUA SẮM ONLINE",
+    "category": "Thương mại",
+    "hint": "Đặt hàng và thanh toán qua mạng internet ngay tại nhà.",
+    "pack": "day_18"
+  },
+  {
+    "id": 304,
+    "word": "THANH TOÁN THẺ",
+    "category": "Tài chính",
+    "hint": "Trả tiền mua hàng bằng cách quẹt thẻ ngân hàng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 305,
+    "word": "HÓA ĐƠN ĐỎ",
+    "category": "Kinh doanh",
+    "hint": "Chứng từ tài chính hợp pháp do cơ quan thuế phát hành.",
+    "pack": "day_18"
+  },
+  {
+    "id": 306,
+    "word": "ĐẤU GIÁ NGƯỢC",
+    "category": "Thương mại",
+    "hint": "Hình thức bán hàng mà người trả giá thấp nhất có thể thắng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 307,
+    "word": "KHỞI NGHIỆP",
+    "category": "Kinh doanh",
+    "hint": "Bắt đầu xây dựng một công ty hoặc dự án kinh doanh mới.",
+    "pack": "day_18"
+  },
+  {
+    "id": 308,
+    "word": "LỢI NHUẬN RÒNG",
+    "category": "Tài chính",
+    "hint": "Số tiền lãi thực tế còn lại sau khi trừ hết chi phí.",
+    "pack": "day_18"
+  },
+  {
+    "id": 309,
+    "word": "VỐN ĐIỀU LỆ",
+    "category": "Kinh doanh",
+    "hint": "Tổng giá trị tài sản do các thành viên cam kết góp vào công ty.",
+    "pack": "day_18"
+  },
+  {
+    "id": 310,
+    "word": "LÃI SUẤT KÉP",
+    "category": "Tài chính",
+    "hint": "Tiền lãi được tính dựa trên cả vốn gốc lẫn lãi tích lũy.",
+    "pack": "day_18"
+  },
+  {
+    "id": 311,
+    "word": "ĐỔI NGOẠI TỆ",
+    "category": "Tài chính",
+    "hint": "Giao dịch chuyển đổi tiền tệ của nước này sang nước khác.",
+    "pack": "day_18"
+  },
+  {
+    "id": 312,
+    "word": "PHÁ SẢN",
+    "category": "Kinh doanh",
+    "hint": "Tình trạng doanh nghiệp mất khả năng thanh toán các khoản nợ.",
+    "pack": "day_18"
+  },
+  {
+    "id": 313,
+    "word": "ĐỘC QUYỀN",
+    "category": "Kinh doanh",
+    "hint": "Trạng thái chỉ có một nhà cung cấp duy nhất trên thị trường.",
+    "pack": "day_18"
+  },
+  {
+    "id": 314,
+    "word": "NHƯỢNG QUYỀN",
+    "category": "Kinh doanh",
+    "hint": "Cho phép người khác sử dụng tên tuổi và mô hình để làm ăn.",
+    "pack": "day_18"
+  },
+  {
+    "id": 315,
+    "word": "HÀNG TỒN KHO",
+    "category": "Kinh doanh",
+    "hint": "Sản phẩm còn lưu lại trong kho chưa được bán ra.",
+    "pack": "day_18"
+  },
+  {
+    "id": 316,
+    "word": "CHIẾT KHẤU",
+    "category": "Mua sắm",
+    "hint": "Khoản tiền được giảm trừ khi mua hàng với số lượng lớn.",
+    "pack": "day_18"
+  },
+  {
+    "id": 317,
+    "word": "ĐẶT CỌC",
+    "category": "Mua sắm",
+    "hint": "Giao trước một khoản tiền nhỏ để đảm bảo việc mua bán.",
+    "pack": "day_18"
+  },
+  {
+    "id": 318,
+    "word": "HOÀN TIỀN",
+    "category": "Mua sắm",
+    "hint": "Trả lại tiền cho khách hàng khi sản phẩm bị lỗi hoặc hủy đơn.",
+    "pack": "day_18"
+  },
+  {
+    "id": 319,
+    "word": "ĐỔI TRẢ HÀNG",
+    "category": "Mua sắm",
+    "hint": "Chính sách cho phép khách mang sản phẩm lỗi đến lấy cái mới.",
+    "pack": "day_18"
+  },
+  {
+    "id": 320,
+    "word": "TEM CHỐNG GIẢ",
+    "category": "Thương mại",
+    "hint": "Nhãn dán đặc biệt giúp người mua nhận biết hàng chính hãng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 321,
+    "word": "MÃ VẠCH",
+    "category": "Thương mại",
+    "hint": "Ký hiệu các vạch đen trắng dùng để quét thông tin sản phẩm.",
+    "pack": "day_18"
+  },
+  {
+    "id": 322,
+    "word": "GIỎ HÀNG",
+    "category": "Mua sắm",
+    "hint": "Vật dụng đựng đồ khi đi siêu thị hoặc mục lưu đồ trên web.",
+    "pack": "day_18"
+  },
+  {
+    "id": 323,
+    "word": "QUẦY THU NGÂN",
+    "category": "Mua sắm",
+    "hint": "Nơi khách hàng đứng xếp hàng để tính tiền tại siêu thị.",
+    "pack": "day_18"
+  },
+  {
+    "id": 324,
+    "word": "TÚI NILON",
+    "category": "Mua sắm",
+    "hint": "Vật dụng bằng nhựa mỏng thường dùng để đựng đồ khi đi chợ.",
+    "pack": "day_18"
+  },
+  {
+    "id": 325,
+    "word": "QUÉT MÃ QR",
+    "category": "Tài chính",
+    "hint": "Dùng camera điện thoại chụp hình vuông đen trắng để trả tiền.",
+    "pack": "day_18"
+  },
+  {
+    "id": 326,
+    "word": "RÚT TIỀN MẶT",
+    "category": "Tài chính",
+    "hint": "Thao tác lấy tiền giấy từ máy ATM hoặc tại quầy ngân hàng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 327,
+    "word": "GỬI TIẾT KIỆM",
+    "category": "Tài chính",
+    "hint": "Đưa tiền vào ngân hàng để giữ an toàn và nhận lãi suất.",
+    "pack": "day_18"
+  },
+  {
+    "id": 328,
+    "word": "VAY THẾ CHẤP",
+    "category": "Tài chính",
+    "hint": "Vay tiền ngân hàng bằng cách dùng nhà đất làm tài sản đảm bảo.",
+    "pack": "day_18"
+  },
+  {
+    "id": 329,
+    "word": "NỢ XẤU",
+    "category": "Tài chính",
+    "hint": "Khoản tiền vay đã quá hạn trả mà người vay khó thanh toán.",
+    "pack": "day_18"
+  },
+  {
+    "id": 330,
+    "word": "THẺ TÍN DỤNG",
+    "category": "Tài chính",
+    "hint": "Loại thẻ cho phép chi tiêu trước và trả tiền lại cho ngân hàng sau.",
+    "pack": "day_18"
+  },
+  {
+    "id": 331,
+    "word": "HẠN MỨC THẺ",
+    "category": "Tài chính",
+    "hint": "Số tiền tối đa mà ngân hàng cho phép bạn chi tiêu qua thẻ.",
+    "pack": "day_18"
+  },
+  {
+    "id": 332,
+    "word": "PHÍ DỊCH VỤ",
+    "category": "Thương mại",
+    "hint": "Khoản tiền cộng thêm vào hóa đơn cho công việc phục vụ.",
+    "pack": "day_18"
+  },
+  {
+    "id": 333,
+    "word": "THUẾ GIÁ TRỊ",
+    "category": "Tài chính",
+    "hint": "Khoản tiền nộp cho nhà nước tính trên giá bán hàng hóa.",
+    "pack": "day_18"
+  },
+  {
+    "id": 334,
+    "word": "KHO BÃI",
+    "category": "Kinh doanh",
+    "hint": "Nơi dùng để tập kết, lưu giữ và bảo quản hàng hóa.",
+    "pack": "day_18"
+  },
+  {
+    "id": 335,
+    "word": "NÓN LÁ CHUÔNG",
+    "category": "Thủ công",
+    "hint": "Chiếc nón truyền thống được làm từ lá cọ tại một ngôi làng ở Hà Nội.",
+    "pack": "day_18"
+  },
+  {
+    "id": 336,
+    "word": "TRANH DÂN GIAN",
+    "category": "Thủ công",
+    "hint": "Nghệ thuật vẽ và khắc gỗ truyền thống phản ánh đời sống xưa.",
+    "pack": "day_18"
+  },
+  {
+    "id": 337,
+    "word": "NGHỀ ĐÚC ĐỒNG",
+    "category": "Làng nghề",
+    "hint": "Kỹ thuật nấu chảy kim loại để tạo ra chuông, tượng và đồ thờ cúng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 338,
+    "word": "CHẠM KHẮC BẠC",
+    "category": "Thủ công",
+    "hint": "Nghệ thuật tạo hoa văn tinh xảo trên bề mặt kim loại quý màu trắng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 339,
+    "word": "DỆT CHIẾU CÓI",
+    "category": "Làng nghề",
+    "hint": "Nghề làm loại thảm nằm mát lưng từ thân cây mọc vùng nước lợ.",
+    "pack": "day_18"
+  },
+  {
+    "id": 340,
+    "word": "LÀM ĐẬU PHỤ",
+    "category": "Làng nghề",
+    "hint": "Nghề xay đỗ tương, nấu sôi rồi ép thành từng bìa trắng mềm.",
+    "pack": "day_18"
+  },
+  {
+    "id": 341,
+    "word": "LÀM BÁNH ĐA",
+    "category": "Làng nghề",
+    "hint": "Nghề tráng bột gạo, phơi khô rồi nướng giòn trên bếp than hồng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 342,
+    "word": "LÀM MIẾN DONG",
+    "category": "Làng nghề",
+    "hint": "Nghề chế biến củ dong riềng thành những sợi dai ngon để nấu canh.",
+    "pack": "day_18"
+  },
+  {
+    "id": 343,
+    "word": "LÀM BÁNH PÍA",
+    "category": "Làng nghề",
+    "hint": "Nghề tạo ra loại bánh ngàn lớp nhân sầu riêng đặc sản miền Tây.",
+    "pack": "day_18"
+  },
+  {
+    "id": 344,
+    "word": "CÀY BỪA RUỘNG",
+    "category": "Nông nghiệp",
+    "hint": "Công việc làm tơi xốp đất bằng trâu bò hoặc máy trước khi gieo cấy.",
+    "pack": "day_18"
+  },
+  {
+    "id": 345,
+    "word": "TÁT NƯỚC ĐỒNG",
+    "category": "Nông nghiệp",
+    "hint": "Hoạt động đưa nước từ kênh mương vào ruộng để cây trồng phát triển.",
+    "pack": "day_18"
+  },
+  {
+    "id": 346,
+    "word": "BÓN PHÂN XANH",
+    "category": "Nông nghiệp",
+    "hint": "Cách cung cấp dinh dưỡng tự nhiên từ lá cây giúp đất tơi xốp.",
+    "pack": "day_18"
+  },
+  {
+    "id": 347,
+    "word": "TƯỚI NHỎ GIỌT",
+    "category": "Nông nghiệp",
+    "hint": "Kỹ thuật cung cấp nước tiết kiệm trực tiếp vào gốc cây trồng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 348,
+    "word": "TRỒNG NHÀ KÍNH",
+    "category": "Nông nghiệp",
+    "hint": "Mô hình canh tác hiện đại giúp kiểm soát nhiệt độ và sâu bệnh.",
+    "pack": "day_18"
+  },
+  {
+    "id": 349,
+    "word": "THỦY CANH RAU",
+    "category": "Nông nghiệp",
+    "hint": "Phương pháp trồng cây trong dung dịch dinh dưỡng không cần dùng đất.",
+    "pack": "day_18"
+  },
+  {
+    "id": 350,
+    "word": "NUÔI TẰM TƠ",
+    "category": "Nông nghiệp",
+    "hint": "Nghề chăm sóc loài sâu ăn lá dâu để thu hoạch kén vàng óng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 351,
+    "word": "NUÔI BÒ SỮA",
+    "category": "Nông nghiệp",
+    "hint": "Nghề chăn thả gia súc để thu hoạch nguồn sữa tươi giàu dinh dưỡng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 352,
+    "word": "NUÔI TÔM THẺ",
+    "category": "Nông nghiệp",
+    "hint": "Nghề nuôi loài giáp xác nước lợ có giá trị kinh tế cao ở ven biển.",
+    "pack": "day_18"
+  },
+  {
+    "id": 353,
+    "word": "NUÔI CÁ LỒNG",
+    "category": "Nông nghiệp",
+    "hint": "Mô hình thả cá trong các khung lưới đặt trực tiếp trên sông hoặc hồ.",
+    "pack": "day_18"
+  },
+  {
+    "id": 354,
+    "word": "TRỒNG CÂY ĐƯỚC",
+    "category": "Nông nghiệp",
+    "hint": "Hoạt động phủ xanh vùng ngập mặn để chắn sóng và bảo vệ hệ sinh thái.",
+    "pack": "day_18"
+  },
+  {
+    "id": 355,
+    "word": "TRỒNG HỒ TIÊU",
+    "category": "Nông nghiệp",
+    "hint": "Nghề chăm sóc loại cây leo cho hạt cay nồng, đặc sản vùng Tây Nguyên.",
+    "pack": "day_18"
+  },
+  {
+    "id": 356,
+    "word": "VƯỜN CÂY QUẢ",
+    "category": "Nông nghiệp",
+    "hint": "Khu đất chuyên canh các loại cam, bưởi, xoài, nhãn để thu hoạch trái.",
+    "pack": "day_18"
+  },
+  {
+    "id": 357,
+    "word": "THU HOẠCH ĐIỀU",
+    "category": "Nông nghiệp",
+    "hint": "Công việc hái những quả có hạt cong hình thận ở vùng đất đỏ bazan.",
+    "pack": "day_18"
+  },
+  {
+    "id": 358,
+    "word": "GẶT LÚA CHÍN",
+    "category": "Nông nghiệp",
+    "hint": "Công việc thu hoạch những bông thóc vàng ươm vào mùa vụ.",
+    "pack": "day_18"
+  },
+  {
+    "id": 359,
+    "word": "MÁY TUỐT LÚA",
+    "category": "Nông nghiệp",
+    "hint": "Thiết bị giúp tách hạt thóc ra khỏi thân rơm nhanh chóng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 360,
+    "word": "ĐẬP LÚA TAY",
+    "category": "Nông nghiệp",
+    "hint": "Cách làm truyền thống dùng sức người để tách hạt thóc khỏi bông.",
+    "pack": "day_18"
+  },
+  {
+    "id": 361,
+    "word": "RÊ THÓC SẠCH",
+    "category": "Nông nghiệp",
+    "hint": "Công việc lợi dụng sức gió để thổi bay hạt lép và rơm rạ.",
+    "pack": "day_18"
+  },
+  {
+    "id": 362,
+    "word": "GIÃ GẠO TAY",
+    "category": "Nông nghiệp",
+    "hint": "Cách làm trắng hạt gạo xưa bằng cối đá và chày gỗ nặng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 363,
+    "word": "ĐAN RỔ TRE",
+    "category": "Thủ công",
+    "hint": "Nghề dùng nan vót mỏng để tạo thành vật dụng đựng đồ trong bếp.",
+    "pack": "day_18"
+  },
+  {
+    "id": 364,
+    "word": "ĐAN NÓN LÁ",
+    "category": "Thủ công",
+    "hint": "Nghề chằm từng lớp lá cọ khô trên khung tre để che nắng mưa.",
+    "pack": "day_18"
+  },
+  {
+    "id": 365,
+    "word": "TIỆN GỖ TRÒN",
+    "category": "Thủ công",
+    "hint": "Kỹ thuật quay phôi gỗ trên máy để tạo ra lục bình hoặc chân bàn.",
+    "pack": "day_18"
+  },
+  {
+    "id": 366,
+    "word": "THÊU REN TAY",
+    "category": "Thủ công",
+    "hint": "Nghề dùng kim chỉ tạo nên những bức tranh hoặc hoa văn mềm mại trên vải.",
+    "pack": "day_18"
+  },
+  {
+    "id": 367,
+    "word": "LÀM QUẠT GIẤY",
+    "category": "Thủ công",
+    "hint": "Nghề phết hồ lên nan tre mỏng để tạo ra vật dụng làm mát cầm tay.",
+    "pack": "day_18"
+  },
+  {
+    "id": 368,
+    "word": "LÀM TRỐNG DA",
+    "category": "Làng nghề",
+    "hint": "Nghề căng da trâu lên tang gỗ mít để tạo ra nhạc cụ gõ vang.",
+    "pack": "day_18"
+  },
+  {
+    "id": 369,
+    "word": "LÀM KÈN LÁ",
+    "category": "Thủ công",
+    "hint": "Cách dùng lá cây tự nhiên gấp lại để thổi ra âm thanh vui tai.",
+    "pack": "day_18"
+  },
+  {
+    "id": 370,
+    "word": "LÀM CHỔI CHÍT",
+    "category": "Thủ công",
+    "hint": "Nghề bó những bông cỏ mọc trên đồi thành vật dụng quét nhà.",
+    "pack": "day_18"
+  },
+  {
+    "id": 371,
+    "word": "LÀM CHỔI RƠM",
+    "category": "Thủ công",
+    "hint": "Nghề tận dụng thân cây lúa khô bện chặt để quét dọn sân vườn.",
+    "pack": "day_18"
+  },
+  {
+    "id": 372,
+    "word": "LÀM NƯỚC TƯƠNG",
+    "category": "Làng nghề",
+    "hint": "Nghề lên men đậu nành với muối để tạo ra loại nước chấm đậm đà.",
+    "pack": "day_18"
+  },
+  {
+    "id": 373,
+    "word": "LÀM MẮM TÔM",
+    "category": "Làng nghề",
+    "hint": "Nghề ủ moi biển với muối theo tỷ lệ chuẩn để tạo gia vị đặc trưng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 374,
+    "word": "LÀM BÁNH CHƯNG",
+    "category": "Làng nghề",
+    "hint": "Nghề gói gạo nếp, đỗ xanh, thịt lợn trong lá dong dịp Tết cổ truyền.",
+    "pack": "day_18"
+  },
+  {
+    "id": 375,
+    "word": "LÀM BÁNH DẦY",
+    "category": "Thủ công",
+    "hint": "Nghề giã nhuyễn xôi nếp rồi nặn thành hình tròn dẹt tượng trưng cho trời.",
+    "pack": "day_18"
+  },
+  {
+    "id": 376,
+    "word": "LÀM GIÒ CHẢ",
+    "category": "Làng nghề",
+    "hint": "Nghề quết thịt lợn nhuyễn mịn, gói lá chuối rồi luộc chín thơm ngon.",
+    "pack": "day_18"
+  },
+  {
+    "id": 377,
+    "word": "TIÊM VẮC XIN",
+    "category": "Y tế",
+    "hint": "Đưa chế phẩm sinh học vào cơ thể để phòng ngừa bệnh truyền nhiễm",
+    "pack": "day_18"
+  },
+  {
+    "id": 378,
+    "word": "CẤP CỨU NHANH",
+    "category": "Y tế",
+    "hint": "Xử lý y tế khẩn cấp nhằm cứu sống người bệnh nguy kịch",
+    "pack": "day_18"
+  },
+  {
+    "id": 379,
+    "word": "CHỤP X QUANG",
+    "category": "Y tế",
+    "hint": "Kỹ thuật dùng tia bức xạ ghi lại hình ảnh xương khớp",
+    "pack": "day_18"
+  },
+  {
+    "id": 380,
+    "word": "SIÊU ÂM THAI",
+    "category": "Y tế",
+    "hint": "Phương pháp dùng sóng âm quan sát sự phát triển của em bé",
+    "pack": "day_18"
+  },
+  {
+    "id": 381,
+    "word": "RỬA TAY SẠCH",
+    "category": "Vệ sinh",
+    "hint": "Thói quen dùng xà phòng loại bỏ vi khuẩn trước khi ăn",
+    "pack": "day_18"
+  },
+  {
+    "id": 382,
+    "word": "ĐEO KHẨU TRANG",
+    "category": "Y tế",
+    "hint": "Che kín mũi và miệng để ngăn ngừa khói bụi, giọt bắn",
+    "pack": "day_18"
+  },
+  {
+    "id": 383,
+    "word": "CHẢI RĂNG ĐỀU",
+    "category": "Vệ sinh",
+    "hint": "Vệ sinh khoang miệng hai lần mỗi ngày bằng bàn chải",
+    "pack": "day_18"
+  },
+  {
+    "id": 384,
+    "word": "CHẠY BỘ SÁNG",
+    "category": "Sức khỏe",
+    "hint": "Hình thức rèn luyện đôi chân ngoài trời vào lúc bình minh",
+    "pack": "day_18"
+  },
+  {
+    "id": 385,
+    "word": "TẬP YOGA DẺO",
+    "category": "Sức khỏe",
+    "hint": "Bộ môn kết hợp hít thở và các tư thế uốn dẻo cơ thể",
+    "pack": "day_18"
+  },
+  {
+    "id": 386,
+    "word": "NGỦ ĐỦ GIẤC",
+    "category": "Thói quen",
+    "hint": "Nghỉ ngơi từ bảy đến tám tiếng mỗi đêm để hồi phục năng lượng",
+    "pack": "day_18"
+  },
+  {
+    "id": 387,
+    "word": "THỨC DẬY SỚM",
+    "category": "Thói quen",
+    "hint": "Rời khỏi giường khi trời vừa sáng để bắt đầu ngày mới",
+    "pack": "day_18"
+  },
+  {
+    "id": 388,
+    "word": "ĂN UỐNG SẠCH",
+    "category": "Dinh dưỡng",
+    "hint": "Lựa chọn thực phẩm tươi ngon, đảm bảo vệ sinh an toàn",
+    "pack": "day_18"
+  },
+  {
+    "id": 389,
+    "word": "RAU XANH TƯƠI",
+    "category": "Dinh dưỡng",
+    "hint": "Nhóm thực phẩm thực vật giàu chất xơ rất tốt cho tiêu hóa",
+    "pack": "day_18"
+  },
+  {
+    "id": 390,
+    "word": "TRÁI CÂY CHÍN",
+    "category": "Dinh dưỡng",
+    "hint": "Nguồn cung cấp đường tự nhiên và khoáng chất ngọt lành",
+    "pack": "day_18"
+  },
+  {
+    "id": 391,
+    "word": "GIÀU VITAMIN",
+    "category": "Dinh dưỡng",
+    "hint": "Đặc điểm của các loại quả mọng giúp làm đẹp da, sáng mắt",
+    "pack": "day_18"
+  },
+  {
+    "id": 392,
+    "word": "GIÀU CHẤT XƠ",
+    "category": "Dinh dưỡng",
+    "hint": "Thành phần trong ngũ cốc nguyên hạt giúp ngăn ngừa táo bón",
+    "pack": "day_18"
+  },
+  {
+    "id": 393,
+    "word": "ĐẠM THỰC VẬT",
+    "category": "Dinh dưỡng",
+    "hint": "Nguồn protein lành mạnh có nhiều trong các loại đậu, hạt",
+    "pack": "day_18"
+  },
+  {
+    "id": 394,
+    "word": "SỮA CHUA MEN",
+    "category": "Dinh dưỡng",
+    "hint": "Chế phẩm từ sữa lên men chứa nhiều lợi khuẩn đường ruột",
+    "pack": "day_18"
+  },
+  {
+    "id": 395,
+    "word": "HẠN CHẾ ĐƯỜNG",
+    "category": "Dinh dưỡng",
+    "hint": "Giảm bớt đồ ngọt để phòng tránh nguy cơ mắc bệnh tiểu đường",
+    "pack": "day_18"
+  },
+  {
+    "id": 396,
+    "word": "ĂN NHẠT MUỐI",
+    "category": "Dinh dưỡng",
+    "hint": "Thói quen giảm gia vị mặn nhằm bảo vệ thận và tim mạch",
+    "pack": "day_18"
+  },
+  {
+    "id": 397,
+    "word": "KIÊNG ĐỒ CHIÊN",
+    "category": "Dinh dưỡng",
+    "hint": "Tránh các món ngập dầu mỡ để giữ vóc dáng thon gọn",
+    "pack": "day_18"
+  },
+  {
+    "id": 398,
+    "word": "CAI RƯỢU BIA",
+    "category": "Thói quen",
+    "hint": "Ngừng sử dụng đồ uống có cồn để bảo vệ lá gan",
+    "pack": "day_18"
+  },
+  {
+    "id": 399,
+    "word": "GIỮ ẤM CỔ",
+    "category": "Sức khỏe",
+    "hint": "Quàng khăn khi trời lạnh để tránh bị viêm họng",
+    "pack": "day_18"
+  },
+  {
+    "id": 400,
+    "word": "PHƠI NẮNG SỚM",
+    "category": "Sức khỏe",
+    "hint": "Đón ánh sáng mặt trời dịu nhẹ giúp cơ thể tổng hợp vitamin D",
+    "pack": "day_18"
+  },
+  {
+    "id": 401,
+    "word": "THỞ SÂU ĐỀU",
+    "category": "Sức khỏe",
+    "hint": "Kỹ thuật hít vào bằng mũi và thở ra chậm rãi giúp bình tâm",
+    "pack": "day_18"
+  },
+  {
+    "id": 402,
+    "word": "GIẢM CÂN ĐỀU",
+    "category": "Sức khỏe",
+    "hint": "Quá trình đưa trọng lượng cơ thể về mức cân đối một cách an toàn",
+    "pack": "day_18"
+  },
+  {
+    "id": 403,
+    "word": "TĂNG ĐỀ KHÁNG",
+    "category": "Sức khỏe",
+    "hint": "Nâng cao khả năng miễn dịch tự nhiên của cơ thể trước virus",
+    "pack": "day_18"
+  },
+  {
+    "id": 404,
+    "word": "NGỪA DỊCH BỆNH",
+    "category": "Y tế",
+    "hint": "Các biện pháp chủ động ngăn chặn sự lây lan của vi rút",
+    "pack": "day_18"
+  },
+  {
+    "id": 405,
+    "word": "SÁT TRÙNG DA",
+    "category": "Y tế",
+    "hint": "Dùng cồn hoặc dung dịch chuyên dụng làm sạch vết thương hở",
+    "pack": "day_18"
+  },
+  {
+    "id": 406,
+    "word": "CẶP NHIỆT ĐỘ",
+    "category": "Y tế",
+    "hint": "Dùng dụng cụ thủy ngân hoặc điện tử đo thân nhiệt cơ thể",
+    "pack": "day_18"
+  },
+  {
+    "id": 407,
+    "word": "HẠ SỐT NHANH",
+    "category": "Y tế",
+    "hint": "Làm giảm nhiệt độ cơ thể đang tăng cao bằng thuốc hoặc chườm ấm",
+    "pack": "day_18"
+  },
+  {
+    "id": 408,
+    "word": "ĐAU NỬA ĐẦU",
+    "category": "Y tế",
+    "hint": "Chứng bệnh gây cảm giác nhức nhối một bên thái dương",
+    "pack": "day_18"
+  },
+  {
+    "id": 409,
+    "word": "DỊ ỨNG DA",
+    "category": "Y tế",
+    "hint": "Hiện tượng nổi mẩn đỏ, ngứa ngáy khi tiếp xúc chất lạ",
+    "pack": "day_18"
+  },
+  {
+    "id": 410,
+    "word": "KHÓ NGỦ ĐÊM",
+    "category": "Sức khỏe",
+    "hint": "Tình trạng trằn trọc, không thể chìm vào giấc ngủ sâu",
+    "pack": "day_18"
+  },
+  {
+    "id": 411,
+    "word": "THƯ GIÃN TÂM",
+    "category": "Sức khỏe",
+    "hint": "Để đầu óc nghỉ ngơi, giải tỏa mọi áp lực công việc",
+    "pack": "day_18"
+  },
+  {
+    "id": 412,
+    "word": "BỆNH VIỆN CÔNG",
+    "category": "Y tế",
+    "hint": "Cơ sở khám chữa bệnh lớn do nhà nước quản lý",
+    "pack": "day_18"
+  },
+  {
+    "id": 413,
+    "word": "PHÒNG KHÁM TƯ",
+    "category": "Y tế",
+    "hint": "Cơ sở y tế quy mô nhỏ do bác sĩ mở riêng",
+    "pack": "day_18"
+  },
+  {
+    "id": 414,
+    "word": "NHÀ THUỐC TÂY",
+    "category": "Y tế",
+    "hint": "Nơi bán các loại dược phẩm theo đơn hoặc không kê đơn",
+    "pack": "day_18"
+  },
+  {
+    "id": 415,
+    "word": "BÁC SĨ GIỎI",
+    "category": "Y tế",
+    "hint": "Người thầy thuốc có chuyên môn cao và giàu kinh nghiệm",
+    "pack": "day_18"
+  },
+  {
+    "id": 416,
+    "word": "BĂNG BÓ VẾT",
+    "category": "Y tế",
+    "hint": "Dùng gạc y tế quấn quanh chỗ bị thương để cầm máu",
+    "pack": "day_18"
   }
 ]
