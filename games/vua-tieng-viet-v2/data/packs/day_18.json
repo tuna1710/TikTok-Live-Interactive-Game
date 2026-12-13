@@ -2910,5 +2910,215 @@
     "category": "Y tế",
     "hint": "Dùng gạc y tế quấn quanh chỗ bị thương để cầm máu",
     "pack": "day_18"
+  },
+  {
+    "id": 417,
+    "word": "LẮP BẮP",
+    "category": "Từ láy gợi thanh",
+    "hint": "Nói ngập ngừng, đứt quãng vì hồi hộp hoặc sợ hãi.",
+    "pack": "day_18"
+  },
+  {
+    "id": 418,
+    "word": "RÀO RẠO",
+    "category": "Từ láy gợi thanh",
+    "hint": "Tiếng mưa rơi mạnh hoặc tiếng bước chân trên lá khô.",
+    "pack": "day_18"
+  },
+  {
+    "id": 419,
+    "word": "BÂNG KHUÂNG",
+    "category": "Cảm xúc đời thường",
+    "hint": "Nỗi nhớ nhung man mác, pha chút tiếc nuối nhẹ.",
+    "pack": "day_18"
+  },
+  {
+    "id": 420,
+    "word": "CHẬP CHÙNG",
+    "category": "Từ láy gợi hình",
+    "hint": "Dãy núi nối tiếp nhau, nhấp nhô ẩn hiện trong mây.",
+    "pack": "day_18"
+  },
+  {
+    "id": 421,
+    "word": "THƠ THẨN",
+    "category": "Cảm xúc đời thường",
+    "hint": "Đi lại chậm rãi, đầu óc đang suy nghĩ vẩn vơ.",
+    "pack": "day_18"
+  },
+  {
+    "id": 422,
+    "word": "THÌ THẦM",
+    "category": "Từ láy gợi thanh",
+    "hint": "Nói rất nhỏ vào tai người khác để giữ bí mật.",
+    "pack": "day_18"
+  },
+  {
+    "id": 423,
+    "word": "LÊNH ĐÊNH",
+    "category": "Từ láy gợi hình",
+    "hint": "Trôi nổi trên mặt nước rộng, không rõ bến bờ.",
+    "pack": "day_18"
+  },
+  {
+    "id": 424,
+    "word": "VANG VỌNG",
+    "category": "Từ láy gợi thanh",
+    "hint": "Âm thanh dội lại từ vách núi hay hang động sâu.",
+    "pack": "day_18"
+  },
+  {
+    "id": 425,
+    "word": "LÒNG THÒNG",
+    "category": "Từ láy gợi hình",
+    "hint": "Vật gì đó dài quá mức, buông rủ xuống trông vướng víu.",
+    "pack": "day_18"
+  },
+  {
+    "id": 426,
+    "word": "TỦI THÂN",
+    "category": "Cảm xúc đời thường",
+    "hint": "Cảm thấy buồn cho hoàn cảnh cô đơn của chính mình.",
+    "pack": "day_18"
+  },
+  {
+    "id": 427,
+    "word": "UỐN LƯỢN",
+    "category": "Từ láy gợi hình",
+    "hint": "Dòng sông chảy quanh co, mềm mại như dải lụa đào.",
+    "pack": "day_18"
+  },
+  {
+    "id": 428,
+    "word": "LOẢNG XOẢNG",
+    "category": "Từ láy gợi thanh",
+    "hint": "Tiếng bát đĩa hoặc kim loại va chạm vào nhau.",
+    "pack": "day_18"
+  },
+  {
+    "id": 429,
+    "word": "VẮT VẺO",
+    "category": "Từ láy gợi hình",
+    "hint": "Ngồi trên cành cây cao, trông có vẻ chênh vênh.",
+    "pack": "day_18"
+  },
+  {
+    "id": 430,
+    "word": "LẦM LŨI",
+    "category": "Từ láy gợi hình",
+    "hint": "Dáng đi cúi đầu, lặng lẽ làm việc một mình.",
+    "pack": "day_18"
+  },
+  {
+    "id": 431,
+    "word": "THÍ NGHIỆM",
+    "category": "Khoa học",
+    "hint": "Hoạt động thực hành kiểm chứng các giả thuyết khoa học.",
+    "pack": "day_18"
+  },
+  {
+    "id": 432,
+    "word": "ĐÈN HỌC",
+    "category": "Học đường",
+    "hint": "Vật dụng chiếu sáng giúp bảo vệ mắt khi đọc bài.",
+    "pack": "day_18"
+  },
+  {
+    "id": 433,
+    "word": "BÁCH KHOA",
+    "category": "Tri thức",
+    "hint": "Bộ sách tổng hợp kiến thức ở nhiều lĩnh vực.",
+    "pack": "day_18"
+  },
+  {
+    "id": 434,
+    "word": "ĐỊA CẦU",
+    "category": "Khoa học",
+    "hint": "Mô hình thu nhỏ hình dáng của hành tinh chúng ta.",
+    "pack": "day_18"
+  },
+  {
+    "id": 435,
+    "word": "VĂN HỌC",
+    "category": "Tri thức",
+    "hint": "Nghệ thuật ngôn từ qua các tác phẩm thơ và truyện.",
+    "pack": "day_18"
+  },
+  {
+    "id": 436,
+    "word": "THÁM HIỂM",
+    "category": "Khám phá",
+    "hint": "Hành trình đi đến những vùng đất mới lạ chưa ai biết.",
+    "pack": "day_18"
+  },
+  {
+    "id": 437,
+    "word": "KHẢO CỔ",
+    "category": "Khám phá",
+    "hint": "Công việc tìm kiếm di vật cổ xưa dưới lòng đất.",
+    "pack": "day_18"
+  },
+  {
+    "id": 438,
+    "word": "HÓA THẠCH",
+    "category": "Khoa học",
+    "hint": "Dấu tích sinh vật cổ đại được bảo tồn trong đá.",
+    "pack": "day_18"
+  },
+  {
+    "id": 439,
+    "word": "TIẾN HÓA",
+    "category": "Khoa học",
+    "hint": "Quá trình biến đổi và thích nghi của sinh vật qua thời gian.",
+    "pack": "day_18"
+  },
+  {
+    "id": 440,
+    "word": "DI TRUYỀN",
+    "category": "Khoa học",
+    "hint": "Hiện tượng truyền đặc điểm từ bố mẹ sang con cái.",
+    "pack": "day_18"
+  },
+  {
+    "id": 441,
+    "word": "PHÁT MINH",
+    "category": "Tri thức",
+    "hint": "Việc tìm ra hoặc tạo ra cái mới có ích cho nhân loại.",
+    "pack": "day_18"
+  },
+  {
+    "id": 442,
+    "word": "NHẢY SẠP",
+    "category": "Trò chơi dân gian",
+    "hint": "Bước nhảy nhịp nhàng qua các thanh tre gõ vào nhau theo nhạc.",
+    "pack": "day_18"
+  },
+  {
+    "id": 443,
+    "word": "TẬP VÕ",
+    "category": "Thể thao",
+    "hint": "Rèn luyện các đòn thế tự vệ và nâng cao thể lực mỗi ngày.",
+    "pack": "day_18"
+  },
+  {
+    "id": 444,
+    "word": "ĐẤU QUYỀN",
+    "category": "Thể thao",
+    "hint": "Môn đối kháng trên võ đài dùng đôi tay đeo găng để ghi điểm.",
+    "pack": "day_18"
+  },
+  {
+    "id": 445,
+    "word": "BÓNG NÉM",
+    "category": "Thể thao",
+    "hint": "Cầm bóng bằng tay, di chuyển nhanh và ném mạnh vào khung thành.",
+    "pack": "day_18"
+  },
+  {
+    "id": 446,
+    "word": "BI LẮC",
+    "category": "Trò chơi",
+    "hint": "Điều khiển các cầu thủ gỗ gắn trên thanh sắt để ghi bàn.",
+    "pack": "day_18"
   }
 ]
