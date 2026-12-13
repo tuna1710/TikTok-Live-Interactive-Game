@@ -49,14 +49,24 @@
     "Thật sự biết ơn tấm lòng và sự nhiệt tình của {name} dành cho mình! Chữ cái {letter} đã sáng lên rồi cả nhà ơi!",
     "May mà có {name} bên cạnh nên mọi chuyện mới nhẹ nhàng hơn nhiều! Mở ngay chữ cái {letter}, cảm ơn {name} thật nhiều nhé!",
     "Cảm ơn {name} nhiều lắm, lúc nào {name} cũng là chỗ dựa tinh thần ấm áp của mình! Gợi ý vừa mở là chữ {letter}!",
-    "Mình sẽ luôn nhớ những điều tử tế mà {name} đã làm cho mình. Cảm ơn {name} vì đã giúp mở chữ cái {letter}!"
+    "Mình sẽ luôn nhớ những điều tử tế mà {name} đã làm cho mình. Cảm ơn {name} vì đã giúp mở chữ cái {letter}!",
+    "Ái chà, cảm ơn {name} đã ra tay cứu bồ kịp lúc nhé! Chữ cái {letter} vừa được mở khóa rồi, cả nhà ơi chiến tiếp thôi!",
+    "Đỉnh nóc kịch trần luôn {name} ơi! Nhờ có {name} mà chữ {letter} đã hiện hình, cảm ơn {name} nhiều lắm nha!",
+    "Ôi trời ơi, {name} đúng là vị cứu tinh của phòng live hôm nay! Mở ngay chữ cái {letter} cho anh em dễ thở hơn rồi đây!",
+    "Quá đã luôn {name} ơi! Cảm ơn {name} đã tiếp sức cực mạnh để mở ra chữ cái {letter} siêu giá trị này nhé!",
+    "Xin gửi ngàn lời cảm ơn tới {name} siêu đáng yêu! Chữ {letter} đã lên sóng rồi, giờ thì đố từ này làm khó được cả nhà nữa đấy!"
   ],
   "gift_hint_multi": [
     "Thật sự biết ơn tấm lòng và sự nhiệt tình của {name} dành cho mình! Nhờ {name} mà {count} chữ cái {letters} đã được mở ra!",
     "Mình thật sự trân trọng sự xuất hiện và giúp đỡ của {name}, vừa mở tặng cả phòng {count} chữ cái {letters} luôn!",
     "Không có {name} chắc mình chẳng xoay xở nổi! Cảm ơn {name} rất nhiều vì đã mở {count} gợi ý {letters}!",
     "May mà có {name} bên cạnh nên mọi chuyện mới nhẹ nhàng hơn nhiều! {count} chữ cái {letters} đã lộ diện rồi nhé!",
-    "Cảm ơn {name} vì đã luôn kiên nhẫn và đồng hành cùng mình! Cả phòng cùng cảm ơn {name} đã mở {count} chữ cái {letters} nào!"
+    "Cảm ơn {name} vì đã luôn kiên nhẫn và đồng hành cùng mình! Cả phòng cùng cảm ơn {name} đã mở {count} chữ cái {letters} nào!",
+    "Quá đỉnh luôn {name} ơi! Nhờ sự tiếp sức cực mạnh của bạn mà {count} chữ cái {letters} đã xuất hiện cứu nguy kịp thời rồi!",
+    "Cả phòng vỗ tay rần rần cảm ơn {name} nào! Một pha hỗ trợ đi vào lòng người, mở ngay {count} chữ cái {letters} siêu xịn!",
+    "Úi giời ơi, {name} đúng là vị cứu tinh của phòng live! Cảm ơn {name} đã hào phóng mở toang {count} gợi ý {letters} cho mọi người nhé!",
+    "Không nói nhiều, {name} mãi đỉnh! Cảm ơn {name} đã bơm oxy kịp lúc với {count} chữ cái {letters} cực kỳ chất lượng!",
+    "Trời ơi, {name} làm mình cảm động rớt nước mắt luôn! Cảm ơn {name} đã giúp cả phòng bỏ túi ngay {count} chữ cái {letters} nha!"
   ],
   "quick_thank": [
     "Cảm ơn {name} vì đã luôn ở bên, lắng nghe và san sẻ cùng mình những lúc mệt mỏi nhất.",
