@@ -84,12 +84,114 @@ app.get('/api/tts', (req, res) => {
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' } });
 
-// Quản lý Gói Câu Hỏi (Packs: Gói Đặc Biệt 2.160 câu, Gói Ngày 1 đến Ngày 7 mỗi gói 300 câu...)
+// Quản lý Gói Câu Hỏi Tiếng Anh (4 dạng: Trắc nghiệm, Ghép từ, Điền chỗ trống, Thành ngữ)
+function normalizeEnglishWordItem(raw, packId = 'english_core') {
+  if (!raw || typeof raw !== 'object') return null;
+
+  // Dạng 1: Trắc nghiệm A/B/C/D chuẩn (words.json)
+  if (Array.isArray(raw.options) && raw.options.length > 0 && (raw.answerKey || raw.word)) {
+    // Kiểm tra xem options đã có prefix "A. " chưa (fill_blank.json chưa có)
+    const hasLetterPrefix = /^[A-D]\.\s*/i.test(String(raw.options[0] || ''));
+    if (hasLetterPrefix) {
+      const key = String(raw.answerKey || raw.word || 'A').trim().toUpperCase();
+      const matchedOpt = raw.options.find(o => String(o).trim().toUpperCase().startsWith(key + '.'));
+      const answerText = matchedOpt ? String(matchedOpt).replace(/^[A-D]\.\s*/i, '').trim() : key;
+      return {
+        id: raw.id,
+        word: key,
+        answerKey: key,
+        answerText,
+        category: raw.category || 'Trắc Nghiệm Tốc Độ (A/B/C/D)',
+        hint: raw.hint || '',
+        options: raw.options,
+        questionType: raw.questionType || 'quiz',
+        packId,
+      };
+    }
+
+    // Dạng 3: Điền vào chỗ trống (fill_blank.json: question, options, answer, hint)
+    const letters = ['A', 'B', 'C', 'D'];
+    const formattedOpts = raw.options.slice(0, 4).map((opt, idx) => `${letters[idx]}. ${String(opt).trim()}`);
+    const ansLower = String(raw.answer || '').trim().toLowerCase();
+    const ansIdx = Math.max(0, raw.options.findIndex(o => String(o).trim().toLowerCase() === ansLower));
+    const answerKey = letters[ansIdx] || 'A';
+    const qText = String(raw.question || '').trim();
+    const extraHint = String(raw.hint || '').trim();
+    const combinedHint = extraHint ? `${qText} (${extraHint})` : qText;
+    return {
+      id: raw.id,
+      word: answerKey,
+      answerKey,
+      answerText: String(raw.answer || '').trim(),
+      category: raw.category || 'Điền Vào Chỗ Trống (Fill Blank)',
+      hint: combinedHint,
+      options: formattedOpts,
+      questionType: 'fill_blank',
+      packId,
+    };
+  }
+
+  // Dạng 2: Ghép từ (unscramble.json: scrambled, answer, hint)
+  if (raw.answer && !raw.options) {
+    const cleanWord = String(raw.answer).trim().toUpperCase();
+    return {
+      id: raw.id,
+      word: cleanWord,
+      category: raw.category || 'Ghép Từ Tiếng Anh (Unscramble)',
+      hint: raw.hint || 'Sắp xếp các chữ cái thành từ tiếng Anh đúng!',
+      options: [],
+      questionType: 'scramble',
+      packId,
+    };
+  }
+
+  // Dạng 4: Thành ngữ tiếng Anh (idioms.json: phrase, meaning, example)
+  if (raw.phrase) {
+    const phrase = String(raw.phrase).trim().toUpperCase();
+    const escaped = String(raw.phrase).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const maskedExample = raw.example
+      ? String(raw.example).replace(new RegExp(escaped, 'ig'), '_____')
+      : '';
+    const hintText = maskedExample
+      ? `${raw.meaning || ''} | VD: ${maskedExample}`
+      : (raw.meaning || 'Đoán thành ngữ tiếng Anh');
+    return {
+      id: raw.id,
+      word: phrase,
+      category: raw.category || 'Thành Ngữ Tiếng Anh (Idioms)',
+      hint: hintText,
+      options: [],
+      questionType: 'idiom',
+      packId,
+    };
+  }
+
+  // Fallback chuẩn
+  if (raw.word) {
+    return {
+      id: raw.id,
+      word: String(raw.word).trim().toUpperCase(),
+      category: raw.category || 'Từ Vựng Tiếng Anh',
+      hint: raw.hint || '',
+      options: Array.isArray(raw.options) ? raw.options : [],
+      answerKey: raw.answerKey || '',
+      questionType: Array.isArray(raw.options) && raw.options.length > 0 ? 'quiz' : 'scramble',
+      packId,
+    };
+  }
+
+  return null;
+}
+
 const AVAILABLE_PACKS = [
-  { id: 'english_core', name: '🇬🇧 English Core Quiz & Vocabulary (Trắc nghiệm & Từ vựng)', file: './data/words.json', totalWords: 10 }
+  { id: 'all_mixed', name: '🌟 Tổng Hợp 4 Dạng Tiếng Anh (0 câu tổng hợp)', file: null, totalWords: 0 },
+  { id: 'english_core', name: '🇬🇧 Trắc Nghiệm Tốc Độ A/B/C/D (10 câu)', file: './data/words.json', totalWords: 10 },
+  { id: 'unscramble', name: '🔀 Ghép Từ Tiếng Anh (Unscramble) (0 câu)', file: './data/unscramble.json', totalWords: 0 },
+  { id: 'fill_blank', name: '✍️ Điền Vào Chỗ Trống (Fill Blank) (0 câu)', file: './data/fill_blank.json', totalWords: 0 },
+  { id: 'idioms', name: '💬 Thành Ngữ Tiếng Anh (Idioms) (0 câu)', file: './data/idioms.json', totalWords: 0 },
 ];
-let currentPackId = 'special';
-let wordsData = [...require('./data/words.json')];
+let currentPackId = 'all_mixed';
+let wordsData = [];
 const PLAYED_WORDS_FILE = path.join(__dirname, 'data', 'played_words.json');
 let playedWordIds = new Set();
 let wordDeck = [];
@@ -98,22 +200,24 @@ let wordDeck = [];
 function loadAllWordsMaster() {
   const list = [];
   for (const p of AVAILABLE_PACKS) {
+    if (!p.file) continue;
     try {
       const pFile = path.resolve(__dirname, p.file);
       if (fs.existsSync(pFile)) {
         const raw = JSON.parse(fs.readFileSync(pFile, 'utf-8'));
         if (Array.isArray(raw)) {
-          p.totalWords = raw.length;
-          const formattedCount = raw.length.toLocaleString('vi-VN');
+          const normalizedItems = raw
+            .map(item => normalizeEnglishWordItem(item, p.id))
+            .filter(Boolean);
+          p.totalWords = normalizedItems.length;
+          const formattedCount = normalizedItems.length.toLocaleString('vi-VN');
           p.name = p.name.replace(/\([\d.,]+\s*câu(\s+tổng hợp)?\)/i, (_, suffix) => `(${formattedCount} câu${suffix || ''})`);
-          for (const item of raw) {
-            if (item && item.word) {
-              list.push({
-                ...item,
-                packId: p.id,
-                packName: p.name,
-              });
-            }
+          for (const item of normalizedItems) {
+            list.push({
+              ...item,
+              packId: p.id,
+              packName: p.name,
+            });
           }
         }
       }
@@ -121,9 +225,16 @@ function loadAllWordsMaster() {
       console.error(`[Master Words] Lỗi đọc gói ${p.id}:`, e.message);
     }
   }
+  const mixedPack = AVAILABLE_PACKS.find(p => p.id === 'all_mixed');
+  if (mixedPack) {
+    mixedPack.totalWords = list.length;
+    const formattedTotal = list.length.toLocaleString('vi-VN');
+    mixedPack.name = mixedPack.name.replace(/\([\d.,]+\s*câu(\s+tổng hợp)?\)/i, (_, suffix) => `(${formattedTotal} câu${suffix || ''})`);
+  }
   return list;
 }
 const allWordsMaster = loadAllWordsMaster();
+wordsData = [...allWordsMaster];
 
 function findWordById(wordId, packId = null) {
   const idNum = Number(wordId);
@@ -1387,10 +1498,29 @@ function loadPack(packId) {
   const pack = AVAILABLE_PACKS.find(p => p.id === packId) || AVAILABLE_PACKS[0];
   currentPackId = pack.id;
   try {
+    if (pack.id === 'all_mixed' || !pack.file) {
+      wordsData = [...allWordsMaster];
+      pack.totalWords = wordsData.length;
+      const formattedCount = wordsData.length.toLocaleString('vi-VN');
+      pack.name = pack.name.replace(/\([\d.,]+\s*câu(\s+tổng hợp)?\)/i, (_, suffix) => `(${formattedCount} câu${suffix || ''})`);
+      console.log(`📦 [GÓI CÂU HỎI] Đã nạp "${pack.name}": ${wordsData.length} câu.`);
+      buildDeck();
+      io.emit('packChanged', {
+        currentPackId,
+        packName: pack.name,
+        totalWords: wordsData.length,
+        remainingInDeck: wordDeck.length,
+        playedCount: getCurrentPackPlayedCount(),
+      });
+      return true;
+    }
+
     const pFile = path.resolve(__dirname, pack.file);
     const raw = JSON.parse(fs.readFileSync(pFile, 'utf-8'));
     if (Array.isArray(raw)) {
-      wordsData = [...raw];
+      wordsData = raw
+        .map(item => normalizeEnglishWordItem(item, pack.id))
+        .filter(Boolean);
       pack.totalWords = wordsData.length;
       const formattedCount = wordsData.length.toLocaleString('vi-VN');
       pack.name = pack.name.replace(/\([\d.,]+\s*câu(\s+tổng hợp)?\)/i, (_, suffix) => `(${formattedCount} câu${suffix || ''})`);
@@ -1551,19 +1681,27 @@ function startNewRound() {
   } else {
     wordObj = pickNextWord();
   }
+  const hasOptions = Array.isArray(wordObj.options) && wordObj.options.length > 0;
   const rawChars = wordObj.word.split('');
 
-  // Extract non-space characters for scrambling
-  const nonSpaces = rawChars.filter(c => c !== ' ');
-  let scrambled = shuffle(nonSpaces);
+  let scrambled = [];
+  let mask = [];
+  if (hasOptions) {
+    scrambled = [];
+    mask = [false];
+  } else {
+    // Extract non-space characters for scrambling
+    const nonSpaces = rawChars.filter(c => c !== ' ');
+    scrambled = shuffle(nonSpaces);
 
-  // Guarantee not identical to original
-  if (scrambled.join('') === nonSpaces.join('') && scrambled.length > 1) {
-    scrambled.reverse();
+    // Guarantee not identical to original
+    if (scrambled.join('') === nonSpaces.join('') && scrambled.length > 1) {
+      scrambled.reverse();
+    }
+
+    // Initial mask: spaces are revealed, letters hidden
+    mask = rawChars.map(c => c === ' ');
   }
-
-  // Initial mask: spaces are revealed, letters hidden
-  const mask = rawChars.map(c => c === ' ');
 
   gameState.round++;
   gameState.isBossRound = false;
@@ -1683,10 +1821,15 @@ function handleTimeout() {
   console.log(`[Hết giờ] Đáp án là: "${gameState.currentWord?.word}"`);
   gameState.revealedMask = gameState.currentWord.word.split('').map(() => true);
 
-  const ttsText = `Time is up! Hết giờ! Đáp án chính xác là: ${gameState.currentWord?.word}.`
+  const fullAnswerSpeak = gameState.currentWord?.answerText
+    ? `${gameState.currentWord.answerKey || gameState.currentWord.word}, ${gameState.currentWord.answerText}`
+    : gameState.currentWord?.word;
+  const ttsText = `Time is up! Hết giờ! Đáp án chính xác là: ${fullAnswerSpeak}.`;
 
   io.emit('roundTimeout', {
     word: gameState.currentWord.word,
+    answerKey: gameState.currentWord.answerKey || '',
+    answerText: gameState.currentWord.answerText || '',
     hint: gameState.currentWord.hint,
     ttsText,
   });
@@ -1705,10 +1848,15 @@ function handleViewerSkip() {
   console.log(`⏭️ [KHÁN GIẢ BỎ QUA] Đủ ${skipVotes.size}/${skipVoteRequired} phiếu! Đáp án là: "${gameState.currentWord?.word}"`);
   gameState.revealedMask = gameState.currentWord.word.split('').map(() => true);
 
-  const ttsText = `Khán giả đã chọn bỏ qua câu này! Đáp án chính xác là: ${gameState.currentWord?.word}.`;
+  const fullAnswerSpeak = gameState.currentWord?.answerText
+    ? `${gameState.currentWord.answerKey || gameState.currentWord.word}, ${gameState.currentWord.answerText}`
+    : gameState.currentWord?.word;
+  const ttsText = `Khán giả đã chọn bỏ qua câu này! Đáp án chính xác là: ${fullAnswerSpeak}.`;
 
   io.emit('roundSkippedByVote', {
     word: gameState.currentWord.word,
+    answerKey: gameState.currentWord.answerKey || '',
+    answerText: gameState.currentWord.answerText || '',
     hint: gameState.currentWord.hint,
     votes: skipVotes.size,
     required: skipVoteRequired,
@@ -1829,6 +1977,28 @@ function checkGuess(user, text) {
   const rawTargetStrip = stripVietnameseAccents(normTarget);
   const rawGuessStrip = stripVietnameseAccents(normGuess);
 
+  const hasOptions = Array.isArray(gameState.currentWord.options) && gameState.currentWord.options.length > 0;
+  let isQuizOptionMatch = false;
+  if (hasOptions) {
+    const keyChar = String(gameState.currentWord.answerKey || target || '').trim().toLowerCase();
+    const optText = normalizeAnswer(gameState.currentWord.answerText || '');
+    const optTextStrip = stripVietnameseAccents(optText);
+
+    const keyPrefixRegex = keyChar
+      ? new RegExp(`^(?:dap an|chon|cau|answer|option)?\\s*${keyChar}(?:[.)\\s]|$)`, 'i')
+      : null;
+    const isKeyMatch = keyChar && (
+      rawGuessStrip === keyChar ||
+      (keyPrefixRegex && keyPrefixRegex.test(rawGuessStrip) && rawGuessStrip.length <= 16)
+    );
+    const isTextMatch = optText && (
+      normGuess === optText ||
+      (optTextStrip.length >= 2 && rawGuessStrip === optTextStrip) ||
+      (optText.length >= 3 && normGuess.includes(optText))
+    );
+    isQuizOptionMatch = Boolean(isKeyMatch || isTextMatch);
+  }
+
   // 1. So khớp chính xác tuyệt đối (có dấu hoặc không dấu)
   const isExact = (normGuess === normTarget);
   const isUnaccentedExact = (rawGuessStrip === rawTargetStrip && rawGuessStrip.length >= 2);
@@ -1837,7 +2007,7 @@ function checkGuess(user, text) {
   const isContainedAccented = normTarget.length >= 3 && normGuess.includes(normTarget);
   const isContainedUnaccented = rawTargetStrip.length >= 3 && rawGuessStrip.includes(rawTargetStrip);
 
-  const isCorrect = isExact || isUnaccentedExact || isContainedAccented || isContainedUnaccented;
+  const isCorrect = isQuizOptionMatch || isExact || isUnaccentedExact || isContainedAccented || isContainedUnaccented;
 
   console.log(`[Bình luận] ${user.nickname} (@${user.uniqueId}): "${text}" => ${isCorrect ? '🎯 ĐÚNG!' : 'Chưa đúng'}`);
 
@@ -2203,6 +2373,7 @@ function getHiddenLettersCount() {
 
 function revealOneHint(donor = null, giftName = '', force = false, skipTts = false) {
   if (gameState.roundState !== 'PLAYING' || !gameState.currentWord) return null;
+  if (Array.isArray(gameState.currentWord.options) && gameState.currentWord.options.length > 0) return null;
 
   const rawChars = gameState.currentWord.word.split('');
   const unrevealedIndices = [];
@@ -2401,15 +2572,21 @@ function addTime(seconds, reason = '') {
 
 function getClientGameState() {
   const hiddenCount = getHiddenLettersCount();
+  const curOptions = Array.isArray(gameState.currentWord?.options) ? gameState.currentWord.options : [];
+  const hasOptions = curOptions.length > 0;
   return {
     round: gameState.round,
     category: gameState.currentWord?.category || '',
     hint: gameState.currentWord?.hint || '',
+    questionType: gameState.currentWord?.questionType || (hasOptions ? 'quiz' : 'scramble'),
+    options: curOptions,
+    answerKey: gameState.roundState !== 'PLAYING' ? (gameState.currentWord?.answerKey || '') : '',
+    answerText: gameState.roundState !== 'PLAYING' ? (gameState.currentWord?.answerText || '') : '',
     wordLength: gameState.currentWord?.word.length || 0,
-    targetPattern: gameState.currentWord?.word.split('').map((c, i) => {
+    targetPattern: hasOptions ? [] : (gameState.currentWord?.word.split('').map((c, i) => {
       if (c === ' ') return ' ';
       return gameState.revealedMask[i] ? c : '_';
-    }) || [],
+    }) || []),
     scrambledLetters: gameState.scrambledLetters,
     timeLeft: gameState.timeLeft,
     roundState: gameState.roundState,

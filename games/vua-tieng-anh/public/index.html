@@ -4331,22 +4331,34 @@
       toastNoticeTimer = setTimeout(() => { toastNotice.style.display = 'none'; }, 3000);
     }
 
-    function renderScramble(letters, options) {
+    function renderScramble(letters, options, questionType = '') {
       scrambleTiles.innerHTML = '';
+      scrambleTiles.style.cssText = '';
       const scrambleTitleElem = document.querySelector('.scramble-title');
       
       if (options && options.length > 0) {
-        if (scrambleTitleElem) scrambleTitleElem.textContent = '🎯 CÁC LỰA CHỌN TRẮC NGHIỆM (A, B, C, D):';
+        if (scrambleTitleElem) {
+          scrambleTitleElem.textContent = questionType === 'fill_blank'
+            ? '✍️ CHỌN ĐÁP ÁN ĐIỀN VÀO CHỖ TRỐNG (A, B, C, D):'
+            : '🎯 CÁC LỰA CHỌN TRẮC NGHIỆM (A, B, C, D):';
+        }
         scrambleTiles.style.cssText = 'display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%;';
+        const fallbackLetters = ['A', 'B', 'C', 'D'];
         options.forEach((opt, i) => {
           const div = document.createElement('div');
           div.className = 'option-tile';
-          div.style.cssText = 'background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: #fff; padding: 14px 16px; border-radius: 12px; font-weight: bold; font-size: 16px; border: 2px solid #60a5fa; box-shadow: 0 4px 15px rgba(37,99,235,0.4); text-align: left; display: flex; align-items: center;';
+          const optMatch = String(opt).trim().match(/^([A-D])\./i);
+          div.dataset.key = optMatch ? optMatch[1].toUpperCase() : (fallbackLetters[i] || '');
+          div.style.cssText = 'background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: #fff; padding: 14px 16px; border-radius: 12px; font-weight: bold; font-size: 16px; border: 2px solid #60a5fa; box-shadow: 0 4px 15px rgba(37,99,235,0.4); text-align: left; display: flex; align-items: center; transition: all 0.25s ease;';
           div.textContent = opt;
           scrambleTiles.appendChild(div);
         });
       } else {
-        if (scrambleTitleElem) scrambleTitleElem.textContent = '🔀 TỪ VỰNG HOẶC CÂU HỎI:';
+        if (scrambleTitleElem) {
+          scrambleTitleElem.textContent = questionType === 'idiom'
+            ? '💬 GHÉP CHỮ CÁI THÀNH NGỮ TIẾNG ANH:'
+            : '🔀 SẮP XẾP CÁC CHỮ CÁI THÀNH TỪ ĐÚNG:';
+        }
         (letters || []).forEach((l, i) => {
           const div = document.createElement('div');
           div.className = 'letter-tile';
@@ -4357,8 +4369,32 @@
       }
     }
 
-    function renderTargetSlots(pattern) {
+    function highlightWinningOption(answerKey) {
+      const key = String(answerKey || '').trim().toUpperCase();
+      if (!key) return;
+      const tiles = scrambleTiles.querySelectorAll('.option-tile');
+      tiles.forEach(t => {
+        if ((t.dataset.key || '').toUpperCase() === key) {
+          t.style.background = 'linear-gradient(135deg, #059669 0%, #10b981 100%)';
+          t.style.borderColor = '#6ee7b7';
+          t.style.boxShadow = '0 0 22px rgba(16, 185, 129, 0.85)';
+          t.style.transform = 'scale(1.03)';
+        } else {
+          t.style.opacity = '0.55';
+        }
+      });
+    }
+
+    function renderTargetSlots(pattern, options = []) {
       targetSlots.innerHTML = '';
+      if (options && options.length > 0) {
+        const promptPill = document.createElement('div');
+        promptPill.style.cssText = 'padding: 10px 18px; border-radius: 12px; background: rgba(37,99,235,0.22); border: 1.5px solid rgba(96,165,250,0.6); color: #dbeafe; font-weight: 800; font-size: 14px; text-align: center;';
+        promptPill.textContent = '🎯 Bình luận A, B, C, D hoặc gõ đáp án đúng!';
+        targetSlots.appendChild(promptPill);
+        return;
+      }
+
       let currentWordGroup = document.createElement('div');
       currentWordGroup.className = 'word-group';
 
@@ -4545,8 +4581,11 @@
       clueText.textContent = state.hint || 'Hãy nhìn kỹ các chữ cái bị xáo trộn và bình luận!';
       timerSec.textContent = state.timeLeft;
       channelName.textContent = state.connectedChannel || '@vuatiengviet171095';
-      renderScramble(state.scrambledLetters || [], state.options || []);
-      renderTargetSlots(state.targetPattern || []);
+      renderScramble(state.scrambledLetters || [], state.options || [], state.questionType || '');
+      renderTargetSlots(state.targetPattern || [], state.options || []);
+      if (state.roundState && state.roundState !== 'PLAYING' && state.answerKey) {
+        highlightWinningOption(state.answerKey);
+      }
       updateHiddenCommentAlert(!!state.hiddenCommentWarning, state.skipVotesCount || 0, state.skipVoteRequired || 3);
       updateLeaderboard(state.leaderboard || []);
       updateTiktokBadge({
@@ -5271,8 +5310,8 @@
       timerSec.textContent = state.timeLeft;
       timerCircle.classList.remove('urgent');
       updateHiddenCommentAlert(false);
-      renderScramble(state.scrambledLetters, state.options);
-      renderTargetSlots(state.targetPattern);
+      renderScramble(state.scrambledLetters, state.options, state.questionType || '');
+      renderTargetSlots(state.targetPattern, state.options || []);
       updateGiftHintBadge(state.canRevealMore, state.remainingHiddenLetters);
 
       const awBanner = document.getElementById('answerWindowBanner');
@@ -5548,6 +5587,7 @@
     socket.on('roundWon', data => {
       const awBanner = document.getElementById('answerWindowBanner');
       if (awBanner) awBanner.classList.remove('show');
+      highlightWinningOption(data.word);
 
       const streak = data.streak || data.winner?.streak;
       const winnerBox = document.getElementById('winnerBox');
@@ -5674,7 +5714,9 @@
       soundTimeout();
       updateHiddenCommentAlert(false);
       updateStreakTicker(null);
-      showToast(`⌛ Hết giờ! Đáp án là: ${data.word}`);
+      const displayAns = data.answerText ? `${data.answerKey || data.word} (${data.answerText})` : data.word;
+      showToast(`⌛ Hết giờ! Đáp án là: ${displayAns}`);
+      highlightWinningOption(data.answerKey || data.word);
       // Lật toàn bộ chữ
       const slots = targetSlots.querySelectorAll('.slot-tile');
       const chars = data.word.replace(/\s+/g, '').split('');
@@ -5704,7 +5746,9 @@
 
     socket.on('roundSkippedByVote', data => {
       updateHiddenCommentAlert(false);
-      showToast(`⏭️ Đã bỏ qua (${data?.votes || 3}/${data?.required || 3})! Đáp án là: ${data.word}`);
+      const displayAns = data.answerText ? `${data.answerKey || data.word} (${data.answerText})` : data.word;
+      showToast(`⏭️ Đã bỏ qua (${data?.votes || 3}/${data?.required || 3})! Đáp án là: ${displayAns}`);
+      highlightWinningOption(data.answerKey || data.word);
       // Lật toàn bộ chữ công bố đáp án trước khi sang câu mới
       const slots = targetSlots.querySelectorAll('.slot-tile');
       const chars = (data.word || '').replace(/\s+/g, '').split('');
