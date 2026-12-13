@@ -698,5 +698,1412 @@
     "category": "Phong cách",
     "hint": "Gu ăn mặc nhã nhặn, tinh tế phù hợp trong mọi hoàn cảnh giao tiếp.",
     "pack": "day_18"
+  },
+  {
+    "id": 101,
+    "word": "PHỞ CUỐN NGŨ XÃ",
+    "category": "Đặc sản Hà Nội",
+    "hint": "Món ăn thanh mát làm từ bánh phở cuốn thịt bò xào.",
+    "pack": "day_18"
+  },
+  {
+    "id": 102,
+    "word": "NEM LỤI HUẾ",
+    "category": "Đặc sản miền Trung",
+    "hint": "Thịt heo giã nhuyễn bọc quanh cây sả nướng thơm lừng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 103,
+    "word": "CHÈ BƯỞI CẦN THƠ",
+    "category": "Đặc sản miền Nam",
+    "hint": "Món chè ngọt thanh làm từ cùi bưởi giòn sần sật và nước cốt dừa.",
+    "pack": "day_18"
+  },
+  {
+    "id": 104,
+    "word": "BÁNH GIÒ NÓNG",
+    "category": "Ẩm thực đường phố",
+    "hint": "Bánh gói lá chuối hình chóp nhân thịt băm mộc nhĩ.",
+    "pack": "day_18"
+  },
+  {
+    "id": 105,
+    "word": "BÒ BÍA MẶN",
+    "category": "Ẩm thực đường phố",
+    "hint": "Món cuốn nhỏ gồm củ sắn, lạp xưởng, trứng tráng và tôm khô.",
+    "pack": "day_18"
+  },
+  {
+    "id": 106,
+    "word": "HỘT VỊT LỘN",
+    "category": "Ẩm thực đường phố",
+    "hint": "Món ăn bổ dưỡng thường ăn kèm rau răm và muối tiêu chanh.",
+    "pack": "day_18"
+  },
+  {
+    "id": 107,
+    "word": "ỐC HƯƠNG XÀO BƠ",
+    "category": "Ẩm thực đường phố",
+    "hint": "Món ốc thơm lừng mùi bơ tỏi thường chấm cùng bánh mì.",
+    "pack": "day_18"
+  },
+  {
+    "id": 108,
+    "word": "BÁNH TIÊU VỪNG",
+    "category": "Ẩm thực đường phố",
+    "hint": "Bánh chiên phồng rỗng ruột phủ đầy hạt mè thơm bùi.",
+    "pack": "day_18"
+  },
+  {
+    "id": 109,
+    "word": "SỦI CẢO TÔM THỊT",
+    "category": "Ẩm thực đường phố",
+    "hint": "Món ăn gốc Hoa có lớp vỏ mỏng bọc nhân tôm tươi ngọt.",
+    "pack": "day_18"
+  },
+  {
+    "id": 110,
+    "word": "BÁNH ĐẬP MIỀN TRUNG",
+    "category": "Đặc sản miền Trung",
+    "hint": "Sự kết hợp giữa bánh tráng nướng giòn và bánh ướt mềm.",
+    "pack": "day_18"
+  },
+  {
+    "id": 111,
+    "word": "CƠM HẾN HUẾ",
+    "category": "Đặc sản miền Trung",
+    "hint": "Món cơm nguội trộn hến xào, tóp mỡ và mắm ruốc cay nồng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 112,
+    "word": "Ô MAI SẤU",
+    "category": "Đặc sản Hà Nội",
+    "hint": "Món ăn vặt chua ngọt cay cay làm từ quả sấu bao tử.",
+    "pack": "day_18"
+  },
+  {
+    "id": 113,
+    "word": "THẮNG CỐ HÀ GIANG",
+    "category": "Đặc sản vùng cao",
+    "hint": "Món lẩu truyền thống nấu từ thịt và nội tạng ngựa.",
+    "pack": "day_18"
+  },
+  {
+    "id": 114,
+    "word": "LỢN CẮP NÁCH",
+    "category": "Đặc sản vùng cao",
+    "hint": "Giống lợn nhỏ nuôi thả tự nhiên có thịt săn chắc thơm ngon.",
+    "pack": "day_18"
+  },
+  {
+    "id": 115,
+    "word": "CÁ KHO NIÊU ĐẤT",
+    "category": "Đặc sản miền Bắc",
+    "hint": "Cá trắm đen kho nhiều giờ có xương mềm rục đậm vị.",
+    "pack": "day_18"
+  },
+  {
+    "id": 116,
+    "word": "BẢNG ĐEN PHẤN TRẮNG",
+    "category": "Học đường",
+    "hint": "Hình ảnh quen thuộc nơi bục giảng gắn liền với bao thế hệ học trò",
+    "pack": "day_18"
+  },
+  {
+    "id": 117,
+    "word": "THƯỚC KẺ EKE",
+    "category": "Học đường",
+    "hint": "Dụng cụ học tập hình tam giác vuông dùng để vẽ góc vuông và đường thẳng",
+    "pack": "day_18"
+  },
+  {
+    "id": 118,
+    "word": "CẶP SÁCH ĐẾN TRƯỜNG",
+    "category": "Học đường",
+    "hint": "Vật dụng đựng tập vở và bút viết theo chân học sinh mỗi sáng",
+    "pack": "day_18"
+  },
+  {
+    "id": 119,
+    "word": "BẰNG TỐT NGHIỆP",
+    "category": "Học đường",
+    "hint": "Chứng nhận quan trọng xác nhận học sinh đã hoàn thành bậc học",
+    "pack": "day_18"
+  },
+  {
+    "id": 120,
+    "word": "HỌC BẠ ĐIỆN TỬ",
+    "category": "Học đường",
+    "hint": "Hồ sơ lưu trữ kết quả học tập và rèn luyện trên nền tảng số",
+    "pack": "day_18"
+  },
+  {
+    "id": 121,
+    "word": "HỆ MẶT TRỜI",
+    "category": "Khoa học",
+    "hint": "Tập hợp gồm ngôi sao trung tâm và tám hành tinh quay xung quanh",
+    "pack": "day_18"
+  },
+  {
+    "id": 122,
+    "word": "TRỌNG LỰC TRÁI ĐẤT",
+    "category": "Khoa học",
+    "hint": "Lực hút tự nhiên giữ mọi vật bám trên bề mặt hành tinh chúng ta",
+    "pack": "day_18"
+  },
+  {
+    "id": 123,
+    "word": "BẢNG TUẦN HOÀN",
+    "category": "Khoa học",
+    "hint": "Hệ thống sắp xếp các nguyên tố hóa học theo quy luật khoa học",
+    "pack": "day_18"
+  },
+  {
+    "id": 124,
+    "word": "PHẢN ỨNG HÓA HỌC",
+    "category": "Khoa học",
+    "hint": "Quá trình biến đổi từ chất ban đầu thành những chất mới hoàn toàn",
+    "pack": "day_18"
+  },
+  {
+    "id": 125,
+    "word": "NĂNG LƯỢNG TÁI TẠO",
+    "category": "Khoa học",
+    "hint": "Nguồn điện sạch lấy từ tự nhiên như gió, ánh nắng và dòng nước",
+    "pack": "day_18"
+  },
+  {
+    "id": 126,
+    "word": "TRẠM KHÔNG GIAN",
+    "category": "Khám phá",
+    "hint": "Cơ sở nghiên cứu lơ lửng trên quỹ đạo phục vụ các nhà du hành",
+    "pack": "day_18"
+  },
+  {
+    "id": 127,
+    "word": "ĐÁY ĐẠI DƯƠNG",
+    "category": "Khám phá",
+    "hint": "Vùng nước sâu thẳm nhất chứa đựng nhiều sinh vật kỳ bí chưa được biết",
+    "pack": "day_18"
+  },
+  {
+    "id": 128,
+    "word": "RỪNG RẬM NHIỆT ĐỚI",
+    "category": "Khám phá",
+    "hint": "Hệ sinh thái cây cối um tùm với độ ẩm cao và đa dạng sinh học",
+    "pack": "day_18"
+  },
+  {
+    "id": 129,
+    "word": "SA MẠC CÁT TRẮNG",
+    "category": "Khám phá",
+    "hint": "Vùng đất khô cằn rộng lớn với những đụn cát trải dài bất tận",
+    "pack": "day_18"
+  },
+  {
+    "id": 130,
+    "word": "CỰC QUANG PHƯƠNG BẮC",
+    "category": "Khám phá",
+    "hint": "Hiện tượng dải ánh sáng rực rỡ nhảy múa trên bầu trời đêm vùng lạnh",
+    "pack": "day_18"
+  },
+  {
+    "id": 131,
+    "word": "HANG ĐỘNG KỲ VĨ",
+    "category": "Khám phá",
+    "hint": "Không gian ngầm trong lòng núi đá với vô số thạch nhũ lấp lánh",
+    "pack": "day_18"
+  },
+  {
+    "id": 132,
+    "word": "THƯ VIỆN QUỐC GIA",
+    "category": "Tri thức",
+    "hint": "Nơi lưu giữ kho tàng sách báo và tài liệu quý giá của đất nước",
+    "pack": "day_18"
+  },
+  {
+    "id": 133,
+    "word": "TỪ ĐIỂN BÁCH KHOA",
+    "category": "Tri thức",
+    "hint": "Bộ sách đồ sộ tổng hợp kiến thức ở mọi lĩnh vực đời sống",
+    "pack": "day_18"
+  },
+  {
+    "id": 134,
+    "word": "LUẬN VĂN THẠC SĨ",
+    "category": "Tri thức",
+    "hint": "Công trình nghiên cứu chuyên sâu để hoàn thành bậc học sau đại học",
+    "pack": "day_18"
+  },
+  {
+    "id": 135,
+    "word": "HỌC BỔNG DU HỌC",
+    "category": "Tri thức",
+    "hint": "Khoản hỗ trợ tài chính giúp sinh viên sang nước ngoài tiếp thu kiến thức",
+    "pack": "day_18"
+  },
+  {
+    "id": 136,
+    "word": "NGHIÊN CỨU SINH",
+    "category": "Tri thức",
+    "hint": "Người đang theo học và thực hiện đề tài khoa học ở bậc tiến sĩ",
+    "pack": "day_18"
+  },
+  {
+    "id": 137,
+    "word": "ĐỊNH LÝ HÌNH HỌC",
+    "category": "Tri thức",
+    "hint": "Mệnh đề toán học đã được chứng minh về tính chất các hình khối",
+    "pack": "day_18"
+  },
+  {
+    "id": 138,
+    "word": "PHƯƠNG TRÌNH BẬC HAI",
+    "category": "Tri thức",
+    "hint": "Dạng toán đại số quen thuộc có ẩn số mang số mũ cao nhất là hai",
+    "pack": "day_18"
+  },
+  {
+    "id": 139,
+    "word": "TẾ BÀO GỐC",
+    "category": "Khoa học",
+    "hint": "Đơn vị sinh học đặc biệt có khả năng biến đổi thành nhiều loại mô khác",
+    "pack": "day_18"
+  },
+  {
+    "id": 140,
+    "word": "CHUỖI XOẮN KÉP",
+    "category": "Khoa học",
+    "hint": "Cấu trúc hình thang xoắn đặc trưng của phân tử mang thông tin di truyền",
+    "pack": "day_18"
+  },
+  {
+    "id": 141,
+    "word": "ĐỘNG CƠ PHẢN LỰC",
+    "category": "Khoa học",
+    "hint": "Thiết bị tạo lực đẩy cực mạnh bằng cách phóng luồng khí ra phía sau",
+    "pack": "day_18"
+  },
+  {
+    "id": 142,
+    "word": "SÓNG ĐIỆN TỪ",
+    "category": "Khoa học",
+    "hint": "Dạng bức xạ truyền tải năng lượng và thông tin qua không gian không dây",
+    "pack": "day_18"
+  },
+  {
+    "id": 143,
+    "word": "NGUYỆT THỰC MỘT PHẦN",
+    "category": "Khoa học",
+    "hint": "Hiện tượng bóng trái đất che khuất đi một góc của mặt trăng",
+    "pack": "day_18"
+  },
+  {
+    "id": 144,
+    "word": "ĐỊA CHẤT HỌC",
+    "category": "Khoa học",
+    "hint": "Ngành nghiên cứu về cấu tạo, lịch sử hình thành của lớp vỏ trái đất",
+    "pack": "day_18"
+  },
+  {
+    "id": 145,
+    "word": "KHẢO CỔ HỌC",
+    "category": "Khám phá",
+    "hint": "Ngành khoa học tìm hiểu quá khứ nhân loại qua các di vật cổ xưa",
+    "pack": "day_18"
+  },
+  {
+    "id": 146,
+    "word": "HÓA THẠCH KHỦNG LONG",
+    "category": "Khám phá",
+    "hint": "Dấu tích xương cốt còn sót lại trong đá của loài bò sát khổng lồ",
+    "pack": "day_18"
+  },
+  {
+    "id": 147,
+    "word": "LA BÀN ĐỊNH HƯỚNG",
+    "category": "Khám phá",
+    "hint": "Dụng cụ có kim từ tính luôn chỉ về phía bắc giúp tìm đường đi",
+    "pack": "day_18"
+  },
+  {
+    "id": 148,
+    "word": "BẢN ĐỒ THẾ GIỚI",
+    "category": "Khám phá",
+    "hint": "Hình vẽ thu nhỏ toàn bộ các châu lục và đại dương trên mặt phẳng",
+    "pack": "day_18"
+  },
+  {
+    "id": 149,
+    "word": "ĐỈNH NÚI TUYẾT PHỦ",
+    "category": "Khám phá",
+    "hint": "Nơi cao nhất của dãy núi quanh năm trắng xóa băng giá lạnh lẽo",
+    "pack": "day_18"
+  },
+  {
+    "id": 150,
+    "word": "THUYỀN BUỒM VIỄN DƯƠNG",
+    "category": "Khám phá",
+    "hint": "Phương tiện đường thủy dùng sức gió để vượt qua những biển lớn",
+    "pack": "day_18"
+  },
+  {
+    "id": 151,
+    "word": "MÁY TÍNH LƯỢNG TỬ",
+    "category": "Khoa học",
+    "hint": "Thiết bị xử lý thông tin siêu nhanh dựa trên nguyên lý vật lý vi mô",
+    "pack": "day_18"
+  },
+  {
+    "id": 152,
+    "word": "ROBOT TỰ HÀNH",
+    "category": "Khoa học",
+    "hint": "Cỗ máy thông minh có thể tự di chuyển và làm việc không cần điều khiển",
+    "pack": "day_18"
+  },
+  {
+    "id": 153,
+    "word": "TỐC ĐỘ ÁNH SÁNG",
+    "category": "Khoa học",
+    "hint": "Giới hạn vận tốc nhanh nhất trong vũ trụ mà vật chất khó đạt tới",
+    "pack": "day_18"
+  },
+  {
+    "id": 154,
+    "word": "CHẾ ĐỘ ĂN KIÊNG",
+    "category": "Dinh dưỡng",
+    "hint": "Phương pháp ăn uống có kiểm soát để giảm cân hoặc chữa bệnh",
+    "pack": "day_18"
+  },
+  {
+    "id": 155,
+    "word": "GIẤC NGỦ SÂU",
+    "category": "Sức khỏe",
+    "hint": "Trạng thái nghỉ ngơi hoàn toàn giúp cơ thể phục hồi năng lượng",
+    "pack": "day_18"
+  },
+  {
+    "id": 156,
+    "word": "CHẤT XƠ TỰ NHIÊN",
+    "category": "Dinh dưỡng",
+    "hint": "Thành phần có nhiều trong rau xanh giúp hỗ trợ tiêu hóa tốt",
+    "pack": "day_18"
+  },
+  {
+    "id": 157,
+    "word": "HUYẾT ÁP CAO",
+    "category": "Y tế",
+    "hint": "Tình trạng áp lực máu lên thành động mạch tăng vượt mức bình thường",
+    "pack": "day_18"
+  },
+  {
+    "id": 158,
+    "word": "TIÊM CHỦNG VẮC XIN",
+    "category": "Y tế",
+    "hint": "Biện pháp đưa chế phẩm sinh học vào cơ thể để phòng ngừa bệnh tật",
+    "pack": "day_18"
+  },
+  {
+    "id": 159,
+    "word": "NGỘ ĐỘC THỰC PHẨM",
+    "category": "Sức khỏe",
+    "hint": "Tình trạng đau bụng, buồn nôn do ăn phải đồ ăn bị ôi thiu",
+    "pack": "day_18"
+  },
+  {
+    "id": 160,
+    "word": "RỬA TAY XÀ PHÒNG",
+    "category": "Thói quen sống",
+    "hint": "Hành động vệ sinh cá nhân giúp loại bỏ vi khuẩn trước khi ăn",
+    "pack": "day_18"
+  },
+  {
+    "id": 161,
+    "word": "ĐAU DẠ DÀY",
+    "category": "Y tế",
+    "hint": "Triệu chứng khó chịu ở vùng bụng trên do viêm loét hoặc ăn uống thất thường",
+    "pack": "day_18"
+  },
+  {
+    "id": 162,
+    "word": "CHẠY BỘ BUỔI SÁNG",
+    "category": "Thói quen sống",
+    "hint": "Hoạt động thể thao ngoài trời giúp hít thở không khí trong lành",
+    "pack": "day_18"
+  },
+  {
+    "id": 163,
+    "word": "CÂN BẰNG DINH DƯỠNG",
+    "category": "Dinh dưỡng",
+    "hint": "Việc kết hợp hài hòa các nhóm chất đạm, béo, đường và rau củ",
+    "pack": "day_18"
+  },
+  {
+    "id": 164,
+    "word": "SƠ CỨU BAN ĐẦU",
+    "category": "Y tế",
+    "hint": "Những thao tác xử lý vết thương kịp thời trước khi đưa đến bác sĩ",
+    "pack": "day_18"
+  },
+  {
+    "id": 165,
+    "word": "ĐÁNH RĂNG ĐÚNG CÁCH",
+    "category": "Thói quen sống",
+    "hint": "Việc vệ sinh răng miệng hai lần mỗi ngày để ngăn ngừa sâu răng",
+    "pack": "day_18"
+  },
+  {
+    "id": 166,
+    "word": "THIẾU MÁU NÃO",
+    "category": "Y tế",
+    "hint": "Tình trạng giảm lưu lượng tuần hoàn máu lên vùng đầu gây hoa mắt",
+    "pack": "day_18"
+  },
+  {
+    "id": 167,
+    "word": "THỰC PHẨM HỮU CƠ",
+    "category": "Dinh dưỡng",
+    "hint": "Nguồn thức ăn sạch được nuôi trồng tự nhiên không dùng hóa chất",
+    "pack": "day_18"
+  },
+  {
+    "id": 168,
+    "word": "TĂNG CƯỜNG ĐỀ KHÁNG",
+    "category": "Sức khỏe",
+    "hint": "Việc nâng cao khả năng chống chọi của hệ miễn dịch trước vi rút",
+    "pack": "day_18"
+  },
+  {
+    "id": 169,
+    "word": "THIỀN ĐỊNH TĨNH TÂM",
+    "category": "Thói quen sống",
+    "hint": "Phương pháp ngồi yên hít thở sâu giúp giảm căng thẳng tinh thần",
+    "pack": "day_18"
+  },
+  {
+    "id": 170,
+    "word": "BÉO PHÌ THỪA CÂN",
+    "category": "Sức khỏe",
+    "hint": "Tình trạng tích tụ mỡ quá mức gây ảnh hưởng xấu đến vóc dáng",
+    "pack": "day_18"
+  },
+  {
+    "id": 171,
+    "word": "CHẤT BÉO BÃO HÒA",
+    "category": "Dinh dưỡng",
+    "hint": "Loại dầu mỡ có nhiều trong đồ chiên rán cần hạn chế sử dụng",
+    "pack": "day_18"
+  },
+  {
+    "id": 172,
+    "word": "XÉT NGHIỆM MÁU",
+    "category": "Y tế",
+    "hint": "Phương pháp lấy mẫu chất lỏng đỏ để kiểm tra các chỉ số cơ thể",
+    "pack": "day_18"
+  },
+  {
+    "id": 173,
+    "word": "NGỦ TRƯA NGẮN",
+    "category": "Thói quen sống",
+    "hint": "Khoảng thời gian chợp mắt khoảng hai mươi phút giúp tỉnh táo buổi chiều",
+    "pack": "day_18"
+  },
+  {
+    "id": 174,
+    "word": "ĐỘT QUỴ NÃO",
+    "category": "Y tế",
+    "hint": "Tai biến mạch máu vùng đầu xảy ra đột ngột rất nguy hiểm đến tính mạng",
+    "pack": "day_18"
+  },
+  {
+    "id": 175,
+    "word": "UỐNG TRÀ XANH",
+    "category": "Dinh dưỡng",
+    "hint": "Thói quen thưởng thức loại nước lá giàu chất chống oxy hóa mỗi ngày",
+    "pack": "day_18"
+  },
+  {
+    "id": 176,
+    "word": "GIÃN CƠ SAU TẬP",
+    "category": "Thói quen sống",
+    "hint": "Các động tác kéo căng nhẹ nhàng giúp giảm đau nhức bắp thịt",
+    "pack": "day_18"
+  },
+  {
+    "id": 177,
+    "word": "RỐI LOẠN TIÊU HÓA",
+    "category": "Y tế",
+    "hint": "Tình trạng đường ruột hoạt động bất thường gây đầy hơi hoặc tiêu chảy",
+    "pack": "day_18"
+  },
+  {
+    "id": 178,
+    "word": "NƯỚC ÉP RAU CỦ",
+    "category": "Dinh dưỡng",
+    "hint": "Thức uống tươi mát chiết xuất từ thực vật giúp đẹp da và thanh lọc",
+    "pack": "day_18"
+  },
+  {
+    "id": 179,
+    "word": "ĂN CHẬM NHAI KỸ",
+    "category": "Thói quen sống",
+    "hint": "Cách thưởng thức bữa ăn khoa học giúp dạ dày làm việc nhẹ nhàng hơn",
+    "pack": "day_18"
+  },
+  {
+    "id": 180,
+    "word": "LOÃNG XƯƠNG TUỔI GIÀ",
+    "category": "Sức khỏe",
+    "hint": "Tình trạng mật độ xương suy giảm khiến người cao tuổi dễ bị gãy xương",
+    "pack": "day_18"
+  },
+  {
+    "id": 181,
+    "word": "ĐƯỜNG HUYẾT CAO",
+    "category": "Y tế",
+    "hint": "Chỉ số lượng đường trong máu vượt ngưỡng an toàn dễ dẫn đến tiểu đường",
+    "pack": "day_18"
+  },
+  {
+    "id": 182,
+    "word": "TẮM NẮNG SỚM",
+    "category": "Thói quen sống",
+    "hint": "Việc tiếp xúc ánh sáng mặt trời dịu nhẹ giúp tổng hợp vitamin D",
+    "pack": "day_18"
+  },
+  {
+    "id": 183,
+    "word": "TINH BỘT CHUYỂN HÓA",
+    "category": "Dinh dưỡng",
+    "hint": "Nhóm chất cung cấp năng lượng chính từ cơm, bánh mì và khoai sắn",
+    "pack": "day_18"
+  },
+  {
+    "id": 184,
+    "word": "CẤP CỨU KHẨN CẤP",
+    "category": "Y tế",
+    "hint": "Hoạt động y khoa xử lý ngay lập tức các ca bệnh nguy kịch tính mạng",
+    "pack": "day_18"
+  },
+  {
+    "id": 185,
+    "word": "CHỐNG LÃO HÓA",
+    "category": "Sức khỏe",
+    "hint": "Quá trình làm chậm sự già đi của các tế bào và làn da",
+    "pack": "day_18"
+  },
+  {
+    "id": 186,
+    "word": "NHỊP TIM ỔN ĐỊNH",
+    "category": "Sức khỏe",
+    "hint": "Trạng thái cơ quan bơm máu đập đều đặn theo đúng chu kỳ bình thường",
+    "pack": "day_18"
+  },
+  {
+    "id": 187,
+    "word": "HẠN CHẾ ĐỒ NGỌT",
+    "category": "Dinh dưỡng",
+    "hint": "Thói quen giảm bớt bánh kẹo và nước có ga để bảo vệ răng",
+    "pack": "day_18"
+  },
+  {
+    "id": 188,
+    "word": "BỆNH VIỆN ĐA KHOA",
+    "category": "Y tế",
+    "hint": "Cơ sở khám chữa bệnh quy mô lớn có đầy đủ các chuyên ngành",
+    "pack": "day_18"
+  },
+  {
+    "id": 189,
+    "word": "SỮA CHUA LÊN MEN",
+    "category": "Dinh dưỡng",
+    "hint": "Món ăn tráng miệng chứa nhiều lợi khuẩn tốt cho đường ruột",
+    "pack": "day_18"
+  },
+  {
+    "id": 190,
+    "word": "TƯ THẾ NGỒI ĐÚNG",
+    "category": "Thói quen sống",
+    "hint": "Cách giữ thẳng lưng khi làm việc giúp phòng tránh cong vẹo cột sống",
+    "pack": "day_18"
+  },
+  {
+    "id": 191,
+    "word": "CẢM CÚM MÙA",
+    "category": "Y tế",
+    "hint": "Bệnh lây qua đường hô hấp gây hắt hơi, sổ mũi khi thời tiết thay đổi",
+    "pack": "day_18"
+  },
+  {
+    "id": 192,
+    "word": "CHẤT ĐẠM THỰC VẬT",
+    "category": "Dinh dưỡng",
+    "hint": "Nguồn dinh dưỡng xây dựng cơ bắp có nhiều trong các loại đậu hạt",
+    "pack": "day_18"
+  },
+  {
+    "id": 193,
+    "word": "GIẢM CĂNG THẲNG",
+    "category": "Sức khỏe",
+    "hint": "Việc giải tỏa áp lực tâm lý để tinh thần luôn thoải mái, vui vẻ",
+    "pack": "day_18"
+  },
+  {
+    "id": 194,
+    "word": "BỎ THUỐC LÁ",
+    "category": "Thói quen sống",
+    "hint": "Quyết tâm từ bỏ chất gây nghiện độc hại để bảo vệ lá phổi",
+    "pack": "day_18"
+  },
+  {
+    "id": 195,
+    "word": "THỰC ĐƠN LÀNH MẠNH",
+    "category": "Dinh dưỡng",
+    "hint": "Danh sách các món ăn ít dầu mỡ, giàu rau xanh và trái cây",
+    "pack": "day_18"
+  },
+  {
+    "id": 196,
+    "word": "HIẾN MÁU NHÂN ĐẠO",
+    "category": "Y tế",
+    "hint": "Nghĩa cử cao đẹp chia sẻ giọt máu đào để cứu sống người bệnh",
+    "pack": "day_18"
+  },
+  {
+    "id": 197,
+    "word": "QUẠT TRẦN CÁNH GỖ",
+    "category": "Nội thất",
+    "hint": "Thiết bị làm mát gắn trên trần nhà có thiết kế sang trọng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 198,
+    "word": "GHẾ SOFA DA",
+    "category": "Nội thất",
+    "hint": "Món đồ êm ái thường đặt ở vị trí trung tâm phòng khách.",
+    "pack": "day_18"
+  },
+  {
+    "id": 199,
+    "word": "BÀN TRÀ KÍNH",
+    "category": "Nội thất",
+    "hint": "Chiếc bàn nhỏ đặt trước ghế dài để tiếp khách uống nước.",
+    "pack": "day_18"
+  },
+  {
+    "id": 200,
+    "word": "GIƯỜNG NGỦ GỖ",
+    "category": "Nội thất",
+    "hint": "Vật dụng chính trong phòng dùng để nằm nghỉ ngơi.",
+    "pack": "day_18"
+  },
+  {
+    "id": 201,
+    "word": "ĐÈN NGỦ ĐỂ BÀN",
+    "category": "Nội thất",
+    "hint": "Thiết bị chiếu sáng dịu nhẹ đặt cạnh nơi nghỉ ngơi.",
+    "pack": "day_18"
+  },
+  {
+    "id": 202,
+    "word": "RÈM CỬA HAI LỚP",
+    "category": "Nội thất",
+    "hint": "Vật dụng che nắng và tạo sự riêng tư cho cửa sổ.",
+    "pack": "day_18"
+  },
+  {
+    "id": 203,
+    "word": "GƯƠNG SOI TOÀN THÂN",
+    "category": "Nội thất",
+    "hint": "Vật dụng giúp bạn ngắm nhìn trang phục từ đầu đến chân.",
+    "pack": "day_18"
+  },
+  {
+    "id": 204,
+    "word": "DAO BẾP THÉP",
+    "category": "Đồ nhà bếp",
+    "hint": "Dụng cụ sắc bén dùng để thái thịt và rau củ.",
+    "pack": "day_18"
+  },
+  {
+    "id": 205,
+    "word": "THỚT GỖ NGHIẾN",
+    "category": "Đồ nhà bếp",
+    "hint": "Tấm kê chắc chắn dùng để thái, chặt thực phẩm.",
+    "pack": "day_18"
+  },
+  {
+    "id": 206,
+    "word": "ĐŨA TRE TỰ NHIÊN",
+    "category": "Đồ nhà bếp",
+    "hint": "Dụng cụ gắp thức ăn truyền thống của người Việt.",
+    "pack": "day_18"
+  },
+  {
+    "id": 207,
+    "word": "BÁT SỨ TRẮNG",
+    "category": "Đồ nhà bếp",
+    "hint": "Vật dụng đựng cơm hoặc canh làm từ gốm men.",
+    "pack": "day_18"
+  },
+  {
+    "id": 208,
+    "word": "ẤM CHÉN UỐNG TRÀ",
+    "category": "Đồ nhà bếp",
+    "hint": "Bộ dụng cụ dùng để pha và thưởng thức trà nóng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 209,
+    "word": "ĐIỀU HÒA NHIỆT ĐỘ",
+    "category": "Đồ gia dụng",
+    "hint": "Thiết bị làm mát hoặc sưởi ấm không gian sống.",
+    "pack": "day_18"
+  },
+  {
+    "id": 210,
+    "word": "GIÁ PHƠI QUẦN ÁO",
+    "category": "Vật dụng gia đình",
+    "hint": "Khung kim loại dùng để treo đồ ướt ngoài nắng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 211,
+    "word": "KẸP PHƠI ĐỒ",
+    "category": "Vật dụng gia đình",
+    "hint": "Vật dụng nhỏ giúp giữ chặt trang phục trên dây.",
+    "pack": "day_18"
+  },
+  {
+    "id": 212,
+    "word": "THÙNG RÁC ĐẠP CHÂN",
+    "category": "Vật dụng gia đình",
+    "hint": "Vật chứa đồ bỏ đi có nắp đậy mở bằng chân.",
+    "pack": "day_18"
+  },
+  {
+    "id": 213,
+    "word": "KHĂN TẮM BÔNG",
+    "category": "Vật dụng hàng ngày",
+    "hint": "Vải mềm thấm nước dùng để lau khô người.",
+    "pack": "day_18"
+  },
+  {
+    "id": 214,
+    "word": "KHUNG ẢNH GỖ",
+    "category": "Nội thất",
+    "hint": "Vật dụng dùng để lồng và trưng bày hình kỷ niệm.",
+    "pack": "day_18"
+  },
+  {
+    "id": 215,
+    "word": "BÌNH HOA GỐM",
+    "category": "Nội thất",
+    "hint": "Vật dụng dùng để cắm hoa tươi trang trí bàn ăn.",
+    "pack": "day_18"
+  },
+  {
+    "id": 216,
+    "word": "KỆ SÁCH ĐỨNG",
+    "category": "Nội thất",
+    "hint": "Giá đỡ nhiều tầng dùng để sắp xếp sách vở gọn gàng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 217,
+    "word": "TỦ GIÀY THÔNG MINH",
+    "category": "Nội thất",
+    "hint": "Nơi cất giữ dép giúp tiết kiệm không gian cửa ra vào.",
+    "pack": "day_18"
+  },
+  {
+    "id": 218,
+    "word": "CHĂN GA GỐI ĐỆM",
+    "category": "Nội thất",
+    "hint": "Bộ đồ dùng mang lại giấc ngủ êm ái trên giường.",
+    "pack": "day_18"
+  },
+  {
+    "id": 219,
+    "word": "GỐI ÔM DÀI",
+    "category": "Nội thất",
+    "hint": "Vật dụng mềm mại giúp người ngủ có tư thế thoải mái.",
+    "pack": "day_18"
+  },
+  {
+    "id": 220,
+    "word": "GHẾ XOAY VĂN PHÒNG",
+    "category": "Nội thất",
+    "hint": "Chiếc ghế có bánh xe và khả năng điều chỉnh độ cao.",
+    "pack": "day_18"
+  },
+  {
+    "id": 221,
+    "word": "Ổ CẮM ĐIỆN KÉO DÀI",
+    "category": "Vật dụng gia đình",
+    "hint": "Thiết bị chia nguồn điện đến nhiều vị trí trong nhà.",
+    "pack": "day_18"
+  },
+  {
+    "id": 222,
+    "word": "HỘP ĐỰNG THỰC PHẨM",
+    "category": "Đồ nhà bếp",
+    "hint": "Vật dụng có nắp kín dùng bảo quản đồ ăn.",
+    "pack": "day_18"
+  },
+  {
+    "id": 223,
+    "word": "RỔ NHỰA ĐỰNG RAU",
+    "category": "Đồ nhà bếp",
+    "hint": "Dụng cụ có nhiều lỗ nhỏ giúp làm ráo nước.",
+    "pack": "day_18"
+  },
+  {
+    "id": 224,
+    "word": "MÓC TREO QUẦN ÁO",
+    "category": "Vật dụng gia đình",
+    "hint": "Vật dụng có đầu móc dùng để treo áo sơ mi.",
+    "pack": "day_18"
+  },
+  {
+    "id": 225,
+    "word": "CỰC QUANG BẮC CỰC",
+    "category": "Hiện Tượng Thiên Nhiên",
+    "hint": "Ánh sáng rực rỡ nhảy múa trên bầu trời đêm vùng cực.",
+    "pack": "day_18"
+  },
+  {
+    "id": 226,
+    "word": "NGUYỆT THỰC MÁU",
+    "category": "Hiện Tượng Thiên Nhiên",
+    "hint": "Mặt Trăng chuyển sang màu đỏ rực khi đi vào vùng tối.",
+    "pack": "day_18"
+  },
+  {
+    "id": 227,
+    "word": "VÒI RỒNG BIỂN",
+    "category": "Hiện Tượng Thiên Nhiên",
+    "hint": "Cột xoáy khổng lồ hút nước từ mặt biển lên bầu trời.",
+    "pack": "day_18"
+  },
+  {
+    "id": 228,
+    "word": "CẦU VỒNG ĐÔI",
+    "category": "Hiện Tượng Thiên Nhiên",
+    "hint": "Hai dải ánh sáng bảy sắc xuất hiện cùng lúc sau mưa.",
+    "pack": "day_18"
+  },
+  {
+    "id": 229,
+    "word": "SÓNG THẦN ĐẠI DƯƠNG",
+    "category": "Hiện Tượng Thiên Nhiên",
+    "hint": "Những đợt sóng cao khổng lồ ập vào bờ gây tàn phá.",
+    "pack": "day_18"
+  },
+  {
+    "id": 230,
+    "word": "BĂNG TRÔI NAM CỰC",
+    "category": "Hiện Tượng Thiên Nhiên",
+    "hint": "Những tảng băng khổng lồ tách ra và trôi nổi trên biển.",
+    "pack": "day_18"
+  },
+  {
+    "id": 231,
+    "word": "THỦY TRIỀU ĐỎ",
+    "category": "Hiện Tượng Thiên Nhiên",
+    "hint": "Hiện tượng tảo nở hoa làm nước biển chuyển màu đỏ sẫm.",
+    "pack": "day_18"
+  },
+  {
+    "id": 232,
+    "word": "SƯƠNG MÙ DÀY ĐẶC",
+    "category": "Hiện Tượng Thiên Nhiên",
+    "hint": "Lớp hơi nước trắng xóa làm giảm tầm nhìn vào sáng sớm.",
+    "pack": "day_18"
+  },
+  {
+    "id": 233,
+    "word": "MƯA ĐÁ MÙA HÈ",
+    "category": "Hiện Tượng Thiên Nhiên",
+    "hint": "Những viên băng nhỏ rơi xuống từ bầu trời giữa ngày nắng nóng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 234,
+    "word": "SÉT ĐÁNH NGANG TRỜI",
+    "category": "Hiện Tượng Thiên Nhiên",
+    "hint": "Tia lửa điện khổng lồ xé toạc bầu trời kèm tiếng nổ lớn.",
+    "pack": "day_18"
+  },
+  {
+    "id": 235,
+    "word": "HỐ TỬ THẦN",
+    "category": "Hiện Tượng Thiên Nhiên",
+    "hint": "Vùng đất bất ngờ sụt lún tạo thành hố sâu hoắm.",
+    "pack": "day_18"
+  },
+  {
+    "id": 236,
+    "word": "ĐỘNG ĐẤT NGẦM",
+    "category": "Hiện Tượng Thiên Nhiên",
+    "hint": "Sự rung chuyển dữ dội của vỏ Trái Đất từ dưới sâu.",
+    "pack": "day_18"
+  },
+  {
+    "id": 237,
+    "word": "BÃO TUYẾT MÙA ĐÔNG",
+    "category": "Hiện Tượng Thiên Nhiên",
+    "hint": "Cơn gió mạnh cuốn theo tuyết rơi dày đặc và lạnh giá.",
+    "pack": "day_18"
+  },
+  {
+    "id": 238,
+    "word": "GIÓ LỐC XOÁY",
+    "category": "Hiện Tượng Thiên Nhiên",
+    "hint": "Luồng khí xoay tròn dữ dội quét qua mặt đất.",
+    "pack": "day_18"
+  },
+  {
+    "id": 239,
+    "word": "SỨA PHÁT SÁNG",
+    "category": "Động Vật",
+    "hint": "Sinh vật biển trong suốt tự tạo ra ánh sáng lung linh.",
+    "pack": "day_18"
+  },
+  {
+    "id": 240,
+    "word": "GẤU TRÚC KHỔNG LỒ",
+    "category": "Động Vật",
+    "hint": "Loài thú màu đen trắng rất thích ăn lá trúc tươi.",
+    "pack": "day_18"
+  },
+  {
+    "id": 241,
+    "word": "BÁO GẤM SĂN MỒI",
+    "category": "Động Vật",
+    "hint": "Loài mèo lớn chạy nhanh nhất trên cạn khi rượt đuổi.",
+    "pack": "day_18"
+  },
+  {
+    "id": 242,
+    "word": "RÙA BIỂN XANH",
+    "category": "Động Vật",
+    "hint": "Loài bò sát có mai cứng sống lâu năm dưới đại dương.",
+    "pack": "day_18"
+  },
+  {
+    "id": 243,
+    "word": "ĐOM ĐÓM ĐÊM",
+    "category": "Động Vật",
+    "hint": "Loài côn trùng nhỏ phát ra ánh sáng vàng vào buổi tối.",
+    "pack": "day_18"
+  },
+  {
+    "id": 244,
+    "word": "CHUỘT TÚI ÚC",
+    "category": "Động Vật",
+    "hint": "Loài thú nhảy bằng hai chân sau và nuôi con trong túi.",
+    "pack": "day_18"
+  },
+  {
+    "id": 245,
+    "word": "HỒNG HẠC ĐỎ",
+    "category": "Động Vật",
+    "hint": "Loài chim chân cao thường đứng một chân và có bộ lông rực rỡ.",
+    "pack": "day_18"
+  },
+  {
+    "id": 246,
+    "word": "KIẾN LỬA ĐỎ",
+    "category": "Động Vật",
+    "hint": "Loài côn trùng nhỏ bé sống thành đàn và đốt rất đau.",
+    "pack": "day_18"
+  },
+  {
+    "id": 247,
+    "word": "BƯỚM CHÚA DI CƯ",
+    "category": "Động Vật",
+    "hint": "Loài côn trùng cánh cam đen bay hàng ngàn cây số tránh rét.",
+    "pack": "day_18"
+  },
+  {
+    "id": 248,
+    "word": "CÂY BAO BÁP",
+    "category": "Thực Vật",
+    "hint": "Loài cây thân gỗ khổng lồ sống lâu năm ở châu Phi.",
+    "pack": "day_18"
+  },
+  {
+    "id": 249,
+    "word": "CÂY BẮT RUỒI",
+    "category": "Thực Vật",
+    "hint": "Loài thực vật ăn thịt có lá kẹp lại khi côn trùng chạm vào.",
+    "pack": "day_18"
+  },
+  {
+    "id": 250,
+    "word": "HOA ANH ĐÀO",
+    "category": "Thực Vật",
+    "hint": "Loài hoa màu hồng phấn nở rộ vào mùa xuân ở Nhật Bản.",
+    "pack": "day_18"
+  },
+  {
+    "id": 251,
+    "word": "CÂY ĐA CỔ THỤ",
+    "category": "Thực Vật",
+    "hint": "Loài cây tán rộng có nhiều rễ phụ buông xuống từ cành.",
+    "pack": "day_18"
+  },
+  {
+    "id": 252,
+    "word": "NẤM MỐI TỰ NHIÊN",
+    "category": "Thực Vật",
+    "hint": "Loại nấm mọc lên từ đất vào đầu mùa mưa rất ngọt.",
+    "pack": "day_18"
+  },
+  {
+    "id": 253,
+    "word": "RONG BIỂN XANH",
+    "category": "Thực Vật",
+    "hint": "Loài thực vật sống dưới nước biển giàu dinh dưỡng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 254,
+    "word": "HOA PHƯỢNG VỸ",
+    "category": "Thực Vật",
+    "hint": "Loài hoa đỏ rực báo hiệu mùa hè và kỳ nghỉ của học sinh.",
+    "pack": "day_18"
+  },
+  {
+    "id": 255,
+    "word": "CÂY TÙNG BÁCH",
+    "category": "Thực Vật",
+    "hint": "Loài cây lá kim xanh tốt quanh năm trên vùng núi cao.",
+    "pack": "day_18"
+  },
+  {
+    "id": 256,
+    "word": "NÓN LÁ HUẾ",
+    "category": "Thủ công",
+    "hint": "Vật đội đầu truyền thống có bài thơ ẩn bên trong",
+    "pack": "day_18"
+  },
+  {
+    "id": 257,
+    "word": "ĐÚC ĐỒNG NGŨ XÃ",
+    "category": "Làng nghề",
+    "hint": "Nghề truyền thống tạo ra tượng và đồ thờ bằng kim loại",
+    "pack": "day_18"
+  },
+  {
+    "id": 258,
+    "word": "MÂY TRE ĐAN",
+    "category": "Thủ công",
+    "hint": "Nghề dùng thân cây dẻo dai đan thành rổ, rá, giỏ",
+    "pack": "day_18"
+  },
+  {
+    "id": 259,
+    "word": "CHẠM KHẮC GỖ",
+    "category": "Thủ công",
+    "hint": "Nghệ thuật đục đẽo tạo hoa văn tinh xảo trên thân gỗ",
+    "pack": "day_18"
+  },
+  {
+    "id": 260,
+    "word": "THÊU TAY TRUYỀN THỐNG",
+    "category": "Thủ công",
+    "hint": "Dùng kim chỉ tạo hình nghệ thuật tỉ mỉ trên nền vải",
+    "pack": "day_18"
+  },
+  {
+    "id": 261,
+    "word": "KHẮC DẤU ĐỒNG",
+    "category": "Thủ công",
+    "hint": "Nghề tạo khuôn chữ nổi trên kim loại để đóng mực",
+    "pack": "day_18"
+  },
+  {
+    "id": 262,
+    "word": "ĐAN LÁT THỦ CÔNG",
+    "category": "Thủ công",
+    "hint": "Kết nối các nan tre hoặc nứa thành vật dụng gia đình",
+    "pack": "day_18"
+  },
+  {
+    "id": 263,
+    "word": "LÀM NƯỚC MẮM",
+    "category": "Làng nghề",
+    "hint": "Nghề ủ cá biển với muối trong thùng gỗ nhiều tháng",
+    "pack": "day_18"
+  },
+  {
+    "id": 264,
+    "word": "TRỒNG LÚA NƯỚC",
+    "category": "Nông nghiệp",
+    "hint": "Canh tác cây lương thực chính trên ruộng ngập nước",
+    "pack": "day_18"
+  },
+  {
+    "id": 265,
+    "word": "CÀY BỪA RUỘNG ĐỒNG",
+    "category": "Nông nghiệp",
+    "hint": "Công việc làm tơi xốp đất trước khi gieo mạ",
+    "pack": "day_18"
+  },
+  {
+    "id": 266,
+    "word": "GẶT HÁI MÙA VÀNG",
+    "category": "Nông nghiệp",
+    "hint": "Thu hoạch những bông lúa chín rộ vào cuối vụ",
+    "pack": "day_18"
+  },
+  {
+    "id": 267,
+    "word": "TƯỚI TIÊU THỦY LỢI",
+    "category": "Nông nghiệp",
+    "hint": "Dẫn nước từ sông suối vào đồng ruộng nuôi cây trồng",
+    "pack": "day_18"
+  },
+  {
+    "id": 268,
+    "word": "PHÂN BÓN HỮU CƠ",
+    "category": "Nông nghiệp",
+    "hint": "Chất dinh dưỡng tự nhiên ủ từ rơm rạ và chất thải",
+    "pack": "day_18"
+  },
+  {
+    "id": 269,
+    "word": "GIỐNG CÂY TRỒNG",
+    "category": "Nông nghiệp",
+    "hint": "Hạt hoặc mầm được chọn lọc để nhân rộng vụ mùa",
+    "pack": "day_18"
+  },
+  {
+    "id": 270,
+    "word": "CHĂN NUÔI GIA SÚC",
+    "category": "Nông nghiệp",
+    "hint": "Nuôi trâu, bò, lợn lấy sức kéo và thực phẩm",
+    "pack": "day_18"
+  },
+  {
+    "id": 271,
+    "word": "NUÔI TẰM LẤY TƠ",
+    "category": "Nông nghiệp",
+    "hint": "Chăm sóc loài sâu ăn lá dâu để kéo sợi dệt vải",
+    "pack": "day_18"
+  },
+  {
+    "id": 272,
+    "word": "ĐÁNH BẮT XA BỜ",
+    "category": "Nông nghiệp",
+    "hint": "Ra khơi bằng tàu lớn để khai thác hải sản",
+    "pack": "day_18"
+  },
+  {
+    "id": 273,
+    "word": "NUÔI TRỒNG THỦY SẢN",
+    "category": "Nông nghiệp",
+    "hint": "Chăm sóc tôm, cá trong ao hồ hoặc lồng bè",
+    "pack": "day_18"
+  },
+  {
+    "id": 274,
+    "word": "LÀM MUỐI DIÊM ĐIỀN",
+    "category": "Làng nghề",
+    "hint": "Phơi nước biển dưới nắng gắt để thu hoạch hạt mặn",
+    "pack": "day_18"
+  },
+  {
+    "id": 275,
+    "word": "ĐỐT THAN CỦI",
+    "category": "Làng nghề",
+    "hint": "Nung gỗ trong lò kín để tạo nhiên liệu đốt",
+    "pack": "day_18"
+  },
+  {
+    "id": 276,
+    "word": "LÀM BÁNH TRÁNG",
+    "category": "Làng nghề",
+    "hint": "Tráng bột gạo mỏng rồi phơi khô trên phên tre",
+    "pack": "day_18"
+  },
+  {
+    "id": 277,
+    "word": "NẤU RƯỢU CẦN",
+    "category": "Làng nghề",
+    "hint": "Ủ men gạo nếp hoặc sắn trong ché để uống bằng ống",
+    "pack": "day_18"
+  },
+  {
+    "id": 278,
+    "word": "LÀM HƯƠNG TRẦM",
+    "category": "Làng nghề",
+    "hint": "Se bột gỗ thơm quanh tăm tre dùng để thắp cúng",
+    "pack": "day_18"
+  },
+  {
+    "id": 279,
+    "word": "LÀM ĐÈN LỒNG",
+    "category": "Thủ công",
+    "hint": "Uốn khung tre và bọc vải lụa tạo vật chiếu sáng Hội An",
+    "pack": "day_18"
+  },
+  {
+    "id": 280,
+    "word": "TÒ HE DÂN GIAN",
+    "category": "Thủ công",
+    "hint": "Đồ chơi nặn từ bột gạo nhuộm màu sặc sỡ cho trẻ em",
+    "pack": "day_18"
+  },
+  {
+    "id": 281,
+    "word": "MẶT NẠ GIẤY BỒI",
+    "category": "Thủ công",
+    "hint": "Đồ chơi trung thu làm từ giấy vụn dán lên khuôn đất",
+    "pack": "day_18"
+  },
+  {
+    "id": 282,
+    "word": "KHẢM TRAI NGHỆ THUẬT",
+    "category": "Thủ công",
+    "hint": "Gắn mảnh vỏ ốc lấp lánh lên bề mặt gỗ sơn mài",
+    "pack": "day_18"
+  },
+  {
+    "id": 283,
+    "word": "SƠN MÀI TRUYỀN THỐNG",
+    "category": "Thủ công",
+    "hint": "Kỹ thuật vẽ nhiều lớp nhựa cây và mài nhẵn bóng",
+    "pack": "day_18"
+  },
+  {
+    "id": 284,
+    "word": "ĐÁ MỸ NGHỆ",
+    "category": "Thủ công",
+    "hint": "Điêu khắc tượng và vật trang trí từ khối đá tự nhiên",
+    "pack": "day_18"
+  },
+  {
+    "id": 285,
+    "word": "RÈN DAO KÉO",
+    "category": "Làng nghề",
+    "hint": "Nung đỏ sắt thép rồi đập búa tạo dụng cụ sắc bén",
+    "pack": "day_18"
+  },
+  {
+    "id": 286,
+    "word": "DỆT THỔ CẨM",
+    "category": "Làng nghề",
+    "hint": "Tạo ra tấm vải nhiều hoa văn rực rỡ của vùng cao",
+    "pack": "day_18"
+  },
+  {
+    "id": 287,
+    "word": "LÀM GIẤY DÓ",
+    "category": "Làng nghề",
+    "hint": "Giã vỏ cây rừng thành bột mịn để tráng giấy viết thư pháp",
+    "pack": "day_18"
+  },
+  {
+    "id": 288,
+    "word": "ĐÓNG THUYỀN GỖ",
+    "category": "Làng nghề",
+    "hint": "Ghép các tấm ván chắc chắn tạo phương tiện đi trên sông biển",
+    "pack": "day_18"
+  },
+  {
+    "id": 289,
+    "word": "TRỒNG RAU SẠCH",
+    "category": "Nông nghiệp",
+    "hint": "Canh tác thực phẩm xanh không dùng hóa chất độc hại",
+    "pack": "day_18"
+  },
+  {
+    "id": 290,
+    "word": "THU HOẠCH CÀ PHÊ",
+    "category": "Nông nghiệp",
+    "hint": "Hái những trái chín đỏ trên cây công nghiệp vùng Tây Nguyên",
+    "pack": "day_18"
+  },
+  {
+    "id": 291,
+    "word": "CẠO MỦ CAO SU",
+    "category": "Nông nghiệp",
+    "hint": "Rạch nhẹ vỏ cây vào sáng sớm để hứng dòng nhựa trắng",
+    "pack": "day_18"
+  },
+  {
+    "id": 292,
+    "word": "TRỒNG CHÈ THÁI NGUYÊN",
+    "category": "Nông nghiệp",
+    "hint": "Chăm sóc đồi cây lấy búp non chế biến thức uống thơm ngon",
+    "pack": "day_18"
+  },
+  {
+    "id": 293,
+    "word": "LÀM MẬT ONG RỪNG",
+    "category": "Nông nghiệp",
+    "hint": "Khai thác chất ngọt tự nhiên do ong thu thập từ hoa",
+    "pack": "day_18"
+  },
+  {
+    "id": 294,
+    "word": "Ủ PHÂN VI SINH",
+    "category": "Nông nghiệp",
+    "hint": "Dùng vi khuẩn có lợi phân hủy rác thực vật làm đất tốt",
+    "pack": "day_18"
+  },
+  {
+    "id": 295,
+    "word": "CẤY MẠ NON",
+    "category": "Nông nghiệp",
+    "hint": "Cắm từng khóm lúa nhỏ xuống bùn lầy đầu vụ mùa",
+    "pack": "day_18"
+  },
+  {
+    "id": 296,
+    "word": "PHƠI THÓC SÂN ĐÌNH",
+    "category": "Nông nghiệp",
+    "hint": "Trải hạt lúa dưới nắng to để làm khô trước khi xay xát",
+    "pack": "day_18"
+  },
+  {
+    "id": 297,
+    "word": "XAY XÁT GẠO",
+    "category": "Nông nghiệp",
+    "hint": "Tách lớp vỏ trấu cứng bên ngoài để lấy hạt trắng",
+    "pack": "day_18"
+  },
+  {
+    "id": 298,
+    "word": "LÀM BÚN KHÔ",
+    "category": "Làng nghề",
+    "hint": "Ép bột gạo thành sợi mảnh rồi phơi nắng cho dễ bảo quản",
+    "pack": "day_18"
+  },
+  {
+    "id": 299,
+    "word": "LÀM TƯƠNG BẦN",
+    "category": "Làng nghề",
+    "hint": "Ủ đậu nành và gạo nếp thành gia vị chấm nổi tiếng Hưng Yên",
+    "pack": "day_18"
+  },
+  {
+    "id": 300,
+    "word": "ĐAN LƯỚI ĐÁNH CÁ",
+    "category": "Thủ công",
+    "hint": "Kết các sợi cước hoặc dù thành tấm lớn bắt thủy sản",
+    "pack": "day_18"
+  },
+  {
+    "id": 301,
+    "word": "LÀM KẸO DỪA",
+    "category": "Làng nghề",
+    "hint": "Nấu nước cốt trái cây miền Tây với đường mạch nha đến khi dẻo",
+    "pack": "day_18"
   }
 ]
