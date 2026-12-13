@@ -180,5 +180,523 @@
     "category": "Động vật",
     "hint": "Loài vật có lông vũ nhỏ bé bay lượn báo hiệu mùa xuân về.",
     "pack": "day_18"
+  },
+  {
+    "id": 27,
+    "word": "SƠN DẦU",
+    "category": "Hội họa",
+    "hint": "Chất liệu vẽ tranh phổ biến có độ bền màu cao",
+    "pack": "day_18"
+  },
+  {
+    "id": 28,
+    "word": "THỦY MẶC",
+    "category": "Hội họa",
+    "hint": "Tranh vẽ bằng mực tàu trên giấy dó hoặc lụa",
+    "pack": "day_18"
+  },
+  {
+    "id": 29,
+    "word": "HÁT BỘI",
+    "category": "Sân khấu",
+    "hint": "Nghệ thuật tuồng cổ với hóa trang mặt nạ rực rỡ",
+    "pack": "day_18"
+  },
+  {
+    "id": 30,
+    "word": "NHẠC THÍNH PHÒNG",
+    "category": "Âm nhạc",
+    "hint": "Thể loại cổ điển biểu diễn trong không gian nhỏ",
+    "pack": "day_18"
+  },
+  {
+    "id": 31,
+    "word": "TRỪU TƯỢNG",
+    "category": "Hội họa",
+    "hint": "Trường phái tranh không mô tả vật thể cụ thể",
+    "pack": "day_18"
+  },
+  {
+    "id": 32,
+    "word": "ĐÈN SÂN KHẤU",
+    "category": "Sân khấu",
+    "hint": "Thiết bị chiếu sáng tạo hiệu ứng cho buổi biểu diễn",
+    "pack": "day_18"
+  },
+  {
+    "id": 33,
+    "word": "BỨC TĨNH VẬT",
+    "category": "Hội họa",
+    "hint": "Tranh vẽ các đồ vật vô tri như hoa quả, bình gốm",
+    "pack": "day_18"
+  },
+  {
+    "id": 34,
+    "word": "PHÒNG THU ÂM",
+    "category": "Âm nhạc",
+    "hint": "Nơi cách âm để ghi lại giọng hát và tiếng đàn",
+    "pack": "day_18"
+  },
+  {
+    "id": 35,
+    "word": "MÀN NHUNG",
+    "category": "Sân khấu",
+    "hint": "Tấm rèm lớn mở ra khi bắt đầu vở diễn",
+    "pack": "day_18"
+  },
+  {
+    "id": 36,
+    "word": "CHÂN DUNG",
+    "category": "Hội họa",
+    "hint": "Bức vẽ khắc họa khuôn mặt và thần thái con người",
+    "pack": "day_18"
+  },
+  {
+    "id": 37,
+    "word": "HẬU TRƯỜNG",
+    "category": "Sân khấu",
+    "hint": "Khu vực phía sau nơi chuẩn bị trang phục và đạo cụ",
+    "pack": "day_18"
+  },
+  {
+    "id": 38,
+    "word": "PHONG CẢNH",
+    "category": "Hội họa",
+    "hint": "Thể loại tranh miêu tả thiên nhiên, núi non, sông nước",
+    "pack": "day_18"
+  },
+  {
+    "id": 39,
+    "word": "BIÊN KỊCH",
+    "category": "Điện ảnh",
+    "hint": "Người sáng tạo cốt truyện và viết lời thoại cho phim",
+    "pack": "day_18"
+  },
+  {
+    "id": 40,
+    "word": "GỐM SỨ",
+    "category": "Nghệ thuật",
+    "hint": "Sản phẩm thủ công mỹ nghệ làm từ đất sét nung",
+    "pack": "day_18"
+  },
+  {
+    "id": 41,
+    "word": "ĐẠO CỤ",
+    "category": "Sân khấu",
+    "hint": "Vật dụng hỗ trợ diễn viên khi biểu diễn trên sàn",
+    "pack": "day_18"
+  },
+  {
+    "id": 42,
+    "word": "PHIM NGẮN",
+    "category": "Điện ảnh",
+    "hint": "Tác phẩm có thời lượng chiếu dưới bốn mươi phút",
+    "pack": "day_18"
+  },
+  {
+    "id": 43,
+    "word": "KIẾN TRÚC",
+    "category": "Nghệ thuật",
+    "hint": "Nghệ thuật thiết kế và xây dựng các công trình đẹp",
+    "pack": "day_18"
+  },
+  {
+    "id": 44,
+    "word": "ÂM THANH VÒM",
+    "category": "Điện ảnh",
+    "hint": "Hệ thống loa đa hướng tạo cảm giác sống động trong rạp",
+    "pack": "day_18"
+  },
+  {
+    "id": 45,
+    "word": "PHÊ BÌNH",
+    "category": "Nghệ thuật",
+    "hint": "Hoạt động đánh giá, phân tích giá trị tác phẩm",
+    "pack": "day_18"
+  },
+  {
+    "id": 46,
+    "word": "CĂN HỘ CHUNG CƯ",
+    "category": "Nhà ở",
+    "hint": "Không gian sống hiện đại nằm trong tòa nhà cao tầng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 47,
+    "word": "BIỆT THỰ SÂN VƯỜN",
+    "category": "Nhà ở",
+    "hint": "Ngôi nhà rộng rãi, sang trọng có nhiều cây xanh bao quanh.",
+    "pack": "day_18"
+  },
+  {
+    "id": 48,
+    "word": "NHÀ SÀN GỖ",
+    "category": "Kiến trúc",
+    "hint": "Ngôi nhà dựng trên các cột cao của đồng bào dân tộc.",
+    "pack": "day_18"
+  },
+  {
+    "id": 49,
+    "word": "MÁI NGÓI ĐỎ",
+    "category": "Vật liệu",
+    "hint": "Phần che mưa nắng truyền thống có màu sắc rất nổi bật.",
+    "pack": "day_18"
+  },
+  {
+    "id": 50,
+    "word": "CẦU THANG XOẮN",
+    "category": "Nội thất",
+    "hint": "Lối đi lên xuống giữa các tầng có hình dáng uốn lượn.",
+    "pack": "day_18"
+  },
+  {
+    "id": 51,
+    "word": "NHÀ BẾP",
+    "category": "Không gian",
+    "hint": "Nơi nấu nướng và chuẩn bị các bữa ăn hàng ngày.",
+    "pack": "day_18"
+  },
+  {
+    "id": 52,
+    "word": "TẦNG HẦM",
+    "category": "Công trình",
+    "hint": "Phần không gian xây dựng nằm hoàn toàn dưới mặt đất.",
+    "pack": "day_18"
+  },
+  {
+    "id": 53,
+    "word": "CỬA SỔ KÍNH",
+    "category": "Nội thất",
+    "hint": "Ô thoáng giúp nhìn ra ngoài và lấy ánh sáng vào phòng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 54,
+    "word": "GHẾ SOFA",
+    "category": "Nội thất",
+    "hint": "Món đồ êm ái dùng để ngồi tiếp khách hoặc thư giãn.",
+    "pack": "day_18"
+  },
+  {
+    "id": 55,
+    "word": "TRẦN THẠCH CAO",
+    "category": "Xây dựng",
+    "hint": "Lớp phủ phía trên phòng giúp cách âm và trang trí đẹp.",
+    "pack": "day_18"
+  },
+  {
+    "id": 56,
+    "word": "GẠCH BÔNG",
+    "category": "Vật liệu",
+    "hint": "Loại gạch lát nền có hoa văn cổ điển, nhiều màu sắc.",
+    "pack": "day_18"
+  },
+  {
+    "id": 57,
+    "word": "BẢN VẼ THIẾT KẾ",
+    "category": "Kiến trúc",
+    "hint": "Tài liệu mô tả chi tiết cấu trúc ngôi nhà trước khi xây.",
+    "pack": "day_18"
+  },
+  {
+    "id": 58,
+    "word": "CHUNG CƯ MINI",
+    "category": "Nhà ở",
+    "hint": "Tòa nhà nhỏ chia nhiều phòng khép kín dùng để cho thuê.",
+    "pack": "day_18"
+  },
+  {
+    "id": 59,
+    "word": "NHÀ THỜ",
+    "category": "Công trình",
+    "hint": "Nơi sinh hoạt tín ngưỡng tôn nghiêm của người theo đạo Thiên Chúa.",
+    "pack": "day_18"
+  },
+  {
+    "id": 60,
+    "word": "CHÙA CHIỀN",
+    "category": "Công trình",
+    "hint": "Nơi thờ tự thanh tịnh gắn liền với đời sống Phật giáo.",
+    "pack": "day_18"
+  },
+  {
+    "id": 61,
+    "word": "THÁP ĐỒNG HỒ",
+    "category": "Kiến trúc",
+    "hint": "Công trình cao tầng có gắn mặt đồng hồ lớn để xem giờ.",
+    "pack": "day_18"
+  },
+  {
+    "id": 62,
+    "word": "ĐÀI PHUN NƯỚC",
+    "category": "Trang trí",
+    "hint": "Công trình nghệ thuật tạo tia nước bắn lên đẹp mắt ở công viên.",
+    "pack": "day_18"
+  },
+  {
+    "id": 63,
+    "word": "NHÀ KÍNH",
+    "category": "Nông nghiệp",
+    "hint": "Công trình lợp bằng vật liệu trong suốt để trồng cây nông sản.",
+    "pack": "day_18"
+  },
+  {
+    "id": 64,
+    "word": "ÁO DÀI CÁCH TÂN",
+    "category": "Thời trang",
+    "hint": "Trang phục truyền thống được thiết kế lại theo hướng hiện đại.",
+    "pack": "day_18"
+  },
+  {
+    "id": 65,
+    "word": "TÚI XÁCH DA",
+    "category": "Phụ kiện",
+    "hint": "Món đồ đựng vật dụng cá nhân làm từ chất liệu bền đẹp.",
+    "pack": "day_18"
+  },
+  {
+    "id": 66,
+    "word": "VÁY XẾP LY",
+    "category": "Thời trang",
+    "hint": "Kiểu chân váy có nhiều nếp gấp tạo độ bồng bềnh khi di chuyển.",
+    "pack": "day_18"
+  },
+  {
+    "id": 67,
+    "word": "ĐỒNG HỒ ĐEO TAY",
+    "category": "Phụ kiện",
+    "hint": "Món đồ vừa dùng để xem giờ vừa thể hiện đẳng cấp người đeo.",
+    "pack": "day_18"
+  },
+  {
+    "id": 68,
+    "word": "QUẦN ỐNG RỘNG",
+    "category": "Thời trang",
+    "hint": "Kiểu quần có phần ống suông rộng mang lại sự thoải mái tối đa.",
+    "pack": "day_18"
+  },
+  {
+    "id": 69,
+    "word": "ÁO SƠ MI TRẮNG",
+    "category": "Thời trang",
+    "hint": "Trang phục công sở kinh điển mang lại vẻ ngoài lịch sự và tinh tế.",
+    "pack": "day_18"
+  },
+  {
+    "id": 70,
+    "word": "PHONG CÁCH TỐI GIẢN",
+    "category": "Phong cách",
+    "hint": "Lối ăn mặc ưu tiên sự đơn giản, ít họa tiết nhưng vẫn tinh tế.",
+    "pack": "day_18"
+  },
+  {
+    "id": 71,
+    "word": "ÁO LEN CỔ LỌ",
+    "category": "Thời trang",
+    "hint": "Trang phục mùa lạnh dệt bằng sợi len có phần cổ cao giữ ấm.",
+    "pack": "day_18"
+  },
+  {
+    "id": 72,
+    "word": "BỘ VEST CÔNG SỞ",
+    "category": "Thời trang",
+    "hint": "Trang phục lịch lãm gồm áo khoác và quần âu đồng bộ cho dân văn phòng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 73,
+    "word": "KHUYÊN TAI BẠC",
+    "category": "Phụ kiện",
+    "hint": "Món trang sức nhỏ xinh đeo ở dái tai làm từ kim loại sáng bóng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 74,
+    "word": "QUẦN BÒ RÁCH GỐI",
+    "category": "Thời trang",
+    "hint": "Kiểu quần denim cá tính có những vết cắt tạo phong cách bụi bặm.",
+    "pack": "day_18"
+  },
+  {
+    "id": 75,
+    "word": "ÁO THUN IN HÌNH",
+    "category": "Thời trang",
+    "hint": "Chiếc áo phông đơn giản được trang trí bằng các họa tiết bắt mắt.",
+    "pack": "day_18"
+  },
+  {
+    "id": 76,
+    "word": "MŨ NỒI PHÁP",
+    "category": "Phụ kiện",
+    "hint": "Kiểu mũ tròn mềm mại mang đậm nét cổ điển và lãng mạn châu Âu.",
+    "pack": "day_18"
+  },
+  {
+    "id": 77,
+    "word": "GIÀY LƯỜI DA",
+    "category": "Phụ kiện",
+    "hint": "Loại giày không cần buộc dây, xỏ vào rất nhanh chóng và lịch sự.",
+    "pack": "day_18"
+  },
+  {
+    "id": 78,
+    "word": "ĐẦM DẠ HỘI",
+    "category": "Thời trang",
+    "hint": "Trang phục lộng lẫy dành riêng cho các buổi tiệc tối sang trọng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 79,
+    "word": "PHONG CÁCH CỔ ĐIỂN",
+    "category": "Phong cách",
+    "hint": "Gu ăn mặc gợi nhớ đến vẻ đẹp vượt thời gian của thập niên trước.",
+    "pack": "day_18"
+  },
+  {
+    "id": 80,
+    "word": "KẸP TÓC NGỌC TRAI",
+    "category": "Phụ kiện",
+    "hint": "Món đồ nhỏ giúp cố định mái tóc và tăng thêm nét dịu dàng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 81,
+    "word": "VÒNG TAY PHONG THỦY",
+    "category": "Phụ kiện",
+    "hint": "Chuỗi hạt đeo tay vừa làm đẹp vừa mang ý nghĩa cầu bình an.",
+    "pack": "day_18"
+  },
+  {
+    "id": 82,
+    "word": "QUẦN SHORT KAKI",
+    "category": "Thời trang",
+    "hint": "Kiểu quần ngắn thoáng mát làm từ vải thô thích hợp cho mùa hè.",
+    "pack": "day_18"
+  },
+  {
+    "id": 83,
+    "word": "ÁO HAI DÂY",
+    "category": "Thời trang",
+    "hint": "Trang phục nữ tính có phần vai trần mát mẻ trong những ngày nắng nóng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 84,
+    "word": "BỐT DA CỔ CAO",
+    "category": "Phụ kiện",
+    "hint": "Loại giày ôm lấy cổ chân giúp giữ ấm và tạo vẻ ngoài cá tính.",
+    "pack": "day_18"
+  },
+  {
+    "id": 85,
+    "word": "PHONG CÁCH ĐƯỜNG PHỐ",
+    "category": "Phong cách",
+    "hint": "Gu thời trang tự do, phá cách lấy cảm hứng từ văn hóa đô thị.",
+    "pack": "day_18"
+  },
+  {
+    "id": 86,
+    "word": "ÁO BLAZER KẺ SỌC",
+    "category": "Thời trang",
+    "hint": "Kiểu áo khoác dáng vest trẻ trung với họa tiết đường kẻ thanh lịch.",
+    "pack": "day_18"
+  },
+  {
+    "id": 87,
+    "word": "MẮT KÍNH GỌNG TRÒN",
+    "category": "Phụ kiện",
+    "hint": "Loại kính có tròng tròn mang lại vẻ ngoài trí thức và dễ thương.",
+    "pack": "day_18"
+  },
+  {
+    "id": 88,
+    "word": "TÚI VẢI CANVAS",
+    "category": "Phụ kiện",
+    "hint": "Loại túi thân thiện với môi trường thường dùng để đi học hoặc đi chơi.",
+    "pack": "day_18"
+  },
+  {
+    "id": 89,
+    "word": "ÁO ĐỒ BỘ MẶC NHÀ",
+    "category": "Thời trang",
+    "hint": "Trang phục thoải mái gồm áo và quần đồng bộ dành cho sinh hoạt thường ngày.",
+    "pack": "day_18"
+  },
+  {
+    "id": 90,
+    "word": "NHẪN CƯỚI VÀNG",
+    "category": "Phụ kiện",
+    "hint": "Kỷ vật thiêng liêng đeo ở ngón áp út đánh dấu ngày trọng đại.",
+    "pack": "day_18"
+  },
+  {
+    "id": 91,
+    "word": "ÁO PHAO SIÊU NHẸ",
+    "category": "Thời trang",
+    "hint": "Trang phục mùa đông phồng xốp giúp giữ nhiệt cực tốt mà không nặng nề.",
+    "pack": "day_18"
+  },
+  {
+    "id": 92,
+    "word": "CHÂN VÁY BÚT CHÌ",
+    "category": "Thời trang",
+    "hint": "Kiểu váy ôm sát tôn lên đường cong cơ thể nơi công sở.",
+    "pack": "day_18"
+  },
+  {
+    "id": 93,
+    "word": "NƯỚC HOA CAO CẤP",
+    "category": "Phong cách",
+    "hint": "Sản phẩm tạo mùi hương quyến rũ giúp khẳng định dấu ấn cá nhân.",
+    "pack": "day_18"
+  },
+  {
+    "id": 94,
+    "word": "BĂNG ĐÔ CÀI TÓC",
+    "category": "Phụ kiện",
+    "hint": "Vòng đeo đầu giúp giữ tóc gọn gàng và tăng thêm nét duyên dáng.",
+    "pack": "day_18"
+  },
+  {
+    "id": 95,
+    "word": "ÁO CROPTOP NĂNG ĐỘNG",
+    "category": "Thời trang",
+    "hint": "Kiểu áo dáng ngắn để lộ vòng eo thon gọn đầy trẻ trung.",
+    "pack": "day_18"
+  },
+  {
+    "id": 96,
+    "word": "QUẦN YẾM BÒ",
+    "category": "Thời trang",
+    "hint": "Trang phục có hai dây đeo qua vai mang lại vẻ ngoài trẻ trung, tinh nghịch.",
+    "pack": "day_18"
+  },
+  {
+    "id": 97,
+    "word": "TẤT CỔ CAO",
+    "category": "Phụ kiện",
+    "hint": "Món đồ dệt kim đi ở chân giúp giữ ấm và phối hợp với giày thể thao.",
+    "pack": "day_18"
+  },
+  {
+    "id": 98,
+    "word": "ÁO GILE LEN",
+    "category": "Thời trang",
+    "hint": "Kiểu áo không tay mặc bên ngoài sơ mi tạo phong cách học đường.",
+    "pack": "day_18"
+  },
+  {
+    "id": 99,
+    "word": "VÍ CẦM TAY",
+    "category": "Phụ kiện",
+    "hint": "Món đồ nhỏ gọn dùng để đựng tiền mặt và thẻ ngân hàng khi ra ngoài.",
+    "pack": "day_18"
+  },
+  {
+    "id": 100,
+    "word": "PHONG CÁCH THANH LỊCH",
+    "category": "Phong cách",
+    "hint": "Gu ăn mặc nhã nhặn, tinh tế phù hợp trong mọi hoàn cảnh giao tiếp.",
+    "pack": "day_18"
   }
 ]
