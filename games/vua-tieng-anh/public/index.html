@@ -4032,6 +4032,39 @@
         return chunks;
       }
 
+      isVietnameseText(str) {
+        return /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(str);
+      }
+
+      isEnglishSegment(seg, quoted = false) {
+        if (!seg || this.isVietnameseText(seg)) return false;
+        const words = seg.match(/[A-Za-z]{2,}/g) || [];
+        return quoted ? words.length >= 1 : words.length >= 2;
+      }
+
+      splitBilingualSegments(text, defaultLang = 'vi') {
+        if (defaultLang === 'en' || this.effectiveEngine === 'vieneu') {
+          return [{ text, lang: defaultLang }];
+        }
+        // Tách theo cụm trong ngoặc kép hoặc theo dấu câu để phát phần tiếng Anh bằng giọng 'en'
+        const rawParts = text.split(/("[^"]+"|(?<=[.!?;:])\s+)/);
+        const segments = [];
+        for (const raw of rawParts) {
+          const part = (raw || '').trim();
+          if (!part) continue;
+          const isQuoted = part.startsWith('"') && part.endsWith('"') && part.length > 2;
+          const cleanPart = isQuoted ? part.slice(1, -1).trim() : part;
+          const segLang = this.isEnglishSegment(cleanPart, isQuoted) ? 'en' : 'vi';
+          const prev = segments[segments.length - 1];
+          if (prev && prev.lang === segLang) {
+            prev.text = prev.text + ' ' + cleanPart;
+          } else {
+            segments.push({ text: cleanPart, lang: segLang });
+          }
+        }
+        return segments.length ? segments : [{ text, lang: defaultLang }];
+      }
+
       speak(text, priority = false, lang = 'vi') {
         if (!this.enabled || !text) return;
 
@@ -4047,12 +4080,15 @@
         }
 
         const safeLang = lang === 'en' ? 'en' : 'vi';
-        const chunks = this.splitIntoChunks(clean, 160);
-        for (const chunk of chunks) {
-          if (this.queue.length >= 12) {
-            this.queue.shift();
+        const segments = this.splitBilingualSegments(clean, safeLang);
+        for (const seg of segments) {
+          const chunks = this.splitIntoChunks(seg.text, 160);
+          for (const chunk of chunks) {
+            if (this.queue.length >= 16) {
+              this.queue.shift();
+            }
+            this.queue.push({ text: chunk, lang: seg.lang });
           }
-          this.queue.push({ text: chunk, lang: safeLang });
         }
         this.processQueue();
       }
@@ -4750,6 +4786,9 @@
 
       if (state.ttsEnabled !== undefined) {
         ttsManager.toggle(state.ttsEnabled);
+      }
+      if (state.ttsConfig && state.ttsConfig.effectiveEngine) {
+        ttsManager.effectiveEngine = state.ttsConfig.effectiveEngine;
       }
 
       updateDonorLeaderboard(state.donorLeaderboard || []);
@@ -5956,6 +5995,9 @@
     socket.on('ttsConfig', config => {
       if (config.ttsEnabled !== undefined) {
         ttsManager.toggle(config.ttsEnabled);
+      }
+      if (config.ttsConfig && config.ttsConfig.effectiveEngine) {
+        ttsManager.effectiveEngine = config.ttsConfig.effectiveEngine;
       }
     });
 

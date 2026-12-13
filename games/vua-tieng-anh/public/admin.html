@@ -465,7 +465,62 @@
       <span class="stat-label">Trạng thái phát tự động:</span>
       <span class="stat-val" id="ttsStatusVal" style="color:#00e676;">ĐANG BẬT</span>
     </div>
-    <button class="btn-purple" id="btnToggleTts" onclick="toggleTtsSetting()">🔊 Bật / Tắt Giọng Đọc Game</button>
+    <div class="stat-row">
+      <span class="stat-label">Engine đang dùng:</span>
+      <span class="stat-val" id="ttsEngineBadge" style="color:#38bdf8;">auto</span>
+    </div>
+    <div style="font-size:12px;color:#94a3b8;margin:4px 0 8px;" id="ttsServiceHealth">
+      Đang kiểm tra kết nối VieNeu / Edge TTS...
+    </div>
+
+    <label style="font-size:12px;color:#cbd5e1;display:block;margin-top:6px;">Chế độ Giọng Đọc (TTS Engine):</label>
+    <select id="ttsEngineSelect" style="width:100%;padding:8px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #334155;margin-top:4px;">
+      <option value="auto">🤖 Tự động (Có T4 → VieNeu, CPU → Edge TTS)</option>
+      <option value="edge">⚡ Edge TTS (Nhẹ CPU - Giọng Anh & Việt hay)</option>
+      <option value="vieneu">🦜 VieNeu-TTS (48kHz Song Ngữ - Cần T4 GPU)</option>
+      <option value="google">🌐 Google TTS (Cơ bản / Dự phòng)</option>
+    </select>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+      <div>
+        <label style="font-size:11px;color:#cbd5e1;">Giọng Việt (Edge):</label>
+        <select id="ttsViVoiceSelect" style="width:100%;padding:7px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #334155;margin-top:3px;font-size:12px;">
+          <option value="vi-VN-HoaiMyNeural">Hoài My (Nữ - Tự nhiên)</option>
+          <option value="vi-VN-NamMinhNeural">Nam Minh (Nam - Rõ)</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:11px;color:#cbd5e1;">Giọng Anh (Edge):</label>
+        <select id="ttsEnVoiceSelect" style="width:100%;padding:7px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #334155;margin-top:3px;font-size:12px;">
+          <option value="en-US-AriaNeural">Aria (Nữ Mỹ - Tự nhiên)</option>
+          <option value="en-US-GuyNeural">Guy (Nam Mỹ - Ấm)</option>
+          <option value="en-US-JennyNeural">Jenny (Nữ Mỹ)</option>
+          <option value="en-GB-SoniaNeural">Sonia (Nữ Anh-Anh)</option>
+          <option value="en-GB-RyanNeural">Ryan (Nam Anh-Anh)</option>
+        </select>
+      </div>
+    </div>
+
+    <label style="font-size:11px;color:#cbd5e1;display:block;margin-top:8px;">Giọng VieNeu-TTS (khi dùng VieNeu):</label>
+    <select id="ttsVieneuVoiceSelect" style="width:100%;padding:7px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #334155;margin-top:3px;font-size:12px;">
+      <option value="Hải Đăng">Hải Đăng (Mặc định)</option>
+      <option value="Mai Anh">Mai Anh</option>
+      <option value="Thùy Dung">Thùy Dung</option>
+      <option value="Quang Sơn">Quang Sơn</option>
+      <option value="Ngọc Huyền">Ngọc Huyền</option>
+      <option value="Trúc Ly">Trúc Ly</option>
+      <option value="Thiện Minh">Thiện Minh</option>
+      <option value="Ngọc Trân">Ngọc Trân</option>
+      <option value="Adam bựa">Adam bựa</option>
+      <option value="Phạm Tuyên">Phạm Tuyên</option>
+    </select>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+      <button class="btn-green" style="margin-top:0;padding:8px;font-size:12px;" onclick="saveTtsConfig()">💾 Lưu Giọng Đọc</button>
+      <button class="btn-gold" style="margin-top:0;padding:8px;font-size:12px;" onclick="previewTtsVoice()">🔊 Nghe Thử (VI+EN)</button>
+    </div>
+
+    <button class="btn-purple" id="btnToggleTts" style="margin-top:8px;" onclick="toggleTtsSetting()">🔊 Bật / Tắt Giọng Đọc Game</button>
     <div style="margin-top:10px;">
       <input type="text" id="customTtsInput" placeholder="Nhập câu MC muốn đọc (vd: Chào mừng các bạn vào xem live!)" />
       <button class="btn-pink" style="margin-top:8px;" onclick="sendCustomTts()">📢 Phát Giọng Đọc Này Ngay</button>
@@ -710,6 +765,51 @@
     function toggleTtsSetting() {
       sendAction('toggleTts');
     }
+
+    async function loadTtsStatus() {
+      try {
+        const res = await fetch('/api/tts/status');
+        const json = await res.json();
+        if (!json.ok || !json.ttsConfig) return;
+        const cfg = json.ttsConfig;
+        const badge = document.getElementById('ttsEngineBadge');
+        if (badge) badge.textContent = `${cfg.engine} → đang phát: ${cfg.effectiveEngine.toUpperCase()}`;
+        const health = document.getElementById('ttsServiceHealth');
+        if (health) {
+          const vStatus = cfg.vieneuOnline ? '🟢 VieNeu Online' : '⚪ VieNeu Offline';
+          const eStatus = cfg.edgeOnline ? '🟢 Edge-TTS Online' : '⚪ Edge-TTS Offline';
+          health.textContent = `${vStatus}  |  ${eStatus}`;
+        }
+        const engSel = document.getElementById('ttsEngineSelect');
+        if (engSel && cfg.engine) engSel.value = cfg.engine;
+        const viSel = document.getElementById('ttsViVoiceSelect');
+        if (viSel && cfg.viVoice) viSel.value = cfg.viVoice;
+        const enSel = document.getElementById('ttsEnVoiceSelect');
+        if (enSel && cfg.enVoice) enSel.value = cfg.enVoice;
+        const vnSel = document.getElementById('ttsVieneuVoiceSelect');
+        if (vnSel && cfg.vieneuVoice) vnSel.value = cfg.vieneuVoice;
+      } catch (_) {}
+    }
+
+    async function saveTtsConfig() {
+      const engine = document.getElementById('ttsEngineSelect')?.value || 'auto';
+      const viVoice = document.getElementById('ttsViVoiceSelect')?.value || 'vi-VN-HoaiMyNeural';
+      const enVoice = document.getElementById('ttsEnVoiceSelect')?.value || 'en-US-AriaNeural';
+      const vieneuVoice = document.getElementById('ttsVieneuVoiceSelect')?.value || 'Hải Đăng';
+      await sendAction('setTtsConfig', { engine, viVoice, enVoice, vieneuVoice });
+      loadTtsStatus();
+    }
+
+    function previewTtsVoice() {
+      const viAudio = new Audio('/api/tts?lang=vi&text=' + encodeURIComponent('Xin chào các bạn! Hãy cùng thử thách tiếng Anh ngay nào!'));
+      viAudio.onended = () => {
+        const enAudio = new Audio('/api/tts?lang=en&text=' + encodeURIComponent('What is the meaning of achievement?'));
+        enAudio.play().catch(() => {});
+      };
+      viAudio.play().catch(err => alert('Không phát được âm thanh thử: ' + err.message));
+    }
+
+    loadTtsStatus();
 
     function sendCustomTts() {
       const text = document.getElementById('customTtsInput').value.trim();
