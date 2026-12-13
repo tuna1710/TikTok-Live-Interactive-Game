@@ -102,5 +102,1505 @@
     "answer": "an",
     "hint": "Mạo từ đứng trước danh từ bắt đầu bằng nguyên âm",
     "level": "easy"
+  },
+  {
+    "question": "Social media platforms use a complex _____ to recommend videos you might like.",
+    "options": [
+      "algorithm",
+      "screen",
+      "keyboard",
+      "battery"
+    ],
+    "answer": "algorithm",
+    "hint": "Danh từ chỉ thuật toán",
+    "level": "medium",
+    "phonetic": "/ˈælɡərɪðəm/",
+    "meaning": "thuật toán",
+    "example": "The new algorithm shows more relevant posts."
+  },
+  {
+    "question": "You need to _____ the latest version of the app to fix the bug.",
+    "options": [
+      "download",
+      "delete",
+      "print",
+      "fold"
+    ],
+    "answer": "download",
+    "hint": "Động từ chỉ việc tải xuống",
+    "level": "easy",
+    "phonetic": "/ˌdaʊnˈləʊd/",
+    "meaning": "tải xuống",
+    "example": "I will download the file tonight."
+  },
+  {
+    "question": "Never share your _____ with anyone to keep your account safe.",
+    "options": [
+      "password",
+      "monitor",
+      "mouse",
+      "speaker"
+    ],
+    "answer": "password",
+    "hint": "Danh từ chỉ mật khẩu",
+    "level": "easy",
+    "phonetic": "/ˈpɑːswɜːd/",
+    "meaning": "mật khẩu",
+    "example": "Change your password every few months."
+  },
+  {
+    "question": "My phone is running slowly because I haven't installed the system _____ yet.",
+    "options": [
+      "update",
+      "cable",
+      "charger",
+      "folder"
+    ],
+    "answer": "update",
+    "hint": "Danh từ chỉ bản cập nhật",
+    "level": "easy",
+    "phonetic": "/ˈʌpdeɪt/",
+    "meaning": "bản cập nhật",
+    "example": "The software update took ten minutes."
+  },
+  {
+    "question": "Always keep a _____ of your important documents on an external drive.",
+    "options": [
+      "backup",
+      "virus",
+      "glitch",
+      "spam"
+    ],
+    "answer": "backup",
+    "hint": "Danh từ chỉ bản sao lưu",
+    "level": "medium",
+    "phonetic": "/ˈbækʌp/",
+    "meaning": "bản sao lưu",
+    "example": "Make a backup before formatting your drive."
+  },
+  {
+    "question": "Companies invest heavily in _____ to protect customer data from hackers.",
+    "options": [
+      "cybersecurity",
+      "photography",
+      "gardening",
+      "astronomy"
+    ],
+    "answer": "cybersecurity",
+    "hint": "Danh từ chỉ an ninh mạng",
+    "level": "hard",
+    "phonetic": "/ˌsaɪbəsɪˈkjʊərəti/",
+    "meaning": "an ninh mạng",
+    "example": "Cybersecurity is crucial for modern banks."
+  },
+  {
+    "question": "We can _____ movies directly to our TV without using a DVD player.",
+    "options": [
+      "stream",
+      "paint",
+      "cook",
+      "build"
+    ],
+    "answer": "stream",
+    "hint": "Động từ chỉ phát trực tuyến",
+    "level": "easy",
+    "phonetic": "/striːm/",
+    "meaning": "phát trực tuyến",
+    "example": "I love to stream music while working."
+  },
+  {
+    "question": "It took five minutes to _____ the high-resolution video to YouTube.",
+    "options": [
+      "upload",
+      "swallow",
+      "hide",
+      "drop"
+    ],
+    "answer": "upload",
+    "hint": "Động từ chỉ tải lên",
+    "level": "easy",
+    "phonetic": "/ˌʌpˈləʊd/",
+    "meaning": "tải lên",
+    "example": "Please upload your homework to the portal."
+  },
+  {
+    "question": "_____ intelligence is transforming industries from healthcare to education.",
+    "options": [
+      "Artificial",
+      "Natural",
+      "Wooden",
+      "Plastic"
+    ],
+    "answer": "Artificial",
+    "hint": "Tính từ trong cụm 'trí tuệ nhân tạo'",
+    "level": "medium",
+    "phonetic": "/ˌɑːtɪˈfɪʃl/",
+    "meaning": "nhân tạo",
+    "example": "Artificial intelligence can analyze data fast."
+  },
+  {
+    "question": "Students can join _____ classrooms from anywhere in the world.",
+    "options": [
+      "virtual",
+      "heavy",
+      "spicy",
+      "noisy"
+    ],
+    "answer": "virtual",
+    "hint": "Tính từ chỉ môi trường ảo",
+    "level": "medium",
+    "phonetic": "/ˈvɜːtʃuəl/",
+    "meaning": "ảo, trực tuyến",
+    "example": "We had a virtual meeting this morning."
+  },
+  {
+    "question": "A sudden _____ caused the game to freeze right before I won.",
+    "options": [
+      "glitch",
+      "gift",
+      "song",
+      "dream"
+    ],
+    "answer": "glitch",
+    "hint": "Danh từ chỉ lỗi kỹ thuật nhỏ",
+    "level": "medium",
+    "phonetic": "/ɡlɪtʃ/",
+    "meaning": "lỗi kỹ thuật nhỏ",
+    "example": "There was a minor glitch in the system."
+  },
+  {
+    "question": "Clicking on suspicious links can infect your computer with _____.",
+    "options": [
+      "malware",
+      "water",
+      "sunlight",
+      "oxygen"
+    ],
+    "answer": "malware",
+    "hint": "Danh từ chỉ phần mềm độc hại",
+    "level": "hard",
+    "phonetic": "/ˈmælweə(r)/",
+    "meaning": "phần mềm độc hại",
+    "example": "Antivirus software blocks most malware."
+  },
+  {
+    "question": "Be careful of _____ emails that pretend to be from your bank.",
+    "options": [
+      "phishing",
+      "fishing",
+      "swimming",
+      "running"
+    ],
+    "answer": "phishing",
+    "hint": "Danh từ chỉ hành vi lừa đảo trực tuyến",
+    "level": "hard",
+    "phonetic": "/ˈfɪʃɪŋ/",
+    "meaning": "lừa đảo trực tuyến",
+    "example": "Never reply to phishing emails."
+  },
+  {
+    "question": "Video calls require a lot of _____ to stay clear without lagging.",
+    "options": [
+      "bandwidth",
+      "paper",
+      "ink",
+      "glue"
+    ],
+    "answer": "bandwidth",
+    "hint": "Danh từ chỉ băng thông",
+    "level": "hard",
+    "phonetic": "/ˈbændwɪdθ/",
+    "meaning": "băng thông",
+    "example": "Our office needs more bandwidth."
+  },
+  {
+    "question": "Storing photos in the _____ saves space on your smartphone.",
+    "options": [
+      "cloud",
+      "ocean",
+      "forest",
+      "desert"
+    ],
+    "answer": "cloud",
+    "hint": "Danh từ chỉ điện toán đám mây",
+    "level": "easy",
+    "phonetic": "/klaʊd/",
+    "meaning": "đám mây (lưu trữ trực tuyến)",
+    "example": "All my notes are saved in the cloud."
+  },
+  {
+    "question": "Messaging apps _____ your chats so nobody else can read them.",
+    "options": [
+      "encrypt",
+      "erase",
+      "shout",
+      "break"
+    ],
+    "answer": "encrypt",
+    "hint": "Động từ chỉ mã hóa",
+    "level": "hard",
+    "phonetic": "/ɪnˈkrɪpt/",
+    "meaning": "mã hóa",
+    "example": "It is wise to encrypt sensitive files."
+  },
+  {
+    "question": "The new website has a clean _____ that is very easy to navigate.",
+    "options": [
+      "interface",
+      "engine",
+      "wheel",
+      "bridge"
+    ],
+    "answer": "interface",
+    "hint": "Danh từ chỉ giao diện",
+    "level": "medium",
+    "phonetic": "/ˈɪntəfeɪs/",
+    "meaning": "giao diện",
+    "example": "Users love the simple interface."
+  },
+  {
+    "question": "I turned off every _____ on my phone so I could focus on studying.",
+    "options": [
+      "notification",
+      "vacation",
+      "invitation",
+      "education"
+    ],
+    "answer": "notification",
+    "hint": "Danh từ chỉ thông báo",
+    "level": "easy",
+    "phonetic": "/ˌnəʊtɪfɪˈkeɪʃn/",
+    "meaning": "thông báo",
+    "example": "I got a notification about your message."
+  },
+  {
+    "question": "You should check your _____ settings on social media to control who sees your posts.",
+    "options": [
+      "privacy",
+      "weather",
+      "traffic",
+      "cooking"
+    ],
+    "answer": "privacy",
+    "hint": "Danh từ chỉ quyền riêng tư",
+    "level": "medium",
+    "phonetic": "/ˈprɪvəsi/",
+    "meaning": "quyền riêng tư",
+    "example": "Online privacy is a growing concern."
+  },
+  {
+    "question": "Try restarting the _____ if your home Wi-Fi connection is not working.",
+    "options": [
+      "router",
+      "fridge",
+      "toaster",
+      "lamp"
+    ],
+    "answer": "router",
+    "hint": "Danh từ chỉ bộ định tuyến Wi-Fi",
+    "level": "easy",
+    "phonetic": "/ˈruːtə(r)/",
+    "meaning": "bộ định tuyến",
+    "example": "The router is blinking red."
+  },
+  {
+    "question": "The website crashed because the _____ couldn't handle so many visitors.",
+    "options": [
+      "server",
+      "waiter",
+      "driver",
+      "pilot"
+    ],
+    "answer": "server",
+    "hint": "Danh từ chỉ máy chủ",
+    "level": "medium",
+    "phonetic": "/ˈsɜːvə(r)/",
+    "meaning": "máy chủ",
+    "example": "The game server is under maintenance."
+  },
+  {
+    "question": "We use specialized _____ to edit videos and design graphics.",
+    "options": [
+      "software",
+      "furniture",
+      "clothing",
+      "luggage"
+    ],
+    "answer": "software",
+    "hint": "Danh từ chỉ phần mềm",
+    "level": "easy",
+    "phonetic": "/ˈsɒftweə(r)/",
+    "meaning": "phần mềm",
+    "example": "This editing software is free to use."
+  },
+  {
+    "question": "Upgrading your computer's _____ like RAM can make it run faster.",
+    "options": [
+      "hardware",
+      "music",
+      "story",
+      "language"
+    ],
+    "answer": "hardware",
+    "hint": "Danh từ chỉ phần cứng",
+    "level": "easy",
+    "phonetic": "/ˈhɑːdweə(r)/",
+    "meaning": "phần cứng",
+    "example": "The shop repairs both hardware and software."
+  },
+  {
+    "question": "I prefer _____ headphones because there are no messy cords.",
+    "options": [
+      "wireless",
+      "wooden",
+      "bitter",
+      "ancient"
+    ],
+    "answer": "wireless",
+    "hint": "Tính từ chỉ không dây",
+    "level": "easy",
+    "phonetic": "/ˈwaɪələs/",
+    "meaning": "không dây",
+    "example": "She bought a wireless mouse."
+  },
+  {
+    "question": "Many factories _____ repetitive tasks using smart robots.",
+    "options": [
+      "automate",
+      "celebrate",
+      "decorate",
+      "hesitate"
+    ],
+    "answer": "automate",
+    "hint": "Động từ chỉ tự động hóa",
+    "level": "medium",
+    "phonetic": "/ˈɔːtəmeɪt/",
+    "meaning": "tự động hóa",
+    "example": "Tools can automate your daily emails."
+  },
+  {
+    "question": "When you visit that website, a _____ pops up to answer basic questions.",
+    "options": [
+      "chatbot",
+      "teacup",
+      "notebook",
+      "bicycle"
+    ],
+    "answer": "chatbot",
+    "hint": "Danh từ chỉ trợ lý trò chuyện tự động",
+    "level": "easy",
+    "phonetic": "/ˈtʃætbɒt/",
+    "meaning": "trợ lý ảo trò chuyện",
+    "example": "The chatbot helped me reset my account."
+  },
+  {
+    "question": "The hospital keeps all patient records in a secure digital _____.",
+    "options": [
+      "database",
+      "suitcase",
+      "fireplace",
+      "staircase"
+    ],
+    "answer": "database",
+    "hint": "Danh từ chỉ cơ sở dữ liệu",
+    "level": "medium",
+    "phonetic": "/ˈdeɪtəbeɪs/",
+    "meaning": "cơ sở dữ liệu",
+    "example": "We searched the database for her name."
+  },
+  {
+    "question": "A _____ acts as a barrier to block unauthorized access to your network.",
+    "options": [
+      "firewall",
+      "waterfall",
+      "snowball",
+      "football"
+    ],
+    "answer": "firewall",
+    "hint": "Danh từ chỉ tường lửa",
+    "level": "medium",
+    "phonetic": "/ˈfaɪəwɔːl/",
+    "meaning": "tường lửa",
+    "example": "Keep your firewall turned on."
+  },
+  {
+    "question": "If you zoom in too far on a low-quality photo, you can see every _____.",
+    "options": [
+      "pixel",
+      "petal",
+      "pencil",
+      "pillow"
+    ],
+    "answer": "pixel",
+    "hint": "Danh từ chỉ điểm ảnh",
+    "level": "medium",
+    "phonetic": "/ˈpɪksl/",
+    "meaning": "điểm ảnh",
+    "example": "This camera captures millions of pixels."
+  },
+  {
+    "question": "Which web _____ do you use to surf the internet, Chrome or Safari?",
+    "options": [
+      "browser",
+      "trouser",
+      "flower",
+      "shower"
+    ],
+    "answer": "browser",
+    "hint": "Danh từ chỉ trình duyệt web",
+    "level": "easy",
+    "phonetic": "/ˈbraʊzə(r)/",
+    "meaning": "trình duyệt",
+    "example": "Clear your browser history regularly."
+  },
+  {
+    "question": "Clearing your _____ can help fix pages that aren't loading properly.",
+    "options": [
+      "cache",
+      "cash",
+      "cake",
+      "cage"
+    ],
+    "answer": "cache",
+    "hint": "Danh từ chỉ bộ nhớ đệm",
+    "level": "hard",
+    "phonetic": "/kæʃ/",
+    "meaning": "bộ nhớ đệm",
+    "example": "I cleared the cache and the site loaded."
+  },
+  {
+    "question": "Websites use a small file called a _____ to remember your preferences.",
+    "options": [
+      "cookie",
+      "cookiejar",
+      "biscuit",
+      "muffin"
+    ],
+    "answer": "cookie",
+    "hint": "Danh từ chỉ tệp lưu thông tin truy cập web",
+    "level": "medium",
+    "phonetic": "/ˈkʊki/",
+    "meaning": "tệp cookie (lưu dữ liệu web)",
+    "example": "Click accept to allow cookies."
+  },
+  {
+    "question": "Programmers spend hours trying to _____ their code before releasing an app.",
+    "options": [
+      "debug",
+      "delight",
+      "deliver",
+      "depend"
+    ],
+    "answer": "debug",
+    "hint": "Động từ chỉ gỡ lỗi lập trình",
+    "level": "hard",
+    "phonetic": "/ˌdiːˈbʌɡ/",
+    "meaning": "gỡ lỗi",
+    "example": "It took all day to debug the program."
+  },
+  {
+    "question": "You need to register a _____ name before launching your new website.",
+    "options": [
+      "domain",
+      "mountain",
+      "fountain",
+      "curtain"
+    ],
+    "answer": "domain",
+    "hint": "Danh từ chỉ tên miền",
+    "level": "medium",
+    "phonetic": "/dəˈmeɪn/",
+    "meaning": "tên miền",
+    "example": "That domain name is already taken."
+  },
+  {
+    "question": "Adding a smiling _____ makes a text message feel much friendlier.",
+    "options": [
+      "emoji",
+      "engine",
+      "elbow",
+      "eagle"
+    ],
+    "answer": "emoji",
+    "hint": "Danh từ chỉ biểu tượng cảm xúc",
+    "level": "easy",
+    "phonetic": "/ɪˈməʊdʒi/",
+    "meaning": "biểu tượng cảm xúc",
+    "example": "She replied with a heart emoji."
+  },
+  {
+    "question": "A smartwatch is a useful _____ for tracking your daily steps.",
+    "options": [
+      "gadget",
+      "jacket",
+      "carpet",
+      "basket"
+    ],
+    "answer": "gadget",
+    "hint": "Danh từ chỉ thiết bị công nghệ nhỏ",
+    "level": "easy",
+    "phonetic": "/ˈɡædʒɪt/",
+    "meaning": "thiết bị tiện ích",
+    "example": "He loves buying the latest gadgets."
+  },
+  {
+    "question": "A _____ broke into the company's system and stole secret files.",
+    "options": [
+      "hacker",
+      "baker",
+      "farmer",
+      "singer"
+    ],
+    "answer": "hacker",
+    "hint": "Danh từ chỉ tin tặc",
+    "level": "easy",
+    "phonetic": "/ˈhækə(r)/",
+    "meaning": "tin tặc",
+    "example": "The hacker was caught by police."
+  },
+  {
+    "question": "She became a famous tech _____ by reviewing smartphones online.",
+    "options": [
+      "influencer",
+      "passenger",
+      "carpenter",
+      "gardener"
+    ],
+    "answer": "influencer",
+    "hint": "Danh từ chỉ người có sức ảnh hưởng trên mạng",
+    "level": "medium",
+    "phonetic": "/ˈɪnfluənsə(r)/",
+    "meaning": "người có ảnh hưởng",
+    "example": "Many brands work with that influencer."
+  },
+  {
+    "question": "Type a _____ into the search bar to find articles on that topic.",
+    "options": [
+      "keyword",
+      "keyhole",
+      "keyboard",
+      "keychain"
+    ],
+    "answer": "keyword",
+    "hint": "Danh từ chỉ từ khóa",
+    "level": "medium",
+    "phonetic": "/ˈkiːwɜːd/",
+    "meaning": "từ khóa",
+    "example": "Use specific keywords for better results."
+  },
+  {
+    "question": "I carry my _____ in a backpack so I can work from cafes.",
+    "options": [
+      "laptop",
+      "desktop",
+      "sofa",
+      "closet"
+    ],
+    "answer": "laptop",
+    "hint": "Danh từ chỉ máy tính xách tay",
+    "level": "easy",
+    "phonetic": "/ˈlæptɒp/",
+    "meaning": "máy tính xách tay",
+    "example": "My laptop battery lasts eight hours."
+  },
+  {
+    "question": "Thousands of fans watched the gamer's _____ on Twitch last night.",
+    "options": [
+      "livestream",
+      "lifestyle",
+      "lifetime",
+      "lightbulb"
+    ],
+    "answer": "livestream",
+    "hint": "Danh từ chỉ buổi phát trực tiếp",
+    "level": "medium",
+    "phonetic": "/ˈlaɪvstriːm/",
+    "meaning": "buổi phát trực tiếp",
+    "example": "Join our livestream at 8 PM."
+  },
+  {
+    "question": "Digital photos contain _____ that shows when and where the picture was taken.",
+    "options": [
+      "metadata",
+      "metabolism",
+      "metaphor",
+      "metalwork"
+    ],
+    "answer": "metadata",
+    "hint": "Danh từ chỉ siêu dữ liệu",
+    "level": "hard",
+    "phonetic": "/ˈmetədeɪtə/",
+    "meaning": "siêu dữ liệu",
+    "example": "Remove metadata before sharing private photos."
+  },
+  {
+    "question": "All the computers in the office are connected to the same local _____.",
+    "options": [
+      "network",
+      "artwork",
+      "homework",
+      "housework"
+    ],
+    "answer": "network",
+    "hint": "Danh từ chỉ mạng lưới kết nối",
+    "level": "easy",
+    "phonetic": "/ˈnetwɜːk/",
+    "meaning": "mạng lưới",
+    "example": "The office network is down right now."
+  },
+  {
+    "question": "You can read downloaded articles even when your phone is _____.",
+    "options": [
+      "offline",
+      "online",
+      "inside",
+      "outside"
+    ],
+    "answer": "offline",
+    "hint": "Trạng từ/tính từ chỉ ngoại tuyến (không có mạng)",
+    "level": "easy",
+    "phonetic": "/ˌɒfˈlaɪn/",
+    "meaning": "ngoại tuyến",
+    "example": "Save the map for offline use."
+  },
+  {
+    "question": "I listen to a technology _____ every morning while driving to work.",
+    "options": [
+      "podcast",
+      "postcard",
+      "forecast",
+      "broadcast"
+    ],
+    "answer": "podcast",
+    "hint": "Danh từ chỉ chương trình âm thanh trực tuyến",
+    "level": "easy",
+    "phonetic": "/ˈpɒdkɑːst/",
+    "meaning": "tệp âm thanh phát sóng",
+    "example": "This podcast discusses AI trends."
+  },
+  {
+    "question": "Scientists are building _____ computers that can solve problems far faster than normal ones.",
+    "options": [
+      "quantum",
+      "quiet",
+      "quick",
+      "square"
+    ],
+    "answer": "quantum",
+    "hint": "Tính từ chỉ lượng tử",
+    "level": "hard",
+    "phonetic": "/ˈkwɒntəm/",
+    "meaning": "lượng tử",
+    "example": "Quantum computing is the next big leap."
+  },
+  {
+    "question": "If your computer freezes, you may need to _____ it.",
+    "options": [
+      "reboot",
+      "rebuild",
+      "remind",
+      "remove"
+    ],
+    "answer": "reboot",
+    "hint": "Động từ chỉ khởi động lại",
+    "level": "medium",
+    "phonetic": "/ˌriːˈbuːt/",
+    "meaning": "khởi động lại",
+    "example": "Please reboot your PC after installing."
+  },
+  {
+    "question": "Take a _____ of the error message so we can show it to tech support.",
+    "options": [
+      "screenshot",
+      "slingshot",
+      "snapshot",
+      "headshot"
+    ],
+    "answer": "screenshot",
+    "hint": "Danh từ chỉ ảnh chụp màn hình",
+    "level": "easy",
+    "phonetic": "/ˈskriːnʃɒt/",
+    "meaning": "ảnh chụp màn hình",
+    "example": "Send me a screenshot of the page."
+  },
+  {
+    "question": "My inbox is full of _____ emails advertising things I don't need.",
+    "options": [
+      "spam",
+      "steam",
+      "storm",
+      "stem"
+    ],
+    "answer": "spam",
+    "hint": "Danh từ chỉ thư rác",
+    "level": "easy",
+    "phonetic": "/spæm/",
+    "meaning": "thư rác",
+    "example": "Check your spam folder for the email."
+  },
+  {
+    "question": "Your calendar will automatically _____ across your phone and tablet.",
+    "options": [
+      "sync",
+      "sink",
+      "sing",
+      "swing"
+    ],
+    "answer": "sync",
+    "hint": "Động từ chỉ đồng bộ hóa",
+    "level": "medium",
+    "phonetic": "/sɪŋk/",
+    "meaning": "đồng bộ hóa",
+    "example": "My contacts sync with my Google account."
+  },
+  {
+    "question": "Please show your _____ at the gate before getting on the plane.",
+    "options": [
+      "boarding pass",
+      "luggage",
+      "souvenir",
+      "currency"
+    ],
+    "answer": "boarding pass",
+    "hint": "Danh từ ghép chỉ thẻ lên máy bay.",
+    "level": "easy",
+    "phonetic": "/ˈbɔːrdɪŋ pɑːs/",
+    "meaning": "thẻ lên máy bay",
+    "example": "Keep your boarding pass ready for inspection."
+  },
+  {
+    "question": "We need to plan our _____ carefully so we don't miss any famous spots.",
+    "options": [
+      "itinerary",
+      "turbulence",
+      "customs",
+      "vacancy"
+    ],
+    "answer": "itinerary",
+    "hint": "Danh từ chỉ lịch trình chuyến đi.",
+    "level": "medium",
+    "phonetic": "/aɪˈtɪnərəri/",
+    "meaning": "lịch trình",
+    "example": "Our itinerary includes a visit to the museum."
+  },
+  {
+    "question": "After landing, go straight to the _____ to pick up your suitcases.",
+    "options": [
+      "baggage claim",
+      "departure",
+      "embassy",
+      "reception"
+    ],
+    "answer": "baggage claim",
+    "hint": "Khu vực nhận hành lý tại sân bay.",
+    "level": "easy",
+    "phonetic": "/ˈbæɡɪdʒ kleɪm/",
+    "meaning": "khu nhận hành lý",
+    "example": "Wait for me at the baggage claim area."
+  },
+  {
+    "question": "The flight was _____ by two hours due to heavy fog.",
+    "options": [
+      "delayed",
+      "cancelled",
+      "upgraded",
+      "booked"
+    ],
+    "answer": "delayed",
+    "hint": "Động từ ở thể bị động chỉ việc bị hoãn.",
+    "level": "easy",
+    "phonetic": "/dɪˈleɪd/",
+    "meaning": "bị hoãn",
+    "example": "Our train was delayed because of the storm."
+  },
+  {
+    "question": "Do you have anything to declare at _____?",
+    "options": [
+      "customs",
+      "sightseeing",
+      "hostel",
+      "buffet"
+    ],
+    "answer": "customs",
+    "hint": "Danh từ chỉ cơ quan hải quan.",
+    "level": "medium",
+    "phonetic": "/ˈkʌstəmz/",
+    "meaning": "hải quan",
+    "example": "It took an hour to clear customs."
+  },
+  {
+    "question": "I always prefer an _____ seat so I can stretch my legs.",
+    "options": [
+      "aisle",
+      "embassy",
+      "excursion",
+      "anchor"
+    ],
+    "answer": "aisle",
+    "hint": "Danh từ chỉ lối đi giữa các hàng ghế.",
+    "level": "medium",
+    "phonetic": "/aɪl/",
+    "meaning": "lối đi",
+    "example": "She asked for an aisle seat on the flight."
+  },
+  {
+    "question": "We had a four-hour _____ in Singapore before flying to Tokyo.",
+    "options": [
+      "layover",
+      "landmark",
+      "concierge",
+      "ferry"
+    ],
+    "answer": "layover",
+    "hint": "Danh từ chỉ thời gian quá cảnh giữa hai chuyến bay.",
+    "level": "medium",
+    "phonetic": "/ˈleɪoʊvər/",
+    "meaning": "sự quá cảnh",
+    "example": "We have a short layover in Dubai."
+  },
+  {
+    "question": "I made a hotel _____ for three nights next month.",
+    "options": [
+      "reservation",
+      "turbulence",
+      "destination",
+      "brochure"
+    ],
+    "answer": "reservation",
+    "hint": "Danh từ chỉ sự đặt chỗ trước.",
+    "level": "easy",
+    "phonetic": "/ˌrezərˈveɪʃn/",
+    "meaning": "sự đặt chỗ",
+    "example": "I'd like to confirm my reservation."
+  },
+  {
+    "question": "The hotel _____ recommended a great local restaurant for dinner.",
+    "options": [
+      "concierge",
+      "backpacker",
+      "pilot",
+      "passenger"
+    ],
+    "answer": "concierge",
+    "hint": "Nhân viên hỗ trợ khách hàng tại khách sạn.",
+    "level": "hard",
+    "phonetic": "/ˌkɒnsiˈeəʒ/",
+    "meaning": "nhân viên hỗ trợ",
+    "example": "Ask the concierge for a city map."
+  },
+  {
+    "question": "Breakfast is _____ for all guests staying at the resort.",
+    "options": [
+      "complimentary",
+      "delayed",
+      "picturesque",
+      "remote"
+    ],
+    "answer": "complimentary",
+    "hint": "Tính từ có nghĩa là miễn phí.",
+    "level": "medium",
+    "phonetic": "/ˌkɒmplɪˈmentri/",
+    "meaning": "miễn phí",
+    "example": "The hotel offers complimentary Wi-Fi."
+  },
+  {
+    "question": "The Eiffel Tower is the most famous _____ in Paris.",
+    "options": [
+      "landmark",
+      "luggage",
+      "shuttle",
+      "visa"
+    ],
+    "answer": "landmark",
+    "hint": "Danh từ chỉ địa danh nổi tiếng.",
+    "level": "easy",
+    "phonetic": "/ˈlændmɑːrk/",
+    "meaning": "địa danh nổi tiếng",
+    "example": "This bridge is a historic landmark."
+  },
+  {
+    "question": "I bought a small keychain as a _____ for my sister.",
+    "options": [
+      "souvenir",
+      "passport",
+      "terminal",
+      "currency"
+    ],
+    "answer": "souvenir",
+    "hint": "Danh từ chỉ quà lưu niệm.",
+    "level": "easy",
+    "phonetic": "/ˌsuːvəˈnɪr/",
+    "meaning": "quà lưu niệm",
+    "example": "They bought many souvenirs at the market."
+  },
+  {
+    "question": "You need a valid _____ to travel internationally.",
+    "options": [
+      "passport",
+      "buffet",
+      "guidebook",
+      "suite"
+    ],
+    "answer": "passport",
+    "hint": "Giấy tờ tùy thân bắt buộc khi xuất cảnh.",
+    "level": "easy",
+    "phonetic": "/ˈpɑːspɔːrt/",
+    "meaning": "hộ chiếu",
+    "example": "Don't forget to pack your passport."
+  },
+  {
+    "question": "Make sure you fasten your seatbelt during _____",
+    "options": [
+      "turbulence",
+      "sightseeing",
+      "accommodation",
+      "vacancy"
+    ],
+    "answer": "turbulence",
+    "hint": "Hiện tượng nhiễu loạn không khí khi bay.",
+    "level": "medium",
+    "phonetic": "/ˈtɜːrbjələns/",
+    "meaning": "nhiễu loạn không khí",
+    "example": "The plane hit some severe turbulence."
+  },
+  {
+    "question": "The hotel has no _____ tonight because of the music festival.",
+    "options": [
+      "vacancy",
+      "departure",
+      "arrival",
+      "customs"
+    ],
+    "answer": "vacancy",
+    "hint": "Danh từ chỉ phòng còn trống.",
+    "level": "medium",
+    "phonetic": "/ˈveɪkənsi/",
+    "meaning": "phòng trống",
+    "example": "The motel sign said 'No Vacancy'."
+  },
+  {
+    "question": "We took a _____ across the river to reach the island.",
+    "options": [
+      "ferry",
+      "resort",
+      "terminal",
+      "embassy"
+    ],
+    "answer": "ferry",
+    "hint": "Phương tiện giao thông đường thủy.",
+    "level": "easy",
+    "phonetic": "/ˈferi/",
+    "meaning": "phà",
+    "example": "The ferry leaves every thirty minutes."
+  },
+  {
+    "question": "The view from the mountain top was truly _____",
+    "options": [
+      "panoramic",
+      "cancelled",
+      "duty-free",
+      "overbooked"
+    ],
+    "answer": "panoramic",
+    "hint": "Tính từ chỉ góc nhìn toàn cảnh.",
+    "level": "hard",
+    "phonetic": "/ˌpænəˈræmɪk/",
+    "meaning": "toàn cảnh",
+    "example": "The hotel offers a panoramic view of the sea."
+  },
+  {
+    "question": "I always suffer from _____ when I fly across different time zones.",
+    "options": [
+      "jet lag",
+      "check-in",
+      "room service",
+      "hand luggage"
+    ],
+    "answer": "jet lag",
+    "hint": "Tình trạng mệt mỏi do lệch múi giờ.",
+    "level": "medium",
+    "phonetic": "/ˈdʒet læɡ/",
+    "meaning": "sự lệch múi giờ",
+    "example": "It took me three days to recover from jet lag."
+  },
+  {
+    "question": "We booked a luxury _____ with a private balcony.",
+    "options": [
+      "suite",
+      "hostel",
+      "aisle",
+      "brochure"
+    ],
+    "answer": "suite",
+    "hint": "Loại phòng khách sạn cao cấp, rộng rãi.",
+    "level": "medium",
+    "phonetic": "/swiːt/",
+    "meaning": "phòng hạng sang",
+    "example": "They stayed in the honeymoon suite."
+  },
+  {
+    "question": "The old village is so _____ with its colorful houses and narrow streets.",
+    "options": [
+      "picturesque",
+      "delayed",
+      "bustling",
+      "valid"
+    ],
+    "answer": "picturesque",
+    "hint": "Tính từ miêu tả cảnh đẹp như tranh vẽ.",
+    "level": "hard",
+    "phonetic": "/ˌpɪktʃəˈresk/",
+    "meaning": "đẹp như tranh",
+    "example": "We visited a picturesque fishing village."
+  },
+  {
+    "question": "You can _____ your money at the bank or at the airport.",
+    "options": [
+      "exchange",
+      "depart",
+      "board",
+      "cancel"
+    ],
+    "answer": "exchange",
+    "hint": "Động từ chỉ việc đổi tiền tệ.",
+    "level": "easy",
+    "phonetic": "/ɪksˈtʃeɪndʒ/",
+    "meaning": "đổi (tiền)",
+    "example": "Where can I exchange dollars for euros?"
+  },
+  {
+    "question": "What is the local _____ in Japan?",
+    "options": [
+      "currency",
+      "excursion",
+      "monument",
+      "reception"
+    ],
+    "answer": "currency",
+    "hint": "Danh từ chỉ đơn vị tiền tệ.",
+    "level": "easy",
+    "phonetic": "/ˈkɜːrənsi/",
+    "meaning": "tiền tệ",
+    "example": "The local currency is the Yen."
+  },
+  {
+    "question": "The hotel provides a free airport _____ every hour.",
+    "options": [
+      "shuttle",
+      "cruise",
+      "visa",
+      "landmark"
+    ],
+    "answer": "shuttle",
+    "hint": "Xe buýt nhỏ đưa đón khách.",
+    "level": "medium",
+    "phonetic": "/ˈʃʌtl/",
+    "meaning": "xe đưa đón",
+    "example": "Take the shuttle bus to Terminal 2."
+  },
+  {
+    "question": "We went on a day _____ to the ancient ruins.",
+    "options": [
+      "excursion",
+      "arrival",
+      "security",
+      "luggage"
+    ],
+    "answer": "excursion",
+    "hint": "Chuyến đi tham quan ngắn ngày.",
+    "level": "hard",
+    "phonetic": "/ɪkˈskɜːrʒn/",
+    "meaning": "chuyến tham quan ngắn",
+    "example": "The school organized an excursion to the zoo."
+  },
+  {
+    "question": "Please proceed to _____ 3 for flights to London.",
+    "options": [
+      "Terminal",
+      "Hostel",
+      "Embassy",
+      "Buffet"
+    ],
+    "answer": "Terminal",
+    "hint": "Nhà ga tại sân bay.",
+    "level": "easy",
+    "phonetic": "/ˈtɜːrmɪnl/",
+    "meaning": "nhà ga",
+    "example": "Which terminal does our flight leave from?"
+  },
+  {
+    "question": "If you lose your passport abroad, contact your country's _____ immediately.",
+    "options": [
+      "embassy",
+      "concierge",
+      "receptionist",
+      "guidebook"
+    ],
+    "answer": "embassy",
+    "hint": "Cơ quan đại diện ngoại giao ở nước ngoài.",
+    "level": "medium",
+    "phonetic": "/ˈembəsi/",
+    "meaning": "đại sứ quán",
+    "example": "The embassy helped him get a new passport."
+  },
+  {
+    "question": "The _____ at the front desk was very helpful and polite.",
+    "options": [
+      "receptionist",
+      "backpacker",
+      "passenger",
+      "pilot"
+    ],
+    "answer": "receptionist",
+    "hint": "Nhân viên lễ tân.",
+    "level": "easy",
+    "phonetic": "/rɪˈsepʃənɪst/",
+    "meaning": "nhân viên lễ tân",
+    "example": "The receptionist handed me the room key."
+  },
+  {
+    "question": "We spent the whole afternoon _____ around the historic center.",
+    "options": [
+      "sightseeing",
+      "boarding",
+      "checking in",
+      "unpacking"
+    ],
+    "answer": "sightseeing",
+    "hint": "Hoạt động đi ngắm cảnh.",
+    "level": "easy",
+    "phonetic": "/ˈsaɪtsiːɪŋ/",
+    "meaning": "ngắm cảnh",
+    "example": "We went sightseeing in Rome."
+  },
+  {
+    "question": "Do I need a _____ to enter this country?",
+    "options": [
+      "visa",
+      "ticket",
+      "menu",
+      "map"
+    ],
+    "answer": "visa",
+    "hint": "Giấy phép nhập cảnh vào một quốc gia.",
+    "level": "easy",
+    "phonetic": "/ˈviːzə/",
+    "meaning": "thị thực",
+    "example": "She applied for a tourist visa."
+  },
+  {
+    "question": "The airline offered to _____ us to business class for free.",
+    "options": [
+      "upgrade",
+      "delay",
+      "cancel",
+      "declare"
+    ],
+    "answer": "upgrade",
+    "hint": "Động từ chỉ việc nâng hạng vé hoặc phòng.",
+    "level": "medium",
+    "phonetic": "/ˌʌpˈɡreɪd/",
+    "meaning": "nâng hạng",
+    "example": "I was upgraded to a better room."
+  },
+  {
+    "question": "You can buy cheap perfume at the _____ shop in the airport.",
+    "options": [
+      "duty-free",
+      "remote",
+      "bustling",
+      "picturesque"
+    ],
+    "answer": "duty-free",
+    "hint": "Cửa hàng miễn thuế tại sân bay.",
+    "level": "medium",
+    "phonetic": "/ˌduːti ˈfriː/",
+    "meaning": "miễn thuế",
+    "example": "He bought chocolate at the duty-free store."
+  },
+  {
+    "question": "All passengers must pass through _____ before entering the departure lounge.",
+    "options": [
+      "security",
+      "customs",
+      "reception",
+      "accommodation"
+    ],
+    "answer": "security",
+    "hint": "Cổng kiểm tra an ninh.",
+    "level": "easy",
+    "phonetic": "/sɪˈkjʊrəti/",
+    "meaning": "an ninh",
+    "example": "Take off your belt at airport security."
+  },
+  {
+    "question": "Finding affordable _____ in the city center can be difficult.",
+    "options": [
+      "accommodation",
+      "turbulence",
+      "departure",
+      "souvenir"
+    ],
+    "answer": "accommodation",
+    "hint": "Danh từ chỉ chỗ ở nói chung.",
+    "level": "medium",
+    "phonetic": "/əˌkɒməˈdeɪʃn/",
+    "meaning": "chỗ ở",
+    "example": "The price includes flights and accommodation."
+  },
+  {
+    "question": "Young travelers often stay in a _____ to save money.",
+    "options": [
+      "hostel",
+      "suite",
+      "resort",
+      "monument"
+    ],
+    "answer": "hostel",
+    "hint": "Nhà nghỉ giá rẻ dành cho khách du lịch.",
+    "level": "easy",
+    "phonetic": "/ˈhɒstl/",
+    "meaning": "nhà nghỉ bình dân",
+    "example": "We stayed at a youth hostel in Berlin."
+  },
+  {
+    "question": "The _____ time for flight VN123 is 10:30 AM.",
+    "options": [
+      "departure",
+      "baggage",
+      "layover",
+      "currency"
+    ],
+    "answer": "departure",
+    "hint": "Thời gian khởi hành.",
+    "level": "easy",
+    "phonetic": "/dɪˈpɑːrtʃər/",
+    "meaning": "sự khởi hành",
+    "example": "Check the departure board for gate info."
+  },
+  {
+    "question": "We enjoyed a delicious breakfast _____ at the hotel.",
+    "options": [
+      "buffet",
+      "ferry",
+      "passport",
+      "aisle"
+    ],
+    "answer": "buffet",
+    "hint": "Tiệc đứng tự chọn.",
+    "level": "easy",
+    "phonetic": "/bəˈfeɪ/",
+    "meaning": "tiệc đứng",
+    "example": "The hotel serves a huge breakfast buffet."
+  },
+  {
+    "question": "Tokyo is a _____ city that never seems to sleep.",
+    "options": [
+      "bustling",
+      "remote",
+      "cancelled",
+      "complimentary"
+    ],
+    "answer": "bustling",
+    "hint": "Tính từ miêu tả nơi nhộn nhịp, hối hả.",
+    "level": "hard",
+    "phonetic": "/ˈbʌslɪŋ/",
+    "meaning": "nhộn nhịp",
+    "example": "The market was bustling with tourists."
+  },
+  {
+    "question": "They traveled to a _____ island far away from modern civilization.",
+    "options": [
+      "remote",
+      "panoramic",
+      "duty-free",
+      "delayed"
+    ],
+    "answer": "remote",
+    "hint": "Tính từ chỉ nơi xa xôi, hẻo lánh.",
+    "level": "medium",
+    "phonetic": "/rɪˈmoʊt/",
+    "meaning": "hẻo lánh",
+    "example": "They live in a remote mountain village."
+  },
+  {
+    "question": "What is your final _____?",
+    "options": [
+      "destination",
+      "reservation",
+      "excursion",
+      "vacancy"
+    ],
+    "answer": "destination",
+    "hint": "Điểm đến cuối cùng của chuyến đi.",
+    "level": "easy",
+    "phonetic": "/ˌdestɪˈneɪʃn/",
+    "meaning": "điểm đến",
+    "example": "Paris is a popular tourist destination."
+  },
+  {
+    "question": "I picked up a travel _____ at the tourist information center.",
+    "options": [
+      "brochure",
+      "luggage",
+      "customs",
+      "jet lag"
+    ],
+    "answer": "brochure",
+    "hint": "Tờ rơi hoặc sách mỏng giới thiệu du lịch.",
+    "level": "medium",
+    "phonetic": "/broʊˈʃʊr/",
+    "meaning": "tờ rơi quảng cáo",
+    "example": "The brochure shows all the local tours."
+  },
+  {
+    "question": "The _____ carried our heavy bags up to our room.",
+    "options": [
+      "bellhop",
+      "pilot",
+      "customs officer",
+      "passenger"
+    ],
+    "answer": "bellhop",
+    "hint": "Nhân viên khuân vác hành lý ở khách sạn.",
+    "level": "hard",
+    "phonetic": "/ˈbelhɒp/",
+    "meaning": "nhân viên khuân vác",
+    "example": "Don't forget to tip the bellhop."
+  },
+  {
+    "question": "We went on a seven-day _____ around the Mediterranean Sea.",
+    "options": [
+      "cruise",
+      "shuttle",
+      "flight",
+      "hike"
+    ],
+    "answer": "cruise",
+    "hint": "Chuyến du lịch bằng tàu thủy.",
+    "level": "easy",
+    "phonetic": "/kruːz/",
+    "meaning": "chuyến đi du thuyền",
+    "example": "They went on a luxury cruise."
+  },
+  {
+    "question": "Online _____ opens 24 hours before your flight.",
+    "options": [
+      "check-in",
+      "arrival",
+      "sightseeing",
+      "turbulence"
+    ],
+    "answer": "check-in",
+    "hint": "Thủ tục đăng ký lên máy bay hoặc nhận phòng.",
+    "level": "easy",
+    "phonetic": "/ˈtʃek ɪn/",
+    "meaning": "làm thủ tục",
+    "example": "You can do online check-in to save time."
+  },
+  {
+    "question": "The _____ of the train was delayed by bad weather.",
+    "options": [
+      "arrival",
+      "souvenir",
+      "concierge",
+      "hostel"
+    ],
+    "answer": "arrival",
+    "hint": "Sự đến nơi.",
+    "level": "easy",
+    "phonetic": "/əˈraɪvl/",
+    "meaning": "sự đến nơi",
+    "example": "We are waiting for the arrival of our guests."
+  },
+  {
+    "question": "A _____ travels with only a large bag on their back.",
+    "options": [
+      "backpacker",
+      "receptionist",
+      "bellhop",
+      "concierge"
+    ],
+    "answer": "backpacker",
+    "hint": "Khách du lịch bụi.",
+    "level": "medium",
+    "phonetic": "/ˈbækpækər/",
+    "meaning": "khách du lịch bụi",
+    "example": "The area is very popular with backpackers."
+  },
+  {
+    "question": "This ancient _____ was built to honor the fallen soldiers.",
+    "options": [
+      "monument",
+      "terminal",
+      "shuttle",
+      "buffet"
+    ],
+    "answer": "monument",
+    "hint": "Tượng đài hoặc di tích lịch sử.",
+    "level": "medium",
+    "phonetic": "/ˈmɒnjumənt/",
+    "meaning": "tượng đài",
+    "example": "We took photos in front of the monument."
+  },
+  {
+    "question": "I bought a _____ to learn more about the city's history.",
+    "options": [
+      "guidebook",
+      "boarding pass",
+      "luggage",
+      "visa"
+    ],
+    "answer": "guidebook",
+    "hint": "Sách hướng dẫn du lịch.",
+    "level": "easy",
+    "phonetic": "/ˈɡaɪdbʊk/",
+    "meaning": "sách hướng dẫn",
+    "example": "According to the guidebook, this museum is free."
+  },
+  {
+    "question": "Our flight was _____ because of the hurricane, so we had to book another one.",
+    "options": [
+      "cancelled",
+      "upgraded",
+      "complimentary",
+      "bustling"
+    ],
+    "answer": "cancelled",
+    "hint": "Bị hủy bỏ hoàn toàn.",
+    "level": "easy",
+    "phonetic": "/ˈkænsld/",
+    "meaning": "bị hủy",
+    "example": "All flights were cancelled due to snow."
+  },
+  {
+    "question": "Please keep your _____ with you at all times.",
+    "options": [
+      "luggage",
+      "itinerary",
+      "vacancy",
+      "embassy"
+    ],
+    "answer": "luggage",
+    "hint": "Hành lý nói chung (danh từ không đếm được).",
+    "level": "easy",
+    "phonetic": "/ˈlʌɡɪdʒ/",
+    "meaning": "hành lý",
+    "example": "How much luggage are you taking?"
+  },
+  {
+    "question": "They stayed at a five-star _____ with a private beach.",
+    "options": [
+      "resort",
+      "terminal",
+      "aisle",
+      "customs"
+    ],
+    "answer": "resort",
+    "hint": "Khu nghỉ dưỡng cao cấp.",
+    "level": "easy",
+    "phonetic": "/rɪˈzɔːrt/",
+    "meaning": "khu nghỉ dưỡng",
+    "example": "We spent a week at a ski resort."
   }
 ]
