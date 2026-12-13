@@ -1,0 +1,1272 @@
+[
+  {
+    "id": "uns_001",
+    "scrambled": "P - P - A - L - E",
+    "answer": "APPLE",
+    "hint": "Quả táo - Một loại quả rất quen thuộc",
+    "level": "easy"
+  },
+  {
+    "id": "uns_002",
+    "scrambled": "B - A - N - A - N - A",
+    "answer": "BANANA",
+    "hint": "Quả chuối - Loài quả khỉ rất thích",
+    "level": "easy"
+  },
+  {
+    "id": "uns_003",
+    "scrambled": "C - O - M - P - U - T - E - R",
+    "answer": "COMPUTER",
+    "hint": "Máy tính - Thiết bị làm việc và giải trí",
+    "level": "medium"
+  },
+  {
+    "id": "uns_004",
+    "scrambled": "E - L - E - P - H - A - N - T",
+    "answer": "ELEPHANT",
+    "hint": "Con voi - Động vật có vòi dài",
+    "level": "medium"
+  },
+  {
+    "id": "uns_005",
+    "scrambled": "U - M - B - R - E - L - L - A",
+    "answer": "UMBRELLA",
+    "hint": "Cái ô / Dù - Dùng khi trời mưa hoặc nắng",
+    "level": "medium"
+  },
+  {
+    "id": "uns_006",
+    "scrambled": "B - U - T - T - E - R - F - L - Y",
+    "answer": "BUTTERFLY",
+    "hint": "Con bướm - Côn trùng có cánh sặc sỡ",
+    "level": "hard"
+  },
+  {
+    "id": "uns_007",
+    "scrambled": "H - E - L - I - C - O - P - T - E - R",
+    "answer": "HELICOPTER",
+    "hint": "Máy bay trực thăng",
+    "level": "hard"
+  },
+  {
+    "id": "uns_008",
+    "scrambled": "S - T - R - A - W - B - E - R - R - Y",
+    "answer": "STRAWBERRY",
+    "hint": "Quả dâu tây - Quả màu đỏ vị chua ngọt",
+    "level": "hard"
+  },
+  {
+    "id": "uns_009",
+    "scrambled": "C - H - O - C - O - L - A - T - E",
+    "answer": "CHOCOLATE",
+    "hint": "Sô-cô-la - Món ngọt làm từ cacao",
+    "level": "easy"
+  },
+  {
+    "id": "uns_010",
+    "scrambled": "A - E - R - O - P - L - A - N - E",
+    "answer": "AEROPLANE",
+    "hint": "Máy bay - Phương tiện giao thông hàng không",
+    "level": "medium"
+  },
+  {
+    "answer": "PASSPORT",
+    "hint": "giấy thông hành",
+    "level": "easy",
+    "phonetic": "/ˈpɑːspɔːt/",
+    "meaning": "hộ chiếu",
+    "example": "Don't forget your passport at home."
+  },
+  {
+    "answer": "TICKET",
+    "hint": "vé đi lại",
+    "level": "easy",
+    "phonetic": "/ˈtɪkɪt/",
+    "meaning": "vé",
+    "example": "I booked a flight ticket online."
+  },
+  {
+    "answer": "LUGGAGE",
+    "hint": "hành lý mang theo",
+    "level": "medium",
+    "phonetic": "/ˈlʌɡɪdʒ/",
+    "meaning": "hành lý",
+    "example": "My luggage is very heavy."
+  },
+  {
+    "answer": "AIRPORT",
+    "hint": "nơi máy bay cất cánh",
+    "level": "easy",
+    "phonetic": "/ˈeəpɔːt/",
+    "meaning": "sân bay",
+    "example": "We arrived at the airport early."
+  },
+  {
+    "answer": "HOTEL",
+    "hint": "nơi lưu trú",
+    "level": "easy",
+    "phonetic": "/həʊˈtel/",
+    "meaning": "khách sạn",
+    "example": "The hotel is near the beach."
+  },
+  {
+    "answer": "FLIGHT",
+    "hint": "chuyến bay",
+    "level": "easy",
+    "phonetic": "/flaɪt/",
+    "meaning": "chuyến bay",
+    "example": "Our flight leaves at nine."
+  },
+  {
+    "answer": "BOARDING",
+    "hint": "lên máy bay",
+    "level": "medium",
+    "phonetic": "/ˈbɔːdɪŋ/",
+    "meaning": "lên tàu/máy bay",
+    "example": "Boarding starts in twenty minutes."
+  },
+  {
+    "answer": "CUSTOMS",
+    "hint": "kiểm tra biên giới",
+    "level": "medium",
+    "phonetic": "/ˈkʌstəmz/",
+    "meaning": "hải quan",
+    "example": "We walked through customs quickly."
+  },
+  {
+    "answer": "VISA",
+    "hint": "thị thực nhập cảnh",
+    "level": "easy",
+    "phonetic": "/ˈviːzə/",
+    "meaning": "thị thực",
+    "example": "You need a visa to visit."
+  },
+  {
+    "answer": "TAXI",
+    "hint": "xe chở khách",
+    "level": "easy",
+    "phonetic": "/ˈtæksi/",
+    "meaning": "xe taxi",
+    "example": "Let's take a taxi downtown."
+  },
+  {
+    "answer": "MAP",
+    "hint": "bản đồ chỉ đường",
+    "level": "easy",
+    "phonetic": "/mæp/",
+    "meaning": "bản đồ",
+    "example": "She checked the city map."
+  },
+  {
+    "answer": "GUIDE",
+    "hint": "người dẫn đường",
+    "level": "easy",
+    "phonetic": "/ɡaɪd/",
+    "meaning": "hướng dẫn viên",
+    "example": "Our guide spoke good English."
+  },
+  {
+    "answer": "TOURIST",
+    "hint": "người đi du lịch",
+    "level": "easy",
+    "phonetic": "/ˈtʊərɪst/",
+    "meaning": "khách du lịch",
+    "example": "Many tourists visit this town."
+  },
+  {
+    "answer": "CAMERA",
+    "hint": "máy chụp ảnh",
+    "level": "easy",
+    "phonetic": "/ˈkæmrə/",
+    "meaning": "máy ảnh",
+    "example": "Bring your camera for photos."
+  },
+  {
+    "answer": "BEACH",
+    "hint": "bãi biển cát trắng",
+    "level": "easy",
+    "phonetic": "/biːtʃ/",
+    "meaning": "bãi biển",
+    "example": "We relaxed on the beach."
+  },
+  {
+    "answer": "MUSEUM",
+    "hint": "nơi trưng bày hiện vật",
+    "level": "medium",
+    "phonetic": "/mjuːˈziːəm/",
+    "meaning": "bảo tàng",
+    "example": "The art museum opens at ten."
+  },
+  {
+    "answer": "SUITCASE",
+    "hint": "vali đựng quần áo",
+    "level": "medium",
+    "phonetic": "/ˈsuːtkeɪs/",
+    "meaning": "vali",
+    "example": "I packed my blue suitcase."
+  },
+  {
+    "answer": "BACKPACK",
+    "hint": "ba lô đeo vai",
+    "level": "medium",
+    "phonetic": "/ˈbækpæk/",
+    "meaning": "ba lô",
+    "example": "He travels with a backpack."
+  },
+  {
+    "answer": "RESERVATION",
+    "hint": "đặt chỗ trước",
+    "level": "hard",
+    "phonetic": "/ˌrezəˈveɪʃn/",
+    "meaning": "sự đặt trước",
+    "example": "I have a room reservation."
+  },
+  {
+    "answer": "RECEPTION",
+    "hint": "quầy lễ tân",
+    "level": "medium",
+    "phonetic": "/rɪˈsepʃn/",
+    "meaning": "lễ tân",
+    "example": "Ask at the reception desk."
+  },
+  {
+    "answer": "LOBBY",
+    "hint": "sảnh chờ khách sạn",
+    "level": "easy",
+    "phonetic": "/ˈlɒbi/",
+    "meaning": "sảnh",
+    "example": "Wait for me in the lobby."
+  },
+  {
+    "answer": "ELEVATOR",
+    "hint": "thang máy",
+    "level": "medium",
+    "phonetic": "/ˈelɪveɪtə/",
+    "meaning": "thang máy",
+    "example": "Take the elevator to floor five."
+  },
+  {
+    "answer": "BALCONY",
+    "hint": "ban công phòng",
+    "level": "medium",
+    "phonetic": "/ˈbælkəni/",
+    "meaning": "ban công",
+    "example": "Our room has a nice balcony."
+  },
+  {
+    "answer": "SOUVENIR",
+    "hint": "quà lưu niệm",
+    "level": "hard",
+    "phonetic": "/ˌsuːvəˈnɪə/",
+    "meaning": "đồ lưu niệm",
+    "example": "I bought a small souvenir."
+  },
+  {
+    "answer": "POSTCARD",
+    "hint": "bưu thiếp gửi bạn",
+    "level": "medium",
+    "phonetic": "/ˈpəʊstkɑːd/",
+    "meaning": "bưu thiếp",
+    "example": "She sent me a postcard."
+  },
+  {
+    "answer": "TERMINAL",
+    "hint": "nhà ga sân bay",
+    "level": "medium",
+    "phonetic": "/ˈtɜːmɪnl/",
+    "meaning": "nhà ga",
+    "example": "Which terminal is our flight?"
+  },
+  {
+    "answer": "RUNWAY",
+    "hint": "đường băng",
+    "level": "medium",
+    "phonetic": "/ˈrʌnweɪ/",
+    "meaning": "đường băng",
+    "example": "The plane is on the runway."
+  },
+  {
+    "answer": "PILOT",
+    "hint": "người lái máy bay",
+    "level": "easy",
+    "phonetic": "/ˈpaɪlət/",
+    "meaning": "phi công",
+    "example": "The pilot welcomed us aboard."
+  },
+  {
+    "answer": "SEATBELT",
+    "hint": "dây an toàn",
+    "level": "medium",
+    "phonetic": "/ˈsiːtbelt/",
+    "meaning": "dây an toàn",
+    "example": "Please fasten your seatbelt."
+  },
+  {
+    "answer": "WINDOW",
+    "hint": "cửa sổ máy bay",
+    "level": "easy",
+    "phonetic": "/ˈwɪndəʊ/",
+    "meaning": "cửa sổ",
+    "example": "I prefer a window seat."
+  },
+  {
+    "answer": "AISLE",
+    "hint": "lối đi giữa hàng ghế",
+    "level": "hard",
+    "phonetic": "/aɪl/",
+    "meaning": "lối đi",
+    "example": "He likes an aisle seat."
+  },
+  {
+    "answer": "DELAY",
+    "hint": "trì hoãn chuyến bay",
+    "level": "easy",
+    "phonetic": "/dɪˈleɪ/",
+    "meaning": "sự chậm trễ",
+    "example": "There is a short delay."
+  },
+  {
+    "answer": "ARRIVAL",
+    "hint": "lúc đến nơi",
+    "level": "medium",
+    "phonetic": "/əˈraɪvl/",
+    "meaning": "sự đến nơi",
+    "example": "Check the arrival time board."
+  },
+  {
+    "answer": "DEPARTURE",
+    "hint": "lúc khởi hành",
+    "level": "hard",
+    "phonetic": "/dɪˈpɑːtʃə/",
+    "meaning": "sự khởi hành",
+    "example": "Our departure gate is B4."
+  },
+  {
+    "answer": "BAGGAGE",
+    "hint": "hành lý ký gửi",
+    "level": "medium",
+    "phonetic": "/ˈbæɡɪdʒ/",
+    "meaning": "hành lý",
+    "example": "Collect your baggage over there."
+  },
+  {
+    "answer": "TROLLEY",
+    "hint": "xe đẩy hành lý",
+    "level": "medium",
+    "phonetic": "/ˈtrɒli/",
+    "meaning": "xe đẩy",
+    "example": "I need a luggage trolley."
+  },
+  {
+    "answer": "CURRENCY",
+    "hint": "tiền tệ quốc gia",
+    "level": "hard",
+    "phonetic": "/ˈkʌrənsi/",
+    "meaning": "tiền tệ",
+    "example": "What is the local currency?"
+  },
+  {
+    "answer": "EXCHANGE",
+    "hint": "đổi ngoại tệ",
+    "level": "medium",
+    "phonetic": "/ɪksˈtʃeɪndʒ/",
+    "meaning": "đổi tiền",
+    "example": "Where can I exchange money?"
+  },
+  {
+    "answer": "HOSTEL",
+    "hint": "nhà nghỉ giá rẻ",
+    "level": "easy",
+    "phonetic": "/ˈhɒstl/",
+    "meaning": "nhà nghỉ tập thể",
+    "example": "We stayed in a clean hostel."
+  },
+  {
+    "answer": "RESORT",
+    "hint": "khu nghỉ dưỡng",
+    "level": "easy",
+    "phonetic": "/rɪˈzɔːt/",
+    "meaning": "khu nghỉ dưỡng",
+    "example": "This beach resort is famous."
+  },
+  {
+    "answer": "KEYCARD",
+    "hint": "thẻ từ mở cửa",
+    "level": "medium",
+    "phonetic": "/ˈkiːkɑːd/",
+    "meaning": "thẻ khóa phòng",
+    "example": "Tap your keycard to enter."
+  },
+  {
+    "answer": "TOWEL",
+    "hint": "khăn tắm khách sạn",
+    "level": "easy",
+    "phonetic": "/ˈtaʊəl/",
+    "meaning": "khăn tắm",
+    "example": "Can I have fresh towels?"
+  },
+  {
+    "answer": "SHOWER",
+    "hint": "vòi hoa sen",
+    "level": "easy",
+    "phonetic": "/ˈʃaʊə/",
+    "meaning": "vòi sen",
+    "example": "The hot shower feels great."
+  },
+  {
+    "answer": "BREAKFAST",
+    "hint": "bữa sáng miễn phí",
+    "level": "medium",
+    "phonetic": "/ˈbrekfəst/",
+    "meaning": "bữa sáng",
+    "example": "Breakfast is served until ten."
+  },
+  {
+    "answer": "TEMPLE",
+    "hint": "ngôi đền cổ",
+    "level": "easy",
+    "phonetic": "/ˈtempl/",
+    "meaning": "đền, chùa",
+    "example": "We visited an ancient temple."
+  },
+  {
+    "answer": "CASTLE",
+    "hint": "lâu đài cổ kính",
+    "level": "easy",
+    "phonetic": "/ˈkɑːsl/",
+    "meaning": "lâu đài",
+    "example": "The castle sits on a hill."
+  },
+  {
+    "answer": "PALACE",
+    "hint": "cung điện hoàng gia",
+    "level": "easy",
+    "phonetic": "/ˈpælɪs/",
+    "meaning": "cung điện",
+    "example": "The royal palace is huge."
+  },
+  {
+    "answer": "STATUE",
+    "hint": "bức tượng đá",
+    "level": "easy",
+    "phonetic": "/ˈstætʃuː/",
+    "meaning": "bức tượng",
+    "example": "Look at that tall statue."
+  },
+  {
+    "answer": "BRIDGE",
+    "hint": "cây cầu bắc qua sông",
+    "level": "easy",
+    "phonetic": "/brɪdʒ/",
+    "meaning": "cây cầu",
+    "example": "We walked across the bridge."
+  },
+  {
+    "answer": "FERRY",
+    "hint": "phà chở khách",
+    "level": "easy",
+    "phonetic": "/ˈferi/",
+    "meaning": "phà",
+    "example": "Take the ferry to the island."
+  },
+  {
+    "answer": "INTERNET",
+    "hint": "mạng toàn cầu",
+    "level": "easy",
+    "phonetic": "/ˈɪntərnet/",
+    "meaning": "mạng internet",
+    "example": "I need the internet to do my homework."
+  },
+  {
+    "answer": "LAPTOP",
+    "hint": "máy tính xách tay",
+    "level": "easy",
+    "phonetic": "/ˈlæptɑːp/",
+    "meaning": "máy tính xách tay",
+    "example": "She brings her laptop to the coffee shop."
+  },
+  {
+    "answer": "SMARTPHONE",
+    "hint": "điện thoại thông minh",
+    "level": "medium",
+    "phonetic": "/ˈsmɑːrtfoʊn/",
+    "meaning": "điện thoại thông minh",
+    "example": "Almost everyone has a smartphone nowadays."
+  },
+  {
+    "answer": "KEYBOARD",
+    "hint": "bàn phím",
+    "level": "easy",
+    "phonetic": "/ˈkiːbɔːrd/",
+    "meaning": "bàn phím",
+    "example": "This mechanical keyboard is very noisy."
+  },
+  {
+    "answer": "MOUSE",
+    "hint": "chuột máy tính",
+    "level": "easy",
+    "phonetic": "/maʊs/",
+    "meaning": "chuột máy tính",
+    "example": "Click the left button on your mouse."
+  },
+  {
+    "answer": "SCREEN",
+    "hint": "màn hình",
+    "level": "easy",
+    "phonetic": "/skriːn/",
+    "meaning": "màn hình",
+    "example": "Don't stare at the screen for too long."
+  },
+  {
+    "answer": "PASSWORD",
+    "hint": "mật khẩu",
+    "level": "easy",
+    "phonetic": "/ˈpæswɜːrd/",
+    "meaning": "mật khẩu",
+    "example": "Never share your password with anyone."
+  },
+  {
+    "answer": "WIFI",
+    "hint": "mạng không dây",
+    "level": "easy",
+    "phonetic": "/ˈwaɪfaɪ/",
+    "meaning": "mạng không dây",
+    "example": "Is there free wifi in this building?"
+  },
+  {
+    "answer": "EMAIL",
+    "hint": "thư điện tử",
+    "level": "easy",
+    "phonetic": "/ˈiːmeɪl/",
+    "meaning": "thư điện tử",
+    "example": "I will send you an email tomorrow."
+  },
+  {
+    "answer": "WEBSITE",
+    "hint": "trang web",
+    "level": "easy",
+    "phonetic": "/ˈwebsaɪt/",
+    "meaning": "trang web",
+    "example": "This website has a lot of useful information."
+  },
+  {
+    "answer": "BROWSER",
+    "hint": "trình duyệt web",
+    "level": "medium",
+    "phonetic": "/ˈbraʊzər/",
+    "meaning": "trình duyệt",
+    "example": "Which web browser do you prefer to use?"
+  },
+  {
+    "answer": "DOWNLOAD",
+    "hint": "tải xuống",
+    "level": "medium",
+    "phonetic": "/ˈdaʊnloʊd/",
+    "meaning": "tải xuống",
+    "example": "It took five minutes to download the file."
+  },
+  {
+    "answer": "UPLOAD",
+    "hint": "tải lên",
+    "level": "medium",
+    "phonetic": "/ˈʌploʊd/",
+    "meaning": "tải lên",
+    "example": "She wants to upload her photos to the cloud."
+  },
+  {
+    "answer": "SOFTWARE",
+    "hint": "phần mềm",
+    "level": "medium",
+    "phonetic": "/ˈsɔːftwer/",
+    "meaning": "phần mềm",
+    "example": "You should update your software regularly."
+  },
+  {
+    "answer": "HARDWARE",
+    "hint": "phần cứng",
+    "level": "medium",
+    "phonetic": "/ˈhɑːrdwer/",
+    "meaning": "phần cứng",
+    "example": "The computer hardware needs an upgrade."
+  },
+  {
+    "answer": "DATABASE",
+    "hint": "cơ sở dữ liệu",
+    "level": "medium",
+    "phonetic": "/ˈdeɪtəbeɪs/",
+    "meaning": "cơ sở dữ liệu",
+    "example": "All customer records are stored in a database."
+  },
+  {
+    "answer": "NETWORK",
+    "hint": "mạng lưới",
+    "level": "medium",
+    "phonetic": "/ˈnetwɜːrk/",
+    "meaning": "mạng lưới",
+    "example": "Our office network is down right now."
+  },
+  {
+    "answer": "SERVER",
+    "hint": "máy chủ",
+    "level": "medium",
+    "phonetic": "/ˈsɜːrvər/",
+    "meaning": "máy chủ",
+    "example": "The game server is undergoing maintenance."
+  },
+  {
+    "answer": "CLOUD",
+    "hint": "điện toán đám mây",
+    "level": "easy",
+    "phonetic": "/klaʊd/",
+    "meaning": "đám mây lưu trữ",
+    "example": "I save all my documents on the cloud."
+  },
+  {
+    "answer": "ROBOT",
+    "hint": "người máy",
+    "level": "easy",
+    "phonetic": "/ˈroʊbɑːt/",
+    "meaning": "người máy",
+    "example": "A robot cleans our living room floor."
+  },
+  {
+    "answer": "ALGORITHM",
+    "hint": "thuật toán",
+    "level": "hard",
+    "phonetic": "/ˈælɡərɪðəm/",
+    "meaning": "thuật toán",
+    "example": "Social media uses an algorithm to show posts."
+  },
+  {
+    "answer": "ARTIFICIAL",
+    "hint": "nhân tạo",
+    "level": "hard",
+    "phonetic": "/ˌɑːrtɪˈfɪʃl/",
+    "meaning": "nhân tạo",
+    "example": "Artificial intelligence is changing the world."
+  },
+  {
+    "answer": "INTELLIGENCE",
+    "hint": "trí tuệ",
+    "level": "hard",
+    "phonetic": "/ɪnˈtelɪdʒəns/",
+    "meaning": "trí tuệ",
+    "example": "Human intelligence is still very unique."
+  },
+  {
+    "answer": "VIRTUAL",
+    "hint": "ảo",
+    "level": "medium",
+    "phonetic": "/ˈvɜːrtʃuəl/",
+    "meaning": "ảo",
+    "example": "We had a virtual meeting this morning."
+  },
+  {
+    "answer": "REALITY",
+    "hint": "thực tế",
+    "level": "medium",
+    "phonetic": "/riˈæləti/",
+    "meaning": "thực tế",
+    "example": "Virtual reality games are very immersive."
+  },
+  {
+    "answer": "CYBERSECURITY",
+    "hint": "an ninh mạng",
+    "level": "hard",
+    "phonetic": "/ˌsaɪbərsɪˈkjʊrəti/",
+    "meaning": "an ninh mạng",
+    "example": "Companies invest heavily in cybersecurity."
+  },
+  {
+    "answer": "HACKER",
+    "hint": "tin tặc",
+    "level": "medium",
+    "phonetic": "/ˈhækər/",
+    "meaning": "tin tặc",
+    "example": "A hacker tried to steal the company's data."
+  },
+  {
+    "answer": "VIRUS",
+    "hint": "vi rút máy tính",
+    "level": "easy",
+    "phonetic": "/ˈvaɪrəs/",
+    "meaning": "vi rút",
+    "example": "My computer got a virus from an email."
+  },
+  {
+    "answer": "FIREWALL",
+    "hint": "tường lửa",
+    "level": "hard",
+    "phonetic": "/ˈfaɪərwɔːl/",
+    "meaning": "tường lửa",
+    "example": "The firewall blocks unauthorized access."
+  },
+  {
+    "answer": "ENCRYPTION",
+    "hint": "mã hóa",
+    "level": "hard",
+    "phonetic": "/ɪnˈkrɪpʃn/",
+    "meaning": "sự mã hóa",
+    "example": "End-to-end encryption keeps messages private."
+  },
+  {
+    "answer": "STREAMING",
+    "hint": "phát trực tuyến",
+    "level": "medium",
+    "phonetic": "/ˈstriːmɪŋ/",
+    "meaning": "phát trực tuyến",
+    "example": "We watched a movie on a streaming service."
+  },
+  {
+    "answer": "PODCAST",
+    "hint": "tệp âm thanh trực tuyến",
+    "level": "medium",
+    "phonetic": "/ˈpɑːdkæst/",
+    "meaning": "podcast",
+    "example": "I listen to an English podcast every morning."
+  },
+  {
+    "answer": "SOCIAL",
+    "hint": "thuộc về xã hội",
+    "level": "easy",
+    "phonetic": "/ˈsoʊʃl/",
+    "meaning": "xã hội",
+    "example": "He spends too much time on social media."
+  },
+  {
+    "answer": "MEDIA",
+    "hint": "truyền thông",
+    "level": "easy",
+    "phonetic": "/ˈmiːdiə/",
+    "meaning": "truyền thông",
+    "example": "Digital media has replaced many newspapers."
+  },
+  {
+    "answer": "PROFILE",
+    "hint": "hồ sơ cá nhân",
+    "level": "easy",
+    "phonetic": "/ˈproʊfaɪl/",
+    "meaning": "hồ sơ",
+    "example": "Please update your profile picture."
+  },
+  {
+    "answer": "AVATAR",
+    "hint": "ảnh đại diện",
+    "level": "medium",
+    "phonetic": "/ˈævətɑːr/",
+    "meaning": "ảnh đại diện",
+    "example": "She chose a cute cat as her avatar."
+  },
+  {
+    "answer": "EMOJI",
+    "hint": "biểu tượng cảm xúc",
+    "level": "easy",
+    "phonetic": "/ɪˈmoʊdʒi/",
+    "meaning": "biểu tượng cảm xúc",
+    "example": "He always adds a smiley emoji to his texts."
+  },
+  {
+    "answer": "HASHTAG",
+    "hint": "thẻ bắt đầu bằng dấu #",
+    "level": "medium",
+    "phonetic": "/ˈhæʃtæɡ/",
+    "meaning": "thẻ hashtag",
+    "example": "Use this hashtag to join the challenge."
+  },
+  {
+    "answer": "NOTIFICATION",
+    "hint": "thông báo",
+    "level": "hard",
+    "phonetic": "/ˌnoʊtɪfɪˈkeɪʃn/",
+    "meaning": "thông báo",
+    "example": "I turned off notifications on my phone."
+  },
+  {
+    "answer": "SUBSCRIPTION",
+    "hint": "gói đăng ký",
+    "level": "hard",
+    "phonetic": "/səbˈskrɪpʃn/",
+    "meaning": "sự đăng ký",
+    "example": "My music subscription expires next week."
+  },
+  {
+    "answer": "BATTERY",
+    "hint": "pin",
+    "level": "easy",
+    "phonetic": "/ˈbætəri/",
+    "meaning": "pin",
+    "example": "My phone battery is at five percent."
+  },
+  {
+    "answer": "CHARGER",
+    "hint": "cục sạc",
+    "level": "easy",
+    "phonetic": "/ˈtʃɑːrdʒər/",
+    "meaning": "bộ sạc",
+    "example": "Can I borrow your phone charger?"
+  },
+  {
+    "answer": "BLUETOOTH",
+    "hint": "kết nối không dây tầm ngắn",
+    "level": "medium",
+    "phonetic": "/ˈbluːtuːθ/",
+    "meaning": "kết nối Bluetooth",
+    "example": "Connect your speaker via Bluetooth."
+  },
+  {
+    "answer": "WIRELESS",
+    "hint": "không dây",
+    "level": "medium",
+    "phonetic": "/ˈwaɪərləs/",
+    "meaning": "không dây",
+    "example": "I bought a pair of wireless earbuds."
+  },
+  {
+    "answer": "TABLET",
+    "hint": "máy tính bảng",
+    "level": "easy",
+    "phonetic": "/ˈtæblət/",
+    "meaning": "máy tính bảng",
+    "example": "She likes reading e-books on her tablet."
+  },
+  {
+    "answer": "PRINTER",
+    "hint": "máy in",
+    "level": "easy",
+    "phonetic": "/ˈprɪntər/",
+    "meaning": "máy in",
+    "example": "The printer is out of black ink."
+  },
+  {
+    "answer": "SCANNER",
+    "hint": "máy quét",
+    "level": "medium",
+    "phonetic": "/ˈskænər/",
+    "meaning": "máy quét",
+    "example": "Use the scanner to digitize this document."
+  },
+  {
+    "answer": "WEBCAM",
+    "hint": "máy quay gắn máy tính",
+    "level": "medium",
+    "phonetic": "/ˈwebkæm/",
+    "meaning": "webcam",
+    "example": "Turn on your webcam for the video call."
+  },
+  {
+    "answer": "MICROPHONE",
+    "hint": "micrô",
+    "level": "hard",
+    "phonetic": "/ˈmaɪkrəfoʊn/",
+    "meaning": "micrô",
+    "example": "Your microphone is muted right now."
+  },
+  {
+    "answer": "HEADPHONES",
+    "hint": "tai nghe chụp đầu",
+    "level": "medium",
+    "phonetic": "/ˈhedfoʊnz/",
+    "meaning": "tai nghe",
+    "example": "Put on your headphones to hear the music clearly."
+  },
+  {
+    "answer": "WORKOUT",
+    "hint": "buổi tập thể dục",
+    "level": "easy",
+    "phonetic": "/ˈwɜːrkaʊt/",
+    "meaning": "buổi tập luyện",
+    "example": "I do a morning workout every day."
+  },
+  {
+    "answer": "JOGGING",
+    "hint": "chạy bộ chậm",
+    "level": "easy",
+    "phonetic": "/ˈdʒɑːɡɪŋ/",
+    "meaning": "chạy bộ",
+    "example": "She goes jogging in the park."
+  },
+  {
+    "answer": "YOGA",
+    "hint": "bộ môn uốn dẻo, thiền",
+    "level": "easy",
+    "phonetic": "/ˈjoʊɡə/",
+    "meaning": "yoga",
+    "example": "Yoga helps me reduce stress."
+  },
+  {
+    "answer": "STRETCH",
+    "hint": "kéo giãn cơ thể",
+    "level": "medium",
+    "phonetic": "/stretʃ/",
+    "meaning": "giãn cơ",
+    "example": "Always stretch before you run."
+  },
+  {
+    "answer": "MUSCLE",
+    "hint": "bộ phận tạo sức mạnh",
+    "level": "medium",
+    "phonetic": "/ˈmʌsl/",
+    "meaning": "cơ bắp",
+    "example": "Lifting weights builds strong muscles."
+  },
+  {
+    "answer": "CARDIO",
+    "hint": "bài tập tốt cho tim",
+    "level": "medium",
+    "phonetic": "/ˈkɑːrdioʊ/",
+    "meaning": "bài tập tim mạch",
+    "example": "Running is a great cardio exercise."
+  },
+  {
+    "answer": "PROTEIN",
+    "hint": "chất dinh dưỡng xây cơ",
+    "level": "medium",
+    "phonetic": "/ˈproʊtiːn/",
+    "meaning": "chất đạm",
+    "example": "Eggs are rich in protein."
+  },
+  {
+    "answer": "VITAMIN",
+    "hint": "vi chất thiết yếu",
+    "level": "easy",
+    "phonetic": "/ˈvaɪtəmɪn/",
+    "meaning": "vitamin",
+    "example": "Oranges have lots of vitamin C."
+  },
+  {
+    "answer": "HYDRATE",
+    "hint": "bổ sung nước cho cơ thể",
+    "level": "hard",
+    "phonetic": "/ˈhaɪdreɪt/",
+    "meaning": "cấp nước",
+    "example": "Drink water to hydrate after exercise."
+  },
+  {
+    "answer": "NUTRITION",
+    "hint": "khoa học về ăn uống",
+    "level": "hard",
+    "phonetic": "/nuˈtrɪʃn/",
+    "meaning": "dinh dưỡng",
+    "example": "Good nutrition is key to health."
+  },
+  {
+    "answer": "DIET",
+    "hint": "chế độ ăn uống hàng ngày",
+    "level": "easy",
+    "phonetic": "/ˈdaɪət/",
+    "meaning": "chế độ ăn",
+    "example": "He follows a balanced diet."
+  },
+  {
+    "answer": "SLEEP",
+    "hint": "trạng thái nghỉ ngơi ban đêm",
+    "level": "easy",
+    "phonetic": "/sliːp/",
+    "meaning": "giấc ngủ",
+    "example": "I need eight hours of sleep."
+  },
+  {
+    "answer": "NAP",
+    "hint": "giấc ngủ ngắn ban ngày",
+    "level": "easy",
+    "phonetic": "/næp/",
+    "meaning": "ngủ trưa, chợp mắt",
+    "example": "A quick nap boosts my energy."
+  },
+  {
+    "answer": "RELAX",
+    "hint": "nghỉ ngơi, thả lỏng",
+    "level": "easy",
+    "phonetic": "/rɪˈlæks/",
+    "meaning": "thư giãn",
+    "example": "I relax on Sunday afternoons."
+  },
+  {
+    "answer": "MEDITATE",
+    "hint": "tĩnh tâm, ngồi thiền",
+    "level": "medium",
+    "phonetic": "/ˈmedɪteɪt/",
+    "meaning": "thiền định",
+    "example": "She meditates for ten minutes daily."
+  },
+  {
+    "answer": "BREATHE",
+    "hint": "hít vào và thở ra",
+    "level": "medium",
+    "phonetic": "/briːð/",
+    "meaning": "hít thở",
+    "example": "Take a moment to breathe deeply."
+  },
+  {
+    "answer": "POSTURE",
+    "hint": "cách đứng hoặc ngồi",
+    "level": "medium",
+    "phonetic": "/ˈpɑːstʃər/",
+    "meaning": "tư thế",
+    "example": "Good posture prevents back pain."
+  },
+  {
+    "answer": "BALANCE",
+    "hint": "sự thăng bằng",
+    "level": "medium",
+    "phonetic": "/ˈbæləns/",
+    "meaning": "cân bằng",
+    "example": "Work and life need a balance."
+  },
+  {
+    "answer": "STAMINA",
+    "hint": "khả năng chịu đựng lâu",
+    "level": "hard",
+    "phonetic": "/ˈstæmɪnə/",
+    "meaning": "sức bền",
+    "example": "Swimming improves your stamina."
+  },
+  {
+    "answer": "FLEXIBLE",
+    "hint": "dễ uốn cong, dẻo dai",
+    "level": "hard",
+    "phonetic": "/ˈfleksəbl/",
+    "meaning": "dẻo dai",
+    "example": "Dancers are usually very flexible."
+  },
+  {
+    "answer": "GYM",
+    "hint": "nơi tập thể hình",
+    "level": "easy",
+    "phonetic": "/dʒɪm/",
+    "meaning": "phòng tập",
+    "example": "He goes to the gym twice weekly."
+  },
+  {
+    "answer": "TREADMILL",
+    "hint": "máy chạy bộ trong nhà",
+    "level": "hard",
+    "phonetic": "/ˈtredmɪl/",
+    "meaning": "máy chạy bộ",
+    "example": "I walked on the treadmill today."
+  },
+  {
+    "answer": "DUMBBELL",
+    "hint": "dụng cụ nâng tạ bằng tay",
+    "level": "hard",
+    "phonetic": "/ˈdʌmbel/",
+    "meaning": "tạ tay",
+    "example": "She lifted a light dumbbell."
+  },
+  {
+    "answer": "SWIMMING",
+    "hint": "môn thể thao dưới nước",
+    "level": "easy",
+    "phonetic": "/ˈswɪmɪŋ/",
+    "meaning": "bơi lội",
+    "example": "Swimming is my favorite summer sport."
+  },
+  {
+    "answer": "CYCLING",
+    "hint": "đi xe đạp",
+    "level": "easy",
+    "phonetic": "/ˈsaɪklɪŋ/",
+    "meaning": "đạp xe",
+    "example": "We enjoy cycling along the river."
+  },
+  {
+    "answer": "HIKING",
+    "hint": "đi bộ leo núi, đường dài",
+    "level": "easy",
+    "phonetic": "/ˈhaɪkɪŋ/",
+    "meaning": "đi bộ đường dài",
+    "example": "They went hiking in the mountains."
+  },
+  {
+    "answer": "CAMPING",
+    "hint": "ngủ lều ngoài trời",
+    "level": "easy",
+    "phonetic": "/ˈkæmpɪŋ/",
+    "meaning": "cắm trại",
+    "example": "We plan to go camping this weekend."
+  },
+  {
+    "answer": "FISHING",
+    "hint": "bắt cá bằng cần",
+    "level": "easy",
+    "phonetic": "/ˈfɪʃɪŋ/",
+    "meaning": "câu cá",
+    "example": "My dad loves fishing by the lake."
+  },
+  {
+    "answer": "GARDENING",
+    "hint": "trồng và chăm sóc cây",
+    "level": "medium",
+    "phonetic": "/ˈɡɑːrdnɪŋ/",
+    "meaning": "làm vườn",
+    "example": "Gardening is a peaceful hobby."
+  },
+  {
+    "answer": "PAINTING",
+    "hint": "dùng cọ và màu vẽ",
+    "level": "easy",
+    "phonetic": "/ˈpeɪntɪŋ/",
+    "meaning": "vẽ tranh",
+    "example": "She spends weekends painting landscapes."
+  },
+  {
+    "answer": "SKETCH",
+    "hint": "vẽ nét đơn giản bằng bút chì",
+    "level": "medium",
+    "phonetic": "/sketʃ/",
+    "meaning": "phác thảo",
+    "example": "He likes to sketch in his notebook."
+  },
+  {
+    "answer": "KNITTING",
+    "hint": "tạo áo từ sợi len",
+    "level": "medium",
+    "phonetic": "/ˈnɪtɪŋ/",
+    "meaning": "đan len",
+    "example": "My grandma is knitting a scarf."
+  },
+  {
+    "answer": "BAKING",
+    "hint": "làm bánh bằng lò",
+    "level": "easy",
+    "phonetic": "/ˈbeɪkɪŋ/",
+    "meaning": "nướng bánh",
+    "example": "I love baking cookies on Sundays."
+  },
+  {
+    "answer": "COOKING",
+    "hint": "chế biến món ăn",
+    "level": "easy",
+    "phonetic": "/ˈkʊkɪŋ/",
+    "meaning": "nấu ăn",
+    "example": "Cooking at home is healthier."
+  },
+  {
+    "answer": "READING",
+    "hint": "xem sách báo",
+    "level": "easy",
+    "phonetic": "/ˈriːdɪŋ/",
+    "meaning": "đọc sách",
+    "example": "Reading before bed helps me sleep."
+  },
+  {
+    "answer": "JOURNAL",
+    "hint": "sổ ghi chép hàng ngày",
+    "level": "medium",
+    "phonetic": "/ˈdʒɜːrnl/",
+    "meaning": "nhật ký",
+    "example": "She writes in her journal nightly."
+  },
+  {
+    "answer": "PHOTOGRAPHY",
+    "hint": "nghệ thuật chụp ảnh",
+    "level": "hard",
+    "phonetic": "/fəˈtɑːɡrəfi/",
+    "meaning": "nhiếp ảnh",
+    "example": "Nature photography requires patience."
+  },
+  {
+    "answer": "CHESS",
+    "hint": "trò chơi trí tuệ 64 ô",
+    "level": "easy",
+    "phonetic": "/tʃes/",
+    "meaning": "cờ vua",
+    "example": "We played a game of chess."
+  },
+  {
+    "answer": "PUZZLE",
+    "hint": "trò chơi ghép mảnh",
+    "level": "easy",
+    "phonetic": "/ˈpʌzl/",
+    "meaning": "trò chơi ghép hình",
+    "example": "The kids finished a 500-piece puzzle."
+  },
+  {
+    "answer": "GUITAR",
+    "hint": "nhạc cụ có 6 dây",
+    "level": "easy",
+    "phonetic": "/ɡɪˈtɑːr/",
+    "meaning": "đàn ghi-ta",
+    "example": "He plays the guitar very well."
+  },
+  {
+    "answer": "PIANO",
+    "hint": "nhạc cụ có phím trắng đen",
+    "level": "easy",
+    "phonetic": "/piˈænoʊ/",
+    "meaning": "đàn piano",
+    "example": "She practices the piano every evening."
+  },
+  {
+    "answer": "DANCING",
+    "hint": "chuyển động theo nhạc",
+    "level": "easy",
+    "phonetic": "/ˈdænsɪŋ/",
+    "meaning": "khiêu vũ, nhảy",
+    "example": "Dancing is a fun way to exercise."
+  },
+  {
+    "answer": "BRUNCH",
+    "hint": "bữa ăn gộp sáng và trưa",
+    "level": "medium",
+    "phonetic": "/brʌntʃ/",
+    "meaning": "bữa sáng muộn",
+    "example": "Let's meet for brunch on Sunday."
+  },
+  {
+    "answer": "LAUNDRY",
+    "hint": "việc giặt quần áo",
+    "level": "medium",
+    "phonetic": "/ˈlɔːndri/",
+    "meaning": "giặt giũ",
+    "example": "I do the laundry every Saturday."
+  },
+  {
+    "answer": "GROCERY",
+    "hint": "cửa hàng bán thực phẩm",
+    "level": "medium",
+    "phonetic": "/ˈɡroʊsəri/",
+    "meaning": "tạp hóa, đi chợ",
+    "example": "We need to do grocery shopping."
+  },
+  {
+    "answer": "CLEANING",
+    "hint": "làm sạch nhà cửa",
+    "level": "easy",
+    "phonetic": "/ˈkliːnɪŋ/",
+    "meaning": "dọn dẹp",
+    "example": "Sunday morning is for house cleaning."
+  },
+  {
+    "answer": "PICNIC",
+    "hint": "ăn uống ngoài trời",
+    "level": "easy",
+    "phonetic": "/ˈpɪknɪk/",
+    "meaning": "dã ngoại",
+    "example": "We had a lovely picnic in the park."
+  },
+  {
+    "answer": "CINEMA",
+    "hint": "nơi xem phim màn ảnh rộng",
+    "level": "easy",
+    "phonetic": "/ˈsɪnəmə/",
+    "meaning": "rạp chiếu phim",
+    "example": "Let's go to the cinema tonight."
+  },
+  {
+    "answer": "CONCERT",
+    "hint": "buổi biểu diễn âm nhạc",
+    "level": "medium",
+    "phonetic": "/ˈkɑːnsərt/",
+    "meaning": "buổi hòa nhạc",
+    "example": "They attended a rock concert."
+  },
+  {
+    "answer": "MASSAGE",
+    "hint": "xoa bóp thư giãn cơ thể",
+    "level": "medium",
+    "phonetic": "/məˈsɑːʒ/",
+    "meaning": "mát-xa",
+    "example": "A back massage feels wonderful."
+  }
+]
