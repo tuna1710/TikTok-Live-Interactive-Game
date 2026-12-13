@@ -25,8 +25,193 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Endpoint Proxy TTS (Google Translate TTS tiếng Việt có MD5 disk-cache)
-app.get('/api/tts', (req, res) => {
+// Cấu hình Đa Engine TTS cho Vua Tiếng Việt V2: 'auto' | 'vieneu' | 'google' | 'edge'
+const ttsConfig = {
+  engine: (process.env.TTS_ENGINE || 'auto').toLowerCase(),
+  viVoice: process.env.TTS_VI_VOICE || 'vi-VN-HoaiMyNeural',
+  vieneuVoice: process.env.VIENEU_VOICE || 'Hải Đăng',
+  edgeUrl: process.env.EDGE_TTS_URL || 'http://127.0.0.1:8001',
+  vieneuUrl: process.env.VIENEU_TTS_URL || 'http://127.0.0.1:8000',
+};
+
+const TTS_VOICE_OPTIONS = {
+  vieneu: [
+    'Hải Đăng', 'Mai Anh', 'Thùy Dung', 'Quang Sơn', 'Ngọc Huyền',
+    'Trúc Ly', 'Thiện Minh', 'Ngọc Trân', 'Adam bựa', 'Phạm Tuyên',
+    'Minh Đức', 'Xuân Vĩnh', 'Thanh Bình', 'Ngọc Linh', 'Thái Sơn',
+  ],
+};
+
+const ttsHealthCache = {
+  checkedAt: 0,
+  vieneuOnline: false,
+  edgeOnline: false,
+};
+
+function httpCheckAlive(urlStr, timeoutMs = 1200) {
+  return new Promise((resolve) => {
+    try {
+      const u = new URL(urlStr);
+      const lib = u.protocol === 'https:' ? https : http;
+      const req = lib.request(
+        {
+          hostname: u.hostname,
+          port: u.port || (u.protocol === 'https:' ? 443 : 80),
+          path: u.pathname + u.search,
+          method: 'GET',
+          timeout: timeoutMs,
+        },
+        (r) => {
+          r.resume();
+          resolve(r.statusCode >= 200 && r.statusCode < 500);
+        }
+      );
+      req.on('timeout', () => {
+        req.destroy();
+        resolve(false);
+      });
+      req.on('error', () => resolve(false));
+      req.end();
+    } catch (_) {
+      resolve(false);
+    }
+  });
+}
+
+async function refreshTtsHealth(force = false) {
+  const now = Date.now();
+  if (!force && now - ttsHealthCache.checkedAt < 8000) {
+    return ttsHealthCache;
+  }
+  const [vieneuOk, edgeOk] = await Promise.all([
+    httpCheckAlive(`${ttsConfig.vieneuUrl}/v1/models`, 1000),
+    httpCheckAlive(`${ttsConfig.edgeUrl}/health`, 1000),
+  ]);
+  ttsHealthCache.checkedAt = now;
+  ttsHealthCache.vieneuOnline = vieneuOk;
+  ttsHealthCache.edgeOnline = edgeOk;
+  return ttsHealthCache;
+}
+
+function getEffectiveEngine() {
+  if (ttsConfig.engine === 'google') return 'google';
+  if (ttsConfig.engine === 'vieneu') {
+    if (ttsHealthCache.vieneuOnline) return 'vieneu';
+    return ttsHealthCache.edgeOnline ? 'edge' : 'google';
+  }
+  if (ttsConfig.engine === 'edge') {
+    return ttsHealthCache.edgeOnline ? 'edge' : 'google';
+  }
+  // 'auto': Có VieNeu (T4) -> VieNeu, không có -> Google (như cũ)
+  if (ttsHealthCache.vieneuOnline) return 'vieneu';
+  return 'google';
+}
+
+function getPublicTtsStatus() {
+  return {
+    engine: ttsConfig.engine,
+    effectiveEngine: getEffectiveEngine(),
+    viVoice: ttsConfig.viVoice,
+    vieneuVoice: ttsConfig.vieneuVoice,
+    vieneuOnline: ttsHealthCache.vieneuOnline,
+    edgeOnline: ttsHealthCache.edgeOnline,
+  };
+}
+
+function fetchBufferHttp(urlStr, options = {}, bodyStr = null, timeoutMs = 15000) {
+  return new Promise((resolve, reject) => {
+    const u = new URL(urlStr);
+    const lib = u.protocol === 'https:' ? https : http;
+    const req = lib.request(
+      {
+        hostname: u.hostname,
+        port: u.port || (u.protocol === 'https:' ? 443 : 80),
+        path: u.pathname + u.search,
+        method: options.method || 'GET',
+        headers: options.headers || {},
+        timeout: timeoutMs,
+      },
+      (res) => {
+        const chunks = [];
+        res.on('data', (c) => chunks.push(c));
+        res.on('end', () => {
+          const buf = Buffer.concat(chunks);
+          if (res.statusCode >= 200 && res.statusCode < 300 && buf.length > 0) {
+            resolve({
+              buffer: buf,
+              contentType: res.headers['content-type'] || 'audio/mpeg',
+            });
+          } else {
+            reject(new Error(`HTTP ${res.statusCode}: ${buf.toString('utf8', 0, 120)}`));
+          }
+        });
+      }
+    );
+    req.on('timeout', () => {
+      req.destroy();
+      reject(new Error('TTS request timeout'));
+    });
+    req.on('error', reject);
+    if (bodyStr) req.write(bodyStr);
+    req.end();
+  });
+}
+
+async function synthesizeViaEngine(engine, cleanText) {
+  if (engine === 'vieneu') {
+    const payload = JSON.stringify({
+      model: 'vieneu-tts',
+      input: cleanText,
+      voice: ttsConfig.vieneuVoice || 'Hải Đăng',
+      response_format: 'wav',
+    });
+    const out = await fetchBufferHttp(
+      `${ttsConfig.vieneuUrl}/v1/audio/speech`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(payload),
+        },
+      },
+      payload,
+      20000
+    );
+    return { buffer: out.buffer, ext: 'wav', contentType: 'audio/wav' };
+  }
+
+  if (engine === 'edge') {
+    const url = `${ttsConfig.edgeUrl}/tts?lang=vi&voice=${encodeURIComponent(ttsConfig.viVoice)}&text=${encodeURIComponent(cleanText)}`;
+    const out = await fetchBufferHttp(url, { method: 'GET' }, null, 15000);
+    return { buffer: out.buffer, ext: 'mp3', contentType: 'audio/mpeg' };
+  }
+
+  const googleTtsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=tw-ob&q=${encodeURIComponent(cleanText)}`;
+  const out = await fetchBufferHttp(
+    googleTtsUrl,
+    {
+      method: 'GET',
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      },
+    },
+    null,
+    12000
+  );
+  return { buffer: out.buffer, ext: 'mp3', contentType: 'audio/mpeg' };
+}
+
+app.get('/api/tts/status', async (req, res) => {
+  await refreshTtsHealth(true);
+  res.json({
+    ok: true,
+    ttsConfig: getPublicTtsStatus(),
+    voiceOptions: TTS_VOICE_OPTIONS,
+  });
+});
+
+// Endpoint Proxy TTS Đa Engine (VieNeu / Google / Edge tùy chọn) có MD5 disk-cache
+app.get('/api/tts', async (req, res) => {
   const text = (req.query.text || '').toString().trim();
   if (!text) {
     return res.status(400).send('Missing text parameter');
@@ -34,49 +219,53 @@ app.get('/api/tts', (req, res) => {
 
   const cleanText = text
     .replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/gu, '')
-    .slice(0, 180)
+    .slice(0, 220)
     .trim();
 
   if (!cleanText) {
     return res.status(400).send('Empty clean text');
   }
 
-  const hash = crypto.createHash('md5').update(cleanText).digest('hex');
-  const cacheFile = path.join(TTS_CACHE_DIR, `${hash}.mp3`);
+  await refreshTtsHealth(false);
+  const primaryEngine = getEffectiveEngine();
+  const fallbackOrder = [primaryEngine];
+  if (primaryEngine !== 'google') fallbackOrder.push('google');
 
-  if (fs.existsSync(cacheFile)) {
-    res.setHeader('Content-Type', 'audio/mpeg');
-    res.setHeader('Cache-Control', 'public, max-age=604800');
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    return fs.createReadStream(cacheFile).pipe(res);
+  for (const engine of fallbackOrder) {
+    const voiceTag =
+      engine === 'vieneu'
+        ? ttsConfig.vieneuVoice
+        : engine === 'edge'
+          ? ttsConfig.viVoice
+          : 'google-vi';
+    const ext = engine === 'vieneu' ? 'wav' : 'mp3';
+    const hash = crypto.createHash('md5').update(`${engine}:${voiceTag}:${cleanText}`).digest('hex');
+    const cacheFile = path.join(TTS_CACHE_DIR, `${hash}.${ext}`);
+
+    if (fs.existsSync(cacheFile)) {
+      res.setHeader('Content-Type', ext === 'wav' ? 'audio/wav' : 'audio/mpeg');
+      res.setHeader('Cache-Control', 'public, max-age=604800');
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('X-TTS-Engine', engine);
+      return fs.createReadStream(cacheFile).pipe(res);
+    }
+
+    try {
+      const result = await synthesizeViaEngine(engine, cleanText);
+      fs.writeFile(cacheFile, result.buffer, () => {});
+      res.setHeader('Content-Type', result.contentType);
+      res.setHeader('Cache-Control', 'public, max-age=604800');
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('X-TTS-Engine', engine);
+      return res.status(200).send(result.buffer);
+    } catch (err) {
+      console.warn(`[TTS ${engine}] Lỗi ("${cleanText.slice(0, 40)}"): ${err.message}`);
+      if (engine === 'vieneu') ttsHealthCache.vieneuOnline = false;
+      if (engine === 'edge') ttsHealthCache.edgeOnline = false;
+    }
   }
 
-  const googleTtsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=tw-ob&q=${encodeURIComponent(cleanText)}`;
-  const reqOptions = {
-    headers: {
-      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-    }
-  };
-
-  https.get(googleTtsUrl, reqOptions, (gRes) => {
-    if (gRes.statusCode !== 200) {
-      console.warn(`[TTS Proxy] Google Translate trả mã ${gRes.statusCode} cho: "${cleanText}"`);
-      return res.status(gRes.statusCode).send('TTS service unavailable');
-    }
-
-    res.writeHead(200, {
-      'Content-Type': 'audio/mpeg',
-      'Cache-Control': 'public, max-age=604800',
-      'Access-Control-Allow-Origin': '*'
-    });
-
-    const fileStream = fs.createWriteStream(cacheFile);
-    gRes.pipe(fileStream);
-    gRes.pipe(res);
-  }).on('error', (err) => {
-    console.error('[TTS Proxy Error]', err.message);
-    res.status(500).send('TTS error: ' + err.message);
-  });
+  return res.status(502).send('All TTS engines unavailable');
 });
 
 const server = http.createServer(app);
@@ -2542,6 +2731,7 @@ function getClientGameState() {
     connectedChannel: gameState.connectedChannel,
     totalCommentsReceived: gameState.totalCommentsReceived,
     ttsEnabled: gameState.ttsEnabled,
+    ttsConfig: getPublicTtsStatus(),
     playedWordsCount: getCurrentPackPlayedCount(),
     totalWordsCount: wordsData.length,
     masterTotalWords: allWordsMaster.length,
@@ -3656,8 +3846,27 @@ app.post('/admin/api', (req, res) => {
 
   if (action === 'toggleTts') {
     gameState.ttsEnabled = (req.body.ttsEnabled !== undefined) ? !!req.body.ttsEnabled : !gameState.ttsEnabled;
-    io.emit('ttsConfig', { ttsEnabled: gameState.ttsEnabled });
-    return res.json({ ok: true, ttsEnabled: gameState.ttsEnabled, message: `Giọng đọc đã ${gameState.ttsEnabled ? 'BẬT' : 'TẮT'}` });
+    io.emit('ttsConfig', { ttsEnabled: gameState.ttsEnabled, ttsConfig: getPublicTtsStatus() });
+    return res.json({ ok: true, ttsEnabled: gameState.ttsEnabled, ttsConfig: getPublicTtsStatus(), message: `Giọng đọc đã ${gameState.ttsEnabled ? 'BẬT' : 'TẮT'}` });
+  }
+
+  if (action === 'setTtsConfig') {
+    const allowedEngines = ['auto', 'vieneu', 'google', 'edge'];
+    if (req.body.engine && allowedEngines.includes(String(req.body.engine).toLowerCase())) {
+      ttsConfig.engine = String(req.body.engine).toLowerCase();
+    }
+    if (req.body.viVoice) ttsConfig.viVoice = String(req.body.viVoice).trim();
+    if (req.body.vieneuVoice) ttsConfig.vieneuVoice = String(req.body.vieneuVoice).trim();
+    refreshTtsHealth(true).then(() => {
+      const status = getPublicTtsStatus();
+      io.emit('ttsConfig', { ttsEnabled: gameState.ttsEnabled, ttsConfig: status });
+      return res.json({
+        ok: true,
+        ttsConfig: status,
+        message: `Đã cập nhật TTS: ${status.engine} (đang dùng: ${status.effectiveEngine})`,
+      });
+    });
+    return;
   }
 
   if (action === 'selectPack') {
