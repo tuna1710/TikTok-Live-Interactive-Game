@@ -22,7 +22,9 @@
     "Vậy là {name} đã chính thức theo dõi kênh, tặng ngay {count} chữ cái {letters} để mọi người tiếp tục giải đố!",
     "Tuyệt quá {name} ơi, nhờ lượt follow của bạn mà {count} ô chữ {letters} đã sáng đèn rồi!",
     "Chào đón {name} đến với buổi live hôm nay, cảm ơn bạn đã follow và mang về {count} chữ cái {letters}!",
-    "Nút follow của {name} thật là mát tay, vừa bấm xong đã mở ngay {count} gợi ý {letters} cho cả nhà!"
+    "Nút follow của {name} thật là mát tay, vừa bấm xong đã mở ngay {count} gợi ý {letters} cho cả nhà!",
+    "Trời ơi đừng có follow nữa mấy bạn ơi, tay tui lại phải bấm mở thêm {count} chữ {letters} cho bạn {name} rồi đây này!",
+    "Ơ kìa bạn {name}, bảo giữ bí mật đáp án mà cứ bấm follow hoài, làm tui phải khui luôn {count} chữ {letters} ra cho cả nhà đoán đấy!"
   ],
   "follow_plain": [
     "Cảm ơn {name} rất nhiều vì đã follow kênh! Chúc {name} chơi game thật vui và nhiều may mắn nhé!",
@@ -72,7 +74,9 @@
     "thật may mắn vì được gặp gỡ và nhận được sự yêu thương từ {name}.",
     "tình cảm chân thành của {name} là điều quý giá nhất đối với mình lúc này.",
     "cảm ơn {name} đã luôn dõi theo và tiếp sức cho mình trong suốt buổi live.",
-    "không biết nói gì hơn ngoài lời cảm ơn sâu sắc nhất gửi đến {name} nhé!"
+    "không biết nói gì hơn ngoài lời cảm ơn sâu sắc nhất gửi đến {name} nhé!",
+    "Cảm ơn tấm lòng của {name} và tất cả mọi người rất nhiều ạ. Nếu trong lúc live mình có vô tình bỏ lỡ ai thì cho mình xin lỗi nha, mọi người thông cảm giúp mình, mình sẽ cố gắng trả lời hết mình ạ!",
+    "Chân thành cảm ơn tấm lòng của {name} đã luôn ở lại ủng hộ phòng live. Nếu mình có lỡ sót bình luận của ai thì mọi người bỏ qua và thông cảm giúp mình nhé!"
   ],
   "gift_hint_single": [
     "Mình thật sự trân trọng sự xuất hiện và giúp đỡ của {name}, vừa mở thêm chữ cái {letter} cho cả phòng rồi nhé!",
@@ -94,7 +98,8 @@
     "cảm ơn {name} đã tiếp sức cho phòng live, chữ cái {letter} đã sẵn sàng cho cả nhà đoán rồi đây!",
     "thật sự cảm ơn {name} luôn á, có thêm chữ {letter} này là dễ đoán hơn bao nhiêu rồi!",
     "mến {name} quá đi thôi, cảm ơn bạn đã mang chữ cái {letter} đến cho mọi người nhé!",
-    "cảm ơn {name} rất nhiều vì đã đồng hành, cùng xem chữ {letter} vừa được mở nào cả nhà!"
+    "cảm ơn {name} rất nhiều vì đã đồng hành, cùng xem chữ {letter} vừa được mở nào cả nhà!",
+    "Trời ơi mấy bạn đừng chiều tui quá nữa, bạn {name} vừa ủng hộ làm tui phải bấm mở toang chữ {letter} ra rồi đây này!"
   ],
   "gift_hint_multi": [
     "Thật sự biết ơn tấm lòng và sự nhiệt tình của {name} dành cho mình! Nhờ {name} mà {count} chữ cái {letters} đã được mở ra!",
@@ -116,7 +121,8 @@
     "nhờ có {name} mà không khí phòng live sôi động hẳn lên, cảm ơn bạn vì {count} chữ cái {letters} nhé!",
     "quá xịn luôn {name} ơi, một pha hỗ trợ hết nước chấm giúp mở ngay {count} chữ cái {letters}!",
     "cả phòng ghi nhận tấm lòng của {name} nha, {count} gợi ý {letters} đã sẵn sàng để mọi người chốt đáp án!",
-    "cảm ơn {name} rất nhiều vì đã đồng hành và mang về {count} chữ cái {letters} cho cả nhà!"
+    "cảm ơn {name} rất nhiều vì đã đồng hành và mang về {count} chữ cái {letters} cho cả nhà!",
+    "Khoan đã nào cả nhà ơi, bạn {name} vừa tiếp sức mạnh quá làm tui phải mở một lèo {count} chữ {letters} luôn rồi!"
   ],
   "quick_thank": [
     "Cảm ơn {name} vì đã luôn ở bên, lắng nghe và san sẻ cùng mình những lúc mệt mỏi nhất.",
@@ -151,6 +157,48 @@
     "Cảm ơn {name} rất nhiều, sự ủng hộ của bạn là niềm vui lớn nhất của mình lúc này.",
     "Tuyệt vời quá {name} ơi, cảm ơn bạn đã luôn đồng hành và cổ vũ hết mình nhé!",
     "Cảm ơn {name} đã tin tưởng và ở lại chơi cùng mình đến tận lúc này nha.",
-    "Một lời cảm ơn thật to gửi tới {name}, chúc bạn hôm nay gặp thật nhiều may mắn!"
+    "Một lời cảm ơn thật to gửi tới {name}, chúc bạn hôm nay gặp thật nhiều may mắn!",
+    "Cảm ơn tấm lòng của {name} và tất cả mọi người rất nhiều nha! Nếu trong lúc live mình có vô tình bỏ lỡ ai thì cho mình xin lỗi, mọi người thông cảm giúp mình nha, mình sẽ cố gắng trả lời hết mình ạ!",
+    "Chân thành cảm ơn {name} đã luôn đồng hành cùng phòng live! Nếu có lỡ đọc sót bình luận của ai thì mong cả nhà thông cảm bỏ qua cho mình nhé!"
+  ],
+  "like_hint": [
+    "Cảm ơn cả nhà đã cùng nhau thả tim nhiệt tình để mở chữ cái {letter}!",
+    "Quá đã luôn! Nhờ bão tim của mọi người mà ô chữ {letter} vừa được hé lộ rồi!",
+    "Trời ơi đừng có thả tim nữa mấy bạn ơi, tay tui lại phải bấm mở thêm chữ cái {letter} rồi đây này!",
+    "Khoan đã nào cả nhà, đừng thả tim nữa được không, mới giữ được cái đáp án mà lại bị khui mất chữ {letter} rồi!",
+    "Á à, cả phòng đồng lòng thả tim nhanh quá, tui đỡ không kịp nên đành mở luôn chữ {letter} cho mọi người đấy!"
+  ],
+  "high_level_greet": [
+    "Ôi tôi vừa thấy cao thủ cấp {level} bạn {name} quay lại thì phải! Chào mừng đại cao thủ ghé chơi Vua Tiếng Việt nhé!",
+    "Á à, phát hiện người chơi hệ kim cương cấp {level} bạn {name} vừa bước vào phòng live! Cả nhà cẩn thận kẻo mất top nha!",
+    "Nhiệt liệt chào đón VIP cấp {level} bạn {name} đã trở lại phòng live! Nhanh tay gõ đáp án để thể hiện đẳng cấp đi nào!",
+    "Phòng live hôm nay vinh dự quá, vừa thấy cao thủ cấp {level} bạn {name} ghé thăm! Thử sức ngay một câu với cả nhà nhé!",
+    "Ồ hô, hình như đại gia cấp {level} bạn {name} vừa ghé ngang phòng live! Ngồi xuống làm vài câu Vua Tiếng Việt cùng cả nhà cho vui nhé!",
+    "Chào mừng nhân vật tầm cỡ cấp {level} bạn {name} vừa xuất hiện! Hôm nay có định lấy luôn ngôi Đại Kiện Tướng không đây?",
+    "Cả nhà ơi, vừa có cao thủ cấp {level} bạn {name} đặt chân vào phòng! Ai đang giữ Top một cẩn thận nha, đối thủ nặng ký tới rồi!",
+    "Xin chào khách quý cấp {level} bạn {name} vừa quay lại kênh! Mời bạn đọc gợi ý trên màn hình và chốt ngay đáp án đầu tiên nhé!"
+  ],
+  "ready_complete": [
+    "Tuyệt vời! Đã đủ người sẵn sàng! Vòng một xin phép được bắt đầu ngay sau đây, chúc cả nhà thi đấu thật bùng nổ!",
+    "Đủ đội hình chiến đấu rồi cả nhà ơi! Chuẩn bị tinh thần, vòng một bắt đầu ngay bây giờ!",
+    "Đã chốt đủ thành viên sẵn sàng! Mọi người chuẩn bị gõ phím thật nhanh để giành điểm đầu tiên nhé!"
+  ],
+  "donor_honor": [
+    "Nhiệt liệt cảm ơn {name} đã đồng hành và gửi tặng {diamonds} điểm quà cho trò chơi! Chân thành cảm ơn sự ủng hộ tuyệt vời của bạn!",
+    "Xin trân trọng vinh danh {name} với {diamonds} điểm ủng hộ trên Bảng Vàng Tri Ân! Cảm ơn bạn đã tiếp thêm rất nhiều năng lượng cho phòng live!"
+  ],
+  "gift_goal_reached": [
+    "Tuyệt vời! Cả phòng đã đạt mục tiêu {goal} điểm tương tác! Vòng tiếp theo sẽ là Vòng Siêu Thưởng một nghìn điểm!",
+    "Bùng nổ quá cả nhà ơi! Mốc {goal} điểm tương tác đã chính thức hoàn thành, chuẩn bị bước vào Vòng Siêu Thưởng một nghìn điểm thôi nào!"
+  ],
+  "idle_reminder": [
+    "Ngồi live cả buổi mà hòm xu vẫn vắng tanh thế này, chắc chủ phòng xin phép đi ngủ sớm quá cả nhà ơi!",
+    "Alo mấy bạn ơi, live nãy giờ khản cả cổ mà chưa thấy xu nào rơi vào túi, kiểu này chắc tui nghỉ live đi bán bánh tráng trộn quá!",
+    "Cảm ơn tấm lòng của mọi người rất nhiều nha! Nếu trong lúc live mình có bỏ lỡ bình luận của ai thì cho mình xin lỗi, mọi người thông cảm giúp mình, mình sẽ cố gắng trả lời hết mình ạ!",
+    "Cả nhà ơi nhanh tay gõ đáp án hoặc thả tim tích cực để mở thêm chữ cái gợi ý nhé!"
+  ],
+  "share_thank": [
+    "Cảm ơn bạn {name} đã chia sẻ phiên live giúp phòng mình thêm đông vui nhé!",
+    "Tuyệt vời quá, cảm ơn {name} rất nhiều vì đã chia sẻ livestream tới mọi người ạ!"
   ]
 }

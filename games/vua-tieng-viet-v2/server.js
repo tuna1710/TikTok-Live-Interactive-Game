@@ -461,6 +461,13 @@ let thankScripts = {
   gift_hint_single: [],
   gift_hint_multi: [],
   quick_thank: [],
+  like_hint: [],
+  high_level_greet: [],
+  ready_complete: [],
+  donor_honor: [],
+  gift_goal_reached: [],
+  idle_reminder: [],
+  share_thank: [],
 };
 
 function loadThankScripts() {
@@ -471,6 +478,13 @@ function loadThankScripts() {
     gift_hint_single: [],
     gift_hint_multi: [],
     quick_thank: [],
+    like_hint: [],
+    high_level_greet: [],
+    ready_complete: [],
+    donor_honor: [],
+    gift_goal_reached: [],
+    idle_reminder: [],
+    share_thank: [],
   };
 
   const mergeFromFile = (filePath) => {
@@ -506,7 +520,7 @@ function loadThankScripts() {
 
   thankScripts = merged;
   console.log(
-    `[ThankScripts] Đã nạp kịch bản cảm ơn: follow(${merged.follow_with_letters.length}+${merged.follow_plain.length}), gift(${merged.gift_gratitude.length}), quick_thank(${merged.quick_thank.length})`
+    `[ThankScripts] Đã nạp kịch bản: follow(${merged.follow_with_letters.length}+${merged.follow_plain.length}), gift(${merged.gift_gratitude.length}), quick(${merged.quick_thank.length}), like(${merged.like_hint.length}), vip(${merged.high_level_greet.length}), idle(${merged.idle_reminder.length}), share(${merged.share_thank.length})`
   );
   return thankScripts;
 }
@@ -518,7 +532,10 @@ function formatThankScript(template, vars = {}) {
     .replace(/\{titleName\}/g, vars.titleName ?? vars.name ?? '')
     .replace(/\{count\}/g, vars.count ?? '')
     .replace(/\{letter\}/g, vars.letter ?? '')
-    .replace(/\{letters\}/g, vars.letters ?? '');
+    .replace(/\{letters\}/g, vars.letters ?? '')
+    .replace(/\{level\}/g, vars.level ?? '')
+    .replace(/\{diamonds\}/g, vars.diamonds ?? '')
+    .replace(/\{goal\}/g, vars.goal ?? '');
 }
 
 loadThankScripts();
@@ -609,14 +626,18 @@ function completeReadyLobby(lastJoinedName = '') {
     ? `Cảm ơn ${formatVietnameseNameList(pending)} cùng tất cả các bạn! `
     : '';
   const req = readyLobbyState.requiredCount;
-  const completeScripts = [
-    `${thankPart}Đã đủ ${req} người chơi sẵn sàng rồi! Chuẩn bị 3, 2, 1... Ván game mới chính thức bắt đầu! Chúc cả nhà chơi thật vui!`,
-    `${thankPart}Tuyệt vời, đội hình ${req} chiến binh đã điểm danh đầy đủ! Không để mọi người chờ lâu nữa, 3, 2, 1... Bắt đầu Vòng 1 ngay thôi!`,
-    `${thankPart}Chốt đủ ${req} bạn sẵn sàng rồi nhé! Cả nhà chuẩn bị tinh thần, gõ phím thật nhanh! 3, 2, 1... Trận đấu bắt đầu!`,
-    `${thankPart}Quá nhanh quá nguy hiểm! Đã có đủ ${req} người chơi sẵn sàng khai cuộc! Chúc tất cả các bạn bứt phá thật mạnh ở ván mới này!`,
-    `${thankPart}Đủ ${req} thành viên rồi cả nhà ơi! Cuộc đua chinh phục ngôi vương Tiếng Việt chính thức khởi tranh! Cố lên nào!`,
+  const fallbackReadyScripts = [
+    `Đã đủ ${req} người chơi sẵn sàng rồi! Chuẩn bị 3, 2, 1... Ván game mới chính thức bắt đầu! Chúc cả nhà chơi thật vui!`,
+    `Tuyệt vời, đội hình ${req} chiến binh đã điểm danh đầy đủ! Không để mọi người chờ lâu nữa, 3, 2, 1... Bắt đầu Vòng 1 ngay thôi!`,
+    `Chốt đủ ${req} bạn sẵn sàng rồi nhé! Cả nhà chuẩn bị tinh thần, gõ phím thật nhanh! 3, 2, 1... Trận đấu bắt đầu!`,
+    `Quá nhanh quá nguy hiểm! Đã có đủ ${req} người chơi sẵn sàng khai cuộc! Chúc tất cả các bạn bứt phá thật mạnh ở ván mới này!`,
+    `Đủ ${req} thành viên rồi cả nhà ơi! Cuộc đua chinh phục ngôi vương Tiếng Việt chính thức khởi tranh! Cố lên nào!`,
   ];
-  const ttsText = pickVariedScript('readyComplete', completeScripts);
+  const readyPool = (thankScripts.ready_complete && thankScripts.ready_complete.length > 0)
+    ? thankScripts.ready_complete
+    : fallbackReadyScripts;
+  const pickedReady = formatThankScript(pickVariedScript('readyComplete', readyPool), { count: req });
+  const ttsText = `${thankPart}${pickedReady}`;
   console.log(`🚀 [ĐỦ ${req} NGƯỜI SẴN SÀNG] Chuẩn bị vào Vòng 1! -> "${ttsText}"`);
 
   io.emit('readyLobbyComplete', {
@@ -926,7 +947,11 @@ function resetIdleTimer() {
 
 function getNextIdleLine() {
   if (unusedIdleLines.length === 0) {
-    unusedIdleLines = [...IDLE_ENGAGING_LINES].sort(() => Math.random() - 0.5);
+    const combinedIdle = [
+      ...IDLE_ENGAGING_LINES,
+      ...(Array.isArray(thankScripts.idle_reminder) ? thankScripts.idle_reminder : []),
+    ];
+    unusedIdleLines = combinedIdle.sort(() => Math.random() - 0.5);
   }
   return unusedIdleLines.pop();
 }
@@ -1010,10 +1035,12 @@ function addDiamondsToGiftGoal(diamonds = 0, donorName = '') {
 
   if (reached) {
     console.log(`🎯 [MỤC TIÊU QUÀ] Đạt mốc ${giftGoalConfig.step} xu! Đã mở khóa Vòng Siêu Thưởng 1.000đ!`);
+    const goalTpl = pickVariedScript('giftGoalReached', thankScripts.gift_goal_reached)
+      || `Tuyệt vời! Cả phòng đã đạt mục tiêu {goal} điểm tương tác! Vòng tiếp theo sẽ là Vòng Siêu Thưởng 1.000 điểm!`;
     io.emit('giftGoalReached', {
       ...statePayload,
       donorName,
-      ttsText: `Tuyệt vời! Cả phòng đã đạt mục tiêu ${giftGoalConfig.step} điểm tương tác! Vòng tiếp theo sẽ là Vòng Siêu Thưởng 1.000 điểm!`,
+      ttsText: formatThankScript(goalTpl, { goal: giftGoalConfig.step }),
     });
   }
 }
@@ -1281,7 +1308,13 @@ function triggerDonorHonorCelebration(donor = null, duration = DONOR_HONOR_DURAT
 
   const targetTier = getDonorTier(targetDonor.diamonds || 0);
   const honorSubject = targetTier.minDiamonds >= 20 ? `${targetTier.titlePrefix} ${targetDonor.nickname}` : `khán giả ${targetDonor.nickname}`;
-  const ttsText = `Nhiệt liệt cảm ơn ${honorSubject} đã đồng hành và gửi tặng ${targetDonor.diamonds} điểm quà cho trò chơi!${top5Tts} Chân thành cảm ơn sự ủng hộ của bạn!`;
+  const donorHonorTpl = pickVariedScript('donorHonor', thankScripts.donor_honor)
+    || `Nhiệt liệt cảm ơn {name} đã đồng hành và gửi tặng {diamonds} điểm quà cho trò chơi! Chân thành cảm ơn sự ủng hộ của bạn!`;
+  const honorIntro = formatThankScript(donorHonorTpl, {
+    name: honorSubject,
+    diamonds: targetDonor.diamonds,
+  });
+  const ttsText = top5Tts ? `${honorIntro}${top5Tts}` : honorIntro;
 
   activeDonorHonor = {
     donor: {
@@ -2655,7 +2688,9 @@ function revealOneHint(donor = null, giftName = '', force = false, skipTts = fal
   let ttsText = '';
   if (!skipTts && donorInfo && donorInfo.nickname !== 'Streamer') {
     if (donorInfo.nickname.includes('Rương') || giftName.includes('Rương') || giftName.includes('Thả Tim')) {
-      ttsText = `Cảm ơn mọi người đã cùng nhau thả tim để mở chữ cái ${rawChars[pickIdx]}!`;
+      const likeTpl = pickVariedScript('likeHint', thankScripts.like_hint)
+        || `Cảm ơn mọi người đã cùng nhau thả tim để mở chữ cái {letter}!`;
+      ttsText = formatThankScript(likeTpl, { letter: rawChars[pickIdx] });
     } else {
       const cleanName = sanitizeTtsName(donorInfo.nickname) || donorInfo.nickname;
       const tpl = pickVariedScript('giftHintSingle', thankScripts.gift_hint_single)
@@ -3130,12 +3165,38 @@ async function connectTikTokLive(usernameOrUrl) {
     onUserFollow({ user, uniqueId, avatar });
   };
 
+  const recentShareThanks = new Map();
+  const handleShareEvent = (data) => {
+    const { user, uniqueId } = extractUserFromEvent(data);
+    const uid = uniqueId || user;
+    if (!uid) return;
+    const now = Date.now();
+    const last = recentShareThanks.get(uid) || 0;
+    if (now - last < 60000) return;
+    recentShareThanks.set(uid, now);
+    if (recentShareThanks.size > 500) {
+      recentShareThanks.delete(recentShareThanks.keys().next().value);
+    }
+    const cleanName = sanitizeTtsName(user || uid) || user || uid;
+    const shareTpl = pickVariedScript('shareThank', thankScripts.share_thank)
+      || `Cảm ơn bạn {name} đã chia sẻ phiên live giúp phòng mình thêm đông vui nhé!`;
+    const ttsText = formatThankScript(shareTpl, { name: cleanName });
+    console.log(`🔗 [CHIA SẺ LIVE] ${user || uid} -> "${ttsText}"`);
+    io.emit('ttsCustom', { ttsText });
+  };
+
+  if (WebcastEvent.SHARE) {
+    tiktokConn.on(WebcastEvent.SHARE, handleShareEvent);
+  }
+
   tiktokConn.on(WebcastEvent.FOLLOW, handleFollowEvent);
   tiktokConn.on(WebcastEvent.SOCIAL, (data) => {
     const action = String(data?.action || '');
     const disp = String(data?.common?.displayText?.displayType || data?.displayType || '').toLowerCase();
     if (action === '1' || disp.includes('follow')) {
       handleFollowEvent(data);
+    } else if (action === '3' || disp.includes('share')) {
+      handleShareEvent(data);
     }
   });
 
@@ -3163,17 +3224,19 @@ async function connectTikTokLive(usernameOrUrl) {
             recentHighLevelGreets.delete(firstKey);
           }
           const ttsName = sanitizeTtsName(displayName) || displayName;
-          const highLevelScripts = [
-            `Ôi tôi vừa thấy cao thủ cấp ${gifterLevel} bạn ${ttsName} quay lại thì phải! Chào mừng đại cao thủ ghé chơi Vua Tiếng Việt nhé!`,
-            `Á à, phát hiện người chơi hệ kim cương cấp ${gifterLevel} — bạn ${ttsName} vừa bước vào phòng live! Cả nhà cẩn thận kẻo mất top nha!`,
-            `Nhiệt liệt chào đón VIP cấp ${gifterLevel} bạn ${ttsName} đã trở lại phòng live! Nhanh tay gõ đáp án để thể hiện đẳng cấp đi nào!`,
-            `Phòng live hôm nay vinh dự quá, vừa thấy cao thủ cấp ${gifterLevel} bạn ${ttsName} ghé thăm! Thử sức ngay một câu với cả nhà nhé!`,
-            `Ồ hô, hình như đại gia cấp ${gifterLevel} bạn ${ttsName} vừa ghé ngang phòng live! Ngồi xuống làm vài câu Vua Tiếng Việt cùng cả nhà cho vui nhé!`,
-            `Chào mừng nhân vật tầm cỡ cấp ${gifterLevel} bạn ${ttsName} vừa xuất hiện! Hôm nay có định vào lấy luôn ngôi Đại Kiện Tướng không đây?`,
-            `Cả nhà ơi, vừa có cao thủ cấp ${gifterLevel} bạn ${ttsName} đặt chân vào phòng! Ai đang giữ Top một cẩn thận nha, đối thủ nặng ký tới rồi!`,
-            `Xin chào khách quý cấp ${gifterLevel} bạn ${ttsName} vừa quay lại kênh! Mời bạn đọc gợi ý trên màn hình và chốt ngay đáp án đầu tiên nhé!`,
+          const fallbackHighLevelScripts = [
+            `Ôi tôi vừa thấy cao thủ cấp {level} bạn {name} quay lại thì phải! Chào mừng đại cao thủ ghé chơi Vua Tiếng Việt nhé!`,
+            `Á à, phát hiện người chơi hệ kim cương cấp {level} bạn {name} vừa bước vào phòng live! Cả nhà cẩn thận kẻo mất top nha!`,
+            `Nhiệt liệt chào đón VIP cấp {level} bạn {name} đã trở lại phòng live! Nhanh tay gõ đáp án để thể hiện đẳng cấp đi nào!`,
+            `Phòng live hôm nay vinh dự quá, vừa thấy cao thủ cấp {level} bạn {name} ghé thăm! Thử sức ngay một câu với cả nhà nhé!`,
           ];
-          const ttsText = pickVariedScript('highLevelViewerGreet', highLevelScripts);
+          const hlPool = (thankScripts.high_level_greet && thankScripts.high_level_greet.length > 0)
+            ? thankScripts.high_level_greet
+            : fallbackHighLevelScripts;
+          const ttsText = formatThankScript(pickVariedScript('highLevelViewerGreet', hlPool), {
+            name: ttsName,
+            level: gifterLevel,
+          });
           console.log(`💎 [CHÀO CẤP CAO] ${displayName} (Cấp ${gifterLevel}) vừa vào live -> MC chào ngay!`);
           io.emit('highLevelViewerGreet', {
             uniqueId: uid,
