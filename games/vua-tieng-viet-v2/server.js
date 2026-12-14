@@ -468,6 +468,8 @@ let thankScripts = {
   gift_goal_reached: [],
   idle_reminder: [],
   share_thank: [],
+  answer_window: [],
+  streak_hack_tease: [],
 };
 
 function loadThankScripts() {
@@ -485,6 +487,8 @@ function loadThankScripts() {
     gift_goal_reached: [],
     idle_reminder: [],
     share_thank: [],
+    answer_window: [],
+    streak_hack_tease: [],
   };
 
   const mergeFromFile = (filePath) => {
@@ -520,7 +524,7 @@ function loadThankScripts() {
 
   thankScripts = merged;
   console.log(
-    `[ThankScripts] Đã nạp kịch bản: follow(${merged.follow_with_letters.length}+${merged.follow_plain.length}), gift(${merged.gift_gratitude.length}), quick(${merged.quick_thank.length}), like(${merged.like_hint.length}), vip(${merged.high_level_greet.length}), idle(${merged.idle_reminder.length}), share(${merged.share_thank.length})`
+    `[ThankScripts] Đã nạp kịch bản: follow(${merged.follow_with_letters.length}+${merged.follow_plain.length}), gift(${merged.gift_gratitude.length}), quick(${merged.quick_thank.length}), like(${merged.like_hint.length}), vip(${merged.high_level_greet.length}), idle(${merged.idle_reminder.length}), share(${merged.share_thank.length}), aw(${merged.answer_window.length}), tease(${merged.streak_hack_tease.length})`
   );
   return thankScripts;
 }
@@ -535,7 +539,11 @@ function formatThankScript(template, vars = {}) {
     .replace(/\{letters\}/g, vars.letters ?? '')
     .replace(/\{level\}/g, vars.level ?? '')
     .replace(/\{diamonds\}/g, vars.diamonds ?? '')
-    .replace(/\{goal\}/g, vars.goal ?? '');
+    .replace(/\{goal\}/g, vars.goal ?? '')
+    .replace(/\{winner\}/g, vars.winner ?? '')
+    .replace(/\{remainGoal\}/g, vars.remainGoal ?? '')
+    .replace(/\{challenger\}/g, vars.challenger ?? '')
+    .replace(/\{streak\}/g, vars.streak ?? '');
 }
 
 loadThankScripts();
@@ -2400,19 +2408,26 @@ function checkGuess(user, text) {
       const playerC1 = joinedCandidates[0]?.name || '';
       const playerC2 = joinedCandidates[1]?.name || '';
 
-      const answerWindowScripts = [
+      const cleanWinnerName = sanitizeTtsName(winnerEntry.nickname) || winnerEntry.nickname;
+      const challengerRaw = playerA || playerB || playerC1 || 'Cả nhà';
+      const cleanChallenger = sanitizeTtsName(challengerRaw) || challengerRaw;
+
+      const fallbackAnswerWindowScripts = [
         'Chính xác rồi! Đã có cao thủ mở bát vòng này, cả nhà mau chốt đáp án cùng nhé!',
         'Tuyệt vời! Có người tìm ra từ khóa rồi kìa, ai sẽ là những người tiếp theo ghi điểm đây?',
         'Xuất sắc! Đáp án đầu tiên đã lộ diện, nhanh tay bình luận để cùng rinh điểm nào mọi người ơi!',
         'Hay quá! Đã có người giải được rồi, các bạn khác mau gõ câu trả lời để không bỏ lỡ điểm nhé!',
-        'Chúc mừng bạn đầu tiên đoán đúng! Vẫn còn cơ hội ghi điểm cho cả nhà, nhanh tay lên nào!',
-        'Quá đỉnh! Đã có người vượt ải thành công, mời các cao thủ còn lại cùng lên bảng vàng vòng này nhé!',
-        'Một đáp án chuẩn xác vừa xuất hiện! Ai sẽ giành thêm vị trí Top hai và Top ba vòng này đây?',
-        'Đúng rồi nha! Cửa sổ chốt đáp án đã mở, cả phòng mình cùng tăng tốc bình luận nào!',
-        // Kịch bản 1: Tiến độ rương tương tác / Vòng Siêu Thưởng 1.000 điểm
         `Chỉ còn ${remainGoalPoints} điểm nữa thôi là rương tương tác 1.000 điểm dành cho người trả lời nhanh nhất sẽ chính thức mở khóa, cả nhà tăng tốc nhé!`,
-        `Cả phòng ơi, còn thiếu đúng ${remainGoalPoints} điểm nữa là mở rương tương tác 1.000 điểm cho người nhanh tay nhất rồi, cùng đẩy tương tác lên nào!`,
       ];
+
+      const awTemplates = (thankScripts.answer_window && thankScripts.answer_window.length > 0)
+        ? thankScripts.answer_window
+        : fallbackAnswerWindowScripts;
+
+      const answerWindowScripts = awTemplates.map(tpl => formatThankScript(tpl, {
+        winner: cleanWinnerName,
+        remainGoal: remainGoalPoints,
+      }));
 
       // Kịch bản 2: Bạn A trả lời gần đúng
       if (playerA) {
@@ -2443,7 +2458,19 @@ function checkGuess(user, text) {
         );
       }
 
-      const randomTts = pickVariedScript('answerWindowStart', answerWindowScripts);
+      let randomTts = '';
+      gameState._usedHackTeaseThisRound = false;
+      if (winnerEntry.streakCount >= 3 && thankScripts.streak_hack_tease && thankScripts.streak_hack_tease.length > 0 && Math.random() < 0.55) {
+        const teaseTpl = pickVariedScript('streakHackTease', thankScripts.streak_hack_tease);
+        randomTts = formatThankScript(teaseTpl, {
+          winner: cleanWinnerName,
+          challenger: cleanChallenger,
+          streak: winnerEntry.streakCount,
+        });
+        gameState._usedHackTeaseThisRound = true;
+      } else {
+        randomTts = pickVariedScript('answerWindowStart', answerWindowScripts);
+      }
 
       io.emit('answerWindowStart', {
         secondsLeft: answerWindowLeft,
@@ -2581,6 +2608,16 @@ function finalizeRoundWinners() {
   let ttsText = '';
   if (top1.basePoints >= 500) {
     ttsText = `Tuyệt đỉnh! ${winnerName} về nhất câu hỏi đặc biệt và nhận ${top1.totalPoints} điểm! Đáp án là: ${target}!`;
+  } else if (top1.streakCount >= 3 && !gameState._usedHackTeaseThisRound && thankScripts.streak_hack_tease && thankScripts.streak_hack_tease.length > 0) {
+    const cleanWinner = sanitizeTtsName(winnerName) || winnerName;
+    const otherWinner = roundCorrectWinners.find(w => w.uniqueId !== top1.uniqueId)?.nickname || 'Cả nhà';
+    const cleanChallenger = sanitizeTtsName(otherWinner) || otherWinner;
+    const teaseLine = formatThankScript(pickVariedScript('streakHackTease', thankScripts.streak_hack_tease), {
+      winner: cleanWinner,
+      challenger: cleanChallenger,
+      streak: top1.streakCount,
+    });
+    ttsText = `${teaseLine} ${winnerName} về nhất chuỗi ${top1.streakCount} câu liên tiếp, nhận ${top1.totalPoints} điểm! Đáp án là: ${target}!`;
   } else if (top1.streakCount >= 5) {
     ttsText = `Thần tốc bất bại! ${winnerName} về nhất với chuỗi ${top1.streakCount} câu thắng liên tiếp, nhận ${top1.totalPoints} điểm! Đáp án là: ${target}!`;
   } else if (top1.streakCount >= 3) {
@@ -2590,6 +2627,7 @@ function finalizeRoundWinners() {
   } else {
     ttsText = `Chúc mừng ${winnerName} về nhất nhận ${top1.totalPoints} điểm! Đáp án chính xác là: ${target}!`;
   }
+  gameState._usedHackTeaseThisRound = false;
   if (roundCorrectWinners.length > 1) {
     ttsText += ` Có tất cả ${roundCorrectWinners.length} bạn trả lời đúng vòng này!`;
   }

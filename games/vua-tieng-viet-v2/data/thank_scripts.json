@@ -200,5 +200,24 @@
   "share_thank": [
     "Cảm ơn bạn {name} đã chia sẻ phiên live giúp phòng mình thêm đông vui nhé!",
     "Tuyệt vời quá, cảm ơn {name} rất nhiều vì đã chia sẻ livestream tới mọi người ạ!"
+  ],
+  "answer_window": [
+    "Chính xác rồi! Cao thủ {winner} vừa mở bát vòng này, cả nhà mau chốt đáp án cùng nhé!",
+    "Tuyệt vời! {winner} đã tìm ra từ khóa rồi kìa, ai sẽ là những người tiếp theo ghi điểm đây?",
+    "Xuất sắc! Đáp án đầu tiên đã lộ diện nhờ {winner}, nhanh tay bình luận để cùng rinh điểm nào mọi người ơi!",
+    "Hay quá! {winner} giải được rồi, các bạn khác mau gõ câu trả lời để không bỏ lỡ điểm nhé!",
+    "Chúc mừng {winner} đầu tiên đoán đúng! Vẫn còn 10 giây cơ hội ghi điểm cho cả nhà, nhanh tay lên nào!",
+    "Quá đỉnh! {winner} đã vượt ải thành công, mời các cao thủ còn lại cùng lên bảng vàng vòng này nhé!",
+    "Một đáp án chuẩn xác vừa xuất hiện từ {winner}! Ai sẽ giành thêm vị trí Top hai và Top ba vòng này đây?",
+    "Đúng rồi nha! Cửa sổ chốt đáp án 10 giây đã mở, cả phòng mình cùng tăng tốc bình luận nào!",
+    "Chỉ còn {remainGoal} điểm nữa thôi là rương tương tác một nghìn điểm dành cho người trả lời nhanh nhất sẽ chính thức mở khóa, cả nhà tăng tốc nhé!",
+    "Cả phòng ơi, còn thiếu đúng {remainGoal} điểm nữa là mở rương tương tác một nghìn điểm cho người nhanh tay nhất rồi, cùng đẩy tương tác lên nào!"
+  ],
+  "streak_hack_tease": [
+    "Bạn {challenger} bảo {winner} hack kìa {winner} ơi, chơi chậm thôi cho mọi người chơi với!",
+    "Mai {winner} lên đá chính nhé, bạn trả lời nhanh quá! Khuyên {winner} lần sau đá ra mồ hôi thôi nha để cả nhà còn kịp gỡ!",
+    "Á à {winner} ăn thông {streak} câu liên tiếp rồi! Bạn {challenger} nghi {winner} dùng phần mềm hỗ trợ kìa, nhường anh em một câu đi chứ!",
+    "Trời ơi {winner} làm chuỗi {streak} trận thắng liên hoàn luôn rồi! Chậm lại một nhịp cho bạn {challenger} và cả phòng thở với nhé!",
+    "Thôi xong, {winner} bật chế độ hủy diệt {streak} câu liền rồi! Bạn {challenger} đang đòi kiểm tra máy của {winner} kìa!"
   ]
 }
