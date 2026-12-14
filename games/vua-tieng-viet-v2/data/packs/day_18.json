@@ -4681,5 +4681,320 @@
     "category": "Vật lý",
     "hint": "Lực giữ cho bề mặt chất lỏng co lại như màng mỏng",
     "pack": "day_18"
+  },
+  {
+    "id": 670,
+    "word": "DỆT LỤA",
+    "category": "Làng nghề",
+    "hint": "Tạo ra loại vải mềm mịn từ tơ tằm",
+    "pack": "day_18"
+  },
+  {
+    "id": 671,
+    "word": "ĐAN LÁT",
+    "category": "Thủ công",
+    "hint": "Nghề dùng tre nứa tạo thành rổ rá, thúng mủng",
+    "pack": "day_18"
+  },
+  {
+    "id": 672,
+    "word": "CHẠM KHẮC",
+    "category": "Mỹ nghệ",
+    "hint": "Tạo hình hoa văn tinh xảo trên gỗ hoặc đá",
+    "pack": "day_18"
+  },
+  {
+    "id": 673,
+    "word": "ĐÚC ĐỒNG",
+    "category": "Làng nghề",
+    "hint": "Nấu chảy kim loại màu đỏ để tạo tượng, chuông",
+    "pack": "day_18"
+  },
+  {
+    "id": 674,
+    "word": "RÈN SẮT",
+    "category": "Làng nghề",
+    "hint": "Nung đỏ kim loại rồi đập tạo thành dao, cuốc",
+    "pack": "day_18"
+  },
+  {
+    "id": 675,
+    "word": "LÀM BÚN",
+    "category": "Làng nghề",
+    "hint": "Chế biến gạo thành sợi trắng mềm dùng ăn nước dùng",
+    "pack": "day_18"
+  },
+  {
+    "id": 676,
+    "word": "LÀM MẮM",
+    "category": "Làng nghề",
+    "hint": "Ủ cá với muối lâu ngày tạo ra nước chấm đậm đà",
+    "pack": "day_18"
+  },
+  {
+    "id": 677,
+    "word": "CÀY BỪA",
+    "category": "Nông nghiệp",
+    "hint": "Công việc làm tơi đất trước khi gieo trồng lúa",
+    "pack": "day_18"
+  },
+  {
+    "id": 678,
+    "word": "GẶT HÁI",
+    "category": "Nông nghiệp",
+    "hint": "Thu hoạch lúa chín hoặc hoa màu trên đồng ruộng",
+    "pack": "day_18"
+  },
+  {
+    "id": 679,
+    "word": "TƯỚI TIÊU",
+    "category": "Nông nghiệp",
+    "hint": "Đưa nước vào ruộng và tháo nước ra khi cần thiết",
+    "pack": "day_18"
+  },
+  {
+    "id": 680,
+    "word": "BÓN PHÂN",
+    "category": "Nông nghiệp",
+    "hint": "Bổ sung chất dinh dưỡng cho cây trồng phát triển",
+    "pack": "day_18"
+  },
+  {
+    "id": 681,
+    "word": "PHƠI THÓC",
+    "category": "Nông nghiệp",
+    "hint": "Trải hạt lúa mới gặt ra sân nắng cho khô",
+    "pack": "day_18"
+  },
+  {
+    "id": 682,
+    "word": "XAY XÁT",
+    "category": "Nông nghiệp",
+    "hint": "Tách vỏ trấu để lấy hạt gạo trắng bên trong",
+    "pack": "day_18"
+  },
+  {
+    "id": 683,
+    "word": "GIÃ GẠO",
+    "category": "Nông nghiệp",
+    "hint": "Dùng chày và cối làm sạch cám trên hạt gạo",
+    "pack": "day_18"
+  },
+  {
+    "id": 684,
+    "word": "TRỒNG DÂU",
+    "category": "Nông nghiệp",
+    "hint": "Công việc chăm sóc cây lấy lá cho tằm ăn",
+    "pack": "day_18"
+  },
+  {
+    "id": 685,
+    "word": "NUÔI TẰM",
+    "category": "Nông nghiệp",
+    "hint": "Chăm sóc loài côn trùng nhả tơ dệt vải",
+    "pack": "day_18"
+  },
+  {
+    "id": 686,
+    "word": "ƯƠM TƠ",
+    "category": "Làng nghề",
+    "hint": "Kéo sợi mảnh từ kén tằm bằng nước nóng",
+    "pack": "day_18"
+  },
+  {
+    "id": 687,
+    "word": "NHUỘM VẢI",
+    "category": "Làng nghề",
+    "hint": "Tạo màu sắc cho tấm lụa hoặc sợi bông",
+    "pack": "day_18"
+  },
+  {
+    "id": 688,
+    "word": "THÊU THÙA",
+    "category": "Thủ công",
+    "hint": "Dùng kim chỉ tạo hoa văn nổi trên bề mặt vải",
+    "pack": "day_18"
+  },
+  {
+    "id": 689,
+    "word": "KHẢM TRAI",
+    "category": "Mỹ nghệ",
+    "hint": "Gắn mảnh vỏ ốc óng ánh lên bề mặt đồ gỗ",
+    "pack": "day_18"
+  },
+  {
+    "id": 690,
+    "word": "TẠC TƯỢNG",
+    "category": "Mỹ nghệ",
+    "hint": "Đẽo gọt gỗ hoặc đá thành hình dáng nhân vật",
+    "pack": "day_18"
+  },
+  {
+    "id": 691,
+    "word": "ĐỐT GỐM",
+    "category": "Làng nghề",
+    "hint": "Nung sản phẩm đất sét trong lò lửa lớn",
+    "pack": "day_18"
+  },
+  {
+    "id": 692,
+    "word": "TRÁNG MEN",
+    "category": "Làng nghề",
+    "hint": "Phủ lớp thủy tinh mỏng giúp đồ gốm sáng bóng",
+    "pack": "day_18"
+  },
+  {
+    "id": 693,
+    "word": "VUỐT GỐM",
+    "category": "Làng nghề",
+    "hint": "Tạo hình bình, lọ trên bàn xoay bằng tay",
+    "pack": "day_18"
+  },
+  {
+    "id": 694,
+    "word": "LÀM CHIẾU",
+    "category": "Làng nghề",
+    "hint": "Dệt sợi cói thành tấm trải giường nằm mát",
+    "pack": "day_18"
+  },
+  {
+    "id": 695,
+    "word": "DỆT CÓI",
+    "category": "Làng nghề",
+    "hint": "Đan các sợi cây cói thành chiếu hoặc túi xách",
+    "pack": "day_18"
+  },
+  {
+    "id": 696,
+    "word": "CHẺ TRE",
+    "category": "Thủ công",
+    "hint": "Tách thân cây tre thành từng nan mỏng để đan",
+    "pack": "day_18"
+  },
+  {
+    "id": 697,
+    "word": "VÓT NAN",
+    "category": "Thủ công",
+    "hint": "Làm nhẵn và đều các thanh tre mỏng trước khi đan",
+    "pack": "day_18"
+  },
+  {
+    "id": 698,
+    "word": "BỆN THỪNG",
+    "category": "Thủ công",
+    "hint": "Xoắn nhiều sợi nhỏ thành dây to và chắc chắn",
+    "pack": "day_18"
+  },
+  {
+    "id": 699,
+    "word": "LÀM HƯƠNG",
+    "category": "Làng nghề",
+    "hint": "Se bột gỗ thơm quanh tăm tre để thắp cúng",
+    "pack": "day_18"
+  },
+  {
+    "id": 700,
+    "word": "ĐỔ KHUÔN",
+    "category": "Làng nghề",
+    "hint": "Rót chất lỏng vào vật định hình để tạo sản phẩm",
+    "pack": "day_18"
+  },
+  {
+    "id": 701,
+    "word": "MẠ VÀNG",
+    "category": "Mỹ nghệ",
+    "hint": "Phủ lớp kim loại quý màu vàng lên bề mặt đồ vật",
+    "pack": "day_18"
+  },
+  {
+    "id": 702,
+    "word": "BÀO GỖ",
+    "category": "Thủ công",
+    "hint": "Làm phẳng bề mặt tấm ván bằng dụng cụ cầm tay",
+    "pack": "day_18"
+  },
+  {
+    "id": 703,
+    "word": "CƯA XẺ",
+    "category": "Thủ công",
+    "hint": "Cắt thân cây lớn thành từng tấm ván gỗ",
+    "pack": "day_18"
+  },
+  {
+    "id": 704,
+    "word": "ĐỤC ĐẼO",
+    "category": "Mỹ nghệ",
+    "hint": "Tạo hình thô ban đầu cho khối gỗ hoặc đá",
+    "pack": "day_18"
+  },
+  {
+    "id": 705,
+    "word": "GIEO MẠ",
+    "category": "Nông nghiệp",
+    "hint": "Rải hạt thóc giống lên luống đất để mọc cây con",
+    "pack": "day_18"
+  },
+  {
+    "id": 706,
+    "word": "CẤY LÚA",
+    "category": "Nông nghiệp",
+    "hint": "Cắm từng khóm mạ non xuống ruộng ngập nước",
+    "pack": "day_18"
+  },
+  {
+    "id": 707,
+    "word": "NHỔ CỎ",
+    "category": "Nông nghiệp",
+    "hint": "Dọn sạch cây dại mọc xen kẽ với cây trồng",
+    "pack": "day_18"
+  },
+  {
+    "id": 708,
+    "word": "BẮT SÂU",
+    "category": "Nông nghiệp",
+    "hint": "Loại bỏ côn trùng gây hại cho lá và quả",
+    "pack": "day_18"
+  },
+  {
+    "id": 709,
+    "word": "TỈA CÀNH",
+    "category": "Nông nghiệp",
+    "hint": "Cắt bỏ nhánh cây thừa để tập trung nuôi quả",
+    "pack": "day_18"
+  },
+  {
+    "id": 710,
+    "word": "CHIẾT CÀNH",
+    "category": "Nông nghiệp",
+    "hint": "Nhân giống cây ăn quả bằng cách bó bầu trên nhánh",
+    "pack": "day_18"
+  },
+  {
+    "id": 711,
+    "word": "GHÉP CÂY",
+    "category": "Nông nghiệp",
+    "hint": "Gắn mầm cây tốt vào gốc cây khỏe để tạo giống mới",
+    "pack": "day_18"
+  },
+  {
+    "id": 712,
+    "word": "Ủ PHÂN",
+    "category": "Nông nghiệp",
+    "hint": "Trộn rơm rạ, chất thải hữu cơ cho hoai mục",
+    "pack": "day_18"
+  },
+  {
+    "id": 713,
+    "word": "ĐÀO AO",
+    "category": "Nông nghiệp",
+    "hint": "Tạo hố lớn chứa nước để nuôi cá, thả tôm",
+    "pack": "day_18"
+  },
+  {
+    "id": 714,
+    "word": "NUÔI ONG",
+    "category": "Nông nghiệp",
+    "hint": "Chăm sóc đàn côn trùng để thu hoạch mật ngọt",
+    "pack": "day_18"
   }
 ]
