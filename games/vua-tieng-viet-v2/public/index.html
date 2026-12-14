@@ -3175,7 +3175,7 @@
       animation: craneFlyAcross 2.4s ease-in-out forwards;
     }
 
-    /* Lớp che bảo vệ Avatar Viewer (Mờ nhẹ + Sọc mảnh + Sticker Trái tim/Hoa nở ở giữa) */
+    /* Lớp che bảo vệ Avatar Viewer (Chỉ làm mờ blur nhẹ nhàng, không che tim/hoa) */
     .avatar-shield {
       position: relative;
       display: inline-flex;
@@ -3188,62 +3188,9 @@
       z-index: 2;
     }
     .avatar-shield > img {
-      filter: blur(2.4px) saturate(1.08) brightness(0.95);
-      transform: scale(1.08);
+      filter: blur(5px) saturate(1.05) brightness(0.96);
+      transform: scale(1.12);
       display: block;
-    }
-    .avatar-shield::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      z-index: 3;
-      pointer-events: none;
-      background:
-        repeating-linear-gradient(
-          135deg,
-          rgba(255, 255, 255, 0.24) 0px,
-          rgba(255, 255, 255, 0.24) 2px,
-          transparent 2px,
-          transparent 6px
-        ),
-        repeating-linear-gradient(
-          0deg,
-          rgba(255, 215, 0, 0.16) 0px,
-          rgba(255, 215, 0, 0.16) 1.5px,
-          transparent 1.5px,
-          transparent 5px
-        );
-    }
-    .avatar-shield::after {
-      content: '💖';
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 4;
-      pointer-events: none;
-      line-height: 1;
-      background: radial-gradient(circle, rgba(255, 192, 203, 0.36) 0%, rgba(255, 255, 255, 0) 68%);
-      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.75));
-    }
-    .avatar-shield.shield-lg::after {
-      content: '🌸💖';
-      font-size: 24px;
-      letter-spacing: -4px;
-    }
-    .avatar-shield.shield-md::after {
-      content: '💖';
-      font-size: 20px;
-    }
-    .avatar-shield.shield-sm::after {
-      content: '🌸';
-      font-size: 14px;
-    }
-    .avatar-shield.shield-xs::after {
-      content: '💖';
-      font-size: 10px;
     }
     .ready-slot .avatar-shield {
       margin-bottom: 4px;

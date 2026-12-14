@@ -470,6 +470,7 @@ let thankScripts = {
   share_thank: [],
   answer_window: [],
   streak_hack_tease: [],
+  round_win: [],
 };
 
 function loadThankScripts() {
@@ -489,6 +490,7 @@ function loadThankScripts() {
     share_thank: [],
     answer_window: [],
     streak_hack_tease: [],
+    round_win: [],
   };
 
   const mergeFromFile = (filePath) => {
@@ -524,7 +526,7 @@ function loadThankScripts() {
 
   thankScripts = merged;
   console.log(
-    `[ThankScripts] Đã nạp kịch bản: follow(${merged.follow_with_letters.length}+${merged.follow_plain.length}), gift(${merged.gift_gratitude.length}), quick(${merged.quick_thank.length}), like(${merged.like_hint.length}), vip(${merged.high_level_greet.length}), idle(${merged.idle_reminder.length}), share(${merged.share_thank.length}), aw(${merged.answer_window.length}), tease(${merged.streak_hack_tease.length})`
+    `[ThankScripts] Đã nạp kịch bản: follow(${merged.follow_with_letters.length}+${merged.follow_plain.length}), gift(${merged.gift_gratitude.length}), quick(${merged.quick_thank.length}), like(${merged.like_hint.length}), vip(${merged.high_level_greet.length}), idle(${merged.idle_reminder.length}), share(${merged.share_thank.length}), aw(${merged.answer_window.length}), tease(${merged.streak_hack_tease.length}), win(${merged.round_win.length})`
   );
   return thankScripts;
 }
@@ -543,7 +545,10 @@ function formatThankScript(template, vars = {}) {
     .replace(/\{winner\}/g, vars.winner ?? '')
     .replace(/\{remainGoal\}/g, vars.remainGoal ?? '')
     .replace(/\{challenger\}/g, vars.challenger ?? '')
-    .replace(/\{streak\}/g, vars.streak ?? '');
+    .replace(/\{streak\}/g, vars.streak ?? '')
+    .replace(/\{points\}/g, vars.points ?? '')
+    .replace(/\{answer\}/g, vars.answer ?? vars.word ?? '')
+    .replace(/\{word\}/g, vars.word ?? vars.answer ?? '');
 }
 
 loadThankScripts();
@@ -2625,7 +2630,17 @@ function finalizeRoundWinners() {
   } else if (top1.streakCount === 2) {
     ttsText = `Tuyệt vời! ${winnerName} về nhất mở chuỗi 2 câu thắng liên tiếp, nhận ${top1.totalPoints} điểm! Đáp án là: ${target}!`;
   } else {
-    ttsText = `Chúc mừng ${winnerName} về nhất nhận ${top1.totalPoints} điểm! Đáp án chính xác là: ${target}!`;
+    const cleanWinner = sanitizeTtsName(winnerName) || winnerName;
+    const winTpl = (thankScripts.round_win && thankScripts.round_win.length > 0)
+      ? pickVariedScript('roundWin', thankScripts.round_win)
+      : `Chúc mừng {winner} về nhất nhận {points} điểm! Đáp án chính xác là: {answer}!`;
+    ttsText = formatThankScript(winTpl, {
+      winner: cleanWinner,
+      name: cleanWinner,
+      points: top1.totalPoints,
+      answer: target,
+      word: target,
+    });
   }
   gameState._usedHackTeaseThisRound = false;
   if (roundCorrectWinners.length > 1) {

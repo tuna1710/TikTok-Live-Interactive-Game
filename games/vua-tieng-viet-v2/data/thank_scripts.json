@@ -219,5 +219,13 @@
     "Á à {winner} ăn thông {streak} câu liên tiếp rồi! Bạn {challenger} nghi {winner} dùng phần mềm hỗ trợ kìa, nhường anh em một câu đi chứ!",
     "Trời ơi {winner} làm chuỗi {streak} trận thắng liên hoàn luôn rồi! Chậm lại một nhịp cho bạn {challenger} và cả phòng thở với nhé!",
     "Thôi xong, {winner} bật chế độ hủy diệt {streak} câu liền rồi! Bạn {challenger} đang đòi kiểm tra máy của {winner} kìa!"
+  ],
+  "round_win": [
+    "Chúc mừng {winner} về nhất nhận {points} điểm! Đáp án chính xác là: {answer}!",
+    "Quá xuất sắc! {winner} đã cán đích đầu tiên và rinh về {points} điểm! Đáp án vòng này là: {answer}!",
+    "Tuyệt vời ông mặt trời! {winner} chốt hạ Top một cực nhanh, bỏ túi {points} điểm! Từ khóa chính xác là: {answer}!",
+    "Gọi tên {winner} ở vị trí số một vòng này với {points} điểm rực rỡ! Đáp án của chúng ta là: {answer}!",
+    "Nhanh như một cơn gió! {winner} về nhất giành trọn {points} điểm! Xin chúc mừng với đáp án: {answer}!",
+    "Chuẩn không cần chỉnh! {winner} mở khóa ngôi đầu và nhận ngay {points} điểm! Đáp án đúng là: {answer}!"
   ]
 }
