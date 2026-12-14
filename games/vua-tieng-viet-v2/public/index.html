@@ -3174,6 +3174,83 @@
       filter: drop-shadow(0 4px 10px rgba(244, 63, 94, 0.7));
       animation: craneFlyAcross 2.4s ease-in-out forwards;
     }
+
+    /* Lớp che bảo vệ Avatar Viewer (Mờ nhẹ + Sọc mảnh + Sticker Trái tim/Hoa nở ở giữa) */
+    .avatar-shield {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      vertical-align: middle;
+      z-index: 2;
+    }
+    .avatar-shield > img {
+      filter: blur(2.4px) saturate(1.08) brightness(0.95);
+      transform: scale(1.08);
+      display: block;
+    }
+    .avatar-shield::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.24) 0px,
+          rgba(255, 255, 255, 0.24) 2px,
+          transparent 2px,
+          transparent 6px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 215, 0, 0.16) 0px,
+          rgba(255, 215, 0, 0.16) 1.5px,
+          transparent 1.5px,
+          transparent 5px
+        );
+    }
+    .avatar-shield::after {
+      content: '💖';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      pointer-events: none;
+      line-height: 1;
+      background: radial-gradient(circle, rgba(255, 192, 203, 0.36) 0%, rgba(255, 255, 255, 0) 68%);
+      filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.75));
+    }
+    .avatar-shield.shield-lg::after {
+      content: '🌸💖';
+      font-size: 24px;
+      letter-spacing: -4px;
+    }
+    .avatar-shield.shield-md::after {
+      content: '💖';
+      font-size: 20px;
+    }
+    .avatar-shield.shield-sm::after {
+      content: '🌸';
+      font-size: 14px;
+    }
+    .avatar-shield.shield-xs::after {
+      content: '💖';
+      font-size: 10px;
+    }
+    .ready-slot .avatar-shield {
+      margin-bottom: 4px;
+    }
+    .ready-slot .ready-slot-avatar {
+      margin-bottom: 0;
+    }
   </style>
 </head>
 <body>
@@ -3200,7 +3277,9 @@
     <!-- Popup Cảm Ơn Follow -->
     <div id="followNoticeCard" class="follow-notice-card">
       <div class="follow-icon-bubble">💖</div>
-      <img id="followUserAvatar" class="follow-user-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%23ec4899'/><circle cx='32' cy='24' r='12' fill='%23fef08a'/><path d='M14 54 C14 42, 50 42, 50 54 Z' fill='%23fef08a'/></svg>" alt="" />
+      <span class="avatar-shield shield-sm">
+        <img id="followUserAvatar" class="follow-user-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%23ec4899'/><circle cx='32' cy='24' r='12' fill='%23fef08a'/><path d='M14 54 C14 42, 50 42, 50 54 Z' fill='%23fef08a'/></svg>" alt="" />
+      </span>
       <div class="follow-content">
         <div class="follow-badge-header">✨ FOLLOWER MỚI ✨</div>
         <div class="follow-username" id="followUserName">Khán Giả</div>
@@ -3211,7 +3290,9 @@
     <!-- Popup Quà Tặng Mở Chữ Cái (Interactive Gift Hint) -->
     <div id="giftHintCard" class="gift-hint-card">
       <div class="gh-avatar-wrap">
-        <img id="ghAvatar" class="gh-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%23f59e0b'/><circle cx='32' cy='24' r='12' fill='%23ffffff'/><path d='M14 54 C14 42, 50 42, 50 54 Z' fill='%23ffffff'/></svg>" alt="" />
+        <span class="avatar-shield shield-md">
+          <img id="ghAvatar" class="gh-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%23f59e0b'/><circle cx='32' cy='24' r='12' fill='%23ffffff'/><path d='M14 54 C14 42, 50 42, 50 54 Z' fill='%23ffffff'/></svg>" alt="" />
+        </span>
         <div class="gh-gift-badge" id="ghGiftBadge">🌹</div>
       </div>
       <div class="gh-info">
@@ -3374,7 +3455,9 @@
 
     <!-- VIP Gift Floating Banner -->
     <div id="vipGiftBanner" class="vip-gift-banner">
-      <img id="vipGiftAvatar" class="vip-gift-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="avatar" />
+      <span class="avatar-shield shield-sm">
+        <img id="vipGiftAvatar" class="vip-gift-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="avatar" />
+      </span>
       <div>
         <div style="font-size:11px;font-weight:900;color:#ffd700;" id="vipGiftDonor">Tên Khán Giả</div>
         <div style="font-size:9.5px;color:#fbcfe8;" id="vipGiftDetails">Đã gửi 1 Hoa Hồng (💎 +1 điểm quà)</div>
@@ -3388,7 +3471,9 @@
         
         <div class="ghs-avatar-area">
           <div class="ghs-avatar-halo"></div>
-          <img id="ghsAvatar" class="ghs-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="Avatar" />
+          <span class="avatar-shield shield-lg">
+            <img id="ghsAvatar" class="ghs-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="Avatar" />
+          </span>
           <div class="ghs-crown" id="ghsCrown">👑</div>
           <div class="ghs-gift-icon-bubble" id="ghsGiftBubble">🌹</div>
         </div>
@@ -3425,7 +3510,9 @@
     <div id="sabotageAlertBanner" class="sabotage-alert-banner">
       <div class="sabotage-badge-top">🔄 ĐẢO NGƯỢC BẢNG XẾP HẠNG 🔄</div>
       <div class="sabotage-user-row">
-        <img id="sabotageAvatar" class="sabotage-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="Avatar" />
+        <span class="avatar-shield shield-md">
+          <img id="sabotageAvatar" class="sabotage-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="Avatar" />
+        </span>
         <div>
           <div id="sabotageUserName" class="sabotage-user-name">Người Đảo Ngược</div>
           <div id="sabotageGiftSub" class="sabotage-gift-sub">🦢 Đã gửi Hạc Giấy</div>
@@ -3486,7 +3573,9 @@
         <div class="milestone-honor-title" id="milestoneTitle">ĐẠI KIỆN TƯỚNG TIẾNG VIỆT</div>
 
         <div class="milestone-avatar-wrap" id="milestoneAvatarWrap">
-          <img id="milestoneAvatar" class="milestone-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="avatar" />
+          <span class="avatar-shield shield-lg">
+            <img id="milestoneAvatar" class="milestone-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="avatar" />
+          </span>
           <div class="milestone-crown-aura">👑</div>
         </div>
 
@@ -3552,7 +3641,9 @@
         <div class="donor-honor-title" id="donorHonorTitle">QUÁN QUÂN TƯƠNG TÁC</div>
 
         <div class="donor-avatar-wrap">
-          <img id="donorHonorAvatar" class="donor-honor-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="avatar" />
+          <span class="avatar-shield shield-lg">
+            <img id="donorHonorAvatar" class="donor-honor-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="avatar" />
+          </span>
           <div class="donor-crown-aura">💖</div>
         </div>
 
@@ -4282,7 +4373,9 @@
         return `
           <div class="donor-item ${frameClass}">
             <span class="rank-medal">${donorBadges[idx]}</span>
-            <img class="donor-avatar ${frameClass}" src="${avtSrc}" onerror="this.src='${fallbackAvt}'" alt="avt" />
+            <span class="avatar-shield shield-xs">
+              <img class="donor-avatar ${frameClass}" src="${avtSrc}" onerror="this.src='${fallbackAvt}'" alt="avt" />
+            </span>
             <span class="donor-name">${u.nickname || u.uniqueId}${tierBadge}${multBadge}</span>
             <span class="donor-diamonds">💎 ${(u.diamonds || 0).toLocaleString('vi-VN')}</span>
           </div>
@@ -5342,7 +5435,9 @@
             const fallbackAvt = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(u.uniqueId || u.nickname || i)}`;
             slotsHtml += `
               <div class="ready-slot filled">
-                <img class="ready-slot-avatar" src="${escapeHtmlSafe(u.avatar || fallbackAvt)}" onerror="this.src='${fallbackAvt}'" alt="avatar" />
+                <span class="avatar-shield shield-sm">
+                  <img class="ready-slot-avatar" src="${escapeHtmlSafe(u.avatar || fallbackAvt)}" onerror="this.src='${fallbackAvt}'" alt="avatar" />
+                </span>
                 <div class="ready-slot-name">✅ ${escapeHtmlSafe(u.nickname)}</div>
               </div>
             `;
