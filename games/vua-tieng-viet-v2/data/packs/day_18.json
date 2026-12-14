@@ -3120,5 +3120,950 @@
     "category": "Trò chơi",
     "hint": "Điều khiển các cầu thủ gỗ gắn trên thanh sắt để ghi bàn.",
     "pack": "day_18"
+  },
+  {
+    "id": 447,
+    "word": "BÀI TIẾT",
+    "category": "Sinh học",
+    "hint": "Quá trình loại bỏ các chất thải độc hại ra khỏi cơ thể",
+    "pack": "day_18"
+  },
+  {
+    "id": 448,
+    "word": "NHIỄM SẮC THỂ",
+    "category": "Sinh học",
+    "hint": "Cấu trúc nằm trong nhân tế bào mang thông tin quy định đặc điểm",
+    "pack": "day_18"
+  },
+  {
+    "id": 449,
+    "word": "ĐỘT BIẾN",
+    "category": "Sinh học",
+    "hint": "Sự thay đổi bất thường trong vật chất của cơ thể sinh vật",
+    "pack": "day_18"
+  },
+  {
+    "id": 450,
+    "word": "SINH SẢN",
+    "category": "Sinh học",
+    "hint": "Quá trình tạo ra thế hệ con cháu để duy trì nòi giống",
+    "pack": "day_18"
+  },
+  {
+    "id": 451,
+    "word": "THỤ PHẤN",
+    "category": "Sinh học",
+    "hint": "Quá trình hạt phấn tiếp xúc với đầu nhụy của bông hoa",
+    "pack": "day_18"
+  },
+  {
+    "id": 452,
+    "word": "NẢY MẦM",
+    "category": "Sinh học",
+    "hint": "Giai đoạn hạt giống bắt đầu phát triển thành cây non",
+    "pack": "day_18"
+  },
+  {
+    "id": 453,
+    "word": "HỆ SINH THÁI",
+    "category": "Sinh học",
+    "hint": "Bao gồm quần xã sinh vật và môi trường sống xung quanh chúng",
+    "pack": "day_18"
+  },
+  {
+    "id": 454,
+    "word": "CHUỖI THỨC ĂN",
+    "category": "Sinh học",
+    "hint": "Mối quan hệ dinh dưỡng giữa các loài sinh vật trong tự nhiên",
+    "pack": "day_18"
+  },
+  {
+    "id": 455,
+    "word": "ĐỘNG VẬT",
+    "category": "Sinh học",
+    "hint": "Nhóm sinh vật có khả năng di chuyển và ăn các sinh vật khác",
+    "pack": "day_18"
+  },
+  {
+    "id": 456,
+    "word": "THỰC VẬT",
+    "category": "Sinh học",
+    "hint": "Nhóm sinh vật có khả năng tự tổng hợp chất hữu cơ nhờ ánh sáng",
+    "pack": "day_18"
+  },
+  {
+    "id": 457,
+    "word": "VI KHUẨN",
+    "category": "Sinh học",
+    "hint": "Sinh vật đơn bào có kích thước siêu nhỏ không có nhân hoàn chỉnh",
+    "pack": "day_18"
+  },
+  {
+    "id": 458,
+    "word": "NẤM MEN",
+    "category": "Sinh học",
+    "hint": "Loại vi sinh vật được dùng phổ biến để làm bánh mì và rượu",
+    "pack": "day_18"
+  },
+  {
+    "id": 459,
+    "word": "BẠCH CẦU",
+    "category": "Sinh học",
+    "hint": "Loại tế bào máu có nhiệm vụ bảo vệ cơ thể chống lại mầm bệnh",
+    "pack": "day_18"
+  },
+  {
+    "id": 460,
+    "word": "HỒNG CẦU",
+    "category": "Sinh học",
+    "hint": "Tế bào máu chứa huyết sắc tố giúp vận chuyển khí oxy",
+    "pack": "day_18"
+  },
+  {
+    "id": 461,
+    "word": "TIỂU CẦU",
+    "category": "Sinh học",
+    "hint": "Thành phần trong máu giúp làm đông máu khi bị thương",
+    "pack": "day_18"
+  },
+  {
+    "id": 462,
+    "word": "HUYẾT TƯƠNG",
+    "category": "Sinh học",
+    "hint": "Phần chất lỏng màu vàng nhạt chiếm hơn nửa thể tích máu",
+    "pack": "day_18"
+  },
+  {
+    "id": 463,
+    "word": "TIM MẠCH",
+    "category": "Sinh học",
+    "hint": "Hệ thống gồm cơ quan bơm máu và các ống dẫn máu",
+    "pack": "day_18"
+  },
+  {
+    "id": 464,
+    "word": "PHẾ NANG",
+    "category": "Sinh học",
+    "hint": "Những túi khí nhỏ li ti nằm ở tận cùng của phổi",
+    "pack": "day_18"
+  },
+  {
+    "id": 465,
+    "word": "KHÍ QUẢN",
+    "category": "Sinh học",
+    "hint": "Ống dẫn khí nối từ thanh quản xuống đến hai lá phổi",
+    "pack": "day_18"
+  },
+  {
+    "id": 466,
+    "word": "THỰC QUẢN",
+    "category": "Sinh học",
+    "hint": "Ống dẫn thức ăn từ họng xuống thẳng dạ dày",
+    "pack": "day_18"
+  },
+  {
+    "id": 467,
+    "word": "RUỘT NON",
+    "category": "Sinh học",
+    "hint": "Đoạn ống tiêu hóa dài nhất nơi hấp thụ chính các chất dinh dưỡng",
+    "pack": "day_18"
+  },
+  {
+    "id": 468,
+    "word": "RUỘT GIÀ",
+    "category": "Sinh học",
+    "hint": "Phần cuối của ống tiêu hóa nơi hấp thụ lại nước và tạo phân",
+    "pack": "day_18"
+  },
+  {
+    "id": 469,
+    "word": "TỦY SỐNG",
+    "category": "Sinh học",
+    "hint": "Phần thần kinh trung ương nằm bên trong ống xương ở lưng",
+    "pack": "day_18"
+  },
+  {
+    "id": 470,
+    "word": "NÃO BỘ",
+    "category": "Sinh học",
+    "hint": "Cơ quan trung ương điều khiển mọi giác quan và nhận thức",
+    "pack": "day_18"
+  },
+  {
+    "id": 471,
+    "word": "VÕNG MẠC",
+    "category": "Sinh học",
+    "hint": "Lớp màng nhạy cảm với ánh sáng nằm ở đáy mắt",
+    "pack": "day_18"
+  },
+  {
+    "id": 472,
+    "word": "MÀNG NHĨ",
+    "category": "Sinh học",
+    "hint": "Lớp màng mỏng trong tai rung lên khi có sóng âm thanh truyền tới",
+    "pack": "day_18"
+  },
+  {
+    "id": 473,
+    "word": "TUYẾN YÊN",
+    "category": "Sinh học",
+    "hint": "Tuyến nội tiết nhỏ nằm ở đáy não được ví như nhạc trưởng",
+    "pack": "day_18"
+  },
+  {
+    "id": 474,
+    "word": "TUYẾN GIÁP",
+    "category": "Sinh học",
+    "hint": "Tuyến nội tiết nằm ở vùng cổ giúp điều hòa trao đổi chất",
+    "pack": "day_18"
+  },
+  {
+    "id": 475,
+    "word": "KHÁNG THỂ",
+    "category": "Sinh học",
+    "hint": "Chất do hệ miễn dịch tạo ra để tiêu diệt vi rút và vi khuẩn",
+    "pack": "day_18"
+  },
+  {
+    "id": 476,
+    "word": "MIỄN DỊCH",
+    "category": "Sinh học",
+    "hint": "Khả năng tự bảo vệ của cơ thể trước các tác nhân gây bệnh",
+    "pack": "day_18"
+  },
+  {
+    "id": 477,
+    "word": "KÝ SINH",
+    "category": "Sinh học",
+    "hint": "Mối quan hệ một loài sống bám và lấy chất dinh dưỡng từ loài khác",
+    "pack": "day_18"
+  },
+  {
+    "id": 478,
+    "word": "CỘNG SINH",
+    "category": "Sinh học",
+    "hint": "Mối quan hệ hợp tác đôi bên cùng có lợi giữa hai loài sinh vật",
+    "pack": "day_18"
+  },
+  {
+    "id": 479,
+    "word": "THỤ TINH",
+    "category": "Sinh học",
+    "hint": "Sự kết hợp giữa tế bào sinh dục đực và cái tạo thành hợp tử",
+    "pack": "day_18"
+  },
+  {
+    "id": 480,
+    "word": "HỢP TỬ",
+    "category": "Sinh học",
+    "hint": "Tế bào đầu tiên được hình thành sau quá trình kết hợp giao tử",
+    "pack": "day_18"
+  },
+  {
+    "id": 481,
+    "word": "PHÔI THAI",
+    "category": "Sinh học",
+    "hint": "Giai đoạn phát triển sớm của sinh vật trước khi được sinh ra",
+    "pack": "day_18"
+  },
+  {
+    "id": 482,
+    "word": "ĐỘNG MẠCH",
+    "category": "Sinh học",
+    "hint": "Mạch máu có chức năng dẫn máu đi từ tim đến các cơ quan",
+    "pack": "day_18"
+  },
+  {
+    "id": 483,
+    "word": "TĨNH MẠCH",
+    "category": "Sinh học",
+    "hint": "Mạch máu có chức năng đưa máu từ các cơ quan trở về tim",
+    "pack": "day_18"
+  },
+  {
+    "id": 484,
+    "word": "MAO MẠCH",
+    "category": "Sinh học",
+    "hint": "Hệ thống mạch máu nhỏ nhất nơi diễn ra trao đổi chất",
+    "pack": "day_18"
+  },
+  {
+    "id": 485,
+    "word": "LỤC LẠP",
+    "category": "Sinh học",
+    "hint": "Bào quan chứa chất diệp lục giúp lá cây có màu xanh",
+    "pack": "day_18"
+  },
+  {
+    "id": 486,
+    "word": "RỄ CỌC",
+    "category": "Sinh học",
+    "hint": "Loại rễ gồm một rễ chính đâm sâu và nhiều rễ con mọc xung quanh",
+    "pack": "day_18"
+  },
+  {
+    "id": 487,
+    "word": "NHÂN SƠ",
+    "category": "Sinh học",
+    "hint": "Loại tế bào chưa có màng nhân hoàn chỉnh như ở vi khuẩn",
+    "pack": "day_18"
+  },
+  {
+    "id": 488,
+    "word": "NHÂN THỰC",
+    "category": "Sinh học",
+    "hint": "Loại tế bào có nhân hoàn chỉnh được bao bọc bởi màng nhân",
+    "pack": "day_18"
+  },
+  {
+    "id": 489,
+    "word": "MÀNG SINH CHẤT",
+    "category": "Sinh học",
+    "hint": "Lớp vỏ mỏng bao bọc bên ngoài giúp kiểm soát chất ra vào tế bào",
+    "pack": "day_18"
+  },
+  {
+    "id": 490,
+    "word": "TẾ BÀO CHẤT",
+    "category": "Sinh học",
+    "hint": "Phần dịch lỏng nằm giữa màng ngoài và nhân của tế bào",
+    "pack": "day_18"
+  },
+  {
+    "id": 491,
+    "word": "TY THỂ",
+    "category": "Sinh học",
+    "hint": "Bào quan được ví như nhà máy sản xuất năng lượng cho tế bào",
+    "pack": "day_18"
+  },
+  {
+    "id": 492,
+    "word": "KHÔNG BÀO",
+    "category": "Sinh học",
+    "hint": "Túi chứa nước và chất dự trữ lớn thường thấy ở tế bào thực vật",
+    "pack": "day_18"
+  },
+  {
+    "id": 493,
+    "word": "THÀNH TẾ BÀO",
+    "category": "Sinh học",
+    "hint": "Lớp vỏ cứng cáp bao bọc bên ngoài giúp định hình tế bào thực vật",
+    "pack": "day_18"
+  },
+  {
+    "id": 494,
+    "word": "PHÂN BÀO",
+    "category": "Sinh học",
+    "hint": "Quá trình một tế bào mẹ chia tách thành các tế bào con mới",
+    "pack": "day_18"
+  },
+  {
+    "id": 495,
+    "word": "NGUYÊN PHÂN",
+    "category": "Sinh học",
+    "hint": "Hình thức phân chia tế bào giúp cơ thể lớn lên và thay thế tế bào cũ",
+    "pack": "day_18"
+  },
+  {
+    "id": 496,
+    "word": "GIẢM PHÂN",
+    "category": "Sinh học",
+    "hint": "Quá trình phân chia tế bào tạo ra các giao tử có bộ gen giảm một nửa",
+    "pack": "day_18"
+  },
+  {
+    "id": 497,
+    "word": "GIAO TỬ",
+    "category": "Sinh học",
+    "hint": "Tế bào sinh dục đực hoặc cái tham gia vào quá trình tạo hợp tử",
+    "pack": "day_18"
+  },
+  {
+    "id": 498,
+    "word": "AXIT AMIN",
+    "category": "Sinh học",
+    "hint": "Đơn vị nhỏ nhất cấu tạo nên các chuỗi phân tử chất đạm",
+    "pack": "day_18"
+  },
+  {
+    "id": 499,
+    "word": "TINH BỘT",
+    "category": "Sinh học",
+    "hint": "Chất đường bột dự trữ phổ biến trong các loại củ và hạt thực vật",
+    "pack": "day_18"
+  },
+  {
+    "id": 500,
+    "word": "ĐƯỜNG ĐƠN",
+    "category": "Sinh học",
+    "hint": "Loại đường có cấu trúc đơn giản nhất cung cấp năng lượng nhanh",
+    "pack": "day_18"
+  },
+  {
+    "id": 501,
+    "word": "TRAO ĐỔI CHẤT",
+    "category": "Sinh học",
+    "hint": "Quá trình cơ thể thu nhận vật chất từ môi trường và biến đổi chúng",
+    "pack": "day_18"
+  },
+  {
+    "id": 502,
+    "word": "CHUYỂN HÓA",
+    "category": "Sinh học",
+    "hint": "Sự biến đổi các chất và năng lượng diễn ra bên trong tế bào",
+    "pack": "day_18"
+  },
+  {
+    "id": 503,
+    "word": "CẢM ỨNG",
+    "category": "Sinh học",
+    "hint": "Khả năng sinh vật tiếp nhận và phản ứng lại kích thích từ môi trường",
+    "pack": "day_18"
+  },
+  {
+    "id": 504,
+    "word": "HƯỚNG SÁNG",
+    "category": "Sinh học",
+    "hint": "Hiện tượng thân cây tự động vươn về phía có nguồn ánh sáng",
+    "pack": "day_18"
+  },
+  {
+    "id": 505,
+    "word": "HƯỚNG NƯỚC",
+    "category": "Sinh học",
+    "hint": "Hiện tượng rễ cây mọc hướng về nơi có độ ẩm cao trong đất",
+    "pack": "day_18"
+  },
+  {
+    "id": 506,
+    "word": "SINH TRƯỞNG",
+    "category": "Sinh học",
+    "hint": "Sự tăng lên về kích thước và khối lượng của cơ thể sinh vật",
+    "pack": "day_18"
+  },
+  {
+    "id": 507,
+    "word": "BIẾN THÁI",
+    "category": "Sinh học",
+    "hint": "Sự thay đổi hình dạng hoàn toàn từ ấu trùng sang con trưởng thành",
+    "pack": "day_18"
+  },
+  {
+    "id": 508,
+    "word": "LỘT XÁC",
+    "category": "Sinh học",
+    "hint": "Quá trình động vật bỏ đi lớp vỏ cũ để cơ thể lớn lên",
+    "pack": "day_18"
+  },
+  {
+    "id": 509,
+    "word": "NGỦ ĐÔNG",
+    "category": "Sinh học",
+    "hint": "Trạng thái giảm hoạt động để tiết kiệm năng lượng vào mùa lạnh",
+    "pack": "day_18"
+  },
+  {
+    "id": 510,
+    "word": "DI CƯ",
+    "category": "Sinh học",
+    "hint": "Hành vi bầy đàn di chuyển theo mùa để tìm thức ăn hoặc sinh sản",
+    "pack": "day_18"
+  },
+  {
+    "id": 511,
+    "word": "NGỤY TRANG",
+    "category": "Sinh học",
+    "hint": "Khả năng đổi màu hoặc hình dáng giống môi trường để trốn kẻ thù",
+    "pack": "day_18"
+  },
+  {
+    "id": 512,
+    "word": "BẮT MỒI",
+    "category": "Sinh học",
+    "hint": "Hành vi săn tìm và tiêu diệt sinh vật khác để làm thức ăn",
+    "pack": "day_18"
+  },
+  {
+    "id": 513,
+    "word": "QUẦN THỂ",
+    "category": "Sinh học",
+    "hint": "Tập hợp các cá thể cùng loài sống chung trong một khu vực nhất định",
+    "pack": "day_18"
+  },
+  {
+    "id": 514,
+    "word": "QUẦN XÃ",
+    "category": "Sinh học",
+    "hint": "Tập hợp nhiều quần thể sinh vật khác loài cùng sống trong một vùng",
+    "pack": "day_18"
+  },
+  {
+    "id": 515,
+    "word": "SINH QUYỂN",
+    "category": "Sinh học",
+    "hint": "Toàn bộ lớp vỏ Trái Đất nơi có sự sống tồn tại và phát triển",
+    "pack": "day_18"
+  },
+  {
+    "id": 516,
+    "word": "MÔI TRƯỜNG",
+    "category": "Sinh học",
+    "hint": "Không gian bao quanh nơi sinh vật sinh sống và chịu tác động trực tiếp",
+    "pack": "day_18"
+  },
+  {
+    "id": 517,
+    "word": "NHÂN TỐ",
+    "category": "Sinh học",
+    "hint": "Các yếu tố vô sinh hoặc hữu sinh tác động lên đời sống sinh vật",
+    "pack": "day_18"
+  },
+  {
+    "id": 518,
+    "word": "ỨC CHẾ",
+    "category": "Sinh học",
+    "hint": "Hiện tượng một loài tiết chất làm kìm hãm sự phát triển của loài khác",
+    "pack": "day_18"
+  },
+  {
+    "id": 519,
+    "word": "TUYỆT CHỦNG",
+    "category": "Sinh học",
+    "hint": "Tình trạng một loài sinh vật biến mất hoàn toàn khỏi Trái Đất",
+    "pack": "day_18"
+  },
+  {
+    "id": 520,
+    "word": "BẢO TỒN",
+    "category": "Sinh học",
+    "hint": "Hoạt động giữ gìn và bảo vệ các loài sinh vật quý hiếm khỏi nguy cơ mất đi",
+    "pack": "day_18"
+  },
+  {
+    "id": 521,
+    "word": "PHỤC HỒI",
+    "category": "Sinh học",
+    "hint": "Quá trình tái tạo lại hệ sinh thái tự nhiên sau khi bị tàn phá",
+    "pack": "day_18"
+  },
+  {
+    "id": 522,
+    "word": "CÂN BẰNG",
+    "category": "Sinh học",
+    "hint": "Trạng thái ổn định về số lượng cá thể các loài trong tự nhiên",
+    "pack": "day_18"
+  },
+  {
+    "id": 523,
+    "word": "QUẢ TIM",
+    "category": "Sinh học",
+    "hint": "Cơ quan co bóp bơm máu đi khắp cơ thể",
+    "pack": "day_18"
+  },
+  {
+    "id": 524,
+    "word": "MẮT CÁ",
+    "category": "Sinh học",
+    "hint": "Phần xương nhô ra ở hai bên cổ chân",
+    "pack": "day_18"
+  },
+  {
+    "id": 525,
+    "word": "LÔNG MI",
+    "category": "Sinh học",
+    "hint": "Hàng lông mọc ở bờ mắt giúp cản bụi",
+    "pack": "day_18"
+  },
+  {
+    "id": 526,
+    "word": "RĂNG HÀM",
+    "category": "Sinh học",
+    "hint": "Loại răng to nằm phía trong dùng để nhai nghiền",
+    "pack": "day_18"
+  },
+  {
+    "id": 527,
+    "word": "RĂNG CỬA",
+    "category": "Sinh học",
+    "hint": "Loại răng dẹt nằm phía trước dùng để cắn",
+    "pack": "day_18"
+  },
+  {
+    "id": 528,
+    "word": "NƯỚC BỌT",
+    "category": "Sinh học",
+    "hint": "Chất lỏng tiết ra trong miệng giúp làm ẩm thức ăn",
+    "pack": "day_18"
+  },
+  {
+    "id": 529,
+    "word": "MỒ HÔI",
+    "category": "Sinh học",
+    "hint": "Chất lỏng tiết ra qua da khi trời nóng",
+    "pack": "day_18"
+  },
+  {
+    "id": 530,
+    "word": "NƯỚC MẮT",
+    "category": "Sinh học",
+    "hint": "Chất lỏng chảy ra từ mắt khi khóc hoặc cay",
+    "pack": "day_18"
+  },
+  {
+    "id": 531,
+    "word": "SỤN KHỚP",
+    "category": "Sinh học",
+    "hint": "Lớp mô trơn bọc đầu xương giúp cử động dễ dàng",
+    "pack": "day_18"
+  },
+  {
+    "id": 532,
+    "word": "DÂY CHẰNG",
+    "category": "Sinh học",
+    "hint": "Dải mô dai nối liền các đầu xương với nhau",
+    "pack": "day_18"
+  },
+  {
+    "id": 533,
+    "word": "DA ĐẦU",
+    "category": "Sinh học",
+    "hint": "Lớp mô bao phủ phần trên đầu nơi tóc mọc",
+    "pack": "day_18"
+  },
+  {
+    "id": 534,
+    "word": "MÓNG TAY",
+    "category": "Sinh học",
+    "hint": "Lớp sừng cứng mọc ở đầu các ngón tay",
+    "pack": "day_18"
+  },
+  {
+    "id": 535,
+    "word": "VÂY CÁ",
+    "category": "Sinh học",
+    "hint": "Bộ phận giúp loài cá giữ thăng bằng và bơi lội",
+    "pack": "day_18"
+  },
+  {
+    "id": 536,
+    "word": "MANG CÁ",
+    "category": "Sinh học",
+    "hint": "Cơ quan giúp các loài cá hô hấp dưới nước",
+    "pack": "day_18"
+  },
+  {
+    "id": 537,
+    "word": "BONG BÓNG",
+    "category": "Sinh học",
+    "hint": "Túi khí giúp cá chìm hoặc nổi trong nước",
+    "pack": "day_18"
+  },
+  {
+    "id": 538,
+    "word": "VỎ ỐC",
+    "category": "Sinh học",
+    "hint": "Lớp áo cứng xoắn tròn bảo vệ thân mềm bên trong",
+    "pack": "day_18"
+  },
+  {
+    "id": 539,
+    "word": "MAI RÙA",
+    "category": "Sinh học",
+    "hint": "Lớp giáp cứng trên lưng giúp loài bò sát tự vệ",
+    "pack": "day_18"
+  },
+  {
+    "id": 540,
+    "word": "VÒI VOI",
+    "category": "Sinh học",
+    "hint": "Chiếc mũi dài linh hoạt dùng để hút nước",
+    "pack": "day_18"
+  },
+  {
+    "id": 541,
+    "word": "NGÀ VOI",
+    "category": "Sinh học",
+    "hint": "Hai chiếc răng nanh dài trắng muốt rất quý giá",
+    "pack": "day_18"
+  },
+  {
+    "id": 542,
+    "word": "SỪNG HƯƠU",
+    "category": "Sinh học",
+    "hint": "Bộ phận phân nhánh mọc trên đầu con đực",
+    "pack": "day_18"
+  },
+  {
+    "id": 543,
+    "word": "ĐUÔI CÔNG",
+    "category": "Sinh học",
+    "hint": "Bộ lông sặc sỡ xòe rộng như chiếc quạt",
+    "pack": "day_18"
+  },
+  {
+    "id": 544,
+    "word": "CÁNH CHIM",
+    "category": "Sinh học",
+    "hint": "Bộ phận giúp các loài lông vũ bay lượn trên trời",
+    "pack": "day_18"
+  },
+  {
+    "id": 545,
+    "word": "MỎ CHIM",
+    "category": "Sinh học",
+    "hint": "Bộ phận cứng nhô ra ở đầu để mổ thức ăn",
+    "pack": "day_18"
+  },
+  {
+    "id": 546,
+    "word": "TỔ ONG",
+    "category": "Sinh học",
+    "hint": "Nơi côn trùng xây dựng bằng sáp để chứa mật",
+    "pack": "day_18"
+  },
+  {
+    "id": 547,
+    "word": "KÉN TẰM",
+    "category": "Sinh học",
+    "hint": "Lớp vỏ tơ bao bọc ấu trùng trước khi hóa bướm",
+    "pack": "day_18"
+  },
+  {
+    "id": 548,
+    "word": "CHỒI NON",
+    "category": "Sinh học",
+    "hint": "Phần mầm mới nhú ra từ thân hoặc cành cây",
+    "pack": "day_18"
+  },
+  {
+    "id": 549,
+    "word": "NHỰA CÂY",
+    "category": "Sinh học",
+    "hint": "Chất lỏng chảy ra từ thân gỗ khi bị cắt",
+    "pack": "day_18"
+  },
+  {
+    "id": 550,
+    "word": "VỎ CÂY",
+    "category": "Sinh học",
+    "hint": "Lớp ngoài cùng bao bọc và bảo vệ thân gỗ",
+    "pack": "day_18"
+  },
+  {
+    "id": 551,
+    "word": "TÁN LÁ",
+    "category": "Sinh học",
+    "hint": "Phần cành và lá xòe rộng ở phía trên cây",
+    "pack": "day_18"
+  },
+  {
+    "id": 552,
+    "word": "RỄ PHỤ",
+    "category": "Sinh học",
+    "hint": "Loại rễ mọc ra từ thân hoặc cành cây",
+    "pack": "day_18"
+  },
+  {
+    "id": 553,
+    "word": "SAN HÔ",
+    "category": "Sinh học",
+    "hint": "Loài sinh vật biển tạo thành rạn đá nhiều màu",
+    "pack": "day_18"
+  },
+  {
+    "id": 554,
+    "word": "TẢO BIỂN",
+    "category": "Sinh học",
+    "hint": "Loài sinh vật sống dưới đại dương giàu chất dinh dưỡng",
+    "pack": "day_18"
+  },
+  {
+    "id": 555,
+    "word": "CHỌN LỌC",
+    "category": "Sinh học",
+    "hint": "Quá trình giữ lại những cá thể thích nghi tốt nhất với tự nhiên",
+    "pack": "day_18"
+  },
+  {
+    "id": 556,
+    "word": "BIẾN DỊ",
+    "category": "Sinh học",
+    "hint": "Sự sai khác về đặc điểm giữa các cá thể cùng một loài",
+    "pack": "day_18"
+  },
+  {
+    "id": 557,
+    "word": "TÍNH TRẠNG",
+    "category": "Sinh học",
+    "hint": "Đặc điểm về hình thái hoặc sinh lý của một sinh vật",
+    "pack": "day_18"
+  },
+  {
+    "id": 558,
+    "word": "TRỘI LẶN",
+    "category": "Sinh học",
+    "hint": "Hai trạng thái biểu hiện đối lập của một cặp gen",
+    "pack": "day_18"
+  },
+  {
+    "id": 559,
+    "word": "THOÁT HƠI NƯỚC",
+    "category": "Sinh học",
+    "hint": "Quá trình cây xanh giải phóng nước dạng khí qua bề mặt lá",
+    "pack": "day_18"
+  },
+  {
+    "id": 560,
+    "word": "KHÍ KHỔNG",
+    "category": "Sinh học",
+    "hint": "Lỗ nhỏ trên bề mặt lá giúp cây thực hiện trao đổi khí",
+    "pack": "day_18"
+  },
+  {
+    "id": 561,
+    "word": "MẠCH GỖ",
+    "category": "Sinh học",
+    "hint": "Ống dẫn nước và muối khoáng từ rễ lên thân và lá",
+    "pack": "day_18"
+  },
+  {
+    "id": 562,
+    "word": "MẠCH RÂY",
+    "category": "Sinh học",
+    "hint": "Ống dẫn chất hữu cơ từ lá đến các bộ phận khác của cây",
+    "pack": "day_18"
+  },
+  {
+    "id": 563,
+    "word": "RỄ CHÙM",
+    "category": "Sinh học",
+    "hint": "Loại rễ mọc tỏa ra từ gốc như ở cây lúa, cây hành",
+    "pack": "day_18"
+  },
+  {
+    "id": 564,
+    "word": "THÂN BÒ",
+    "category": "Sinh học",
+    "hint": "Loại thân mọc lan sát trên mặt đất như cây rau má",
+    "pack": "day_18"
+  },
+  {
+    "id": 565,
+    "word": "HỆ TIÊU HÓA",
+    "category": "Sinh học",
+    "hint": "Hệ cơ quan giúp biến đổi thức ăn thành chất dinh dưỡng",
+    "pack": "day_18"
+  },
+  {
+    "id": 566,
+    "word": "HỆ TUẦN HOÀN",
+    "category": "Sinh học",
+    "hint": "Hệ cơ quan làm nhiệm vụ vận chuyển máu đi khắp cơ thể",
+    "pack": "day_18"
+  },
+  {
+    "id": 567,
+    "word": "HỆ THẦN KINH",
+    "category": "Sinh học",
+    "hint": "Hệ cơ quan điều khiển mọi hoạt động của cơ thể sống",
+    "pack": "day_18"
+  },
+  {
+    "id": 568,
+    "word": "HỆ BÀI TIẾT",
+    "category": "Sinh học",
+    "hint": "Hệ cơ quan lọc và thải các chất cặn bã ra ngoài",
+    "pack": "day_18"
+  },
+  {
+    "id": 569,
+    "word": "QUẢ THẬN",
+    "category": "Sinh học",
+    "hint": "Cơ quan hình hạt đậu có chức năng lọc máu tạo nước tiểu",
+    "pack": "day_18"
+  },
+  {
+    "id": 570,
+    "word": "ĐẠI NÃO",
+    "category": "Sinh học",
+    "hint": "Phần lớn nhất của bộ não điều khiển tư duy và ý thức",
+    "pack": "day_18"
+  },
+  {
+    "id": 571,
+    "word": "PHẢN XẠ",
+    "category": "Sinh học",
+    "hint": "Phản ứng tự động của cơ thể trước kích thích từ bên ngoài",
+    "pack": "day_18"
+  },
+  {
+    "id": 572,
+    "word": "THỊ GIÁC",
+    "category": "Sinh học",
+    "hint": "Giác quan giúp con người và động vật nhìn thấy mọi vật",
+    "pack": "day_18"
+  },
+  {
+    "id": 573,
+    "word": "THÍNH GIÁC",
+    "category": "Sinh học",
+    "hint": "Giác quan giúp cơ thể cảm nhận âm thanh qua đôi tai",
+    "pack": "day_18"
+  },
+  {
+    "id": 574,
+    "word": "KHỨU GIÁC",
+    "category": "Sinh học",
+    "hint": "Giác quan giúp nhận biết các loại mùi hương qua mũi",
+    "pack": "day_18"
+  },
+  {
+    "id": 575,
+    "word": "VỊ GIÁC",
+    "category": "Sinh học",
+    "hint": "Giác quan giúp lưỡi phân biệt vị chua, cay, mặn, ngọt",
+    "pack": "day_18"
+  },
+  {
+    "id": 576,
+    "word": "XÚC GIÁC",
+    "category": "Sinh học",
+    "hint": "Giác quan giúp cảm nhận nóng, lạnh, đau qua bề mặt da",
+    "pack": "day_18"
+  },
+  {
+    "id": 577,
+    "word": "NẤM MỐC",
+    "category": "Sinh học",
+    "hint": "Loại nấm thường mọc trên thức ăn ôi thiu hoặc nơi ẩm ướt",
+    "pack": "day_18"
+  },
+  {
+    "id": 578,
+    "word": "ĐỊA Y",
+    "category": "Sinh học",
+    "hint": "Sinh vật đặc biệt hình thành từ sự kết hợp giữa nấm và tảo",
+    "pack": "day_18"
+  },
+  {
+    "id": 579,
+    "word": "LƯỚI THỨC ĂN",
+    "category": "Sinh học",
+    "hint": "Tập hợp nhiều chuỗi dinh dưỡng có các mắt xích chung",
+    "pack": "day_18"
+  },
+  {
+    "id": 580,
+    "word": "ĐƠN BÀO",
+    "category": "Sinh học",
+    "hint": "Sinh vật có cơ thể chỉ cấu tạo từ một tế bào duy nhất",
+    "pack": "day_18"
+  },
+  {
+    "id": 581,
+    "word": "ĐA BÀO",
+    "category": "Sinh học",
+    "hint": "Sinh vật có cơ thể được cấu tạo từ rất nhiều tế bào",
+    "pack": "day_18"
   }
 ]
