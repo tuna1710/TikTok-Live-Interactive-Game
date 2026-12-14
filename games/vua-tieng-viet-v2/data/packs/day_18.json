@@ -4065,5 +4065,621 @@
     "category": "Sinh học",
     "hint": "Sinh vật có cơ thể được cấu tạo từ rất nhiều tế bào",
     "pack": "day_18"
+  },
+  {
+    "id": 582,
+    "word": "KHÚC XẠ",
+    "category": "Vật lý",
+    "hint": "Hiện tượng tia sáng bị bẻ cong khi đi qua hai môi trường",
+    "pack": "day_18"
+  },
+  {
+    "id": 583,
+    "word": "TÁN SẮC",
+    "category": "Vật lý",
+    "hint": "Hiện tượng chùm sáng trắng tách thành nhiều màu khi qua lăng kính",
+    "pack": "day_18"
+  },
+  {
+    "id": 584,
+    "word": "LĂNG KÍNH",
+    "category": "Vật lý",
+    "hint": "Khối chất trong suốt hình tam giác dùng để tách màu ánh sáng",
+    "pack": "day_18"
+  },
+  {
+    "id": 585,
+    "word": "THẤU KÍNH",
+    "category": "Vật lý",
+    "hint": "Dụng cụ quang học làm bằng thủy tinh dùng để hội tụ sáng",
+    "pack": "day_18"
+  },
+  {
+    "id": 586,
+    "word": "GƯƠNG CẦU",
+    "category": "Vật lý",
+    "hint": "Loại gương có bề mặt phản xạ là một phần của hình tròn",
+    "pack": "day_18"
+  },
+  {
+    "id": 587,
+    "word": "TIÊU CỰ",
+    "category": "Vật lý",
+    "hint": "Khoảng cách từ quang tâm đến điểm hội tụ của thấu kính",
+    "pack": "day_18"
+  },
+  {
+    "id": 588,
+    "word": "QUANG HỌC",
+    "category": "Vật lý",
+    "hint": "Ngành vật lý nghiên cứu về bản chất và tính chất ánh sáng",
+    "pack": "day_18"
+  },
+  {
+    "id": 589,
+    "word": "HỒNG NGOẠI",
+    "category": "Vật lý",
+    "hint": "Bức xạ không nhìn thấy có tác dụng nhiệt rất mạnh",
+    "pack": "day_18"
+  },
+  {
+    "id": 590,
+    "word": "TỬ NGOẠI",
+    "category": "Vật lý",
+    "hint": "Tia có bước sóng ngắn gây ra hiện tượng cháy nắng da",
+    "pack": "day_18"
+  },
+  {
+    "id": 591,
+    "word": "TIA X",
+    "category": "Vật lý",
+    "hint": "Bức xạ dùng để chụp chiếu xương trong y học hiện đại",
+    "pack": "day_18"
+  },
+  {
+    "id": 592,
+    "word": "GIAO THOA",
+    "category": "Vật lý",
+    "hint": "Hiện tượng hai sóng gặp nhau tạo nên các vân sáng tối",
+    "pack": "day_18"
+  },
+  {
+    "id": 593,
+    "word": "NHIỄU XẠ",
+    "category": "Vật lý",
+    "hint": "Hiện tượng sóng bị lệch hướng khi đi qua khe hẹp",
+    "pack": "day_18"
+  },
+  {
+    "id": 594,
+    "word": "CỘNG HƯỞNG",
+    "category": "Vật lý",
+    "hint": "Hiện tượng biên độ dao động tăng vọt khi trùng tần số",
+    "pack": "day_18"
+  },
+  {
+    "id": 595,
+    "word": "DAO ĐỘNG",
+    "category": "Vật lý",
+    "hint": "Chuyển động qua lại quanh một vị trí cân bằng xác định",
+    "pack": "day_18"
+  },
+  {
+    "id": 596,
+    "word": "CON LẮC",
+    "category": "Vật lý",
+    "hint": "Vật nặng treo vào sợi dây đung đưa qua lại đều đặn",
+    "pack": "day_18"
+  },
+  {
+    "id": 597,
+    "word": "CHU KỲ",
+    "category": "Vật lý",
+    "hint": "Khoảng thời gian để vật thực hiện xong một vòng chuyển động",
+    "pack": "day_18"
+  },
+  {
+    "id": 598,
+    "word": "TẦN SỐ",
+    "category": "Vật lý",
+    "hint": "Số lần dao động mà vật thực hiện được trong một giây",
+    "pack": "day_18"
+  },
+  {
+    "id": 599,
+    "word": "BIÊN ĐỘ",
+    "category": "Vật lý",
+    "hint": "Độ lệch lớn nhất của vật so với vị trí cân bằng",
+    "pack": "day_18"
+  },
+  {
+    "id": 600,
+    "word": "SÓNG ÂM",
+    "category": "Vật lý",
+    "hint": "Dao động lan truyền trong môi trường giúp tai người nghe thấy",
+    "pack": "day_18"
+  },
+  {
+    "id": 601,
+    "word": "HẠ ÂM",
+    "category": "Vật lý",
+    "hint": "Âm thanh có tần số quá thấp dưới ngưỡng nghe của người",
+    "pack": "day_18"
+  },
+  {
+    "id": 602,
+    "word": "ĐỘ CAO",
+    "category": "Vật lý",
+    "hint": "Đặc trưng của âm thanh phụ thuộc vào tần số dao động",
+    "pack": "day_18"
+  },
+  {
+    "id": 603,
+    "word": "ÂM SẮC",
+    "category": "Vật lý",
+    "hint": "Đặc trưng giúp ta phân biệt giọng nói của từng người khác nhau",
+    "pack": "day_18"
+  },
+  {
+    "id": 604,
+    "word": "TIẾNG VANG",
+    "category": "Vật lý",
+    "hint": "Âm thanh phản xạ lại nghe được sau âm thanh phát ra",
+    "pack": "day_18"
+  },
+  {
+    "id": 605,
+    "word": "ĐIỆN TÍCH",
+    "category": "Vật lý",
+    "hint": "Tính chất cơ bản của hạt gây ra lực hút hoặc đẩy",
+    "pack": "day_18"
+  },
+  {
+    "id": 606,
+    "word": "ĐIỆN TRƯỜNG",
+    "category": "Vật lý",
+    "hint": "Môi trường xung quanh vật mang điện tác dụng lực lên vật khác",
+    "pack": "day_18"
+  },
+  {
+    "id": 607,
+    "word": "HIỆU ĐIỆN THẾ",
+    "category": "Vật lý",
+    "hint": "Đại lượng đặc trưng cho khả năng sinh công giữa hai điểm mạch",
+    "pack": "day_18"
+  },
+  {
+    "id": 608,
+    "word": "CƯỜNG ĐỘ",
+    "category": "Vật lý",
+    "hint": "Đại lượng đo độ mạnh yếu của dòng điện chạy qua dây dẫn",
+    "pack": "day_18"
+  },
+  {
+    "id": 609,
+    "word": "ĐIỆN TRỞ",
+    "category": "Vật lý",
+    "hint": "Đại lượng đặc trưng cho tính cản trở dòng điện của vật dẫn",
+    "pack": "day_18"
+  },
+  {
+    "id": 610,
+    "word": "ĐOẢN MẠCH",
+    "category": "Vật lý",
+    "hint": "Hiện tượng dòng điện tăng cao đột ngột do nối tắt hai cực",
+    "pack": "day_18"
+  },
+  {
+    "id": 611,
+    "word": "TỤ ĐIỆN",
+    "category": "Vật lý",
+    "hint": "Linh kiện điện tử dùng để tích trữ và phóng điện tích",
+    "pack": "day_18"
+  },
+  {
+    "id": 612,
+    "word": "CẢM ỨNG TỪ",
+    "category": "Vật lý",
+    "hint": "Đại lượng đặc trưng cho độ mạnh yếu của từ trường tại điểm",
+    "pack": "day_18"
+  },
+  {
+    "id": 613,
+    "word": "MÁY BIẾN ÁP",
+    "category": "Vật lý",
+    "hint": "Thiết bị dùng để thay đổi điện áp của dòng điện xoay chiều",
+    "pack": "day_18"
+  },
+  {
+    "id": 614,
+    "word": "ĐỘNG CƠ",
+    "category": "Vật lý",
+    "hint": "Thiết bị chuyển hóa điện năng thành cơ năng để quay máy",
+    "pack": "day_18"
+  },
+  {
+    "id": 615,
+    "word": "NHIỆT LƯỢNG",
+    "category": "Vật lý",
+    "hint": "Phần nhiệt năng mà vật nhận thêm hoặc mất đi khi truyền",
+    "pack": "day_18"
+  },
+  {
+    "id": 616,
+    "word": "DẪN NHIỆT",
+    "category": "Vật lý",
+    "hint": "Hình thức truyền nhiệt chủ yếu xảy ra trong các chất rắn",
+    "pack": "day_18"
+  },
+  {
+    "id": 617,
+    "word": "ĐỐI LƯU",
+    "category": "Vật lý",
+    "hint": "Hình thức truyền nhiệt bằng các dòng chất lỏng hoặc chất khí",
+    "pack": "day_18"
+  },
+  {
+    "id": 618,
+    "word": "BỨC XẠ",
+    "category": "Vật lý",
+    "hint": "Hình thức truyền nhiệt bằng các tia đi thẳng qua chân không",
+    "pack": "day_18"
+  },
+  {
+    "id": 619,
+    "word": "ĐÔNG ĐẶC",
+    "category": "Vật lý",
+    "hint": "Quá trình chuyển từ thể lỏng sang thể rắn khi làm lạnh",
+    "pack": "day_18"
+  },
+  {
+    "id": 620,
+    "word": "MA SÁT",
+    "category": "Vật lý",
+    "hint": "Lực cản trở chuyển động khi hai bề mặt tiếp xúc nhau",
+    "pack": "day_18"
+  },
+  {
+    "id": 621,
+    "word": "QUÁN TÍNH",
+    "category": "Vật lý",
+    "hint": "Tính chất giữ nguyên trạng thái chuyển động của mọi vật",
+    "pack": "day_18"
+  },
+  {
+    "id": 622,
+    "word": "VẬN TỐC",
+    "category": "Vật lý",
+    "hint": "Đại lượng chỉ mức độ nhanh chậm và hướng chuyển động",
+    "pack": "day_18"
+  },
+  {
+    "id": 623,
+    "word": "GIA TỐC",
+    "category": "Vật lý",
+    "hint": "Đại lượng đo sự thay đổi vận tốc theo thời gian",
+    "pack": "day_18"
+  },
+  {
+    "id": 624,
+    "word": "ĐÒN BẨY",
+    "category": "Vật lý",
+    "hint": "Thanh cứng quay quanh điểm tựa giúp nâng vật nặng",
+    "pack": "day_18"
+  },
+  {
+    "id": 625,
+    "word": "RÒNG RỌC",
+    "category": "Vật lý",
+    "hint": "Bánh xe có rãnh dùng dây kéo vật nặng lên cao",
+    "pack": "day_18"
+  },
+  {
+    "id": 626,
+    "word": "CHÂN KHÔNG",
+    "category": "Vật lý",
+    "hint": "Môi trường hoàn toàn không chứa bất kỳ vật chất nào",
+    "pack": "day_18"
+  },
+  {
+    "id": 627,
+    "word": "PHÓNG XẠ",
+    "category": "Vật lý",
+    "hint": "Hiện tượng nguyên tử không bền tự phát phân rã",
+    "pack": "day_18"
+  },
+  {
+    "id": 628,
+    "word": "PHÂN HẠCH",
+    "category": "Vật lý",
+    "hint": "Phản ứng tách hạt nhân nặng thành các hạt nhân nhẹ",
+    "pack": "day_18"
+  },
+  {
+    "id": 629,
+    "word": "NHIỆT HẠCH",
+    "category": "Vật lý",
+    "hint": "Phản ứng kết hợp các hạt nhân nhẹ thành hạt nặng",
+    "pack": "day_18"
+  },
+  {
+    "id": 630,
+    "word": "CÔNG SUẤT",
+    "category": "Vật lý",
+    "hint": "Đại lượng đo công thực hiện được trong một giây",
+    "pack": "day_18"
+  },
+  {
+    "id": 631,
+    "word": "HIỆU SUẤT",
+    "category": "Vật lý",
+    "hint": "Tỉ số giữa năng lượng có ích và năng lượng toàn phần",
+    "pack": "day_18"
+  },
+  {
+    "id": 632,
+    "word": "NỘI NĂNG",
+    "category": "Vật lý",
+    "hint": "Tổng năng lượng của các phân tử bên trong vật",
+    "pack": "day_18"
+  },
+  {
+    "id": 633,
+    "word": "THĂNG HOA",
+    "category": "Vật lý",
+    "hint": "Quá trình chuyển trực tiếp từ thể rắn sang thể khí",
+    "pack": "day_18"
+  },
+  {
+    "id": 634,
+    "word": "ĐỘ CỨNG",
+    "category": "Vật lý",
+    "hint": "Khả năng chống lại sự biến dạng của vật liệu rắn",
+    "pack": "day_18"
+  },
+  {
+    "id": 635,
+    "word": "ĐÀN HỒI",
+    "category": "Vật lý",
+    "hint": "Tính chất vật trở lại hình dạng cũ sau khi nén",
+    "pack": "day_18"
+  },
+  {
+    "id": 636,
+    "word": "LÒ XO",
+    "category": "Vật lý",
+    "hint": "Dụng cụ kim loại xoắn ốc có tính co giãn cao",
+    "pack": "day_18"
+  },
+  {
+    "id": 637,
+    "word": "LỰC KẾ",
+    "category": "Vật lý",
+    "hint": "Dụng cụ chuyên dùng để đo độ lớn của lực",
+    "pack": "day_18"
+  },
+  {
+    "id": 638,
+    "word": "ÁP KẾ",
+    "category": "Vật lý",
+    "hint": "Dụng cụ dùng để đo áp suất chất khí hoặc lỏng",
+    "pack": "day_18"
+  },
+  {
+    "id": 639,
+    "word": "TỐC KẾ",
+    "category": "Vật lý",
+    "hint": "Thiết bị gắn trên xe để đo tốc độ di chuyển",
+    "pack": "day_18"
+  },
+  {
+    "id": 640,
+    "word": "QUANG PHỔ",
+    "category": "Vật lý",
+    "hint": "Dải màu sắc thu được khi tách ánh sáng trắng",
+    "pack": "day_18"
+  },
+  {
+    "id": 641,
+    "word": "SÉT ĐÁNH",
+    "category": "Vật lý",
+    "hint": "Hiện tượng phóng điện cực mạnh giữa mây và mặt đất",
+    "pack": "day_18"
+  },
+  {
+    "id": 642,
+    "word": "TĨNH ĐIỆN",
+    "category": "Vật lý",
+    "hint": "Sự tích tụ điện tích trên bề mặt khi cọ xát",
+    "pack": "day_18"
+  },
+  {
+    "id": 643,
+    "word": "DÂY CHÌ",
+    "category": "Vật lý",
+    "hint": "Bộ phận tự ngắt mạch khi dòng điện bị quá tải",
+    "pack": "day_18"
+  },
+  {
+    "id": 644,
+    "word": "TIA LAZE",
+    "category": "Vật lý",
+    "hint": "Chùm sáng đơn sắc cường độ cao và định hướng tốt",
+    "pack": "day_18"
+  },
+  {
+    "id": 645,
+    "word": "ĐỘNG LƯỢNG",
+    "category": "Vật lý",
+    "hint": "Đại lượng bằng tích của khối lượng và vận tốc",
+    "pack": "day_18"
+  },
+  {
+    "id": 646,
+    "word": "BẢO TOÀN",
+    "category": "Vật lý",
+    "hint": "Định luật khẳng định năng lượng không tự nhiên sinh ra",
+    "pack": "day_18"
+  },
+  {
+    "id": 647,
+    "word": "QUANG ĐIỆN",
+    "category": "Vật lý",
+    "hint": "Hiện tượng ánh sáng làm bật electron khỏi kim loại",
+    "pack": "day_18"
+  },
+  {
+    "id": 648,
+    "word": "SIÊU DẪN",
+    "category": "Vật lý",
+    "hint": "Hiện tượng vật liệu mất hoàn toàn điện trở ở nhiệt độ thấp",
+    "pack": "day_18"
+  },
+  {
+    "id": 649,
+    "word": "BÁN DẪN",
+    "category": "Vật lý",
+    "hint": "Vật liệu dẫn điện kém hơn kim loại nhưng tốt hơn điện môi",
+    "pack": "day_18"
+  },
+  {
+    "id": 650,
+    "word": "BÃO TỪ",
+    "category": "Vật lý",
+    "hint": "Sự nhiễu loạn từ trường Trái Đất do gió Mặt Trời gây ra",
+    "pack": "day_18"
+  },
+  {
+    "id": 651,
+    "word": "SÓNG DỌC",
+    "category": "Vật lý",
+    "hint": "Loại sóng có phương dao động trùng với phương truyền sóng",
+    "pack": "day_18"
+  },
+  {
+    "id": 652,
+    "word": "SÓNG NGANG",
+    "category": "Vật lý",
+    "hint": "Loại sóng có phương dao động vuông góc phương truyền",
+    "pack": "day_18"
+  },
+  {
+    "id": 653,
+    "word": "SÓNG DỪNG",
+    "category": "Vật lý",
+    "hint": "Sóng có các nút và bụng cố định trong không gian",
+    "pack": "day_18"
+  },
+  {
+    "id": 654,
+    "word": "BƯỚC SÓNG",
+    "category": "Vật lý",
+    "hint": "Khoảng cách ngắn nhất giữa hai điểm dao động cùng pha",
+    "pack": "day_18"
+  },
+  {
+    "id": 655,
+    "word": "TÁN XẠ",
+    "category": "Vật lý",
+    "hint": "Hiện tượng ánh sáng bị đổi hướng khi gặp các hạt nhỏ",
+    "pack": "day_18"
+  },
+  {
+    "id": 656,
+    "word": "HẤP THỤ",
+    "category": "Vật lý",
+    "hint": "Quá trình vật chất thu nhận năng lượng của sóng điện từ",
+    "pack": "day_18"
+  },
+  {
+    "id": 657,
+    "word": "PHÁT XẠ",
+    "category": "Vật lý",
+    "hint": "Quá trình vật thể phát ra năng lượng dưới dạng sóng hoặc hạt",
+    "pack": "day_18"
+  },
+  {
+    "id": 658,
+    "word": "ĐIỆN PHÂN",
+    "category": "Vật lý",
+    "hint": "Quá trình tách chất bằng dòng điện một chiều qua dung dịch",
+    "pack": "day_18"
+  },
+  {
+    "id": 659,
+    "word": "ĐƯỜNG SỨC",
+    "category": "Vật lý",
+    "hint": "Đường vẽ mô tả hướng và độ mạnh của trường lực",
+    "pack": "day_18"
+  },
+  {
+    "id": 660,
+    "word": "CUỘN CẢM",
+    "category": "Vật lý",
+    "hint": "Linh kiện điện tử gồm nhiều vòng dây dẫn quấn lại",
+    "pack": "day_18"
+  },
+  {
+    "id": 661,
+    "word": "MẠCH KÍN",
+    "category": "Vật lý",
+    "hint": "Mạch điện liên tục cho phép dòng điện chạy qua",
+    "pack": "day_18"
+  },
+  {
+    "id": 662,
+    "word": "MẠCH HỞ",
+    "category": "Vật lý",
+    "hint": "Mạch điện bị ngắt quãng khiến dòng điện không thể chạy",
+    "pack": "day_18"
+  },
+  {
+    "id": 663,
+    "word": "ĐIỂM SÔI",
+    "category": "Vật lý",
+    "hint": "Nhiệt độ mà tại đó chất lỏng chuyển sang thể khí",
+    "pack": "day_18"
+  },
+  {
+    "id": 664,
+    "word": "HƯỚNG TÂM",
+    "category": "Vật lý",
+    "hint": "Lực tác dụng kéo vật chuyển động tròn về phía tâm",
+    "pack": "day_18"
+  },
+  {
+    "id": 665,
+    "word": "LY TÂM",
+    "category": "Vật lý",
+    "hint": "Lực quán tính có xu hướng đẩy vật ra xa tâm quay",
+    "pack": "day_18"
+  },
+  {
+    "id": 666,
+    "word": "RƠI TỰ DO",
+    "category": "Vật lý",
+    "hint": "Chuyển động của vật chỉ chịu tác dụng của trọng lực",
+    "pack": "day_18"
+  },
+  {
+    "id": 667,
+    "word": "NÉM NGANG",
+    "category": "Vật lý",
+    "hint": "Chuyển động của vật được phóng đi theo phương nằm ngang",
+    "pack": "day_18"
+  },
+  {
+    "id": 668,
+    "word": "NÉM XIÊN",
+    "category": "Vật lý",
+    "hint": "Chuyển động của vật được phóng lên tạo góc với mặt đất",
+    "pack": "day_18"
+  },
+  {
+    "id": 669,
+    "word": "SỨC CĂNG",
+    "category": "Vật lý",
+    "hint": "Lực giữ cho bề mặt chất lỏng co lại như màng mỏng",
+    "pack": "day_18"
   }
 ]
