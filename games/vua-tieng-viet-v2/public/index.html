@@ -3175,21 +3175,19 @@
       animation: craneFlyAcross 2.4s ease-in-out forwards;
     }
 
-    /* Lớp che bảo vệ Avatar Viewer (Chỉ làm mờ blur nhẹ nhàng, không che tim/hoa) */
+    /* Avatar Viewer (đã bỏ blur, giữ layout căn chỉnh chuẩn) */
     .avatar-shield {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      overflow: hidden;
+      overflow: visible;
       flex-shrink: 0;
       vertical-align: middle;
       z-index: 2;
     }
     .avatar-shield > img {
-      filter: blur(5px) saturate(1.05) brightness(0.96);
-      transform: scale(1.12);
       display: block;
     }
     .ready-slot .avatar-shield {
