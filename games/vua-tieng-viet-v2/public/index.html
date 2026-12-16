@@ -1520,6 +1520,7 @@
       margin: 4px auto;
     }
     .donor-honor-avatar {
+      position: relative;
       width: 80px;
       height: 80px;
       border-radius: 50%;
@@ -1528,7 +1529,88 @@
       object-fit: cover;
       background: #111;
       display: block;
+      z-index: 2;
     }
+    .donor-avatar-halo {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #f472b6, #ffd700, #a855f7, #f472b6);
+      animation: rotateHalo 3s linear infinite;
+      z-index: 1;
+      filter: blur(0.5px);
+    }
+    .donor-tier-pill {
+      display: inline-block;
+      margin: 4px auto 6px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 12px rgba(244, 114, 182, 0.5);
+    }
+    /* 7 CẤP ĐỒNG BỘ BẢNG VÀNG TRI ÂN NHÀ HẢO TÂM (.donor-honor-card) */
+    .donor-honor-card.frame-bronze {
+      background: linear-gradient(155deg, #3b1c07 0%, #1c0d04 50%, #52270a 100%);
+      border-color: #d97706;
+      box-shadow: 0 0 36px rgba(217,119,6,0.65), 0 0 70px rgba(180,83,9,0.35), inset 0 0 22px rgba(245,158,11,0.28);
+    }
+    .donor-honor-card.frame-bronze .donor-avatar-halo { background: conic-gradient(from 0deg, #b45309, #f59e0b, #78350f, #b45309); }
+    .donor-honor-card.frame-bronze .donor-tier-pill { background: linear-gradient(90deg, #92400e, #d97706); border-color: #fbbf24; color: #fef3c7; }
+
+    .donor-honor-card.frame-silver {
+      background: linear-gradient(155deg, #1e293b 0%, #0f172a 50%, #334155 100%);
+      border-color: #cbd5e1;
+      box-shadow: 0 0 38px rgba(203,213,225,0.65), 0 0 72px rgba(148,163,184,0.35), inset 0 0 22px rgba(241,245,249,0.28);
+    }
+    .donor-honor-card.frame-silver .donor-avatar-halo { background: conic-gradient(from 0deg, #f8fafc, #94a3b8, #cbd5e1, #f8fafc); }
+    .donor-honor-card.frame-silver .donor-tier-pill { background: linear-gradient(90deg, #475569, #94a3b8); border-color: #f1f5f9; color: #fff; }
+
+    .donor-honor-card.frame-gold {
+      background: linear-gradient(155deg, #452704 0%, #1c1002 50%, #6b3b06 100%);
+      border-color: #fbbf24;
+      box-shadow: 0 0 42px rgba(251,191,36,0.75), 0 0 80px rgba(245,158,11,0.4), inset 0 0 26px rgba(253,224,71,0.32);
+    }
+    .donor-honor-card.frame-gold .donor-avatar-halo { background: conic-gradient(from 0deg, #fde047, #f59e0b, #fffbeb, #fde047); }
+    .donor-honor-card.frame-gold .donor-tier-pill { background: linear-gradient(90deg, #b45309, #f59e0b); border-color: #fde047; color: #fffbeb; }
+
+    .donor-honor-card.frame-platinum {
+      background: linear-gradient(155deg, #0c2638 0%, #081521 50%, #163b52 100%);
+      border-color: #e2e8f0;
+      box-shadow: 0 0 44px rgba(186,230,253,0.75), 0 0 84px rgba(56,189,248,0.4), inset 0 0 26px rgba(226,232,240,0.32);
+    }
+    .donor-honor-card.frame-platinum .donor-avatar-halo { background: conic-gradient(from 0deg, #f8fafc, #38bdf8, #cbd5e1, #f8fafc); }
+    .donor-honor-card.frame-platinum .donor-tier-pill { background: linear-gradient(90deg, #0369a1, #38bdf8); border-color: #e0f2fe; color: #fff; }
+
+    .donor-honor-card.frame-diamond {
+      background: linear-gradient(155deg, #101f54 0%, #090f2c 50%, #1e3a8a 100%);
+      border-color: #38bdf8;
+      box-shadow: 0 0 48px rgba(56,189,248,0.85), 0 0 90px rgba(99,102,241,0.5), inset 0 0 28px rgba(56,189,248,0.35);
+    }
+    .donor-honor-card.frame-diamond .donor-avatar-halo { background: conic-gradient(from 0deg, #38bdf8, #818cf8, #e0f2fe, #38bdf8); }
+    .donor-honor-card.frame-diamond .donor-tier-pill { background: linear-gradient(90deg, #1d4ed8, #38bdf8); border-color: #bae6fd; color: #fff; }
+
+    .donor-honor-card.frame-master {
+      background: linear-gradient(155deg, #3b0764 0%, #17042b 50%, #701a75 100%);
+      border-color: #e879f9;
+      box-shadow: 0 0 52px rgba(232,121,249,0.9), 0 0 95px rgba(236,72,153,0.55), inset 0 0 30px rgba(240,171,252,0.38);
+    }
+    .donor-honor-card.frame-master .donor-avatar-halo { background: conic-gradient(from 0deg, #f0abfc, #ec4899, #a855f7, #f0abfc); }
+    .donor-honor-card.frame-master .donor-tier-pill { background: linear-gradient(90deg, #9333ea, #ec4899); border-color: #f5d0fe; color: #fff; }
+
+    .donor-honor-card.frame-challenger {
+      background: linear-gradient(155deg, #450a0a 0%, #1f0404 45%, #78350f 100%);
+      border: 3.5px solid #fde047;
+      box-shadow: 0 0 58px rgba(253,224,71,0.95), 0 0 110px rgba(239,68,68,0.7), inset 0 0 34px rgba(253,224,71,0.45);
+      animation: challengerPulse 1.5s infinite alternate;
+    }
+    .donor-honor-card.frame-challenger .donor-avatar-halo { background: conic-gradient(from 0deg, #fde047, #ef4444, #f59e0b, #fff, #fde047); animation-duration: 1.6s; }
+    .donor-honor-card.frame-challenger .donor-tier-pill { background: linear-gradient(90deg, #dc2626, #f59e0b); border-color: #fef08a; color: #fef08a; box-shadow: 0 0 16px rgba(253,224,71,0.85); }
     .donor-crown-aura {
       position: absolute;
       top: -16px;
@@ -3846,14 +3928,16 @@
         <div class="donor-honor-title" id="donorHonorTitle">QUÁN QUÂN TƯƠNG TÁC</div>
 
         <div class="donor-avatar-wrap">
+          <div class="donor-avatar-halo"></div>
           <span class="avatar-shield shield-lg">
             <img id="donorHonorAvatar" class="donor-honor-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="avatar" />
           </span>
-          <div class="donor-crown-aura">💖</div>
+          <div class="donor-crown-aura" id="donorHonorCrownAura">💖</div>
         </div>
 
         <div class="donor-user-name" id="donorHonorName">Tên Khán Giả</div>
         <div class="donor-unique-id" id="donorHonorUniqueId">@uniqueId</div>
+        <div class="donor-tier-pill" id="donorHonorTierPill" style="display:none;">BẬC DANH HIỆU</div>
 
         <div class="donor-stats-box">
           <div class="dstat-item">
@@ -5394,8 +5478,25 @@
       if (!overlay) return;
 
       const donorTier = getDonorTierInfo(data.donor.diamonds || 0, data.donor.tier);
+      const honorCard = overlay.querySelector('.donor-honor-card');
+      const dTierPill = document.getElementById('donorHonorTierPill');
+      const dCrownAura = document.getElementById('donorHonorCrownAura');
+      applyDonorFrameClass(honorCard, donorTier.frameKey);
+      if (dTierPill) {
+        if (donorTier.frameKey !== 'none') {
+          dTierPill.textContent = `🏅 BẬC ${donorTier.frameName.toUpperCase()} • ${donorTier.titlePrefix.toUpperCase()}`;
+          dTierPill.style.display = 'inline-block';
+        } else {
+          dTierPill.style.display = 'none';
+        }
+      }
+      if (dCrownAura) {
+        const tierAuras = { challenger: '🔥', master: '🔱', diamond: '💎', platinum: '💠', gold: '👑', silver: '🥈', bronze: '🥉' };
+        dCrownAura.textContent = tierAuras[donorTier.frameKey] || '💖';
+      }
+
       const rawDonorName = data.donor.nickname || data.donor.uniqueId;
-      dName.textContent = donorTier.minDiamonds >= 20 ? `${donorTier.titlePrefix} ${rawDonorName}` : rawDonorName;
+      dName.textContent = donorTier.minDiamonds >= 10 ? `${donorTier.titlePrefix} ${rawDonorName}` : rawDonorName;
       dUniqueId.textContent = data.donor.uniqueId ? `@${data.donor.uniqueId.replace(/^@/, '')}` : '';
       const fallbackAvt = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(data.donor.uniqueId || 'donor')}`;
       dAvatar.src = data.donor.avatar || fallbackAvt;
