@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "minPoints": 0,
+  "maxPoints": 500,
+  "roseGiftIds": [5655],
+  "roseKeywords": ["rose", "hoa hong"],
+  "diceRollDurationMs": 1800,
+  "diceResultDisplayMs": 2600,
+  "respectMaxGiftScore": true
+}
