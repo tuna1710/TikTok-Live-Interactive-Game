@@ -586,6 +586,22 @@
       box-shadow: 0 0 14px rgba(251, 191, 36, 0.95);
     }
 
+    .donor-tier-badge.tier-tan-quy {
+      background: linear-gradient(135deg, #b45309, #d97706);
+      color: #fef3c7;
+      box-shadow: 0 0 8px rgba(217, 119, 6, 0.55);
+    }
+
+    .donor-item.frame-bronze {
+      background: linear-gradient(90deg, rgba(180, 83, 9, 0.24), rgba(217, 119, 6, 0.08));
+      border: 1.5px solid #d97706;
+      box-shadow: 0 0 6px rgba(217, 119, 6, 0.3);
+    }
+    .donor-item.frame-silver {
+      background: linear-gradient(90deg, rgba(148, 163, 184, 0.24), rgba(203, 213, 225, 0.08));
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 0 8px rgba(203, 213, 225, 0.35);
+    }
     .donor-item.frame-gold {
       background: linear-gradient(90deg, rgba(245, 158, 11, 0.26), rgba(251, 191, 36, 0.08));
       border: 1.5px solid #fbbf24;
@@ -613,6 +629,20 @@
       animation: challengerPulse 1.8s infinite alternate;
     }
 
+    .donor-avatar.frame-bronze,
+    .vip-gift-avatar.frame-bronze,
+    .ghs-avatar.frame-bronze,
+    .donor-honor-avatar.frame-bronze {
+      border-color: #d97706 !important;
+      box-shadow: 0 0 10px rgba(217, 119, 6, 0.85) !important;
+    }
+    .donor-avatar.frame-silver,
+    .vip-gift-avatar.frame-silver,
+    .ghs-avatar.frame-silver,
+    .donor-honor-avatar.frame-silver {
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 0 12px rgba(203, 213, 225, 0.9) !important;
+    }
     .donor-avatar.frame-gold,
     .vip-gift-avatar.frame-gold,
     .ghs-avatar.frame-gold,
@@ -4448,13 +4478,14 @@
       if (total >= 200) return { tierKey: 'vuong-gia', frameKey: 'diamond', frameName: 'Kim Cương', titlePrefix: 'Vương Giả', minDiamonds: 200 };
       if (total >= 100) return { tierKey: 'dai-phu-ho', frameKey: 'platinum', frameName: 'Bạch Kim', titlePrefix: 'Đại Phú Hộ', minDiamonds: 100 };
       if (total >= 50) return { tierKey: 'dai-gia', frameKey: 'gold', frameName: 'Vàng', titlePrefix: 'Đại Gia', minDiamonds: 50 };
-      if (total >= 20) return { tierKey: 'thieu-gia', frameKey: 'none', frameName: '', titlePrefix: 'Thiếu Gia', minDiamonds: 20 };
+      if (total >= 20) return { tierKey: 'thieu-gia', frameKey: 'silver', frameName: 'Bạc', titlePrefix: 'Thiếu Gia', minDiamonds: 20 };
+      if (total >= 10) return { tierKey: 'tan-quy', frameKey: 'bronze', frameName: 'Đồng', titlePrefix: 'Tân Quý', minDiamonds: 10 };
       return { tierKey: 'none', frameKey: 'none', frameName: '', titlePrefix: 'bạn', minDiamonds: 0 };
     }
 
     function applyDonorFrameClass(el, frameKey) {
       if (!el) return;
-      el.classList.remove('frame-gold', 'frame-platinum', 'frame-diamond', 'frame-master', 'frame-challenger');
+      el.classList.remove('frame-bronze', 'frame-silver', 'frame-gold', 'frame-platinum', 'frame-diamond', 'frame-master', 'frame-challenger');
       if (frameKey && frameKey !== 'none') {
         el.classList.add(`frame-${frameKey}`);
       }

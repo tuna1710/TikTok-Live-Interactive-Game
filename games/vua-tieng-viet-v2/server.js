@@ -861,7 +861,10 @@ function getDonorTier(diamonds = 0) {
     return { tierKey: 'dai-gia', frameKey: 'gold', frameName: 'Vàng', titlePrefix: 'Đại Gia', minDiamonds: 50 };
   }
   if (total >= 20) {
-    return { tierKey: 'thieu-gia', frameKey: 'none', frameName: '', titlePrefix: 'Thiếu Gia', minDiamonds: 20 };
+    return { tierKey: 'thieu-gia', frameKey: 'silver', frameName: 'Bạc', titlePrefix: 'Thiếu Gia', minDiamonds: 20 };
+  }
+  if (total >= 10) {
+    return { tierKey: 'tan-quy', frameKey: 'bronze', frameName: 'Đồng', titlePrefix: 'Tân Quý', minDiamonds: 10 };
   }
   return { tierKey: 'none', frameKey: 'none', frameName: '', titlePrefix: 'bạn', minDiamonds: 0 };
 }
@@ -1485,7 +1488,8 @@ function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1, optio
     lastGiftTime: Date.now()
   };
 
-  existing.diamonds += totalDiamonds;
+  const oldDiamonds = Number(existing.diamonds) || 0;
+  existing.diamonds = oldDiamonds + totalDiamonds;
   existing.giftsCount += count;
   existing.lastGiftName = giftName;
   existing.lastGiftTime = Date.now();
@@ -1567,7 +1571,9 @@ function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1, optio
   const newTopDonor = donorList[0];
   const donorRankIndex = donorList.findIndex(d => d.uniqueId === existing.uniqueId);
   const donorRank = donorRankIndex >= 0 ? donorRankIndex + 1 : donorList.length;
+  const previousTier = getDonorTier(oldDiamonds);
   const donorTier = getDonorTier(existing.diamonds || 0);
+  const leveledUp = donorTier.minDiamonds > previousTier.minDiamonds;
 
   const cleanDonorName = sanitizeTtsName(existing.nickname) || existing.nickname;
   const giftGratitudeTpl = pickVariedScript('giftGratitude', thankScripts.gift_gratitude)
@@ -1587,6 +1593,8 @@ function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1, optio
       tier: donorTier,
     },
     donorTier,
+    previousTier,
+    leveledUp,
     giftName,
     diamonds: totalDiamonds,
     repeatCount: count,
