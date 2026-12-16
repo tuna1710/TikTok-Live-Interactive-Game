@@ -8,6 +8,8 @@ const express = require('express');
 const cors = require('cors');
 const { Server } = require('socket.io');
 const { TikTokLiveConnection, WebcastEvent, ControlEvent } = require('tiktok-live-connector');
+const { loadRoseDiceConfig, isRoseGift, rollRoseReward } = require('./roseDice');
+let roseDiceConfig = loadRoseDiceConfig();
 
 const PORT = Number(process.env.PORT) || 3003;
 let TIKTOK_USERNAME = process.env.TIKTOK_USERNAME || '@vuatiengviet171095';
@@ -1495,13 +1497,20 @@ function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1, optio
   let pointsFromGift = 0;
   let totalScoreAfter = 0;
   let currentLeaderboard = getLeaderboardList();
+  let roseRoll = null;
 
   if (!skipLeaderboardScore) {
-    // 1. Tim đội (Heart Me) dùng tham số HEART_ME_POINTS, quà thường dùng POINTS_PER_DIAMOND (Tối đa từ quà là MAX_GIFT_SCORE)
+    // 1. Tim đội (Heart Me) dùng HEART_ME_POINTS, Rose dùng random 0-500đ, quà thường dùng POINTS_PER_DIAMOND
     const isHeartMe = isHeartMeGift(giftName, options?.giftId);
-    pointsFromGift = isHeartMe
-      ? count * HEART_ME_POINTS
-      : totalDiamonds * POINTS_PER_DIAMOND;
+    const isRose = !isHeartMe && roseDiceConfig.enabled && isRoseGift(giftName, options?.giftId, roseDiceConfig);
+    if (isRose) {
+      roseRoll = rollRoseReward(count, roseDiceConfig);
+      pointsFromGift = roseRoll.totalRolledPoints;
+    } else {
+      pointsFromGift = isHeartMe
+        ? count * HEART_ME_POINTS
+        : totalDiamonds * POINTS_PER_DIAMOND;
+    }
     const donorKey = user.uniqueId || key;
     const playerInLeaderboard = leaderboard.get(donorKey) || {
       uniqueId: donorKey,
@@ -1516,7 +1525,11 @@ function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1, optio
     if (!playerInLeaderboard.milestones) playerInLeaderboard.milestones = [];
 
     const oldScore = playerInLeaderboard.score;
-    const newScore = Math.max(oldScore, Math.min(MAX_GIFT_SCORE, oldScore + pointsFromGift));
+    const rawNewScore = oldScore + pointsFromGift;
+    const cappedScore = (roseRoll && !roseRoll.respectMaxGiftScore)
+      ? rawNewScore
+      : Math.min(MAX_GIFT_SCORE, rawNewScore);
+    const newScore = Math.max(oldScore, cappedScore);
     actualAddedPoints = Math.max(0, newScore - oldScore);
     playerInLeaderboard.score = newScore;
     totalScoreAfter = newScore;
@@ -1527,6 +1540,10 @@ function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1, optio
     currentLeaderboard = getLeaderboardList();
     io.emit('leaderboardUpdate', currentLeaderboard);
     io.emit('leaderboardReset', currentLeaderboard);
+
+    const roseRollPayload = roseRoll
+      ? { ...roseRoll, actualAddedPoints, totalScoreAfter }
+      : null;
 
     io.emit('donorScoreAdded', {
       uniqueId: donorKey,
@@ -1540,9 +1557,10 @@ function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1, optio
       leaderboard: currentLeaderboard,
       maxGiftScore: MAX_GIFT_SCORE,
       reachCap: playerInLeaderboard.score >= MAX_GIFT_SCORE,
+      roseRoll: roseRollPayload,
     });
 
-    console.log(`🎁 [Tặng Quà +Điểm] ${playerInLeaderboard.nickname} tặng ${giftName} (${totalDiamonds} xu): +${actualAddedPoints}đ (Tổng: ${playerInLeaderboard.score}đ / Max quà: ${MAX_GIFT_SCORE}đ)`);
+    console.log(`🎁 [Tặng Quà +Điểm] ${playerInLeaderboard.nickname} tặng ${giftName} (${totalDiamonds} xu${roseRoll ? `, Rose Dice [${roseRoll.rolls.join(', ')}]` : ''}): +${actualAddedPoints}đ (Tổng: ${playerInLeaderboard.score}đ / Max quà: ${MAX_GIFT_SCORE}đ)`);
   }
 
   const donorList = getDonorLeaderboardList();
@@ -1578,6 +1596,7 @@ function recordGiftDonation(user, giftName, diamonds = 1, repeatCount = 1, optio
     topDonor: newTopDonor || null,
     giftPoints: actualAddedPoints,
     totalScore: totalScoreAfter,
+    roseRoll: roseRoll ? { ...roseRoll, actualAddedPoints, totalScoreAfter } : null,
     ttsText: giftGratitudeTts,
     timestamp: Date.now()
   };
