@@ -788,6 +788,70 @@
     @keyframes rotateHalo {
       100% { transform: rotate(360deg); }
     }
+    /* 7 CẤP BIẾN ĐỔI BẢNG VÀNG TRI ÂN TIKTOK (#giftHonorShowcase) */
+    .ghs-inner-card.frame-bronze {
+      background: linear-gradient(135deg, rgba(45,22,8,0.97), rgba(120,53,15,0.97), rgba(30,14,5,0.98));
+      border-color: #d97706;
+      box-shadow: 0 0 28px rgba(217,119,6,0.55), inset 0 0 18px rgba(245,158,11,0.22);
+    }
+    .ghs-inner-card.frame-bronze::before { background: linear-gradient(60deg, transparent 40%, rgba(217,119,6,0.25) 50%, transparent 60%); }
+    .ghs-inner-card.frame-bronze .ghs-avatar-halo { background: conic-gradient(from 0deg, #b45309, #f59e0b, #78350f, #b45309); }
+    .ghs-inner-card.frame-bronze .ghs-badge-top { color: #fde68a; border-color: rgba(217,119,6,0.7); }
+
+    .ghs-inner-card.frame-silver {
+      background: linear-gradient(135deg, rgba(22,30,46,0.97), rgba(71,85,105,0.97), rgba(15,23,42,0.98));
+      border-color: #cbd5e1;
+      box-shadow: 0 0 30px rgba(203,213,225,0.55), inset 0 0 18px rgba(226,232,240,0.22);
+    }
+    .ghs-inner-card.frame-silver::before { background: linear-gradient(60deg, transparent 40%, rgba(226,232,240,0.28) 50%, transparent 60%); }
+    .ghs-inner-card.frame-silver .ghs-avatar-halo { background: conic-gradient(from 0deg, #e2e8f0, #94a3b8, #f8fafc, #e2e8f0); }
+    .ghs-inner-card.frame-silver .ghs-badge-top { color: #f1f5f9; border-color: rgba(203,213,225,0.75); }
+
+    .ghs-inner-card.frame-gold {
+      background: linear-gradient(135deg, rgba(48,28,4,0.97), rgba(146,64,14,0.97), rgba(36,18,2,0.98));
+      border-color: #fbbf24;
+      box-shadow: 0 0 36px rgba(251,191,36,0.65), 0 0 60px rgba(245,158,11,0.3), inset 0 0 22px rgba(253,224,71,0.28);
+    }
+    .ghs-inner-card.frame-gold::before { background: linear-gradient(60deg, transparent 40%, rgba(253,224,71,0.3) 50%, transparent 60%); }
+    .ghs-inner-card.frame-gold .ghs-avatar-halo { background: conic-gradient(from 0deg, #fde047, #f59e0b, #fffbeb, #fde047); }
+    .ghs-inner-card.frame-gold .ghs-badge-top { color: #fde047; border-color: rgba(251,191,36,0.8); }
+
+    .ghs-inner-card.frame-platinum {
+      background: linear-gradient(135deg, rgba(12,34,48,0.97), rgba(30,64,88,0.97), rgba(15,23,42,0.98));
+      border-color: #e2e8f0;
+      box-shadow: 0 0 38px rgba(186,230,253,0.65), 0 0 65px rgba(56,189,248,0.3), inset 0 0 22px rgba(226,232,240,0.3);
+    }
+    .ghs-inner-card.frame-platinum::before { background: linear-gradient(60deg, transparent 40%, rgba(186,230,253,0.32) 50%, transparent 60%); }
+    .ghs-inner-card.frame-platinum .ghs-avatar-halo { background: conic-gradient(from 0deg, #f8fafc, #38bdf8, #cbd5e1, #f8fafc); }
+    .ghs-inner-card.frame-platinum .ghs-badge-top { color: #e0f2fe; border-color: rgba(186,230,253,0.85); }
+
+    .ghs-inner-card.frame-diamond {
+      background: linear-gradient(135deg, rgba(12,24,68,0.97), rgba(49,46,129,0.97), rgba(15,23,42,0.98));
+      border-color: #38bdf8;
+      box-shadow: 0 0 42px rgba(56,189,248,0.75), 0 0 75px rgba(99,102,241,0.45), inset 0 0 24px rgba(56,189,248,0.32);
+    }
+    .ghs-inner-card.frame-diamond::before { background: linear-gradient(60deg, transparent 40%, rgba(56,189,248,0.34) 50%, transparent 60%); }
+    .ghs-inner-card.frame-diamond .ghs-avatar-halo { background: conic-gradient(from 0deg, #38bdf8, #818cf8, #e0f2fe, #38bdf8); }
+    .ghs-inner-card.frame-diamond .ghs-badge-top { color: #7dd3fc; border-color: rgba(56,189,248,0.85); }
+
+    .ghs-inner-card.frame-master {
+      background: linear-gradient(135deg, rgba(46,12,68,0.97), rgba(112,26,117,0.97), rgba(30,8,52,0.98));
+      border-color: #e879f9;
+      box-shadow: 0 0 44px rgba(232,121,249,0.8), 0 0 80px rgba(236,72,153,0.5), inset 0 0 26px rgba(240,171,252,0.32);
+    }
+    .ghs-inner-card.frame-master::before { background: linear-gradient(60deg, transparent 40%, rgba(232,121,249,0.36) 50%, transparent 60%); }
+    .ghs-inner-card.frame-master .ghs-avatar-halo { background: conic-gradient(from 0deg, #f0abfc, #ec4899, #a855f7, #f0abfc); }
+    .ghs-inner-card.frame-master .ghs-badge-top { color: #f5d0fe; border-color: rgba(232,121,249,0.9); }
+
+    .ghs-inner-card.frame-challenger {
+      background: linear-gradient(135deg, rgba(69,10,10,0.98), rgba(153,27,27,0.97), rgba(120,53,15,0.98));
+      border: 3px solid #fde047;
+      box-shadow: 0 0 50px rgba(253,224,71,0.9), 0 0 90px rgba(239,68,68,0.65), inset 0 0 28px rgba(253,224,71,0.4);
+      animation: challengerPulse 1.6s infinite alternate;
+    }
+    .ghs-inner-card.frame-challenger::before { background: linear-gradient(60deg, transparent 35%, rgba(253,224,71,0.42) 50%, transparent 65%); animation-duration: 2.2s; }
+    .ghs-inner-card.frame-challenger .ghs-avatar-halo { background: conic-gradient(from 0deg, #fde047, #ef4444, #f59e0b, #fff, #fde047); animation-duration: 1.8s; }
+    .ghs-inner-card.frame-challenger .ghs-badge-top { color: #fef08a; background: linear-gradient(90deg, rgba(185,28,28,0.85), rgba(180,83,9,0.85)); border-color: #fde047; }
     /* BẢNG ĐỔ XÚC XẮC HOA HỒNG (ROSE LUCKY DICE SHOWCASE) */
     .rose-dice-showcase {
       position: fixed;
@@ -4632,6 +4696,19 @@
       const rank = data.donorRank || 1;
       const giftPoints = data.giftPoints || 0;
       const tier = getDonorTierInfo(totalDiamonds, data.donorTier || donor.tier);
+      const innerCard = card.querySelector('.ghs-inner-card');
+      const badgeTopEl = card.querySelector('.ghs-badge-top');
+
+      applyDonorFrameClass(innerCard, tier.frameKey);
+      if (badgeTopEl) {
+        if (tier.frameKey !== 'none') {
+          badgeTopEl.textContent = data.leveledUp
+            ? `🎉 LÊN CẤP ${tier.frameName.toUpperCase()} • ${tier.titlePrefix.toUpperCase()} 🎉`
+            : `💎 TRI ÂN ${tier.frameName.toUpperCase()} • ${tier.titlePrefix.toUpperCase()} 💎`;
+        } else {
+          badgeTopEl.textContent = '💎 BẢNG VÀNG TRI ÂN TIKTOK 💎';
+        }
+      }
 
       if (avatarEl) {
         avatarEl.src = avatarSrc;
@@ -4640,7 +4717,7 @@
       }
 
       if (donorNameEl) {
-        donorNameEl.textContent = tier.minDiamonds >= 20 ? `${tier.titlePrefix} ${nickname}` : nickname;
+        donorNameEl.textContent = tier.minDiamonds >= 10 ? `${tier.titlePrefix} ${nickname}` : nickname;
       }
       if (donorIdEl) donorIdEl.textContent = `@${String(uniqueId).replace(/^@/, '')}`;
 
@@ -4649,7 +4726,8 @@
       if (giftBubbleEl) giftBubbleEl.textContent = getGiftEmoji(giftName);
 
       if (crownEl) {
-        crownEl.textContent = rank === 1 ? '👑' : (rank === 2 ? '🥈' : (rank === 3 ? '🥉' : '⭐'));
+        const tierCrowns = { challenger: '👑', master: '🔱', diamond: '💎', platinum: '💠', gold: '🥇', silver: '🥈', bronze: '🥉' };
+        crownEl.textContent = tierCrowns[tier.frameKey] || (rank === 1 ? '👑' : (rank === 2 ? '🥈' : (rank === 3 ? '🥉' : '⭐')));
       }
 
       if (diamondsTextEl) {
