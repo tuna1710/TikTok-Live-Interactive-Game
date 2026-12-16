@@ -2970,6 +2970,7 @@ function getClientGameState() {
     lastGiftHint: (lastGiftHintEvent && (Date.now() - lastGiftHintEvent.timestamp < 6000)) ? lastGiftHintEvent : null,
     giftHintConfig: { ...giftHintConfig },
     sabotageConfig: { ...sabotageConfig },
+    roseDiceConfig: { ...roseDiceConfig },
     remainingHiddenLetters: hiddenCount,
     canRevealMore: hiddenCount > giftHintConfig.keepLastLettersSecret,
     hiddenCommentWarning: hiddenCommentWarningActive,
@@ -3732,6 +3733,17 @@ app.post('/admin/api', (req, res) => {
       ok: true,
       sabotageConfig: { ...sabotageConfig },
       message: `Đã ${sabotageConfig.enabled ? 'BẬT' : 'TẮT'} tính năng Phá Hoại (Hạc Giấy 99 xu = Reset BXH điểm)`
+    });
+  }
+
+  if (action === 'updateRoseDiceConfig') {
+    if (typeof req.body.enabled === 'boolean') roseDiceConfig.enabled = req.body.enabled;
+    console.info(`[RoseDice] Admin ${roseDiceConfig.enabled ? 'BẬT' : 'TẮT'} Xúc Xắc Hoa Hồng (${roseDiceConfig.minPoints}-${roseDiceConfig.maxPoints}đ)`);
+    io.emit('roseDiceConfigUpdate', { ...roseDiceConfig });
+    return res.json({
+      ok: true,
+      roseDiceConfig: { ...roseDiceConfig },
+      message: `Đã ${roseDiceConfig.enabled ? 'BẬT' : 'TẮT'} Xúc Xắc Hoa Hồng (Random ${roseDiceConfig.minPoints}-${roseDiceConfig.maxPoints}đ)`
     });
   }
 

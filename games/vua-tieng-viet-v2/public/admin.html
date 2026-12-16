@@ -368,6 +368,18 @@
         <button class="btn-red" style="margin-top:0;padding:8px;font-size:12px;width:100%;" onclick="sendAction('skipDonorHonor')">⏭️ Bỏ Qua Vinh Danh Quà</button>
       </div>
 
+      <!-- Xúc Xắc Hoa Hồng (Random 0-500đ) -->
+      <div style="margin-top:10px;padding:8px;border-radius:8px;background:rgba(244,63,94,0.12);border:1px solid rgba(251,113,133,0.4);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:12px;color:#fda4af;font-weight:700;">🌹🎲 Xúc Xắc Hoa Hồng (0–500đ):</span>
+          <span id="roseDiceStatusBadge" style="font-size:11px;font-weight:800;color:#00e676;">ĐANG BẬT</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <button id="btnToggleRoseDice" class="btn-purple" style="margin-top:0;padding:8px;font-size:12px;" onclick="toggleRoseDice()">🛑 Tắt Xúc Xắc Rose</button>
+          <button class="btn-pink" style="margin-top:0;padding:8px;font-size:12px;" onclick="testSingleRoseDice()">🌹🎲 Test 1 Rose (0-500đ)</button>
+        </div>
+      </div>
+
       <!-- Cảm Ơn Nhanh Top 1 Người Tặng Quà / Khán Giả -->
       <div style="margin-top:10px;padding:8px;border-radius:8px;background:rgba(244,114,182,0.1);border:1px solid rgba(244,114,182,0.35);">
         <div style="font-size:12px;color:#f472b6;font-weight:700;margin-bottom:4px;">💖 Cảm Ơn Nhanh Top 1 Tặng Quà (hoặc gõ tên khán giả) (MC Đọc Ngay):</div>
@@ -643,6 +655,18 @@
             const btnSab = document.getElementById('btnToggleSabotage');
             if (btnSab) {
               btnSab.textContent = sabotageEnabled ? '🛑 Tắt Phá Hoại' : '✅ Bật Phá Hoại';
+            }
+          }
+          if (json.state.roseDiceConfig) {
+            window.roseDiceEnabled = !!json.state.roseDiceConfig.enabled;
+            const rdBadge = document.getElementById('roseDiceStatusBadge');
+            if (rdBadge) {
+              rdBadge.textContent = window.roseDiceEnabled ? 'ĐANG BẬT' : 'ĐÃ TẮT';
+              rdBadge.style.color = window.roseDiceEnabled ? '#00e676' : '#ef4444';
+            }
+            const btnRd = document.getElementById('btnToggleRoseDice');
+            if (btnRd) {
+              btnRd.textContent = window.roseDiceEnabled ? '🛑 Tắt Xúc Xắc Rose' : '✅ Bật Xúc Xắc Rose';
             }
           }
           const streakStat = document.getElementById('currentStreakStat');
