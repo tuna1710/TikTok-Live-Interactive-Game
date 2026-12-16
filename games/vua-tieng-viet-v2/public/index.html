@@ -758,6 +758,149 @@
     @keyframes rotateHalo {
       100% { transform: rotate(360deg); }
     }
+    /* BẢNG ĐỔ XÚC XẮC HOA HỒNG (ROSE LUCKY DICE SHOWCASE) */
+    .rose-dice-showcase {
+      position: fixed;
+      top: 135px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.7);
+      width: 90%;
+      max-width: 380px;
+      z-index: 1005;
+      pointer-events: none;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .rose-dice-showcase.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+      pointer-events: auto;
+    }
+    .rds-inner-card {
+      position: relative;
+      background: linear-gradient(135deg, rgba(45, 8, 28, 0.98) 0%, rgba(92, 14, 48, 0.98) 50%, rgba(28, 6, 22, 0.99) 100%);
+      border: 2.5px solid #fb7185;
+      border-radius: 20px;
+      padding: 16px 14px 14px;
+      text-align: center;
+      box-shadow: 0 0 35px rgba(244, 63, 94, 0.55), 0 0 65px rgba(255, 215, 0, 0.3), inset 0 0 22px rgba(251, 113, 133, 0.25);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+    }
+    .rds-badge-top {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 900;
+      color: #ffe4e6;
+      background: rgba(225, 29, 72, 0.55);
+      border: 1px solid rgba(251, 113, 133, 0.7);
+      padding: 4px 14px;
+      border-radius: 12px;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 8px rgba(244, 63, 94, 0.8);
+    }
+    .rds-user-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .rds-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #ffd700;
+      object-fit: cover;
+    }
+    .rds-user-info {
+      text-align: left;
+    }
+    .rds-donor-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .rds-gift-sub {
+      font-size: 12px;
+      color: #fda4af;
+      font-weight: 600;
+    }
+    .rds-dice-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1.5px solid rgba(255, 215, 0, 0.45);
+      border-radius: 16px;
+      padding: 14px 12px;
+      margin-bottom: 10px;
+    }
+    .rds-dice-icon {
+      font-size: 46px;
+      line-height: 1;
+      display: inline-block;
+      filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+    }
+    .rds-dice-icon.rolling {
+      animation: roseDiceShake 0.16s infinite ease-in-out;
+    }
+    @keyframes roseDiceShake {
+      0% { transform: rotate(-16deg) scale(1.06); }
+      50% { transform: rotate(16deg) scale(0.95); }
+      100% { transform: rotate(-16deg) scale(1.06); }
+    }
+    .rds-score-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .rds-score-label {
+      font-size: 11px;
+      color: #fcd34d;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .rds-score-number {
+      font-size: 34px;
+      font-weight: 900;
+      color: #ffd700;
+      line-height: 1.1;
+      text-shadow: 0 0 14px rgba(255, 215, 0, 0.75);
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+    .rds-score-number.rolling {
+      color: #fda4af;
+      text-shadow: 0 0 10px rgba(244, 63, 94, 0.7);
+    }
+    .rds-score-number.landed {
+      transform: scale(1.12);
+    }
+    .rds-score-number.zero {
+      color: #cbd5e1;
+      text-shadow: none;
+    }
+    .rds-rolls-detail {
+      font-size: 11px;
+      color: #fecdd3;
+      margin-bottom: 6px;
+      min-height: 14px;
+    }
+    .rds-status-pill {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(90deg, rgba(225, 29, 72, 0.7), rgba(217, 119, 6, 0.7));
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      padding: 5px 14px;
+      border-radius: 14px;
+    }
     .ghs-avatar {
       position: relative;
       width: 72px;
@@ -3451,6 +3594,29 @@
       </div>
     </div>
 
+    <!-- Bảng Đổ Xúc Xắc Hoa Hồng (Rose Lucky Dice Showcase - hiện sau Bảng Cảm Ơn) -->
+    <div id="roseDiceShowcase" class="rose-dice-showcase">
+      <div class="rds-inner-card">
+        <div class="rds-badge-top">🌹 ĐỔ XÚC XẮC HOA HỒNG (0 - 500đ) 🌹</div>
+        <div class="rds-user-row">
+          <img id="rdsAvatar" class="rds-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="Avatar" />
+          <div class="rds-user-info">
+            <div class="rds-donor-name" id="rdsDonorName">Khán Giả</div>
+            <div class="rds-gift-sub" id="rdsGiftSub">🌹 Đã tặng 1x Hoa Hồng</div>
+          </div>
+        </div>
+        <div class="rds-dice-stage">
+          <div id="rdsDiceIcon" class="rds-dice-icon">🎲</div>
+          <div class="rds-score-box">
+            <div class="rds-score-label">Điểm may mắn</div>
+            <div id="rdsScoreNumber" class="rds-score-number">???</div>
+          </div>
+        </div>
+        <div id="rdsRollsDetail" class="rds-rolls-detail"></div>
+        <div id="rdsStatusPill" class="rds-status-pill">🎲 Đang lắc xúc xắc...</div>
+      </div>
+    </div>
+
     <!-- Cảnh báo Phá Hoại: Hạc Giấy 99 xu Reset Bảng Xếp Hạng Điểm -->
     <div id="sabotageAlertBanner" class="sabotage-alert-banner">
       <div class="sabotage-badge-top">🔄 ĐẢO NGƯỢC BẢNG XẾP HẠNG 🔄</div>
@@ -4464,7 +4630,10 @@
       }
 
       if (pointsTextEl) {
-        if (giftPoints > 0) {
+        if (data.roseRoll) {
+          pointsTextEl.textContent = '🎲 Chờ tung xúc xắc...';
+          if (pointsPill) pointsPill.style.display = 'inline-flex';
+        } else if (giftPoints > 0) {
           pointsTextEl.textContent = `+${giftPoints.toLocaleString('vi-VN')}đ`;
           if (pointsPill) pointsPill.style.display = 'inline-flex';
         } else if (pointsPill) {
@@ -4498,10 +4667,102 @@
       giftHonorTimer = setTimeout(() => {
         card.classList.remove('show');
         setTimeout(() => {
-          isShowingGiftHonor = false;
-          processGiftHonorQueue();
+          if (data.roseRoll) {
+            showRoseDiceShowcase(data, () => {
+              isShowingGiftHonor = false;
+              processGiftHonorQueue();
+            });
+          } else {
+            isShowingGiftHonor = false;
+            processGiftHonorQueue();
+          }
         }, 400);
       }, displayDuration);
+    }
+
+    function getRoseDiceStatusText(points, count) {
+      if (points === 0) return '😅 Hơi đen rồi! +0 điểm — Chúc may mắn lần sau!';
+      if (points >= 400 * count) return `🔥 NỔ HŨ HOA HỒNG! +${points.toLocaleString('vi-VN')} điểm!`;
+      if (points >= 250 * count) return `🎉 Quá đỉnh! Nhận +${points.toLocaleString('vi-VN')} điểm!`;
+      return `✨ Tuyệt vời! Nhận +${points.toLocaleString('vi-VN')} điểm!`;
+    }
+
+    function finalizeRoseDiceResult(els, data, roseRoll, onComplete) {
+      const finalPoints = Number(roseRoll.actualAddedPoints ?? roseRoll.totalRolledPoints ?? 0);
+      els.diceIcon.classList.remove('rolling');
+      els.scoreNum.classList.remove('rolling');
+      els.scoreNum.classList.add('landed');
+      if (finalPoints === 0) els.scoreNum.classList.add('zero');
+      els.scoreNum.textContent = `+${finalPoints.toLocaleString('vi-VN')}đ`;
+
+      if (roseRoll.rolls && roseRoll.rolls.length > 1) {
+        els.rollsDetail.textContent = `Chi tiết ${roseRoll.rolls.length} bông: [${roseRoll.rolls.join(' + ')}]`;
+      } else {
+        els.rollsDetail.textContent = '';
+      }
+      els.statusPill.textContent = getRoseDiceStatusText(finalPoints, roseRoll.count || 1);
+
+      if (finalPoints > 0) {
+        soundGift();
+        if (window.confetti && finalPoints >= 200) {
+          confetti({ particleCount: 45, spread: 75, origin: { x: 0.5, y: 0.25 }, colors: ['#ffd700', '#fb7185', '#ffffff'] });
+        }
+      } else if (typeof playTone === 'function') {
+        playTone(220, 'triangle', 0.2, 0.22);
+      }
+
+      const nickname = data.donor?.nickname || 'Khán Giả';
+      showToastNotice(`🌹🎲 <b>${nickname}</b> tung xúc xắc Hoa Hồng: <b>+${finalPoints.toLocaleString('vi-VN')} điểm</b>!`);
+
+      const holdMs = Number(roseRoll.diceResultDisplayMs) || 2600;
+      setTimeout(() => {
+        els.card.classList.remove('show');
+        setTimeout(() => { if (typeof onComplete === 'function') onComplete(); }, 350);
+      }, holdMs);
+    }
+
+    function showRoseDiceShowcase(data, onComplete) {
+      const roseRoll = data?.roseRoll;
+      const card = document.getElementById('roseDiceShowcase');
+      if (!card || !roseRoll) {
+        if (typeof onComplete === 'function') onComplete();
+        return;
+      }
+      const els = {
+        card,
+        avatar: document.getElementById('rdsAvatar'),
+        donorName: document.getElementById('rdsDonorName'),
+        giftSub: document.getElementById('rdsGiftSub'),
+        diceIcon: document.getElementById('rdsDiceIcon'),
+        scoreNum: document.getElementById('rdsScoreNumber'),
+        rollsDetail: document.getElementById('rdsRollsDetail'),
+        statusPill: document.getElementById('rdsStatusPill'),
+      };
+      const donor = data.donor || {};
+      const fallbackAvt = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(donor.uniqueId || 'rose')}`;
+      els.avatar.src = donor.avatar || fallbackAvt;
+      els.avatar.onerror = () => { els.avatar.src = fallbackAvt; };
+      els.donorName.textContent = donor.nickname || 'Khán Giả';
+      els.giftSub.textContent = `🌹 Đã tặng ${data.repeatCount || 1}x ${data.giftName || 'Hoa Hồng'}`;
+
+      els.diceIcon.classList.add('rolling');
+      els.scoreNum.className = 'rds-score-number rolling';
+      els.rollsDetail.textContent = '';
+      els.statusPill.textContent = '🎲 Đang lắc xúc xắc may mắn...';
+      card.classList.add('show');
+
+      const maxRoll = (roseRoll.maxPoints ?? 500) * Math.max(1, roseRoll.count || 1);
+      const spinTimer = setInterval(() => {
+        const fake = Math.floor(Math.random() * (maxRoll + 1));
+        els.scoreNum.textContent = `+${fake}đ`;
+        if (typeof playTone === 'function') playTone(560 + Math.random() * 260, 'triangle', 0.035, 0.05);
+      }, 65);
+
+      const rollMs = Number(roseRoll.diceRollDurationMs) || 1800;
+      setTimeout(() => {
+        clearInterval(spinTimer);
+        finalizeRoseDiceResult(els, data, roseRoll, onComplete);
+      }, rollMs);
     }
 
     if (btnSoundToggle) {
@@ -5852,6 +6113,7 @@
       if (data.leaderboard) {
         updateLeaderboard(data.leaderboard);
       }
+      if (data.roseRoll) return;
       const capVal = (data.maxGiftScore ?? 1800).toLocaleString('vi-VN');
       const capText = data.reachCap ? ` • <i>Đã đạt mốc ${capVal} điểm (Đoán đúng 1 câu để Thắng!)</i>` : '';
       showToastNotice(`🎁 <b>${data.nickname}</b> tặng <b>${data.giftName}</b>: <b>+${data.giftPoints} điểm</b> (BXH: <b>${data.totalScore} điểm</b>)${capText}`);
