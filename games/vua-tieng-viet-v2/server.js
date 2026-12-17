@@ -10,6 +10,13 @@ const { Server } = require('socket.io');
 const { TikTokLiveConnection, WebcastEvent, ControlEvent } = require('tiktok-live-connector');
 const { loadRoseDiceConfig, isRoseGift, rollRoseReward } = require('./roseDice');
 let roseDiceConfig = loadRoseDiceConfig();
+const {
+  loadSpecialGiftsConfig,
+  saveSpecialGiftsConfig,
+  matchSpecialGift,
+  rollPeachStealPoints,
+} = require('./specialGiftsConfig');
+let specialGiftsConfig = loadSpecialGiftsConfig();
 
 const PORT = Number(process.env.PORT) || 3003;
 let TIKTOK_USERNAME = process.env.TIKTOK_USERNAME || '@vuatiengviet171095';
@@ -2979,6 +2986,7 @@ function getClientGameState() {
     giftHintConfig: { ...giftHintConfig },
     sabotageConfig: { ...sabotageConfig },
     roseDiceConfig: { ...roseDiceConfig },
+    specialGiftsConfig: JSON.parse(JSON.stringify(specialGiftsConfig)),
     remainingHiddenLetters: hiddenCount,
     canRevealMore: hiddenCount > giftHintConfig.keepLastLettersSecret,
     hiddenCommentWarning: hiddenCommentWarningActive,
@@ -4240,6 +4248,21 @@ app.post('/admin/api', (req, res) => {
   }
 
   return res.status(400).json({ ok: false, error: 'Unknown action' });
+});
+
+app.get('/api/admin/special-gifts-config', (req, res) => {
+  res.json({ ok: true, config: specialGiftsConfig });
+});
+
+app.post('/api/admin/special-gifts-config', (req, res) => {
+  specialGiftsConfig = saveSpecialGiftsConfig(req.body || {}, specialGiftsConfig);
+  io.emit('specialGiftsConfigUpdate', specialGiftsConfig);
+  console.info('⚙️ [Admin] Đã cập nhật cấu hình Quà Đặc Biệt & Nâng Cấp');
+  res.json({
+    ok: true,
+    config: specialGiftsConfig,
+    message: 'Đã lưu cấu hình Quà Đặc Biệt & Nâng Cấp!',
+  });
 });
 
 app.get('/api/thank-scripts', (req, res) => {

@@ -476,6 +476,85 @@
     </div>
   </div>
 
+  <!-- Quà Tặng Đặc Biệt & Nâng Cấp -->
+  <div class="card" id="specialGiftsCard">
+    <div class="card-title" style="color:#f472b6;">🎁 Quà Tặng Đặc Biệt &amp; Nâng Cấp</div>
+
+    <div style="display:grid;gap:8px;font-size:12px;">
+      <!-- 1. Finger Heart -->
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(244,114,182,0.28);border-radius:10px;padding:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <label style="font-weight:700;color:#f9a8d4;display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="sgFingerHeartEnabled" checked style="width:auto;margin:0;" />
+            🫰 Finger Heart (Câu đặc biệt, người kích hoạt x2)
+          </label>
+          <button class="btn-pink" style="width:auto;margin:0;padding:4px 10px;font-size:11px;" onclick="testSpecialGift('Finger Heart', 5)">Test</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <div>
+            <span class="stat-label" style="font-size:11px;">Điểm câu đặc biệt:</span>
+            <input type="number" id="sgFingerHeartPoints" value="500" min="100" step="50" style="margin-top:2px;padding:6px 8px;font-size:12px;" />
+          </div>
+          <div>
+            <span class="stat-label" style="font-size:11px;">Hệ số người kích hoạt:</span>
+            <input type="number" id="sgFingerHeartMult" value="2" min="1" max="5" step="0.5" style="margin-top:2px;padding:6px 8px;font-size:12px;" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. GG -->
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(56,189,248,0.28);border-radius:10px;padding:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <label style="font-weight:700;color:#7dd3fc;display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="sgGgEnabled" checked style="width:auto;margin:0;" />
+            ⏭️ GG (Đổi sang câu tiếp theo)
+          </label>
+          <button class="btn-purple" style="width:auto;margin:0;padding:4px 10px;font-size:11px;" onclick="testSpecialGift('GG', 1)">Test</button>
+        </div>
+        <div>
+          <span class="stat-label" style="font-size:11px;">Độ trễ chuyển câu (ms):</span>
+          <input type="number" id="sgGgDelayMs" value="2500" min="500" step="500" style="margin-top:2px;padding:6px 8px;font-size:12px;" />
+        </div>
+      </div>
+
+      <!-- 3. Peach -->
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(251,146,60,0.32);border-radius:10px;padding:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <label style="font-weight:700;color:#fdba74;display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="sgPeachEnabled" checked style="width:auto;margin:0;" />
+            🍑 Peach (Hái Đào: Cướp điểm từ Top 1 BXH)
+          </label>
+          <button class="btn-gold" style="width:auto;margin:0;padding:4px 10px;font-size:11px;" onclick="testSpecialGift('Peach', 5)">Test</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <div>
+            <span class="stat-label" style="font-size:11px;">Cướp tối thiểu (đ):</span>
+            <input type="number" id="sgPeachMin" value="100" min="10" step="10" style="margin-top:2px;padding:6px 8px;font-size:12px;" />
+          </div>
+          <div>
+            <span class="stat-label" style="font-size:11px;">Cướp tối đa (đ):</span>
+            <input type="number" id="sgPeachMax" value="300" min="10" step="10" style="margin-top:2px;padding:6px 8px;font-size:12px;" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 & 5: Bỏ qua 2s & Kính râm -->
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(52,211,153,0.28);border-radius:10px;padding:10px;display:grid;gap:6px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span class="stat-label" style="font-size:12px;color:#6ee7b7;font-weight:700;">⚡ Mở hết chữ → chờ bỏ qua (giây):</span>
+          <input type="number" id="sgHiddenDelaySec" value="2" min="1" max="60" style="width:76px;margin:0;padding:5px 8px;font-size:12px;" />
+        </div>
+        <label style="font-weight:700;color:#fde047;display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="sgSunglassesEnabled" checked style="width:auto;margin:0;" />
+          🕶️ Đeo kính râm cho avatar người thắng 2.000đ
+        </label>
+      </div>
+    </div>
+
+    <button class="btn-green" style="margin-top:10px;padding:9px;font-size:12px;" onclick="saveSpecialGiftsConfig()">💾 Lưu Cấu Hình Quà Đặc Biệt</button>
+    <div id="sgSaveStatus" style="font-size:11px;color:#94a3b8;margin-top:6px;text-align:center;"></div>
+  </div>
+
   <!-- Điều Khiển Giọng Đọc AI (TTS) -->
   <div class="card">
     <div class="card-title">🎙️ Giọng Đọc AI (Text-To-Speech)</div>
@@ -668,6 +747,9 @@
             if (btnRd) {
               btnRd.textContent = window.roseDiceEnabled ? '🛑 Tắt Xúc Xắc Rose' : '✅ Bật Xúc Xắc Rose';
             }
+          }
+          if (json.state.specialGiftsConfig) {
+            applySpecialGiftsConfigToUI(json.state.specialGiftsConfig);
           }
           const streakStat = document.getElementById('currentStreakStat');
           if (streakStat) {
@@ -1253,6 +1335,89 @@
 
     function resumeLiveSession() {
       sendAction('resumeLive');
+    }
+
+    function applySpecialGiftsConfigToUI(cfg) {
+      if (!cfg) return;
+      const activeId = document.activeElement?.id || '';
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && activeId !== id) el.value = val;
+      };
+      const setChk = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && activeId !== id) el.checked = Boolean(val);
+      };
+      if (cfg.fingerHeart) {
+        setChk('sgFingerHeartEnabled', cfg.fingerHeart.enabled);
+        setVal('sgFingerHeartPoints', cfg.fingerHeart.basePoints ?? 500);
+        setVal('sgFingerHeartMult', cfg.fingerHeart.activatorMultiplier ?? 2);
+      }
+      if (cfg.ggNextQuestion) {
+        setChk('sgGgEnabled', cfg.ggNextQuestion.enabled);
+        setVal('sgGgDelayMs', cfg.ggNextQuestion.nextRoundDelayMs ?? 2500);
+      }
+      if (cfg.peachSteal) {
+        setChk('sgPeachEnabled', cfg.peachSteal.enabled);
+        setVal('sgPeachMin', cfg.peachSteal.minSteal ?? 100);
+        setVal('sgPeachMax', cfg.peachSteal.maxSteal ?? 300);
+      }
+      if (cfg.hiddenCommentDelaySeconds !== undefined) {
+        setVal('sgHiddenDelaySec', cfg.hiddenCommentDelaySeconds);
+      }
+      if (cfg.milestoneSunglassesEnabled !== undefined) {
+        setChk('sgSunglassesEnabled', cfg.milestoneSunglassesEnabled);
+      }
+    }
+
+    async function saveSpecialGiftsConfig() {
+      const payload = {
+        fingerHeart: {
+          enabled: document.getElementById('sgFingerHeartEnabled')?.checked ?? true,
+          basePoints: Number(document.getElementById('sgFingerHeartPoints')?.value) || 500,
+          activatorMultiplier: Number(document.getElementById('sgFingerHeartMult')?.value) || 2,
+        },
+        ggNextQuestion: {
+          enabled: document.getElementById('sgGgEnabled')?.checked ?? true,
+          nextRoundDelayMs: Number(document.getElementById('sgGgDelayMs')?.value) || 2500,
+        },
+        peachSteal: {
+          enabled: document.getElementById('sgPeachEnabled')?.checked ?? true,
+          minSteal: Number(document.getElementById('sgPeachMin')?.value) || 100,
+          maxSteal: Number(document.getElementById('sgPeachMax')?.value) || 300,
+        },
+        hiddenCommentDelaySeconds: Number(document.getElementById('sgHiddenDelaySec')?.value) || 2,
+        milestoneSunglassesEnabled: document.getElementById('sgSunglassesEnabled')?.checked ?? true,
+      };
+      const statusEl = document.getElementById('sgSaveStatus');
+      try {
+        const res = await fetch('/api/admin/special-gifts-config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json();
+        if (json.ok) {
+          applySpecialGiftsConfigToUI(json.config);
+          if (statusEl) {
+            statusEl.textContent = '✅ Đã lưu cấu hình lúc ' + new Date().toLocaleTimeString('vi-VN');
+            statusEl.style.color = '#34d399';
+          }
+          showStreamerAlert(json.message || '✅ Đã lưu cấu hình Quà Đặc Biệt!', true);
+        } else {
+          showStreamerAlert('❌ Lưu cấu hình thất bại!', false);
+        }
+      } catch (e) {
+        if (statusEl) {
+          statusEl.textContent = '❌ Lỗi: ' + e.message;
+          statusEl.style.color = '#f87171';
+        }
+        showStreamerAlert('❌ Lỗi: ' + e.message, false);
+      }
+    }
+
+    function testSpecialGift(giftName, diamonds) {
+      simulateCustomGift(giftName, diamonds);
     }
 
     setInterval(loadCurrentState, 2000);
