@@ -2022,6 +2022,27 @@
       animation: crownWiggle 1s infinite;
       filter: drop-shadow(0 2px 6px rgba(0,0,0,0.8));
     }
+    .milestone-sunglasses {
+      position: absolute;
+      top: 21px;
+      left: 50%;
+      width: 58px;
+      height: 22px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 6;
+      display: none;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.85));
+    }
+    .milestone-sunglasses.show {
+      display: block;
+      animation: sunglassesDrop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes sunglassesDrop {
+      0% { transform: translate(-50%, -36px) scale(1.22) rotate(-10deg); opacity: 0; }
+      75% { transform: translate(-50%, 3px) scale(1.03) rotate(2deg); opacity: 1; }
+      100% { transform: translate(-50%, 0) scale(1) rotate(-2deg); opacity: 1; }
+    }
     .milestone-user-name {
       font-size: 22px;
       font-weight: 900;
@@ -3864,6 +3885,16 @@
             <img id="milestoneAvatar" class="milestone-avatar" src="https://p16-sign-va.tiktokcdn.com/tos-maliva-avt-0068/default-avatar.jpeg" alt="avatar" />
           </span>
           <div class="milestone-crown-aura">👑</div>
+          <svg id="milestoneSunglasses" class="milestone-sunglasses" viewBox="0 0 120 42" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="8" width="116" height="6" rx="3" fill="#111827" stroke="#fbbf24" stroke-width="1.5"/>
+            <rect x="8" y="6" width="46" height="30" rx="7" fill="#09090b" stroke="#fbbf24" stroke-width="2.5"/>
+            <rect x="66" y="6" width="46" height="30" rx="7" fill="#09090b" stroke="#fbbf24" stroke-width="2.5"/>
+            <path d="M54 14 Q60 10 66 14" stroke="#fbbf24" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <polygon points="15,11 26,11 19,29 12,29" fill="rgba(255,255,255,0.42)"/>
+            <polygon points="30,11 35,11 28,29 24,29" fill="rgba(255,255,255,0.28)"/>
+            <polygon points="73,11 84,11 77,29 70,29" fill="rgba(255,255,255,0.42)"/>
+            <polygon points="88,11 93,11 86,29 82,29" fill="rgba(255,255,255,0.28)"/>
+          </svg>
         </div>
 
         <div class="milestone-user-name" id="milestoneName">Tên Khán Giả</div>
@@ -5226,6 +5257,10 @@
         state.recentGuesses.slice().reverse().forEach(addGuess);
       }
 
+      if (state.specialGiftsConfig && state.specialGiftsConfig.milestoneSunglassesEnabled !== undefined) {
+        window._milestoneSunglassesEnabled = Boolean(state.specialGiftsConfig.milestoneSunglassesEnabled);
+      }
+
       if (state.activeMilestone && state.isCelebratingMilestone) {
         showMilestoneCelebration(state.activeMilestone);
       }
@@ -5983,6 +6018,18 @@
       mWins.textContent = `${data.user.wins || 20}+`;
       if (data.title) mTitle.textContent = data.title;
 
+      const glassesEl = document.getElementById('milestoneSunglasses');
+      if (glassesEl) {
+        const showGlasses = data.sunglassesEnabled !== undefined
+          ? Boolean(data.sunglassesEnabled)
+          : (window._milestoneSunglassesEnabled !== false);
+        glassesEl.classList.remove('show');
+        if (showGlasses) {
+          void glassesEl.offsetWidth;
+          glassesEl.classList.add('show');
+        }
+      }
+
       let remaining = Math.max(1, data.duration || 20);
       mCountdown.textContent = `${remaining}s`;
 
@@ -6418,6 +6465,17 @@
       }
       if (data.ttsText) {
         ttsManager.speak(data.ttsText, true);
+      }
+    });
+
+    socket.on('specialGiftsConfigUpdate', cfg => {
+      if (!cfg) return;
+      if (cfg.milestoneSunglassesEnabled !== undefined) {
+        window._milestoneSunglassesEnabled = Boolean(cfg.milestoneSunglassesEnabled);
+        const glassesEl = document.getElementById('milestoneSunglasses');
+        if (glassesEl) {
+          glassesEl.classList.toggle('show', window._milestoneSunglassesEnabled);
+        }
       }
     });
 
