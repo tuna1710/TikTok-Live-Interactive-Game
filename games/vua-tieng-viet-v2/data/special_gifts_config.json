@@ -1,0 +1,29 @@
+{
+  "fingerHeart": {
+    "enabled": true,
+    "label": "Finger Heart",
+    "keywords": ["finger heart", "tim ngon tay", "ban tim"],
+    "giftIds": [5487],
+    "basePoints": 500,
+    "activatorMultiplier": 2
+  },
+  "ggNextQuestion": {
+    "enabled": true,
+    "label": "GG",
+    "keywords": ["gg"],
+    "giftIds": [6064],
+    "nextRoundDelayMs": 2500,
+    "preserveStreak": true
+  },
+  "peachSteal": {
+    "enabled": true,
+    "label": "Peach",
+    "keywords": ["peach", "qua dao", "dao tien"],
+    "giftIds": [5658],
+    "minSteal": 100,
+    "maxSteal": 300,
+    "respectMaxGiftScore": true
+  },
+  "hiddenCommentDelaySeconds": 2,
+  "milestoneSunglassesEnabled": true
+}
