@@ -2226,10 +2226,65 @@ function triggerGGNextQuestion(giftUser = {}, giftName = 'GG') {
   return { triggered: true, type: 'ggNextQuestion', word: gameState.currentWord.word };
 }
 
+function triggerPeachSteal(giftUser = {}, giftName = 'Peach') {
+  const topList = getLeaderboardList();
+  const top1 = topList[0];
+  if (!top1 || top1.score <= 0) {
+    return { triggered: false, type: 'peachSteal', reason: 'no_top1_score' };
+  }
+  const donorId = giftUser.uniqueId || ('donor_' + (giftUser.nickname || 'guest'));
+  if (top1.uniqueId === donorId) {
+    console.info(`🍑 [HÁI ĐÀO] ${giftUser.nickname} đang đứng Top 1 nên không tự cướp điểm của mình.`);
+    return { triggered: false, type: 'peachSteal', reason: 'self_top1' };
+  }
+  const stolenPoints = rollPeachStealPoints(top1.score, specialGiftsConfig);
+  if (stolenPoints <= 0) {
+    return { triggered: false, type: 'peachSteal', reason: 'zero_steal' };
+  }
+
+  const top1Entry = leaderboard.get(top1.uniqueId);
+  top1Entry.score = Math.max(0, top1Entry.score - stolenPoints);
+  leaderboard.set(top1.uniqueId, top1Entry);
+
+  const donorEntry = leaderboard.get(donorId) || {
+    uniqueId: donorId,
+    nickname: giftUser.nickname || 'Khán Giả',
+    avatar: giftUser.avatar || '',
+    score: 0, wins: 0, streak: 0, maxStreak: 0, milestones: [],
+  };
+  const rawNew = donorEntry.score + stolenPoints;
+  donorEntry.score = specialGiftsConfig.peachSteal?.respectMaxGiftScore
+    ? Math.max(donorEntry.score, Math.min(MAX_GIFT_SCORE, rawNew))
+    : rawNew;
+  leaderboard.set(donorId, donorEntry);
+
+  const updatedList = getLeaderboardList();
+  io.emit('leaderboardUpdate', updatedList);
+  io.emit('leaderboardReset', updatedList);
+
+  const cleanDonor = sanitizeTtsName(donorEntry.nickname) || donorEntry.nickname;
+  const cleanVictim = sanitizeTtsName(top1Entry.nickname) || top1Entry.nickname;
+  const ttsText = `Ối giời ơi! ${cleanDonor} vừa Hái Đào, cướp nóng ${stolenPoints} điểm từ Top 1 ${cleanVictim}!`;
+  console.info(`🍑 [HÁI ĐÀO] ${donorEntry.nickname} tặng ${giftName} -> Cướp ${stolenPoints}đ từ ${top1Entry.nickname} (${top1Entry.score}đ)`);
+  io.emit('specialGiftEffect', {
+    type: 'peachSteal',
+    donor: { uniqueId: donorId, nickname: donorEntry.nickname },
+    victim: { uniqueId: top1Entry.uniqueId, nickname: top1Entry.nickname },
+    giftName,
+    stolenPoints,
+    donorScoreAfter: donorEntry.score,
+    victimScoreAfter: top1Entry.score,
+    ttsText,
+    timestamp: Date.now(),
+  });
+  return { triggered: true, type: 'peachSteal', stolenPoints, victim: top1Entry.nickname, victimScoreAfter: top1Entry.score, donorScoreAfter: donorEntry.score };
+}
+
 function handleSpecialGiftAction(giftUser = {}, giftName = '', giftId = 0) {
   const matched = matchSpecialGift(giftName, giftId, specialGiftsConfig);
   if (matched === 'fingerHeart') return triggerFingerHeartSpecial500(giftUser, giftName);
   if (matched === 'ggNextQuestion') return triggerGGNextQuestion(giftUser, giftName);
+  if (matched === 'peachSteal') return triggerPeachSteal(giftUser, giftName);
   return null;
 }
 
@@ -3322,7 +3377,11 @@ async function connectTikTokLive(usernameOrUrl) {
     }
 
     const giftUser = { uniqueId, nickname: user, avatar };
-    recordGiftDonation(giftUser, giftName, diamondCount, repeatCount, { giftId });
+    const matchedSpecial = matchSpecialGift(giftName, giftId, specialGiftsConfig);
+    recordGiftDonation(giftUser, giftName, diamondCount, repeatCount, {
+      giftId,
+      skipLeaderboardScore: matchedSpecial === 'peachSteal',
+    });
 
     handleSpecialGiftAction(giftUser, giftName, giftId);
 
@@ -3798,8 +3857,13 @@ app.post('/admin/api', (req, res) => {
       });
     }
 
-    recordGiftDonation(giftUser, giftName, diamonds, repeatCount);
-    const specialResult = handleSpecialGiftAction(giftUser, giftName, Number(req.body.giftId) || 0);
+    const giftIdNum = Number(req.body.giftId) || 0;
+    const matchedSpecial = matchSpecialGift(giftName, giftIdNum, specialGiftsConfig);
+    recordGiftDonation(giftUser, giftName, diamonds, repeatCount, {
+      giftId: giftIdNum,
+      skipLeaderboardScore: matchedSpecial === 'peachSteal',
+    });
+    const specialResult = handleSpecialGiftAction(giftUser, giftName, giftIdNum);
     let hintResult = null;
     if (giftHintConfig.enabled && totalDiamonds >= giftHintConfig.minDiamonds) {
       hintResult = revealGiftHints(giftUser, giftName, totalDiamonds, false);
