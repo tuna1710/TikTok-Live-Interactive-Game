@@ -59,5 +59,26 @@
     "Thật sự rất cảm kích trước tấm lòng của {name}, cảm ơn bạn đã luôn dành sự quan tâm đặc biệt cho mình!",
     "Cảm ơn {name} rất nhiều ạ, hy vọng hôm nay bạn sẽ giải mã thành công thật nhiều từ khóa hóc búa nhé!",
     "Một lần nữa xin được cảm ơn {name} thật nhiều, sự cổ vũ của bạn giúp buổi live hôm nay ý nghĩa hơn bao giờ hết!"
+  ],
+  "like_hint": [],
+  "high_level_greet": [],
+  "ready_complete": [],
+  "donor_honor": [],
+  "gift_goal_reached": [],
+  "idle_reminder": [],
+  "share_thank": [],
+  "answer_window": [],
+  "streak_hack_tease": [],
+  "round_win": [
+    "Quá đỉnh luôn bạn ơi! {winner} đã chiến thắng vòng này để rinh {points} điểm về tay, kết quả chuẩn xác là {answer}!",
+    "Tay nhanh hơn não là có thật! {winner} xuất sắc ghi tên bảng vàng với {points} điểm, đáp án kỳ này chính là {answer}!",
+    "Bá đạo trên từng hạt gạo! {winner} đã ẵm trọn {points} điểm thưởng về tài khoản, chúc mừng bạn với từ khóa {answer}!",
+    "Phản xạ thần sầu luôn! {winner} dẫn đầu cuộc đua và nhận về {points} điểm cực ngọt ngào, đáp án chính là {answer}!",
+    "Không ai cản nổi bạn rồi! Vòng này gọi tên nhà vô địch {winner} cùng {points} điểm bỏ túi, kết quả không thể lệch đi đâu: {answer}!",
+    "Mắt tinh tay lẹ thế này ai đọ lại! {winner} ôm ngay {points} điểm ngon lành cành đào với câu trả lời đúng {answer}!",
+    "Một pha ghi điểm đẹp như mơ! {winner} độc chiếm ngôi vương vòng này rinh {points} điểm, chúc mừng bạn cùng kết quả {answer}!",
+    "Đẳng cấp thượng thừa là đây! {winner} đã thu về {points} điểm vô cùng thuyết phục, đáp án vòng thi là {answer}!",
+    "Pha xử lý điểm mười không có nhưng! Chúc mừng {winner} gom trọn {points} điểm xịn xò, từ khóa đúng cần tìm là {answer}!",
+    "Bấm phím nhanh như chớp giật! {winner} đã giành trọn phần thưởng {points} điểm về cho mình, đáp án quá chuẩn là {answer}!"
   ]
 }
