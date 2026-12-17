@@ -2020,21 +2020,28 @@ function startNewRound() {
     giftGoalState.pendingSuperRound = false;
     gameState.isSpecial1000 = true;
     gameState.isSpecial500 = false;
+    gameState.special500ActivatorId = null;
+    gameState.special500ActivatorName = null;
     gameState.pointsReward = 1000;
     special1000PriorityUntil = Date.now() + SPECIAL1000_PRIORITY_SECONDS * 1000;
     io.emit('giftGoalUpdate', getGiftGoalClientState());
   } else if (isSpecial500Round) {
     gameState.isSpecial1000 = false;
     gameState.isSpecial500 = true;
-    gameState.pointsReward = 500;
+    gameState.special500ActivatorId = pendingSpecial500Activator?.uniqueId || null;
+    gameState.special500ActivatorName = pendingSpecial500Activator?.nickname || null;
+    gameState.pointsReward = specialGiftsConfig.fingerHeart?.basePoints || 500;
     special1000PriorityUntil = 0;
   } else {
     gameState.isSpecial1000 = false;
     gameState.isSpecial500 = false;
+    gameState.special500ActivatorId = null;
+    gameState.special500ActivatorName = null;
     gameState.pointsReward = 100;
     special1000PriorityUntil = 0;
   }
   isSpecial500Round = false;
+  pendingSpecial500Activator = null;
   nextSpecialCategory = null;
 
   console.log(`\n[Vòng ${gameState.round}] ${gameState.isSpecial1000 ? '🔥 VÒNG SIÊU THƯỞNG 1.000Đ 🔥 | ' : (gameState.isSpecial500 ? '🌟 CÂU HỎI ĐẶC BIỆT 500Đ 🌟 | ' : '')}Từ cần đoán: "${wordObj.word}" (Chủ đề: ${wordObj.category})`);
@@ -2162,6 +2169,68 @@ function handleViewerSkip() {
   nextRoundTimer = setTimeout(() => {
     scheduleNextRound();
   }, 5000);
+}
+
+function triggerFingerHeartSpecial500(giftUser = {}, giftName = 'Finger Heart') {
+  const fhCfg = specialGiftsConfig.fingerHeart || {};
+  const basePoints = fhCfg.basePoints || 500;
+  const mult = fhCfg.activatorMultiplier || 2;
+  isSpecial500Round = true;
+  pendingSpecial500Activator = {
+    uniqueId: giftUser.uniqueId || '',
+    nickname: giftUser.nickname || 'Khán Giả',
+  };
+  const cleanName = sanitizeTtsName(pendingSpecial500Activator.nickname) || pendingSpecial500Activator.nickname;
+  const ttsText = `Ồ! ${cleanName} vừa tặng ${giftName}, kích hoạt Câu Đặc Biệt ${basePoints} điểm cho vòng kế tiếp! Nếu ${cleanName} tự trả lời đúng sẽ được nhân ${mult} điểm!`;
+  console.info(`💖 [FINGER HEART] ${pendingSpecial500Activator.nickname} kích hoạt câu ${basePoints}đ (tự trả lời đúng x${mult})`);
+  io.emit('specialGiftEffect', {
+    type: 'fingerHeart',
+    donor: pendingSpecial500Activator,
+    giftName,
+    basePoints,
+    activatorMultiplier: mult,
+    ttsText,
+    timestamp: Date.now(),
+  });
+  return { triggered: true, type: 'fingerHeart', basePoints, activatorMultiplier: mult };
+}
+
+function triggerGGNextQuestion(giftUser = {}, giftName = 'GG') {
+  if (gameState.roundState !== 'PLAYING' || !gameState.currentWord) {
+    return { triggered: false, type: 'ggNextQuestion', reason: 'not_playing' };
+  }
+  const ggCfg = specialGiftsConfig.ggNextQuestion || {};
+  const delayMs = ggCfg.nextRoundDelayMs || 2500;
+  gameState.roundState = 'TIMEOUT';
+  if (timerInterval) clearInterval(timerInterval);
+  if (!ggCfg.preserveStreak && currentStreakWinner) {
+    currentStreakWinner = null;
+    for (const u of leaderboard.values()) u.streak = 0;
+    io.emit('streakUpdate', null);
+  }
+  gameState.revealedMask = gameState.currentWord.word.split('').map(() => true);
+  const cleanName = sanitizeTtsName(giftUser.nickname) || giftUser.nickname || 'Khán Giả';
+  const ttsText = `${cleanName} vừa tặng ${giftName} để đổi sang câu tiếp theo! Đáp án câu vừa rồi là: ${gameState.currentWord.word}.`;
+  console.info(`⏭️ [QUÀ GG] ${giftUser.nickname || 'Khán Giả'} tặng ${giftName} -> Đổi câu (Đáp án: "${gameState.currentWord.word}")`);
+  io.emit('roundSkippedByGift', {
+    donor: giftUser,
+    giftName,
+    word: gameState.currentWord.word,
+    hint: gameState.currentWord.hint,
+    ttsText,
+  });
+  if (nextRoundTimer) clearTimeout(nextRoundTimer);
+  nextRoundTimer = setTimeout(() => {
+    scheduleNextRound();
+  }, delayMs);
+  return { triggered: true, type: 'ggNextQuestion', word: gameState.currentWord.word };
+}
+
+function handleSpecialGiftAction(giftUser = {}, giftName = '', giftId = 0) {
+  const matched = matchSpecialGift(giftName, giftId, specialGiftsConfig);
+  if (matched === 'fingerHeart') return triggerFingerHeartSpecial500(giftUser, giftName);
+  if (matched === 'ggNextQuestion') return triggerGGNextQuestion(giftUser, giftName);
+  return null;
 }
 
 function checkGuess(user, text) {
@@ -2329,9 +2398,10 @@ function checkGuess(user, text) {
     }
 
     const rank = roundCorrectWinners.length + 1;
+    const fhBase = specialGiftsConfig.fingerHeart?.basePoints || 500;
     let basePoints = 50;
     if (rank === 1) {
-      basePoints = gameState.isSpecial1000 ? 1000 : (gameState.isSpecial500 ? 500 : 200);
+      basePoints = gameState.isSpecial1000 ? 1000 : (gameState.isSpecial500 ? fhBase : 200);
     } else if (rank === 2) {
       basePoints = gameState.isSpecial1000 ? 200 : 100;
     } else {
@@ -2340,6 +2410,16 @@ function checkGuess(user, text) {
     // Phương án B/C: Người đã tặng quà đoán đúng trong Vòng Siêu Thưởng 1.000đ được bảo hiểm tối thiểu 500đ
     if (gameState.isSpecial1000 && isDonorVip) {
       basePoints = Math.max(basePoints, 500);
+    }
+    const isFingerHeartActivator = Boolean(
+      gameState.isSpecial500 &&
+      gameState.special500ActivatorId &&
+      user.uniqueId === gameState.special500ActivatorId
+    );
+    if (isFingerHeartActivator) {
+      const fhMult = specialGiftsConfig.fingerHeart?.activatorMultiplier || 2;
+      basePoints = Math.round(basePoints * fhMult);
+      console.info(`💖 [FINGER HEART x${fhMult}] ${user.nickname} tự kích hoạt & trả lời đúng -> ${basePoints}đ!`);
     }
 
     // Chuỗi thắng liên tiếp (giữ nguyên hệ số nhân cho Top 1)
@@ -3010,6 +3090,8 @@ function getClientGameState() {
     bossMultiplier: 1,
     roundTimeTotal: gameState.roundTimeTotal || ROUND_TIME_DEFAULT,
     isSpecial500: !!gameState.isSpecial500,
+    special500ActivatorId: gameState.special500ActivatorId || null,
+    special500ActivatorName: gameState.special500ActivatorName || null,
     isSpecial1000: !!gameState.isSpecial1000,
     special1000PriorityLeft: getSpecial1000PriorityLeft(),
     giftGoal: getGiftGoalClientState(),
@@ -3239,7 +3321,10 @@ async function connectTikTokLive(usernameOrUrl) {
       return;
     }
 
-    recordGiftDonation({ uniqueId, nickname: user, avatar }, giftName, diamondCount, repeatCount, { giftId });
+    const giftUser = { uniqueId, nickname: user, avatar };
+    recordGiftDonation(giftUser, giftName, diamondCount, repeatCount, { giftId });
+
+    handleSpecialGiftAction(giftUser, giftName, giftId);
 
     if (giftHintConfig.enabled && totalDiamonds >= giftHintConfig.minDiamonds) {
       revealGiftHints({ uniqueId, nickname: user, avatar, diamonds: totalDiamonds }, giftName, totalDiamonds, false);
@@ -3714,6 +3799,7 @@ app.post('/admin/api', (req, res) => {
     }
 
     recordGiftDonation(giftUser, giftName, diamonds, repeatCount);
+    const specialResult = handleSpecialGiftAction(giftUser, giftName, Number(req.body.giftId) || 0);
     let hintResult = null;
     if (giftHintConfig.enabled && totalDiamonds >= giftHintConfig.minDiamonds) {
       hintResult = revealGiftHints(giftUser, giftName, totalDiamonds, false);
@@ -3723,8 +3809,9 @@ app.post('/admin/api', (req, res) => {
     }
     return res.json({
       ok: true,
+      specialResult,
       hintResult,
-      message: `Đã kích hoạt quà tặng: ${giftUser.nickname} gửi ${giftName} (${totalDiamonds} xu${hintResult?.revealedCount ? ` - Mở ${hintResult.revealedCount} chữ` : ''})`
+      message: `Đã kích hoạt quà tặng: ${giftUser.nickname} gửi ${giftName} (${totalDiamonds} xu${specialResult?.type ? ` - ${specialResult.type}` : ''}${hintResult?.revealedCount ? ` - Mở ${hintResult.revealedCount} chữ` : ''})`
     });
   }
 

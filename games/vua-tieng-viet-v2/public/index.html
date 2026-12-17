@@ -6389,6 +6389,38 @@
       }
     });
 
+    socket.on('roundSkippedByGift', data => {
+      updateHiddenCommentAlert(false);
+      const donorName = data?.donor?.nickname || 'Khán Giả';
+      showToast(`⏭️ ${donorName} tặng ${data?.giftName || 'GG'} đổi câu! Đáp án: ${data?.word || ''}`);
+      const slots = targetSlots.querySelectorAll('.slot-tile');
+      const chars = (data?.word || '').replace(/\s+/g, '').split('');
+      slots.forEach((s, i) => {
+        if (chars[i]) {
+          s.textContent = chars[i];
+          s.classList.add('revealed');
+        }
+      });
+      if (data?.ttsText) {
+        ttsManager.speak(data.ttsText, true);
+      }
+    });
+
+    socket.on('specialGiftEffect', data => {
+      if (!data) return;
+      if (data.type === 'fingerHeart') {
+        const donorName = data?.donor?.nickname || 'Khán Giả';
+        showToast(`💖 ${donorName} kích hoạt Câu Đặc Biệt ${data.basePoints || 500}đ (tự đoán đúng x${data.activatorMultiplier || 2})!`);
+      } else if (data.type === 'peachSteal') {
+        const donorName = data?.donor?.nickname || 'Khán Giả';
+        const victimName = data?.victim?.nickname || 'Top 1';
+        showToast(`🍑 HÁI ĐÀO! ${donorName} cướp ${data.stolenPoints || 0}đ từ ${victimName}!`);
+      }
+      if (data.ttsText) {
+        ttsManager.speak(data.ttsText, true);
+      }
+    });
+
     socket.on('idleReminder', data => {
       if (data && data.ttsText) {
         ttsManager.speak(data.ttsText, false);
