@@ -376,6 +376,7 @@ function findWordById(wordId, packId = null) {
 const TOPIC_VOTE_INTERVAL = 15;
 let questionsInVoteCycle = 0;
 let isSpecial500Round = false;
+let pendingSpecial500Activator = null;
 let nextSpecialCategory = null;
 
 let topicVoteState = {
@@ -791,6 +792,8 @@ let gameState = {
   isBossRound: false,
   roundTimeTotal: ROUND_TIME_DEFAULT,
   isSpecial500: false,
+  special500ActivatorId: null,
+  special500ActivatorName: null,
   pointsReward: 100,
 };
 
@@ -802,7 +805,10 @@ let answerWindowActive = false;
 let answerWindowLeft = 0;
 let answerWindowTimer = null;
 let roundCorrectWinners = [];
-const HIDDEN_COMMENT_DELAY_SECONDS = 20;
+function getHiddenCommentDelaySeconds() {
+  const sec = Number(specialGiftsConfig?.hiddenCommentDelaySeconds);
+  return Number.isFinite(sec) ? Math.max(1, Math.min(60, sec)) : 2;
+}
 const SKIP_VOTE_REQUIRED_DEFAULT = 3;
 let skipVoteRequired = Number(process.env.SKIP_VOTE_REQUIRED) || SKIP_VOTE_REQUIRED_DEFAULT;
 let nearRevealReachedAt = null;
@@ -2070,16 +2076,17 @@ function startNewRound() {
       idleSecondsCount = 0;
     }
 
-    // Nếu từ đã mở hết hoặc chỉ còn <= 1 chữ cái ẩn mà chưa ai đoán đúng trong 20s -> cảnh báo ẩn comment
+    // Nếu từ đã mở hết hoặc chỉ còn <= 1 chữ cái ẩn mà chưa ai đoán đúng trong thời gian cấu hình (mặc định 2s) -> cảnh báo ẩn comment & cho phép bỏ qua
     if (!hiddenCommentWarningActive && roundCorrectWinners.length === 0) {
       const hiddenCount = getHiddenLettersCount();
       if (hiddenCount <= 1) {
+        const delaySec = getHiddenCommentDelaySeconds();
         if (!nearRevealReachedAt) {
           nearRevealReachedAt = Date.now();
-        } else if (Date.now() - nearRevealReachedAt >= HIDDEN_COMMENT_DELAY_SECONDS * 1000) {
+        } else if (Date.now() - nearRevealReachedAt >= delaySec * 1000) {
           hiddenCommentWarningActive = true;
           const warnTts = 'Có vẻ câu này đang bị TikTok ẩn bình luận rồi! Cả nhà thử gõ thêm dấu a còng vào đáp án, hoặc gõ bỏ qua để mình chuyển câu mới nhé!';
-          console.log(`⚠️ [ẨN COMMENT] Đã qua ${HIDDEN_COMMENT_DELAY_SECONDS}s từ khi còn <= 1 chữ cái ẩn mà chưa có đáp án đúng.`);
+          console.log(`⚠️ [ẨN COMMENT] Đã qua ${delaySec}s từ khi còn <= 1 chữ cái ẩn mà chưa có đáp án đúng.`);
           io.emit('hiddenCommentWarning', {
             active: true,
             skipVotesCount: skipVotes.size,
