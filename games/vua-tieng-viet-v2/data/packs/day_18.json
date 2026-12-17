@@ -5605,5 +5605,376 @@
     "category": "Sân khấu",
     "hint": "Tấm giấy gửi tặng để vào xem biểu diễn",
     "pack": "day_18"
+  },
+  {
+    "id": 802,
+    "word": "PHỐ CỔ",
+    "category": "Du lịch",
+    "hint": "Khu đô thị xưa rêu phong tại Hội An",
+    "pack": "day_18"
+  },
+  {
+    "id": 803,
+    "word": "HÀNH HƯƠNG",
+    "category": "Lễ hội",
+    "hint": "Chuyến đi về miền đất thiêng cầu an",
+    "pack": "day_18"
+  },
+  {
+    "id": 804,
+    "word": "HỘI GIONG",
+    "category": "Lễ hội",
+    "hint": "Lễ hội nhớ ơn vị thánh đánh giặc",
+    "pack": "day_18"
+  },
+  {
+    "id": 805,
+    "word": "RUỘNG BẬC",
+    "category": "Danh thắng",
+    "hint": "Thửa cày uốn lượn trên sườn núi Mù Cang Chải",
+    "pack": "day_18"
+  },
+  {
+    "id": 806,
+    "word": "THÁC BẠC",
+    "category": "Danh thắng",
+    "hint": "Dòng nước đổ trắng xoá vùng Sa Pa",
+    "pack": "day_18"
+  },
+  {
+    "id": 807,
+    "word": "SUỐI MƠ",
+    "category": "Danh thắng",
+    "hint": "Dòng nước trong veo mát lành giữa rừng",
+    "pack": "day_18"
+  },
+  {
+    "id": 808,
+    "word": "CỐ ĐÔ",
+    "category": "Danh thắng",
+    "hint": "Kinh thành xưa mang nhiều dấu ấn lịch sử",
+    "pack": "day_18"
+  },
+  {
+    "id": 809,
+    "word": "LĂNG TẨM",
+    "category": "Danh thắng",
+    "hint": "Khu mộ quy mô vua chúa triều Nguyễn",
+    "pack": "day_18"
+  },
+  {
+    "id": 810,
+    "word": "ĐỀN HÙNG",
+    "category": "Lễ hội",
+    "hint": "Nơi giỗ tổ con cháu quy tụ về",
+    "pack": "day_18"
+  },
+  {
+    "id": 811,
+    "word": "PHƯỢT THỦ",
+    "category": "Du lịch",
+    "hint": "Người mê rong ruổi khám phá bằng xe máy",
+    "pack": "day_18"
+  },
+  {
+    "id": 812,
+    "word": "NẮNG BIỂN",
+    "category": "Du lịch",
+    "hint": "Ánh trời rực rỡ chiếu trên làn nước xanh",
+    "pack": "day_18"
+  },
+  {
+    "id": 813,
+    "word": "THẠCH NHŨ",
+    "category": "Danh thắng",
+    "hint": "Khối đá hình thù kỳ lạ trong lòng hang",
+    "pack": "day_18"
+  },
+  {
+    "id": 814,
+    "word": "HÒA VANG",
+    "category": "Lễ hội",
+    "hint": "Âm thanh trống chiêng rộn ràng ngày vui",
+    "pack": "day_18"
+  },
+  {
+    "id": 815,
+    "word": "TÉ NƯỚC",
+    "category": "Lễ hội",
+    "hint": "Nghi thức té dòng trong vắt cầu may mắn",
+    "pack": "day_18"
+  },
+  {
+    "id": 816,
+    "word": "BÀ NÀ",
+    "category": "Danh thắng",
+    "hint": "Khu nghỉ mát trên núi cao ở Đà Nẵng",
+    "pack": "day_18"
+  },
+  {
+    "id": 817,
+    "word": "HỒ GƯƠM",
+    "category": "Danh thắng",
+    "hint": "Trái tim thủ đô gắn liền truyền thuyết rùa",
+    "pack": "day_18"
+  },
+  {
+    "id": 818,
+    "word": "CẮM CỜ",
+    "category": "Lễ hội",
+    "hint": "Nghi thức đánh dấu đỉnh núi hoặc ranh giới",
+    "pack": "day_18"
+  },
+  {
+    "id": 819,
+    "word": "ĐỐI ĐÁP",
+    "category": "Lễ hội",
+    "hint": "Hát giao duyên so tài tài nghệ đôi bên",
+    "pack": "day_18"
+  },
+  {
+    "id": 820,
+    "word": "NÚI CẤM",
+    "category": "Danh thắng",
+    "hint": "Ngọn non thiêng nổi tiếng vùng Thất Sơn",
+    "pack": "day_18"
+  },
+  {
+    "id": 821,
+    "word": "BẾN NINH",
+    "category": "Danh thắng",
+    "hint": "Khu vực bến sông nổi tiếng thơ mộng Cần Thơ",
+    "pack": "day_18"
+  },
+  {
+    "id": 822,
+    "word": "CỘNG CHIÊNG",
+    "category": "Lễ hội",
+    "hint": "Không gian văn hóa âm nhạc vùng đại ngàn",
+    "pack": "day_18"
+  },
+  {
+    "id": 823,
+    "word": "LỄ TẠ",
+    "category": "Lễ hội",
+    "hint": "Nghi thức dâng đồ cúng trả ơn thần linh",
+    "pack": "day_18"
+  },
+  {
+    "id": 824,
+    "word": "VÃN CẢNH",
+    "category": "Du lịch",
+    "hint": "Đi dạo ngắm nhìn vẻ đẹp chốn thanh tịnh",
+    "pack": "day_18"
+  },
+  {
+    "id": 825,
+    "word": "BÁI ĐÍNH",
+    "category": "Danh thắng",
+    "hint": "Quần thể tâm linh đồ sộ tại đất Ninh Bình",
+    "pack": "day_18"
+  },
+  {
+    "id": 826,
+    "word": "HẠ SỐT",
+    "category": "Y tế",
+    "hint": "Biện pháp làm giảm thân nhiệt khi ốm đau",
+    "pack": "day_18"
+  },
+  {
+    "id": 827,
+    "word": "CẢM CÚM",
+    "category": "Sức khỏe",
+    "hint": "Bệnh đường hô hấp lây lan nhanh do virus",
+    "pack": "day_18"
+  },
+  {
+    "id": 828,
+    "word": "DỊ ỨNG",
+    "category": "Sức khỏe",
+    "hint": "Cơ thể phản ứng quá mức với thức ăn",
+    "pack": "day_18"
+  },
+  {
+    "id": 829,
+    "word": "DƯỠNG CHẤT",
+    "category": "Dinh dưỡng",
+    "hint": "Thành phần bổ ích nuôi sống tế bào người",
+    "pack": "day_18"
+  },
+  {
+    "id": 830,
+    "word": "BỔ SUNG",
+    "category": "Dinh dưỡng",
+    "hint": "Thêm các vitamin vi chất còn đang thiếu",
+    "pack": "day_18"
+  },
+  {
+    "id": 831,
+    "word": "BÉO PHÌ",
+    "category": "Sức khỏe",
+    "hint": "Tình trạng tích lũy lượng mỡ thừa quá mức",
+    "pack": "day_18"
+  },
+  {
+    "id": 832,
+    "word": "ĂN CHAY",
+    "category": "Dinh dưỡng",
+    "hint": "Thói quen ẩm thực chỉ dùng thực vật",
+    "pack": "day_18"
+  },
+  {
+    "id": 833,
+    "word": "THỰC ĐƠN",
+    "category": "Dinh dưỡng",
+    "hint": "Bảng danh sách các món ăn mỗi ngày",
+    "pack": "day_18"
+  },
+  {
+    "id": 834,
+    "word": "THỨC KHUYA",
+    "category": "Thói quen sống",
+    "hint": "Thói quen đi ngủ muộn gây hại não",
+    "pack": "day_18"
+  },
+  {
+    "id": 835,
+    "word": "BẮT MẠCH",
+    "category": "Y tế",
+    "hint": "Thầy thuốc đông y đặt tay cổ tay chẩn đoán",
+    "pack": "day_18"
+  },
+  {
+    "id": 836,
+    "word": "KÊ ĐƠN",
+    "category": "Y tế",
+    "hint": "Bác sĩ viết danh sách thuốc cho người bệnh",
+    "pack": "day_18"
+  },
+  {
+    "id": 837,
+    "word": "TÁI KHÁM",
+    "category": "Y tế",
+    "hint": "Quay lại gặp bác sĩ để kiểm tra sau đợt trị",
+    "pack": "day_18"
+  },
+  {
+    "id": 838,
+    "word": "ĐỀ KHÁNG",
+    "category": "Sức khỏe",
+    "hint": "Hàng rào bảo vệ tự nhiên của cơ thể",
+    "pack": "day_18"
+  },
+  {
+    "id": 839,
+    "word": "CẬN THỊ",
+    "category": "Sức khỏe",
+    "hint": "Tật ở mắt nhìn gần rõ nhưng nhìn xa mờ",
+    "pack": "day_18"
+  },
+  {
+    "id": 840,
+    "word": "RĂNG SÂU",
+    "category": "Sức khỏe",
+    "hint": "Tổn thương men và ngà do mảng bám vi khuẩn",
+    "pack": "day_18"
+  },
+  {
+    "id": 841,
+    "word": "ĐẠM THỰC",
+    "category": "Dinh dưỡng",
+    "hint": "Nguồn protein lành mạnh từ các loại hạt đậu",
+    "pack": "day_18"
+  },
+  {
+    "id": 842,
+    "word": "VI CHẤT",
+    "category": "Dinh dưỡng",
+    "hint": "Lượng nhỏ khoáng chất cần thiết mỗi ngày",
+    "pack": "day_18"
+  },
+  {
+    "id": 843,
+    "word": "GIẢM CÂN",
+    "category": "Sức khỏe",
+    "hint": "Nỗ lực làm nhỏ số đo và nhẹ người đi",
+    "pack": "day_18"
+  },
+  {
+    "id": 844,
+    "word": "NGỦ ĐỦ",
+    "category": "Thói quen sống",
+    "hint": "Chợp mắt tròn giấc từ bảy đến tám tiếng",
+    "pack": "day_18"
+  },
+  {
+    "id": 845,
+    "word": "DẬY SỚM",
+    "category": "Thói quen sống",
+    "hint": "Rời giường đón bình minh và hít khí trong lành",
+    "pack": "day_18"
+  },
+  {
+    "id": 846,
+    "word": "ĐI BỘ",
+    "category": "Thói quen sống",
+    "hint": "Di chuyển nhẹ nhàng bằng đôi chân sau bữa ăn",
+    "pack": "day_18"
+  },
+  {
+    "id": 847,
+    "word": "KHẨU PHẦN",
+    "category": "Dinh dưỡng",
+    "hint": "Lượng đồ ăn quy định chuẩn cho một người",
+    "pack": "day_18"
+  },
+  {
+    "id": 848,
+    "word": "NẤM LINH",
+    "category": "Dinh dưỡng",
+    "hint": "Thảo dược quý màu nâu bồi bổ sức khỏe",
+    "pack": "day_18"
+  },
+  {
+    "id": 849,
+    "word": "TÁI TẠO",
+    "category": "Sức khỏe",
+    "hint": "Quá trình tự phục hồi các tế bào tổn thương",
+    "pack": "day_18"
+  },
+  {
+    "id": 850,
+    "word": "UỐNG ĐỦ",
+    "category": "Thói quen sống",
+    "hint": "Cung cấp tròn lượng nước cần thiết mỗi ngày",
+    "pack": "day_18"
+  },
+  {
+    "id": 851,
+    "word": "XÔNG HƠI",
+    "category": "Sức khỏe",
+    "hint": "Dùng hơi nóng thảo mộc toát mồ hôi giải cảm",
+    "pack": "day_18"
+  },
+  {
+    "id": 852,
+    "word": "GIA VỊ",
+    "category": "Dinh dưỡng",
+    "hint": "Hạt nêm tiêu ớt làm dậy mùi món canh",
+    "pack": "day_18"
+  },
+  {
+    "id": 853,
+    "word": "NGỪNG HÚT",
+    "category": "Thói quen sống",
+    "hint": "Bỏ thuốc lá để bảo vệ lá phổi nguyên vẹn",
+    "pack": "day_18"
+  },
+  {
+    "id": 854,
+    "word": "NẠP NĂNG",
+    "category": "Dinh dưỡng",
+    "hint": "Ăn uống đúng giờ để bổ sung calo hoạt động",
+    "pack": "day_18"
   }
 ]
