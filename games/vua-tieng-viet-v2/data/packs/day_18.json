@@ -4996,5 +4996,614 @@
     "category": "Nông nghiệp",
     "hint": "Chăm sóc đàn côn trùng để thu hoạch mật ngọt",
     "pack": "day_18"
+  },
+  {
+    "id": 715,
+    "word": "THỎ THẺ",
+    "category": "Từ láy",
+    "hint": "Giọng nói nhỏ nhẹ dễ thương của em bé",
+    "pack": "day_18"
+  },
+  {
+    "id": 716,
+    "word": "XA XUYẾN",
+    "category": "Cảm xúc",
+    "hint": "Cảm giác xúc động nhớ nhung dâng trào",
+    "pack": "day_18"
+  },
+  {
+    "id": 717,
+    "word": "RẦM RĨ",
+    "category": "Từ láy",
+    "hint": "Âm thanh huyên náo vang động cả góc phố",
+    "pack": "day_18"
+  },
+  {
+    "id": 718,
+    "word": "BẢNG LẢNG",
+    "category": "Gợi hình",
+    "hint": "Màn sương khói mờ ảo trong buổi hoàng hôn",
+    "pack": "day_18"
+  },
+  {
+    "id": 719,
+    "word": "THI THỂ",
+    "category": "Từ láy",
+    "hint": "Tiếng gió lùa qua khe lá xào xạc",
+    "pack": "day_18"
+  },
+  {
+    "id": 720,
+    "word": "NGƠ NGÁC",
+    "category": "Cảm xúc",
+    "hint": "Vẻ mặt bàng hoàng chưa hiểu chuyện gì xảy ra",
+    "pack": "day_18"
+  },
+  {
+    "id": 721,
+    "word": "THU THẮT",
+    "category": "Gợi hình",
+    "hint": "Dáng người mảnh mai thon thả gọn gàng",
+    "pack": "day_18"
+  },
+  {
+    "id": 722,
+    "word": "LẸT SẸT",
+    "category": "Từ láy",
+    "hint": "Tiếng bước chân lê dép trên sàn nhà",
+    "pack": "day_18"
+  },
+  {
+    "id": 723,
+    "word": "NẮC NỎ",
+    "category": "Cảm xúc",
+    "hint": "Tiếng khóc nghẹn ngào vì quá đau buồn tủi",
+    "pack": "day_18"
+  },
+  {
+    "id": 724,
+    "word": "TUNG TĂNG",
+    "category": "Gợi hình",
+    "hint": "Dáng điệu vừa đi vừa nhảy vui vẻ",
+    "pack": "day_18"
+  },
+  {
+    "id": 725,
+    "word": "THAO THỨC",
+    "category": "Cảm xúc",
+    "hint": "Trằn trọc không ngủ được suốt đêm dài",
+    "pack": "day_18"
+  },
+  {
+    "id": 726,
+    "word": "LẤP LỬNG",
+    "category": "Từ láy",
+    "hint": "Nói nửa vời không rõ ý tứ cụ thể",
+    "pack": "day_18"
+  },
+  {
+    "id": 727,
+    "word": "LỪ ĐỪ",
+    "category": "Gợi hình",
+    "hint": "Dáng vẻ mệt mỏi chậm chạp do thiếu ngủ",
+    "pack": "day_18"
+  },
+  {
+    "id": 728,
+    "word": "LẸO KHẸO",
+    "category": "Gợi hình",
+    "hint": "Dáng đi run rẩy yếu ớt của người già",
+    "pack": "day_18"
+  },
+  {
+    "id": 729,
+    "word": "VĂN VẮT",
+    "category": "Gợi hình",
+    "hint": "Màu nước trong suốt nhìn thấy tận đáy sâu",
+    "pack": "day_18"
+  },
+  {
+    "id": 730,
+    "word": "BỒN BÃ",
+    "category": "Cảm xúc",
+    "hint": "Nỗi buồn sâu lắng trĩu nặng trong tâm can",
+    "pack": "day_18"
+  },
+  {
+    "id": 731,
+    "word": "RÙ RÌ",
+    "category": "Từ láy",
+    "hint": "Tiếng nói chuyện nhỏ nhẹ liên tục bên tai",
+    "pack": "day_18"
+  },
+  {
+    "id": 732,
+    "word": "LÃI NHÃI",
+    "category": "Từ láy",
+    "hint": "Nói đi nói lại một chuyện gây bực mình",
+    "pack": "day_18"
+  },
+  {
+    "id": 733,
+    "word": "KHÚC KHỶU",
+    "category": "Gợi hình",
+    "hint": "Con đường đèo quanh co gập ghềnh hiểm trở",
+    "pack": "day_18"
+  },
+  {
+    "id": 734,
+    "word": "NẰNG NẶC",
+    "category": "Cảm xúc",
+    "hint": "Nhất quyết đòi cho bằng được mới chịu thôi",
+    "pack": "day_18"
+  },
+  {
+    "id": 735,
+    "word": "DẬP DÌU",
+    "category": "Gợi hình",
+    "hint": "Đoàn người qua lại đông đúc nhộn nhịp",
+    "pack": "day_18"
+  },
+  {
+    "id": 736,
+    "word": "CHÒI MÒI",
+    "category": "Cảm xúc",
+    "hint": "Mong mỏi chờ đợi ai đó trong vô vọng",
+    "pack": "day_18"
+  },
+  {
+    "id": 737,
+    "word": "NHỎ NHẶT",
+    "category": "Từ láy",
+    "hint": "Những chuyện vụn vặt không đáng để bận tâm",
+    "pack": "day_18"
+  },
+  {
+    "id": 738,
+    "word": "NGẮT NGỨ",
+    "category": "Từ láy",
+    "hint": "Nói ngập ngừng đứt quãng không liền mạch",
+    "pack": "day_18"
+  },
+  {
+    "id": 739,
+    "word": "HOANG HANG",
+    "category": "Gợi hình",
+    "hint": "Khoảng không gian vắng vẻ trống trải vô cùng",
+    "pack": "day_18"
+  },
+  {
+    "id": 740,
+    "word": "TÒ MÒ",
+    "category": "Cảm xúc",
+    "hint": "Rất muốn biết chuyện riêng của người khác",
+    "pack": "day_18"
+  },
+  {
+    "id": 741,
+    "word": "BỦN RỦN",
+    "category": "Cảm xúc",
+    "hint": "Tay chân rụng rời không còn chút sức lực",
+    "pack": "day_18"
+  },
+  {
+    "id": 742,
+    "word": "CHẮT CHIU",
+    "category": "Hành động",
+    "hint": "Gom góp từng chút một đầy vẻ trân trọng",
+    "pack": "day_18"
+  },
+  {
+    "id": 743,
+    "word": "SỐ DƯ",
+    "category": "Tài chính",
+    "hint": "Lượng tiền còn lại trong tài khoản ngân hàng",
+    "pack": "day_18"
+  },
+  {
+    "id": 744,
+    "word": "HOÁ ĐƠN",
+    "category": "Mua sắm",
+    "hint": "Chứng từ ghi nhận việc giao dịch và nhận tiền hàng",
+    "pack": "day_18"
+  },
+  {
+    "id": 745,
+    "word": "XẢ KHO",
+    "category": "Thương mại",
+    "hint": "Bán tháo nhanh toàn bộ hàng hoá với giá thật rẻ",
+    "pack": "day_18"
+  },
+  {
+    "id": 746,
+    "word": "ĐẤU THẦU",
+    "category": "Kinh doanh",
+    "hint": "Cạnh tranh công khai để giành quyền thực hiện dự án",
+    "pack": "day_18"
+  },
+  {
+    "id": 747,
+    "word": "ĐẤU GIÁ",
+    "category": "Thương mại",
+    "hint": "Người trả mức tiền cao nhất sẽ mua được món đồ",
+    "pack": "day_18"
+  },
+  {
+    "id": 748,
+    "word": "VỐN ĐẦU",
+    "category": "Kinh doanh",
+    "hint": "Lượng tiền ban đầu bỏ ra để mở cơ sở làm ăn",
+    "pack": "day_18"
+  },
+  {
+    "id": 749,
+    "word": "SĂN SALE",
+    "category": "Mua sắm",
+    "hint": "Chờ đợi canh giờ để mua được món đồ giảm sâu",
+    "pack": "day_18"
+  },
+  {
+    "id": 750,
+    "word": "MẶC CẢ",
+    "category": "Mua sắm",
+    "hint": "Thương lượng qua lại để người bán hạ bớt số tiền",
+    "pack": "day_18"
+  },
+  {
+    "id": 751,
+    "word": "TIỀN THỐI",
+    "category": "Mua sắm",
+    "hint": "Khoản trả lại cho khách khi đưa thừa tiền thanh toán",
+    "pack": "day_18"
+  },
+  {
+    "id": 752,
+    "word": "THỊ PHẦN",
+    "category": "Kinh doanh",
+    "hint": "Tỉ lệ phần trăm bán hàng của hãng trên thị trường",
+    "pack": "day_18"
+  },
+  {
+    "id": 753,
+    "word": "KÝ GỬI",
+    "category": "Thương mại",
+    "hint": "Nhờ tiệm khác bày bán giúp món đồ của bản thân",
+    "pack": "day_18"
+  },
+  {
+    "id": 754,
+    "word": "THUA LỖ",
+    "category": "Kinh doanh",
+    "hint": "Tình trạng thu về ít hơn số vốn đã bỏ ra",
+    "pack": "day_18"
+  },
+  {
+    "id": 755,
+    "word": "ĐOÀN BẢY",
+    "category": "Tài chính",
+    "hint": "Vay mượn thêm vốn để mong khuếch đại mức sinh lời",
+    "pack": "day_18"
+  },
+  {
+    "id": 756,
+    "word": "HOÀ VỐN",
+    "category": "Kinh doanh",
+    "hint": "Điểm cân bằng giữa doanh thu vừa đủ bù tổng chi",
+    "pack": "day_18"
+  },
+  {
+    "id": 757,
+    "word": "TỒN KHO",
+    "category": "Thương mại",
+    "hint": "Lượng hàng hoá còn nằm lưu lại chưa bán được hết",
+    "pack": "day_18"
+  },
+  {
+    "id": 758,
+    "word": "LẠM PHÁT",
+    "category": "Tài chính",
+    "hint": "Hiện tượng đồng tiền mất giá khiến vật giá leo thang",
+    "pack": "day_18"
+  },
+  {
+    "id": 759,
+    "word": "HỐI ĐOÁI",
+    "category": "Tài chính",
+    "hint": "Hoạt động đổi từ loại tiền tệ này sang nước khác",
+    "pack": "day_18"
+  },
+  {
+    "id": 760,
+    "word": "BÁN SỈ",
+    "category": "Thương mại",
+    "hint": "Giao hàng số lượng lớn với mức chiết khấu ưu đãi",
+    "pack": "day_18"
+  },
+  {
+    "id": 761,
+    "word": "CHỨNG KHOÁN",
+    "category": "Tài chính",
+    "hint": "Thị trường mua bán trao đổi các loại cổ phần quỹ",
+    "pack": "day_18"
+  },
+  {
+    "id": 762,
+    "word": "VỐN HÓA",
+    "category": "Tài chính",
+    "hint": "Tổng giá trị thị trường của toàn bộ lượng cổ phần",
+    "pack": "day_18"
+  },
+  {
+    "id": 763,
+    "word": "CÔNG NỢ",
+    "category": "Kinh doanh",
+    "hint": "Khoản tiền chưa thanh toán giữa bên mua và bên bán",
+    "pack": "day_18"
+  },
+  {
+    "id": 764,
+    "word": "CHỐT ĐƠN",
+    "category": "Kinh doanh",
+    "hint": "Khách đồng ý mua hàng và hoàn tất việc ghi nhận",
+    "pack": "day_18"
+  },
+  {
+    "id": 765,
+    "word": "QUỸ ĐẦU",
+    "category": "Tài chính",
+    "hint": "Tập hợp tiền của nhiều người để đem đi sinh lợi",
+    "pack": "day_18"
+  },
+  {
+    "id": 766,
+    "word": "TIÊU THÙ",
+    "category": "Thương mại",
+    "hint": "Mức độ mua sắm và dùng hết một loại sản phẩm",
+    "pack": "day_18"
+  },
+  {
+    "id": 767,
+    "word": "NGUỒN VỐN",
+    "category": "Tài chính",
+    "hint": "Tổng các dòng tiền doanh nghiệp huy động để làm ăn",
+    "pack": "day_18"
+  },
+  {
+    "id": 768,
+    "word": "THANH KHOẢN",
+    "category": "Tài chính",
+    "hint": "Khả năng chuyển đổi nhanh từ tài sản sang tiền mặt",
+    "pack": "day_18"
+  },
+  {
+    "id": 769,
+    "word": "HÀNG GIẢ",
+    "category": "Mua sắm",
+    "hint": "Món đồ sao chép trái phép không phải đồ chính hãng",
+    "pack": "day_18"
+  },
+  {
+    "id": 770,
+    "word": "LỢI TỨC",
+    "category": "Tài chính",
+    "hint": "Khoản tiền lời thu về định kỳ từ tài sản đầu tư",
+    "pack": "day_18"
+  },
+  {
+    "id": 771,
+    "word": "THUẾ QUAN",
+    "category": "Thương mại",
+    "hint": "Mức phí nhà nước đánh vào hàng hoá xuất nhập khẩu",
+    "pack": "day_18"
+  },
+  {
+    "id": 772,
+    "word": "ĐÁO HẠN",
+    "category": "Tài chính",
+    "hint": "Ngày cuối cùng phải hoàn trả nợ hoặc kết thúc sổ",
+    "pack": "day_18"
+  },
+  {
+    "id": 773,
+    "word": "MÔI GIỚI",
+    "category": "Thương mại",
+    "hint": "Người làm cầu nối để hai bên mua bán gặp nhau",
+    "pack": "day_18"
+  },
+  {
+    "id": 774,
+    "word": "HẠN MỨC",
+    "category": "Tài chính",
+    "hint": "Số tiền tối đa được phép chi tiêu bằng thẻ ngân hàng",
+    "pack": "day_18"
+  },
+  {
+    "id": 775,
+    "word": "DOANH SỐ",
+    "category": "Kinh doanh",
+    "hint": "Tổng số lượng hàng hoá hay số tiền thu trong kỳ",
+    "pack": "day_18"
+  },
+  {
+    "id": 776,
+    "word": "THẦU PHỤ",
+    "category": "Kinh doanh",
+    "hint": "Bên nhận lại một phần việc từ nhà thầu chính giao",
+    "pack": "day_18"
+  },
+  {
+    "id": 777,
+    "word": "PHÍ SHIP",
+    "category": "Mua sắm",
+    "hint": "Khoản tiền trả thêm cho người vận chuyển món đồ",
+    "pack": "day_18"
+  },
+  {
+    "id": 778,
+    "word": "MỞ HÀNG",
+    "category": "Thương mại",
+    "hint": "Vị khách đầu tiên ghé mua lấy may cho cả ngày",
+    "pack": "day_18"
+  },
+  {
+    "id": 779,
+    "word": "KHÚC XẠO",
+    "category": "Nghệ thuật",
+    "hint": "Đoạn nhạc phụ họa tạo không khí bất ngờ",
+    "pack": "day_18"
+  },
+  {
+    "id": 780,
+    "word": "TRANG PHỤC",
+    "category": "Sân khấu",
+    "hint": "Quần áo diễn viên mặc khi hóa thân vai",
+    "pack": "day_18"
+  },
+  {
+    "id": 781,
+    "word": "MÀN TRẬU",
+    "category": "Sân khấu",
+    "hint": "Tấm vải lớn kéo mở đầu vở tuồng",
+    "pack": "day_18"
+  },
+  {
+    "id": 782,
+    "word": "GIAO HƯỞNG",
+    "category": "Âm nhạc",
+    "hint": "Bản nhạc lớn do dàn nhạc lớn hòa tấu",
+    "pack": "day_18"
+  },
+  {
+    "id": 783,
+    "word": "KỸ XẢO",
+    "category": "Điện ảnh",
+    "hint": "Hiệu ứng hình ảnh đặc biệt tạo bằng máy",
+    "pack": "day_18"
+  },
+  {
+    "id": 784,
+    "word": "VŨ ĐẠO",
+    "category": "Nghệ thuật",
+    "hint": "Những động tác múa đẹp mắt uyển chuyển",
+    "pack": "day_18"
+  },
+  {
+    "id": 785,
+    "word": "CÔNG DIỄN",
+    "category": "Sân khấu",
+    "hint": "Buổi biểu diễn chính thức trước khán giả",
+    "pack": "day_18"
+  },
+  {
+    "id": 786,
+    "word": "TỔNG DUYỆT",
+    "category": "Sân khấu",
+    "hint": "Lần tập dượt toàn bộ trước khi lên sàn",
+    "pack": "day_18"
+  },
+  {
+    "id": 787,
+    "word": "TƯỢNG ĐÀI",
+    "category": "Nghệ thuật",
+    "hint": "Tác phẩm điêu khắc lớn vinh danh sự kiện",
+    "pack": "day_18"
+  },
+  {
+    "id": 788,
+    "word": "HỘI HỌA",
+    "category": "Nghệ thuật",
+    "hint": "Ngành nghệ thuật dùng màu sắc vẽ nên tranh",
+    "pack": "day_18"
+  },
+  {
+    "id": 789,
+    "word": "TRIỂN LÃM",
+    "category": "Nghệ thuật",
+    "hint": "Nơi trưng bày tác phẩm cho công chúng xem",
+    "pack": "day_18"
+  },
+  {
+    "id": 790,
+    "word": "GIỌNG CA",
+    "category": "Âm nhạc",
+    "hint": "Tiếng hát cất lên ngọt ngào trầm bổng",
+    "pack": "day_18"
+  },
+  {
+    "id": 791,
+    "word": "ĐOẠN ĐIỆP",
+    "category": "Âm nhạc",
+    "hint": "Phần điệp khúc hay lặp lại trong bài hát",
+    "pack": "day_18"
+  },
+  {
+    "id": 792,
+    "word": "KÝ XƯỚNG",
+    "category": "Âm nhạc",
+    "hint": "Phương pháp đọc nốt nhạc theo cao độ chuẩn",
+    "pack": "day_18"
+  },
+  {
+    "id": 793,
+    "word": "VAI PHẢN",
+    "category": "Điện ảnh",
+    "hint": "Tuyến nhân vật mang tính cách xấu xa độc ác",
+    "pack": "day_18"
+  },
+  {
+    "id": 794,
+    "word": "TUỔI THƠ",
+    "category": "Điện ảnh",
+    "hint": "Bộ phim gợi nhớ ký ức thời ấu thơ",
+    "pack": "day_18"
+  },
+  {
+    "id": 795,
+    "word": "ỐNG KÍNH",
+    "category": "Điện ảnh",
+    "hint": "Bộ phận của máy quay thu trọn khung hình",
+    "pack": "day_18"
+  },
+  {
+    "id": 796,
+    "word": "GÓC MÁY",
+    "category": "Điện ảnh",
+    "hint": "Vị trí đặt máy quay phim thu hình ảnh",
+    "pack": "day_18"
+  },
+  {
+    "id": 797,
+    "word": "DỰNG PHIM",
+    "category": "Điện ảnh",
+    "hint": "Cắt ghép các đoạn phim rời thành chỉnh thể",
+    "pack": "day_18"
+  },
+  {
+    "id": 798,
+    "word": "PHIM TRƯỜNG",
+    "category": "Điện ảnh",
+    "hint": "Địa điểm dàn dựng bối cảnh để ghi hình",
+    "pack": "day_18"
+  },
+  {
+    "id": 799,
+    "word": "ĐIỆU MÚA",
+    "category": "Nghệ thuật",
+    "hint": "Các bước nhảy nhịp nhàng uyển chuyển theo nhạc",
+    "pack": "day_18"
+  },
+  {
+    "id": 800,
+    "word": "ÁP PHÍCH",
+    "category": "Nghệ thuật",
+    "hint": "Tấm tranh quảng cáo lớn giới thiệu vở diễn",
+    "pack": "day_18"
+  },
+  {
+    "id": 801,
+    "word": "VÉ MỜI",
+    "category": "Sân khấu",
+    "hint": "Tấm giấy gửi tặng để vào xem biểu diễn",
+    "pack": "day_18"
   }
 ]
