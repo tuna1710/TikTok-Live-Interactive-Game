@@ -376,11 +376,10 @@
       color: #fde68a;
     }
 
-    /* Bottom Panels: Queue + Feed */
+    /* Bottom Panels: Queue */
     .bottom-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 8px;
+      display: flex;
+      flex-direction: column;
       flex: 1;
       min-height: 0;
     }
@@ -389,9 +388,10 @@
       background: var(--card-bg);
       border: 1px solid var(--border-glow);
       border-radius: 12px;
-      padding: 6px 8px;
+      padding: 8px 12px;
       display: flex;
       flex-direction: column;
+      flex: 1;
       min-height: 0;
       overflow: hidden;
     }
@@ -537,7 +537,7 @@
   </style>
 </head>
 <body>
-  <div class="stage-9-16">
+   <div class="stage-9-16">
     <!-- Top Bar -->
     <div class="top-bar">
       <div class="status-pill">
@@ -546,7 +546,6 @@
       </div>
       <div class="top-actions">
         <div class="status-pill">❤️ <span id="totalLikes">0</span></div>
-        <button id="btnTts" class="btn-mini" onclick="ttsManager.toggle()">🎙️ MC: BẬT</button>
       </div>
     </div>
 
@@ -598,18 +597,7 @@
       <div id="boardGrid" class="board-grid"></div>
     </div>
 
-    <!-- MC Bình Luận Viên -->
-    <div class="mc-box">
-      <span id="mcBadge" class="mc-badge">🎙️ MC LIVE</span>
-      <div id="mcText" class="mc-text">Chào mừng cả nhà đến với đấu trường Cờ Caro 15×15! Bình luận "chơi" hoặc số 1 để xếp hàng nhé!</div>
-    </div>
-
-    <!-- Guide -->
-    <div class="guide-strip">
-      💬 Vào hàng: <b>chơi / ss / 1</b> &nbsp;|&nbsp; 🎁 Tặng quà: <b>Lên đầu hàng (#1)</b> &nbsp;|&nbsp; 🎯 Đánh cờ: <b>A1, 1A, @A1, 1@A</b>
-    </div>
-
-    <!-- Bottom Queue & Feed -->
+    <!-- Bottom Queue Panel (Full Width & Unclipped) -->
     <div class="bottom-grid">
       <div class="panel">
         <div class="panel-title">
@@ -617,13 +605,6 @@
           <span id="queueCount">0 người</span>
         </div>
         <div id="queueList" class="queue-list"></div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-title">
-          <span>⚡ DIỄN BIẾN TRẬN ĐẤU</span>
-        </div>
-        <div id="feedList" class="feed-list"></div>
       </div>
     </div>
 
@@ -851,11 +832,13 @@
         `).join('');
       }
 
-      // Feed
+      // Feed (optional)
       const fList = document.getElementById('feedList');
-      fList.innerHTML = (state.recentEvents || []).slice(0, 7).map((ev) => `
-        <div class="feed-item ${ev.type || ''}">${escapeHtml(ev.text)}</div>
-      `).join('');
+      if (fList) {
+        fList.innerHTML = (state.recentEvents || []).slice(0, 7).map((ev) => `
+          <div class="feed-item ${ev.type || ''}">${escapeHtml(ev.text)}</div>
+        `).join('');
+      }
 
       // Result Overlay
       const overlay = document.getElementById('resultOverlay');
@@ -931,7 +914,8 @@
     });
     socket.on('mcSpeak', (data) => {
       if (!data?.text) return;
-      document.getElementById('mcText').textContent = data.text;
+      const mcEl = document.getElementById('mcText');
+      if (mcEl) mcEl.textContent = data.text;
       ttsManager.speak(data.text, Boolean(data.priority));
     });
   </script>
