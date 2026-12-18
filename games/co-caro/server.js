@@ -90,6 +90,13 @@ setInterval(() => {
     gameState.timeLeft--;
     io.emit('timerTick', { timeLeft: gameState.timeLeft, graceActive: false });
 
+    if (gameState.timeLeft === 5) {
+      const activePlayer = gameState.turn === 'X' ? gameState.playerX : gameState.playerO;
+      if (activePlayer) {
+        speakMC(`Chỉ còn 5 giây cho ${activePlayer.nickname}! Nhanh tay lên nào!`);
+      }
+    }
+
     if (gameState.timeLeft <= 0) {
       // Timeout: switch turn or penalize
       const activePlayer = gameState.turn === 'X' ? gameState.playerX : gameState.playerO;
@@ -114,6 +121,18 @@ setInterval(() => {
     }
   }
 }, 1000);
+
+// Periodic auto-reminder for viewers
+setInterval(() => {
+  if (gameState.matchState === 'WAITING' || gameState.queue.length > 0) {
+    const queueLen = gameState.queue.length;
+    if (queueLen > 0) {
+      speakMC(`Đang có ${queueLen} kỳ thủ trong hàng đợi cờ Caro. Cả nhà bình luận chữ chơi hoặc số 1 để xếp hàng nhé!`);
+    } else {
+      speakMC(`Mời cả nhà bình luận chữ chơi hoặc số 1 để tham gia đấu trường Cờ Caro 15 nhân 15 ngay nào!`);
+    }
+  }
+}, 75000);
 
 let tiktokConn = null;
 let reconnectTimer = null;
@@ -262,14 +281,19 @@ function onChatReceived(userInfo, commentText) {
 
           console.log(`[CARO] 🎯 ${activePlayer.nickname} (${gameState.turn}) đánh ô ${label}`);
 
-          // Kiểm tra thắng thua
+          // Kiểm tra thắng thua & phân tích nước đi
           const winResult = caro.checkWin(gameState.board, row, col, gameState.turn);
+          const moveContext = caro.analyzeMoveContext(gameState.board, row, col, gameState.turn);
+
           if (winResult.win) {
             gameState.matchState = 'ENDED';
             gameState.winner = gameState.turn;
             activePlayer.streak = (activePlayer.streak || 0) + 1;
 
-            const winMsg = `Chúc mừng ${activePlayer.nickname} đã chiến thắng ván cờ với nước đi ${label}!`;
+            let winMsg = `Chúc mừng ${activePlayer.nickname} đã chiến thắng ván cờ với nước đi ${label}!`;
+            if (activePlayer.streak > 1) {
+              winMsg = `Chúc mừng ${activePlayer.nickname} đã giành chiến thắng và duy trì chuỗi ${activePlayer.streak} trận thắng liên tiếp!`;
+            }
             console.log(`[CARO] 🏆 ${winMsg}`);
             speakMC(winMsg, true);
 
@@ -299,10 +323,20 @@ function onChatReceived(userInfo, commentText) {
               emitGameState();
             }, 6000);
           } else {
-            // Chuyển lượt
+            // Chuyển lượt & Bình luận diễn biến thông minh
             gameState.turn = gameState.turn === 'X' ? 'O' : 'X';
             const nextPlayer = gameState.turn === 'X' ? gameState.playerX : gameState.playerO;
-            speakMC(`${activePlayer.nickname} đánh ô ${label}. Lượt của ${nextPlayer ? nextPlayer.nickname : gameState.turn}`);
+
+            let commentText = `${activePlayer.nickname} đánh ô ${label}.`;
+            if (moveContext.isThreatFour) {
+              commentText = `${activePlayer.nickname} vừa tạo thế uy hiếp bốn nước tại ${label}!`;
+            } else if (moveContext.isClutchBlock) {
+              commentText = `${activePlayer.nickname} có nước chặn đứng đối thủ cực hay tại ${label}!`;
+            } else if (moveContext.isThreatThree) {
+              commentText = `${activePlayer.nickname} mở thế ba nước tấn công tại ${label}!`;
+            }
+            commentText += ` Lượt của ${nextPlayer ? nextPlayer.nickname : gameState.turn}.`;
+            speakMC(commentText);
             emitGameState();
           }
         }
@@ -315,6 +349,16 @@ function onGiftReceived(userInfo, giftInfo) {
   console.log(
     `🎁 [GIFT] ${userInfo.nickname} (@${userInfo.uniqueId}) gửi ${giftInfo.displayGiftName} (${giftInfo.totalDiamonds} xu)`
   );
+  speakMC(`Cảm ơn ${userInfo.nickname} đã tặng ${giftInfo.displayGiftName}! Tuyệt vời quá.`);
+
+  const existing = gameState.queue.find(p => p.uniqueId === userInfo.uniqueId);
+  if (existing) {
+    existing.queueCoins = (existing.queueCoins || 0) + giftInfo.totalDiamonds;
+    gameState.queue.sort((a, b) => (b.queueCoins || 0) - (a.queueCoins || 0));
+    speakMC(`${userInfo.nickname} được ưu tiên đẩy lên đầu hàng nhờ tặng quà!`);
+    emitGameState();
+  }
+
   io.emit('tiktokEventLog', { type: 'gift', user: userInfo, gift: giftInfo, time: Date.now() });
 }
 
