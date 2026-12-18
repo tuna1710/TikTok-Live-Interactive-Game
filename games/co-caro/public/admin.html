@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Cờ Caro TikTok Live</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0b1120;
+      color: #f1f5f9;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      padding: 18px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 22px; color: #ffd32a; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .card {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .card h2 { font-size: 15px; color: #38bdf8; margin-bottom: 10px; }
+    label { display: block; font-size: 12px; color: #94a3b8; margin: 8px 0 4px; }
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #fff;
+      font-size: 13px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      color: #fff;
+      background: #3b82f6;
+    }
+    button.green { background: #10b981; }
+    button.red { background: #ef4444; }
+    button.gold { background: #f59e0b; color: #000; }
+    button.purple { background: #8b5cf6; }
+    .status-box {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 13px;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+    .queue-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 8px;
+      background: #0f172a;
+      border-radius: 6px;
+      margin-top: 4px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🛠️ Bảng Điều Khiển Admin — Cờ Caro 15×15 TikTok Live</h1>
+
+  <div class="grid">
+    <!-- TikTok Connection -->
+    <div class="card">
+      <h2>🔗 Kết Nối TikTok Live</h2>
+      <label>TikTok Username (ví dụ: @tenkenh)</label>
+      <input id="ttUser" placeholder="@username" />
+      <label>Session ID (tùy chọn, nếu phòng yêu cầu)</label>
+      <input id="ttSession" placeholder="sessionid (không bắt buộc)" />
+      <div class="btn-row">
+        <button class="green" onclick="connectTikTok()">🔗 Kết Nối Live</button>
+        <button class="red" onclick="disconnectTikTok()">🔌 Ngắt Kết Nối</button>
+        <button class="purple" onclick="window.open('/', '_blank')">📺 Mở Màn Hình 9:16</button>
+      </div>
+      <div id="ttStatusBox" class="status-box">Đang tải trạng thái...</div>
+    </div>
+
+    <!-- Match Controls -->
+    <div class="card">
+      <h2>🎮 Điều Khiển Bàn Cờ & Hàng Đợi</h2>
+      <div id="matchStatusBox" class="status-box">Đang chờ...</div>
+      <div class="btn-row">
+        <button class="gold" onclick="sendAction('resetBoard')">🔄 Chơi Lại Ván Mới</button>
+        <button class="red" onclick="sendAction('kickCurrent')">👢 Kick Người Đang Tới Lượt</button>
+        <button class="red" onclick="sendAction('kickSeat', { symbol: 'X' })">Kick Chủ Đài (X)</button>
+        <button class="red" onclick="sendAction('kickSeat', { symbol: 'O' })">Kick Thách Đấu (O)</button>
+        <button class="red" onclick="sendAction('clearQueue')">🗑️ Xóa Hàng Đợi</button>
+      </div>
+      <label>Thử Giọng Đọc MC Google TTS</label>
+      <input id="ttsInput" value="Xin chào cả nhà đến với game Cờ Caro giữ đài trên TikTok Live!" />
+      <div class="btn-row">
+        <button class="purple" onclick="testTts()">🎙️ Phát Giọng Đọc MC</button>
+      </div>
+    </div>
+
+    <!-- Simulate Chat -->
+    <div class="card">
+      <h2>💬 Giả Lập Bình Luận (Test Đánh Cờ / Vào Hàng)</h2>
+      <label>Tên người chơi</label>
+      <input id="simUser" value="Minh Anh" />
+      <label>Nội dung bình luận (chơi, ss, 1, A1, 1A, @A1, 1@A...)</label>
+      <input id="simComment" value="choi" />
+      <div class="btn-row">
+        <button class="green" onclick="simChat()">Gửi Comment</button>
+        <button onclick="quickChat('Minh Anh', 'choi')">Minh Anh: choi</button>
+        <button onclick="quickChat('Tuấn Kiệt', 'ss')">Tuấn Kiệt: ss</button>
+        <button onclick="quickChat('Bảo Ngọc', '1')">Bảo Ngọc: 1</button>
+      </div>
+      <div class="btn-row">
+        <button class="purple" onclick="quickChat('Minh Anh', 'H8')">Minh Anh: H8</button>
+        <button class="purple" onclick="quickChat('Tuấn Kiệt', '@H9')">Tuấn Kiệt: @H9</button>
+        <button class="purple" onclick="quickChat('Minh Anh', '8@I')">Minh Anh: 8@I</button>
+      </div>
+    </div>
+
+    <!-- Simulate Gift -->
+    <div class="card">
+      <h2>🎁 Giả Lập Quà Tặng (Test Nhảy Top #1 Hàng Đợi)</h2>
+      <label>Tên người tặng</label>
+      <input id="giftUser" value="Đại Gia Sài Gòn" />
+      <label>Tên quà & Số xu</label>
+      <div style="display:flex;gap:8px;">
+        <input id="giftName" value="Hoa Hồng" />
+        <input id="giftDiamonds" type="number" value="10" style="width:100px;" />
+      </div>
+      <div class="btn-row">
+        <button class="gold" onclick="simGift()">🎁 Gửi Quà Tùy Chỉnh</button>
+        <button onclick="quickGift('Fan Cứng', 'Hoa Hồng', 1)">🌹 Fan Cứng (1 xu)</button>
+        <button class="gold" onclick="quickGift('Đại Gia VIP', 'Tên Lửa', 100)">🚀 Đại Gia VIP (100 xu)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Queue -->
+  <div class="card" style="margin-top:14px;">
+    <h2>📋 Danh Sách Hàng Đợi Hiện Tại (<span id="qTotal">0</span>)</h2>
+    <div id="adminQueueList"></div>
+  </div>
+
+  <script>
+    const socket = io();
+
+    async function postJson(url, body) {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body || {}),
+      });
+      return res.json();
+    }
+
+    function sendAction(action, payload = {}) {
+      return postJson('/api/admin/action', { action, payload });
+    }
+
+    async function connectTikTok() {
+      const username = document.getElementById('ttUser').value.trim();
+      const sessionId = document.getElementById('ttSession').value.trim();
+      const out = await postJson('/api/tiktok/connect', { username, sessionId });
+      if (!out.ok) alert(out.message || 'Lỗi kết nối');
+    }
+
+    function disconnectTikTok() {
+      postJson('/api/tiktok/disconnect');
+    }
+
+    function testTts() {
+      sendAction('testTts', { text: document.getElementById('ttsInput').value });
+    }
+
+    function simChat() {
+      const nickname = document.getElementById('simUser').value.trim();
+      const comment = document.getElementById('simComment').value.trim();
+      sendAction('simChat', { uniqueId: nickname, nickname, comment });
+    }
+
+    function quickChat(nickname, comment) {
+      sendAction('simChat', { uniqueId: nickname, nickname, comment });
+    }
+
+    function simGift() {
+      const nickname = document.getElementById('giftUser').value.trim();
+      const giftName = document.getElementById('giftName').value.trim();
+      const diamonds = Number(document.getElementById('giftDiamonds').value || 1);
+      sendAction('simGift', { uniqueId: nickname, nickname, giftName, diamonds, count: 1 });
+    }
+
+    function quickGift(nickname, giftName, diamonds) {
+      sendAction('simGift', { uniqueId: nickname, nickname, giftName, diamonds, count: 1 });
+    }
+
+    socket.on('gameState', (s) => {
+      document.getElementById('ttStatusBox').innerHTML = `
+        <b>Trạng thái:</b> ${s.tiktokStatusMsg}<br/>
+        <b>Kênh:</b> ${s.connectedChannel || 'Chưa chọn'} | <b>Tim:</b> ${s.totalLikes}
+      `;
+      if (s.connectedChannel && !document.getElementById('ttUser').value) {
+        document.getElementById('ttUser').value = s.connectedChannel;
+      }
+
+      const pX = s.players?.X ? `${s.players.X.nickname} (Chuỗi ${s.players.X.streak}, Quá giờ ${s.players.X.timeoutCount}/2)` : 'Trống';
+      const pO = s.players?.O ? `${s.players.O.nickname} (Chuỗi ${s.players.O.streak}, Quá giờ ${s.players.O.timeoutCount}/2)` : 'Trống';
+
+      document.getElementById('matchStatusBox').innerHTML = `
+        <b>Trạng thái ván:</b> ${s.matchState} (Ván #${s.matchNumber})<br/>
+        <b>Lượt:</b> ${s.currentTurn} (${s.timeLeft}s ${s.graceActive ? '+10s GIA HẠN' : ''})<br/>
+        <b>Chủ Đài (X):</b> ${pX}<br/>
+        <b>Thách Đấu (O):</b> ${pO}
+      `;
+
+      document.getElementById('qTotal').textContent = s.queueTotal || 0;
+      const qEl = document.getElementById('adminQueueList');
+      if (!s.queue || s.queue.length === 0) {
+        qEl.innerHTML = '<div style="color:#64748b;font-size:13px;margin-top:6px;">Hàng đợi đang trống</div>';
+      } else {
+        qEl.innerHTML = s.queue.map((q, i) => `
+          <div class="queue-item">
+            <span><b>#${i + 1}</b> ${q.nickname} (@${q.uniqueId})</span>
+            <span style="color:#38bdf8;font-weight:700;">💎 ${q.queueCoins} xu</span>
+          </div>
+        `).join('');
+      }
+    });
+  </script>
+</body>
+</html>

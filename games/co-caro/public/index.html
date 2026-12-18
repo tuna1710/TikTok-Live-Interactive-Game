@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cờ Caro 15x15 - TikTok Live Interactive</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+    :root {
+      --bg-dark: #090d1a;
+      --card-bg: rgba(17, 25, 48, 0.9);
+      --border-glow: rgba(99, 179, 237, 0.25);
+      --x-color: #ff4757;
+      --o-color: #1e90ff;
+      --gold: #ffd32a;
+      --green: #2ed573;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #04060d;
+      color: var(--text-main);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Khung chuẩn 9:16 cho TikTok LIVE Studio / OBS */
+    .stage-9-16 {
+      width: 100vw;
+      max-width: calc(100vh * 9 / 16);
+      height: 100vh;
+      max-height: calc(100vw * 16 / 9);
+      background: radial-gradient(circle at 50% 18%, #162244 0%, #090d1a 65%, #05070f 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 1.1vh 1.6vw;
+      gap: 0.8vh;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Top Status Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: clamp(10px, 1.35vh, 14px);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-glow);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+    }
+    .dot.connected { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot.connecting { background: var(--gold); animation: pulse 1s infinite; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: rgba(30, 41, 59, 0.9);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: clamp(10px, 1.25vh, 13px);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-mini.off { opacity: 0.55; border-color: #ef4444; }
+
+    /* Title Banner */
+    .title-banner {
+      text-align: center;
+      line-height: 1.15;
+    }
+    .title-banner h1 {
+      font-size: clamp(16px, 2.5vh, 26px);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #ffd32a, #ff6b81, #70a1ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+    .title-sub {
+      font-size: clamp(10px, 1.25vh, 13px);
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Players VS Header */
+    .players-vs {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .player-card {
+      background: var(--card-bg);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      transition: all 0.25s ease;
+      min-width: 0;
+    }
+
+    .player-card.active-X {
+      border-color: var(--x-color);
+      box-shadow: 0 0 18px rgba(255, 71, 87, 0.45);
+      background: linear-gradient(135deg, rgba(255, 71, 87, 0.18), rgba(17, 25, 48, 0.95));
+    }
+
+    .player-card.active-O {
+      border-color: var(--o-color);
+      box-shadow: 0 0 18px rgba(30, 144, 255, 0.45);
+      background: linear-gradient(135deg, rgba(30, 144, 255, 0.18), rgba(17, 25, 48, 0.95));
+    }
+
+    .player-card.right {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .avatar {
+      width: clamp(34px, 4.8vh, 52px);
+      height: clamp(34px, 4.8vh, 52px);
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: #1e293b;
+    }
+
+    .symbol-badge {
+      position: absolute;
+      bottom: -3px;
+      right: -3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-weight: 900;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      border: 2px solid #090d1a;
+    }
+    .symbol-badge.X { background: var(--x-color); }
+    .symbol-badge.O { background: var(--o-color); }
+
+    .player-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .role-tag {
+      font-size: clamp(9px, 1.1vh, 11px);
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .player-name {
+      font-size: clamp(12px, 1.6vh, 16px);
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-meta {
+      font-size: clamp(9px, 1.1vh, 12px);
+      color: var(--text-muted);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .player-card.right .player-meta { justify-content: flex-end; }
+
+    .warn-tag {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* Center VS Timer */
+    .vs-timer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 56px;
+    }
+    .timer-circle {
+      width: clamp(42px, 5.5vh, 58px);
+      height: clamp(42px, 5.5vh, 58px);
+      border-radius: 50%;
+      background: #0f172a;
+      border: 3px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: clamp(15px, 2.1vh, 22px);
+      line-height: 1;
+      box-shadow: 0 0 12px rgba(255, 211, 42, 0.35);
+    }
+    .timer-circle.grace {
+      border-color: #ff4757;
+      color: #ff6b81;
+      animation: pulse 0.7s infinite;
+    }
+    .timer-label {
+      font-size: 9px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 700;
+    }
+
+    /* 15x15 Caro Board */
+    .board-wrapper {
+      background: #e9c46a;
+      border-radius: 12px;
+      padding: 4px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 0 2px #b58328;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 50vh;
+      margin: 0 auto;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(17, 1fr);
+      grid-template-rows: repeat(17, 1fr);
+      width: 100%;
+      height: 100%;
+      gap: 1px;
+      background: #b58328;
+    }
+
+    .axis-cell {
+      background: #d4a348;
+      color: #2b1d07;
+      font-weight: 900;
+      font-size: clamp(8px, 1.15vh, 13px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .board-cell {
+      background: #faedcd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-weight: 900;
+      font-size: clamp(11px, 1.7vh, 20px);
+      line-height: 1;
+      user-select: none;
+      transition: background 0.15s;
+    }
+
+    .board-cell.last-move {
+      background: #fde047;
+      box-shadow: inset 0 0 0 2px #ca8a04;
+    }
+
+    .board-cell.win-cell {
+      background: #bbf7d0;
+      animation: winPulse 0.8s infinite alternate;
+    }
+
+    .piece-X {
+      color: var(--x-color);
+      text-shadow: 0 1px 2px rgba(255, 71, 87, 0.35);
+    }
+
+    .piece-O {
+      color: var(--o-color);
+      text-shadow: 0 1px 2px rgba(30, 144, 255, 0.35);
+    }
+
+    /* MC Bình Luận Viên */
+    .mc-box {
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.28), rgba(30, 41, 59, 0.92));
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      border-radius: 12px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+    }
+    .mc-badge {
+      background: #7c3aed;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mc-badge.speaking {
+      background: #ec4899;
+      animation: pulse 0.8s infinite;
+    }
+    .mc-text {
+      font-size: clamp(11px, 1.4vh, 14px);
+      font-weight: 600;
+      color: #f8fafc;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Guide Strip */
+    .guide-strip {
+      background: rgba(255, 211, 42, 0.12);
+      border: 1px dashed rgba(255, 211, 42, 0.45);
+      border-radius: 8px;
+      padding: 4px 8px;
+      text-align: center;
+      font-size: clamp(10px, 1.25vh, 13px);
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    /* Bottom Panels: Queue + Feed */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 8px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 12px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .panel-title {
+      font-size: clamp(10px, 1.3vh, 13px);
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .queue-list, .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .queue-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.75);
+      border-radius: 8px;
+      padding: 3px 6px;
+      font-size: clamp(10px, 1.25vh, 13px);
+    }
+    .queue-item.top1 {
+      background: linear-gradient(90deg, rgba(255, 211, 42, 0.22), rgba(15, 23, 42, 0.85));
+      border: 1px solid rgba(255, 211, 42, 0.5);
+    }
+    .q-rank {
+      font-weight: 900;
+      color: var(--gold);
+      min-width: 20px;
+    }
+    .q-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .q-name {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+    .q-coins {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      font-weight: 800;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .feed-item {
+      font-size: clamp(9.5px, 1.15vh, 12px);
+      padding: 3px 6px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.65);
+      color: #e2e8f0;
+      line-height: 1.25;
+      border-left: 3px solid #64748b;
+    }
+    .feed-item.move { border-left-color: #38bdf8; }
+    .feed-item.gift { border-left-color: #f472b6; background: rgba(244, 114, 182, 0.12); }
+    .feed-item.win { border-left-color: #fbbf24; background: rgba(251, 191, 36, 0.14); }
+    .feed-item.warn { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.12); }
+
+    /* Victory Overlay */
+    .result-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 6, 13, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 20px;
+    }
+    .result-overlay.show { display: flex; }
+
+    .result-card {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 22px 24px;
+      text-align: center;
+      max-width: 90%;
+      box-shadow: 0 0 40px rgba(255, 211, 42, 0.4);
+      animation: popIn 0.35s ease;
+    }
+    .result-card h2 {
+      font-size: 24px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .result-card p {
+      font-size: 14px;
+      color: #e2e8f0;
+      margin-top: 6px;
+    }
+
+    /* Audio Unlock Banner */
+    .audio-unlock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #ffd32a, #ff9f1a);
+      color: #000;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      z-index: 100;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      display: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    @keyframes winPulse {
+      from { transform: scale(0.95); }
+      to { transform: scale(1.04); }
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-9-16">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="status-pill">
+        <span id="ttDot" class="dot"></span>
+        <span id="ttStatusText">Chưa kết nối</span>
+      </div>
+      <div class="top-actions">
+        <div class="status-pill">❤️ <span id="totalLikes">0</span></div>
+        <button id="btnTts" class="btn-mini" onclick="ttsManager.toggle()">🎙️ MC: BẬT</button>
+      </div>
+    </div>
+
+    <!-- Title -->
+    <div class="title-banner">
+      <h1>⚔️ Cờ Caro Giữ Đài 15×15 ⚔️</h1>
+      <div class="title-sub" id="matchLabel">Đang chờ đủ 2 kỳ thủ lên bàn...</div>
+    </div>
+
+    <!-- Players VS -->
+    <div class="players-vs">
+      <!-- Player X (Chủ Đài) -->
+      <div id="cardX" class="player-card">
+        <div class="avatar-wrap">
+          <img id="avatarX" class="avatar" src="https://api.dicebear.com/7.x/bottts/svg?seed=seatX" alt="X" />
+          <span class="symbol-badge X">X</span>
+        </div>
+        <div class="player-info">
+          <div class="role-tag">👑 Chủ Đài</div>
+          <div id="nameX" class="player-name">Trống ghế</div>
+          <div id="metaX" class="player-meta">Bình luận "chơi"</div>
+        </div>
+      </div>
+
+      <!-- Center Timer -->
+      <div class="vs-timer">
+        <div id="timerCircle" class="timer-circle">
+          <span id="timerText">30</span>
+        </div>
+        <div id="timerLabel" class="timer-label">GIÂY</div>
+      </div>
+
+      <!-- Player O (Thách Đấu) -->
+      <div id="cardO" class="player-card right">
+        <div class="avatar-wrap">
+          <img id="avatarO" class="avatar" src="https://api.dicebear.com/7.x/bottts/svg?seed=seatO" alt="O" />
+          <span class="symbol-badge O">O</span>
+        </div>
+        <div class="player-info">
+          <div class="role-tag">⚔️ Thách Đấu</div>
+          <div id="nameO" class="player-name">Trống ghế</div>
+          <div id="metaO" class="player-meta">Bình luận "chơi"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15x15 Caro Board -->
+    <div class="board-wrapper">
+      <div id="boardGrid" class="board-grid"></div>
+    </div>
+
+    <!-- MC Bình Luận Viên -->
+    <div class="mc-box">
+      <span id="mcBadge" class="mc-badge">🎙️ MC LIVE</span>
+      <div id="mcText" class="mc-text">Chào mừng cả nhà đến với đấu trường Cờ Caro 15×15! Bình luận "chơi" hoặc số 1 để xếp hàng nhé!</div>
+    </div>
+
+    <!-- Guide -->
+    <div class="guide-strip">
+      💬 Vào hàng: <b>chơi / ss / 1</b> &nbsp;|&nbsp; 🎁 Tặng quà: <b>Lên đầu hàng (#1)</b> &nbsp;|&nbsp; 🎯 Đánh cờ: <b>A1, 1A, @A1, 1@A</b>
+    </div>
+
+    <!-- Bottom Queue & Feed -->
+    <div class="bottom-grid">
+      <div class="panel">
+        <div class="panel-title">
+          <span>📋 HÀNG ĐỢI ƯU TIÊN QUÀ</span>
+          <span id="queueCount">0 người</span>
+        </div>
+        <div id="queueList" class="queue-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>⚡ DIỄN BIẾN TRẬN ĐẤU</span>
+        </div>
+        <div id="feedList" class="feed-list"></div>
+      </div>
+    </div>
+
+    <!-- Result Overlay -->
+    <div id="resultOverlay" class="result-overlay">
+      <div class="result-card">
+        <h2 id="resultTitle">🏆 CHIẾN THẮNG!</h2>
+        <div id="resultWinner" style="font-size: 20px; font-weight: 900; color: #fff;"></div>
+        <p id="resultReason"></p>
+        <p style="color: #ffd32a; font-weight: 700; margin-top: 10px;">⏳ Đang gọi người tiếp theo lên bàn...</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="audioUnlock" class="audio-unlock" onclick="unlockAudio()">🔊 Bấm vào đây để bật âm thanh MC</div>
+
+  <script>
+    const COLS = 'ABCDEFGHIJKLMNO'.split('');
+    const BOARD_SIZE = 15;
+    const socket = io();
+
+    // =========================================================================
+    // Google TTS Manager (giống Vua Tiếng Việt V2)
+    // =========================================================================
+    class TtsManager {
+      constructor() {
+        this.enabled = localStorage.getItem('caro_tts_enabled') !== 'false';
+        this.rate = 1.18;
+        this.queue = [];
+        this.isPlaying = false;
+        this.currentAudio = null;
+        this.updateBtn();
+      }
+
+      toggle() {
+        this.enabled = !this.enabled;
+        localStorage.setItem('caro_tts_enabled', String(this.enabled));
+        this.updateBtn();
+        if (!this.enabled) this.stop();
+      }
+
+      updateBtn() {
+        const btn = document.getElementById('btnTts');
+        if (!btn) return;
+        btn.textContent = this.enabled ? '🎙️ MC: BẬT' : '🔇 MC: TẮT';
+        btn.classList.toggle('off', !this.enabled);
+      }
+
+      stop() {
+        this.queue = [];
+        if (this.currentAudio) {
+          try { this.currentAudio.pause(); } catch (_) {}
+          this.currentAudio = null;
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+        this.isPlaying = false;
+        document.getElementById('mcBadge')?.classList.remove('speaking');
+      }
+
+      speak(text, priority = false) {
+        if (!this.enabled || !text) return;
+        if (priority) this.stop();
+        if (this.queue.length >= 4) this.queue.shift();
+        this.queue.push(text.slice(0, 200));
+        this.process();
+      }
+
+      process() {
+        if (this.isPlaying || this.queue.length === 0 || !this.enabled) return;
+        const text = this.queue.shift();
+        this.isPlaying = true;
+        document.getElementById('mcBadge')?.classList.add('speaking');
+
+        const done = () => {
+          this.isPlaying = false;
+          this.currentAudio = null;
+          document.getElementById('mcBadge')?.classList.remove('speaking');
+          setTimeout(() => this.process(), 120);
+        };
+
+        const audio = new Audio('/api/tts?text=' + encodeURIComponent(text));
+        audio.playbackRate = this.rate;
+        audio.preservesPitch = true;
+        this.currentAudio = audio;
+
+        let fellBack = false;
+        const fallback = () => {
+          if (fellBack) return;
+          fellBack = true;
+          if (!('speechSynthesis' in window)) return done();
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'vi-VN';
+            u.rate = this.rate;
+            u.onend = done;
+            u.onerror = done;
+            window.speechSynthesis.speak(u);
+          } catch (_) {
+            done();
+          }
+        };
+
+        audio.onended = done;
+        audio.onerror = fallback;
+        audio.play().catch(() => {
+          document.getElementById('audioUnlock').style.display = 'block';
+          fallback();
+        });
+      }
+    }
+
+    const ttsManager = new TtsManager();
+
+    function unlockAudio() {
+      const dummy = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=');
+      dummy.play().then(() => {
+        document.getElementById('audioUnlock').style.display = 'none';
+      }).catch(() => {});
+    }
+    window.addEventListener('pointerdown', unlockAudio, { once: true });
+
+    // =========================================================================
+    // Build 15x15 Board DOM once
+    // =========================================================================
+    const boardCells = Array.from({ length: BOARD_SIZE }, () => Array(BOARD_SIZE).fill(null));
+
+    function initBoardDOM() {
+      const grid = document.getElementById('boardGrid');
+      grid.innerHTML = '';
+
+      for (let r = 0; r < 17; r++) {
+        for (let c = 0; c < 17; c++) {
+          const div = document.createElement('div');
+          const isTopOrBottom = r === 0 || r === 16;
+          const isLeftOrRight = c === 0 || c === 16;
+
+          if (isTopOrBottom && isLeftOrRight) {
+            div.className = 'axis-cell';
+            div.textContent = '';
+          } else if (isTopOrBottom) {
+            div.className = 'axis-cell';
+            div.textContent = COLS[c - 1];
+          } else if (isLeftOrRight) {
+            div.className = 'axis-cell';
+            div.textContent = String(r);
+          } else {
+            div.className = 'board-cell';
+            boardCells[r - 1][c - 1] = div;
+          }
+          grid.appendChild(div);
+        }
+      }
+    }
+    initBoardDOM();
+
+    // =========================================================================
+    // Render State
+    // =========================================================================
+    function renderState(state) {
+      // TikTok Status
+      const dot = document.getElementById('ttDot');
+      dot.className = 'dot ' + (state.tiktokConnected ? 'connected' : state.tiktokConnecting ? 'connecting' : '');
+      document.getElementById('ttStatusText').textContent = state.connectedChannel
+        ? `${state.connectedChannel} (${state.tiktokConnected ? 'LIVE' : 'Chờ'})`
+        : 'Chưa kết nối TikTok';
+
+      document.getElementById('totalLikes').textContent = (state.totalLikes || 0).toLocaleString('vi-VN');
+
+      // Match Label
+      const matchLabel = document.getElementById('matchLabel');
+      if (state.matchState === 'PLAYING') {
+        matchLabel.textContent = `Ván #${state.matchNumber} • Nước đi thứ ${state.moveCount + 1}`;
+      } else if (state.matchState === 'RESULT') {
+        matchLabel.textContent = `Kết thúc Ván #${state.matchNumber}`;
+      } else {
+        matchLabel.textContent = 'Đang chờ đủ 2 kỳ thủ lên bàn...';
+      }
+
+      // Players
+      renderPlayer('X', state.players?.X, state.matchState === 'PLAYING' && state.currentTurn === 'X');
+      renderPlayer('O', state.players?.O, state.matchState === 'PLAYING' && state.currentTurn === 'O');
+
+      // Timer
+      updateTimerUI(state.timeLeft, state.graceActive, state.matchState);
+
+      // Board
+      const winSet = new Set((state.winningLine || []).map(([r, c]) => `${r},${c}`));
+      for (let r = 0; r < BOARD_SIZE; r++) {
+        for (let c = 0; c < BOARD_SIZE; c++) {
+          const cell = boardCells[r][c];
+          const val = state.board?.[r]?.[c];
+          cell.className = 'board-cell';
+          cell.innerHTML = '';
+
+          if (state.lastMove && state.lastMove.row === r && state.lastMove.col === c) {
+            cell.classList.add('last-move');
+          }
+          if (winSet.has(`${r},${c}`)) {
+            cell.classList.add('win-cell');
+          }
+          if (val === 'X') {
+            cell.innerHTML = '<span class="piece-X">X</span>';
+          } else if (val === 'O') {
+            cell.innerHTML = '<span class="piece-O">O</span>';
+          }
+        }
+      }
+
+      // Queue
+      document.getElementById('queueCount').textContent = `${state.queueTotal || 0} người`;
+      const qList = document.getElementById('queueList');
+      if (!state.queue || state.queue.length === 0) {
+        qList.innerHTML = '<div style="color:#64748b;font-size:12px;text-align:center;margin-top:12px;">Chưa có ai xếp hàng.<br/>Bình luận <b>chơi</b> hoặc <b>1</b> để vào!</div>';
+      } else {
+        qList.innerHTML = state.queue.slice(0, 6).map((q, idx) => `
+          <div class="queue-item ${idx === 0 ? 'top1' : ''}">
+            <span class="q-rank">${idx === 0 ? '👑' : '#' + (idx + 1)}</span>
+            <img class="q-avatar" src="${escapeHtml(q.avatar)}" alt="" />
+            <span class="q-name">${escapeHtml(q.nickname)}</span>
+            ${q.queueCoins > 0 ? `<span class="q-coins">💎 ${q.queueCoins}</span>` : ''}
+          </div>
+        `).join('');
+      }
+
+      // Feed
+      const fList = document.getElementById('feedList');
+      fList.innerHTML = (state.recentEvents || []).slice(0, 7).map((ev) => `
+        <div class="feed-item ${ev.type || ''}">${escapeHtml(ev.text)}</div>
+      `).join('');
+
+      // Result Overlay
+      const overlay = document.getElementById('resultOverlay');
+      if (state.matchState === 'RESULT' && state.matchResult) {
+        overlay.classList.add('show');
+        document.getElementById('resultTitle').textContent =
+          state.matchResult.type === 'DRAW' ? '🤝 HÒA CỜ!' : '🏆 CHIẾN THẮNG!';
+        document.getElementById('resultWinner').textContent =
+          state.matchResult.type === 'DRAW'
+            ? 'Hai kỳ thủ bất phân thắng bại'
+            : `${state.matchResult.winnerName} (${state.matchResult.winnerSymbol}) • Chuỗi ${state.matchResult.winnerStreak} trận`;
+        document.getElementById('resultReason').textContent = state.matchResult.reason || '';
+      } else {
+        overlay.classList.remove('show');
+      }
+    }
+
+    function renderPlayer(sym, player, isActive) {
+      const card = document.getElementById(`card${sym}`);
+      const avatar = document.getElementById(`avatar${sym}`);
+      const name = document.getElementById(`name${sym}`);
+      const meta = document.getElementById(`meta${sym}`);
+
+      card.classList.toggle('active-X', sym === 'X' && isActive);
+      card.classList.toggle('active-O', sym === 'O' && isActive);
+
+      if (!player) {
+        avatar.src = `https://api.dicebear.com/7.x/bottts/svg?seed=seat${sym}`;
+        name.textContent = 'Đang trống ghế';
+        meta.innerHTML = 'Comment "chơi" để lên';
+        return;
+      }
+
+      avatar.src = player.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(player.uniqueId)}`;
+      name.textContent = player.nickname;
+      const warnHtml = player.timeoutCount > 0 ? `<span class="warn-tag">⚠️ Quá giờ ${player.timeoutCount}/2</span>` : '';
+      const streakHtml = player.streak > 0 ? `<span>🔥 Chuỗi ${player.streak}</span>` : '<span>Sẵn sàng</span>';
+      meta.innerHTML = `${streakHtml} ${warnHtml}`;
+    }
+
+    function updateTimerUI(timeLeft, graceActive, matchState) {
+      const circle = document.getElementById('timerCircle');
+      const text = document.getElementById('timerText');
+      const label = document.getElementById('timerLabel');
+
+      if (matchState !== 'PLAYING') {
+        text.textContent = '--';
+        label.textContent = 'CHỜ';
+        circle.classList.remove('grace');
+        return;
+      }
+
+      text.textContent = String(Math.max(0, timeLeft));
+      label.textContent = graceActive ? 'THÊM +10S' : 'GIÂY';
+      circle.classList.toggle('grace', Boolean(graceActive || timeLeft <= 10));
+    }
+
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Socket events
+    socket.on('gameState', renderState);
+    socket.on('timerTick', (data) => {
+      updateTimerUI(data.timeLeft, data.graceActive, 'PLAYING');
+    });
+    socket.on('likeUpdate', (data) => {
+      document.getElementById('totalLikes').textContent = (data.totalLikes || 0).toLocaleString('vi-VN');
+    });
+    socket.on('mcSpeak', (data) => {
+      if (!data?.text) return;
+      document.getElementById('mcText').textContent = data.text;
+      ttsManager.speak(data.text, Boolean(data.priority));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "co-caro-tiktok-live",
+  "version": "1.0.0",
+  "description": "Interactive Gomoku (Cờ Caro 15x15) TikTok Live Game with Priority Queue & Google TTS MC",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "tiktok-live-connector": "^2.1.0"
+  }
+}
