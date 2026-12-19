@@ -177,6 +177,26 @@
     </div>
   </div>
 
+  <!-- Nhạc nền -->
+  <div class="grid" style="margin-top:14px;">
+    <div class="card">
+      <h2>🎵 Nhạc Nền Khi Chơi Cờ</h2>
+      <div class="status-box" id="musicStatusBox">Đang tải...</div>
+      <label>Chọn bài nhạc</label>
+      <select id="musicSelect" onchange="setMusicTrack(this.value)" style="width:100%;padding:8px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #334155;"></select>
+      <label>Âm lượng: <span id="musicVolLabel">35</span>%</label>
+      <input id="musicVol" type="range" min="0" max="100" step="5" value="35" oninput="setMusicVolume(this.value)" style="padding:0;" />
+      <div class="btn-row">
+        <button id="btnMusicToggle" class="green" onclick="toggleMusic()">🎵 Bật Nhạc Nền</button>
+      </div>
+      <p style="font-size:12px;color:#94a3b8;margin-top:10px;line-height:1.5;">
+        Nhạc phát ở trang game (nơi OBS/TikTok LIVE Studio thu hình) và tự nhỏ lại khi MC nói.
+        Muốn dùng nhạc riêng, bỏ file mp3/ogg/wav vào thư mục <b>public/music/</b> rồi tải lại trang này.
+        Nên dùng nhạc không bản quyền khi livestream.
+      </p>
+    </div>
+  </div>
+
   <!-- Live Queue & Top Champions -->
   <div class="grid" style="margin-top:14px;">
     <div class="card">
@@ -204,6 +224,63 @@
     function sendAction(action, payload = {}) {
       return postJson('/api/admin/action', { action, payload });
     }
+
+    // ---- Nhạc nền ----
+    const SYNTH_TRACKS = [
+      { id: 'synth:zen', name: '🎋 Đàn tranh thư thái' },
+      { id: 'synth:lofi', name: '☕ Lo-fi chill' },
+      { id: 'synth:piano', name: '🎹 Piano trầm tư' },
+      { id: 'synth:flute', name: '🪈 Sáo trúc đồng quê' },
+    ];
+    let musicFiles = [];
+    let musicCfg = { enabled: true, trackId: 'synth:zen', volume: 0.35 };
+    let musicSelectKey = '';
+
+    function musicTrackList() {
+      const list = SYNTH_TRACKS.slice();
+      if (musicFiles.length) {
+        list.push({ id: 'files:all', name: '💿 Tất cả file mp3 (xoay vòng)' });
+        musicFiles.forEach((f) => list.push({ id: f.id, name: '💿 ' + f.name }));
+      }
+      return list;
+    }
+
+    function renderMusic() {
+      const tracks = musicTrackList();
+      const key = tracks.map((t) => t.id).join('|') + '#' + musicCfg.trackId;
+      const sel = document.getElementById('musicSelect');
+      if (key !== musicSelectKey) {
+        musicSelectKey = key;
+        sel.innerHTML = tracks.map((t) =>
+          `<option value="${t.id.replace(/"/g, '&quot;')}" ${t.id === musicCfg.trackId ? 'selected' : ''}>${t.name.replace(/</g, '&lt;')}</option>`
+        ).join('');
+      }
+      const volPct = Math.round((musicCfg.volume || 0) * 100);
+      document.getElementById('musicVolLabel').textContent = volPct;
+      const volEl = document.getElementById('musicVol');
+      if (document.activeElement !== volEl) volEl.value = volPct;
+      const btn = document.getElementById('btnMusicToggle');
+      btn.textContent = musicCfg.enabled ? '🔇 Tắt Nhạc Nền' : '🎵 Bật Nhạc Nền';
+      btn.className = musicCfg.enabled ? 'red' : 'green';
+      const cur = tracks.find((t) => t.id === musicCfg.trackId);
+      document.getElementById('musicStatusBox').innerHTML =
+        `<b>Nhạc nền:</b> ${musicCfg.enabled ? 'ĐANG BẬT' : 'ĐANG TẮT'} • ${cur ? cur.name : musicCfg.trackId}`;
+    }
+
+    function setMusicTrack(id) { sendAction('setMusic', { trackId: id, enabled: true }); }
+    function setMusicVolume(v) {
+      document.getElementById('musicVolLabel').textContent = v;
+      sendAction('setMusic', { volume: Number(v) / 100 });
+    }
+    function toggleMusic() { sendAction('setMusic', { enabled: !musicCfg.enabled }); }
+
+    fetch('/api/music/list').then((r) => r.json()).then((d) => {
+      musicFiles = d.files || [];
+      musicSelectKey = '';
+      renderMusic();
+    }).catch(() => {});
+
+    socket.on('musicConfig', (cfg) => { musicCfg = Object.assign({}, musicCfg, cfg); renderMusic(); });
 
     function applyTtsConfig() {
       const engine = document.getElementById('ttsEngine').value;
@@ -248,6 +325,7 @@
     }
 
     socket.on('gameState', (s) => {
+      if (s.music) { musicCfg = Object.assign({}, musicCfg, s.music); renderMusic(); }
       document.getElementById('ttStatusBox').innerHTML = `
         <b>Trạng thái:</b> ${s.tiktokStatusMsg}<br/>
         <b>Kênh:</b> ${s.connectedChannel || 'Chưa chọn'} | <b>Tim:</b> ${s.totalLikes}
@@ -271,7 +349,7 @@
         <b>Trạng thái ván:</b> ${s.matchState} (Ván #${s.matchNumber}) • <b>Lượt:</b> ${s.turnSeconds || 30}s<br/>
         <b>Lượt hiện tại:</b> ${s.currentTurn} (${s.timeLeft}s ${s.graceActive ? '+10s GIA HẠN' : ''})<br/>
         <b>Chủ Đài (X):</b> ${pX}<br/>
-        <b>Thách Đấu (O):</b> ${pO}
+        <b>Thách Đấu (O, đi trước):</b> ${pO}
       `;
 
       document.getElementById('qTotal').textContent = s.queueTotal || 0;

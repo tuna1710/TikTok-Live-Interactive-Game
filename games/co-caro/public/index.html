@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Cờ Caro 15x15 - TikTok Live Interactive</title>
   <script src="/socket.io/socket.io.js"></script>
+  <script src="/music-engine.js"></script>
   <style>
     :root {
       --bg-dark: #090d1a;
@@ -470,6 +471,74 @@
     .feed-item.win { border-left-color: #fbbf24; background: rgba(251, 191, 36, 0.14); }
     .feed-item.warn { border-left-color: #ef4444; background: rgba(239, 68, 68, 0.12); }
 
+    /* Bảng hướng dẫn cách chơi */
+    .guide-panel { border-color: rgba(255, 211, 42, 0.3); }
+    .guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow-y: auto;
+      flex: 1;
+      list-style: none;
+    }
+    .guide-list li {
+      font-size: clamp(9px, 1.08vh, 12px);
+      line-height: 1.25;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.65);
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
+    .guide-list li b { color: #fde68a; }
+    .guide-list code {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border-radius: 4px;
+      padding: 0 4px;
+      font-weight: 800;
+      font-family: inherit;
+    }
+
+    /* Nút nhạc nền nhỏ (chỉ hiện khi rê chuột, không lọt vào hình livestream) */
+    .music-mini {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 60;
+      opacity: 0;
+      transition: opacity 0.2s;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border-glow);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+    .music-mini:hover, .music-mini:focus-within { opacity: 1; }
+    .music-mini button {
+      background: #7c3aed;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-weight: 800;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .music-mini button.off { background: #475569; }
+    .music-mini select {
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 2px 4px;
+      font-size: 11px;
+      max-width: 150px;
+    }
+    .music-mini input[type=range] { width: 64px; }
+
     /* Victory Overlay */
     .result-overlay {
       position: absolute;
@@ -539,6 +608,13 @@
 </head>
 <body>
    <div class="stage-9-16">
+    <!-- Nút nhạc nền (rê chuột vào góc phải trên để hiện) -->
+    <div class="music-mini" id="musicMini" title="Nhạc nền">
+      <button id="musicToggle" onclick="toggleMusic()">🎵 NHẠC: BẬT</button>
+      <select id="musicSelect" onchange="changeMusicTrack(this.value)"></select>
+      <input id="musicVol" type="range" min="0" max="100" step="5" oninput="changeMusicVolume(this.value)" />
+    </div>
+
     <!-- Top Bar -->
     <div class="top-bar">
       <div class="status-pill">
@@ -586,7 +662,7 @@
           <span class="symbol-badge O">O</span>
         </div>
         <div class="player-info">
-          <div class="role-tag">⚔️ Thách Đấu</div>
+          <div class="role-tag">⚔️ Thách Đấu • đi trước</div>
           <div id="nameO" class="player-name">Trống ghế</div>
           <div id="metaO" class="player-meta">Bình luận "chơi"</div>
         </div>
@@ -606,6 +682,19 @@
           <span id="queueCount">0 người</span>
         </div>
         <div id="queueList" class="queue-list"></div>
+      </div>
+
+      <div class="panel guide-panel">
+        <div class="panel-title">
+          <span>📖 HƯỚNG DẪN CÁCH CHƠI</span>
+        </div>
+        <ul id="guideList" class="guide-list">
+          <li>👥 Gõ <code>chơi</code> hoặc <code>1</code> để xếp hàng lên bàn.</li>
+          <li>🎯 Đến lượt, gõ tọa độ <code>H8</code> hoặc <code>8H</code>. Đủ <b>5 quân liền</b> là thắng.</li>
+          <li>⚔️ <b>Thách đấu (O) đi trước</b>. Thắng thì ở lại <b>giữ đài (X)</b>.</li>
+          <li>⏱️ Hết giờ 2 lần xử thua. Muốn thua gõ <code>đầu hàng</code>.</li>
+          <li>🎁 Tặng quà để được <b>lên đầu hàng đợi</b>.</li>
+        </ul>
       </div>
     </div>
 
@@ -664,6 +753,7 @@
           try { window.speechSynthesis.cancel(); } catch (_) {}
         }
         this.isPlaying = false;
+        if (typeof music !== 'undefined') music.duck(false);
         document.getElementById('mcBadge')?.classList.remove('speaking');
       }
 
@@ -679,12 +769,14 @@
         if (this.isPlaying || this.queue.length === 0 || !this.enabled) return;
         const text = this.queue.shift();
         this.isPlaying = true;
+        if (typeof music !== 'undefined') music.duck(true);
         document.getElementById('mcBadge')?.classList.add('speaking');
 
         const done = () => {
           this.isPlaying = false;
           this.currentAudio = null;
           document.getElementById('mcBadge')?.classList.remove('speaking');
+          if (this.queue.length === 0 && typeof music !== 'undefined') music.duck(false);
           setTimeout(() => this.process(), 120);
         };
 
@@ -727,6 +819,7 @@
       dummy.play().then(() => {
         document.getElementById('audioUnlock').style.display = 'none';
       }).catch(() => {});
+      if (typeof music !== 'undefined') music.resume();
     }
     window.addEventListener('pointerdown', unlockAudio, { once: true });
 
@@ -947,8 +1040,85 @@
       });
     }
 
+    // =========================================================================
+    // Nhạc nền
+    // =========================================================================
+    const music = new CaroMusic();
+    let musicCfg = { enabled: true, trackId: 'synth:zen', volume: 0.35 };
+    let musicSelectKey = '';
+
+    function rebuildMusicSelect() {
+      const sel = document.getElementById('musicSelect');
+      const tracks = music.allTracks();
+      const key = tracks.map((t) => t.id).join('|') + '#' + musicCfg.trackId;
+      if (key === musicSelectKey) return;
+      musicSelectKey = key;
+      sel.innerHTML = tracks.map((t) =>
+        `<option value="${escapeHtml(t.id)}" ${t.id === musicCfg.trackId ? 'selected' : ''}>${escapeHtml(t.name)}</option>`
+      ).join('');
+    }
+
+    function applyMusicConfig(cfg) {
+      if (!cfg) return;
+      musicCfg = Object.assign({}, musicCfg, cfg);
+      music.apply(musicCfg);
+      const btn = document.getElementById('musicToggle');
+      btn.textContent = musicCfg.enabled ? '🎵 NHẠC: BẬT' : '🔇 NHẠC: TẮT';
+      btn.classList.toggle('off', !musicCfg.enabled);
+      document.getElementById('musicVol').value = Math.round((musicCfg.volume || 0) * 100);
+      rebuildMusicSelect();
+    }
+
+    function sendMusic(payload) {
+      socket.emit('adminAction', { action: 'setMusic', payload });
+    }
+    function toggleMusic() { sendMusic({ enabled: !musicCfg.enabled }); }
+    function changeMusicTrack(id) { sendMusic({ trackId: id, enabled: true }); }
+    function changeMusicVolume(v) { sendMusic({ volume: Number(v) / 100 }); }
+
+    fetch('/api/music/list')
+      .then((r) => r.json())
+      .then((d) => {
+        music.setFiles(d.files || []);
+        musicSelectKey = '';
+        applyMusicConfig(musicCfg);
+      })
+      .catch(() => {});
+
+    socket.on('musicConfig', applyMusicConfig);
+
+    // Bảng hướng dẫn: đồng bộ luật & thời gian từ server
+    function renderGuide(state) {
+      const el = document.getElementById('guideList');
+      if (!el) return;
+      const rule = state.blockTwoEnds
+        ? 'Đủ <b>5 quân liền</b> là thắng (<b>bị chặn 2 đầu thì không tính</b>).'
+        : 'Đủ <b>5 quân liền</b> là thắng.';
+      const mins = Math.max(1, Math.round((state.inactiveKickSeconds || 180) / 60));
+      const html = [
+        '👥 Gõ <code>chơi</code> hoặc <code>1</code> để xếp hàng lên bàn.',
+        '🎯 Đến lượt, gõ tọa độ <code>H8</code> hoặc <code>8H</code>. ' + rule,
+        '⚔️ <b>Thách đấu (O) đi trước</b>. Thắng thì ở lại <b>giữ đài (X)</b>.',
+        `⏱️ Mỗi lượt <b>${state.turnSeconds || 30}s</b> (+10s), quá giờ 2 lần xử thua. Muốn thua gõ <code>đầu hàng</code>.`,
+        '🎁 Tặng quà để được <b>lên đầu hàng đợi</b>.',
+        `⌛ Xếp hàng mà ${mins} phút không bình luận/thả tim sẽ bị mời ra (đã tặng quà thì không).`,
+      ].map((t) => `<li>${t}</li>`).join('');
+      if (el.dataset.html !== html) {
+        el.dataset.html = html;
+        el.innerHTML = html;
+      }
+    }
+
     // Socket events
-    socket.on('gameState', renderState);
+    socket.on('gameState', (state) => {
+      renderState(state);
+      renderGuide(state);
+      if (state.music) {
+        const m = state.music;
+        const changed = m.enabled !== musicCfg.enabled || m.trackId !== musicCfg.trackId || m.volume !== musicCfg.volume;
+        if (changed || !music.playingId && m.enabled) applyMusicConfig(m);
+      }
+    });
     socket.on('timerTick', (data) => {
       updateTimerUI(data.timeLeft, data.graceActive, 'PLAYING');
     });

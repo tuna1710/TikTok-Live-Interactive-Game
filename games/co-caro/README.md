@@ -16,7 +16,13 @@ Game Cờ Caro 15x15 tương tác trực tiếp trên **TikTok Live**, cho phép
    - Bình luận thông minh các nước đi nguy hiểm (`Threat Four`, `Clutch Block`, `Threat Three`).
    - Cảm ơn quà tặng, thông báo chuỗi thắng liên tiếp (Winning Streak), đếm ngược 5 giây cuối trận.
    - Hỗ trợ đa engine (Google Translate TTS, Edge TTS, VienEU TTS) kèm bộ nhớ đệm (MD5 Cache) tối ưu hóa băng thông.
-4. **Giao Diện 9:16 Tối Ưu Cho Livestream**:
+4. **Người Thách Đấu Đi Trước**: ghế O (thách đấu) luôn đánh nước đầu tiên, Chủ Đài giữ quân X.
+5. **Đầu Hàng**: người đang đấu gõ `đầu hàng` / `dau hang` để chịu thua, đối thủ thắng ngay.
+6. **Tự Dọn Hàng Đợi**: người không tặng quà mà không bình luận/thả tim/chia sẻ quá **3 phút** sẽ bị mời khỏi hàng đợi (MC cảnh báo trước 30 giây). Người đã tặng quà không bị kick. Đổi thời gian bằng biến môi trường `QUEUE_INACTIVE_SECONDS` (tối thiểu 30).
+7. **MC Nhiều Câu Bình Luận**: mỗi tình huống có nhiều câu biến thể (file `mcPhrases.js`), không lặp lại câu vừa nói. Muốn thêm câu mới chỉ cần thêm vào mảng tương ứng.
+8. **Nhạc Nền**: 4 bài tạo bằng code (đàn tranh, lo-fi, piano, sáo trúc) và hỗ trợ file mp3/ogg/wav trong `public/music/`. Chọn bài, bật/tắt, chỉnh âm lượng ở trang `admin.html` (hoặc rê chuột vào góc phải trên của trang game). Nhạc tự nhỏ lại khi MC nói.
+9. **Bảng Hướng Dẫn Cách Chơi** cạnh bảng hàng đợi trên màn hình livestream.
+10. **Giao Diện 9:16 Tối Ưu Cho Livestream**:
    - Tối ưu hoàn toàn cho **TikTok LIVE Studio** và **OBS Studio**.
    - Thiết kế trực quan, hiển thị rõ ràng hàng đợi và trạng thái 2 kỳ thủ (Chủ Đài X & Thách Đấu O).
 
@@ -29,6 +35,7 @@ Game Cờ Caro 15x15 tương tác trực tiếp trên **TikTok Live**, cho phép
 | **Tham gia hàng đợi** | `1`, `ss`, `sẵn sàng`, `chơi`, `vào`, `tham gia`, `caro` |
 | **Đánh cờ (Tọa độ)** | `A1`, `1A`, `@A1`, `1@A`, `đánh A1`, `chọn B5`, `đi H8` |
 | **Ưu tiên hàng đợi** | Tặng bất kỳ quà nào trên Live (Hoa hồng, Tim,...) |
+| **Chịu thua** (chỉ 2 người đang đấu) | `đầu hàng`, `dau hang` |
 
 ---
 
@@ -69,9 +76,12 @@ Mở notebook chính của dự án trên Google Colab để khởi chạy chỉ
 co-caro/
 ├── server.js          # Máy chủ Express & Socket.io + TikTok Live connector
 ├── caroEngine.js      # Logic bàn cờ 15x15, parse tọa độ & kiểm tra thắng thua
+├── mcPhrases.js       # Kho câu bình luận của MC (chọn ngẫu nhiên, không lặp)
 ├── package.json       # Cấu hình dependencies
-├── data/              # Thư mục lưu trữ cache âm thanh TTS
+├── data/              # Cache âm thanh TTS & cấu hình nhạc nền
 └── public/
     ├── index.html     # Giao diện chính phát sóng (9:16)
-    └── admin.html     # Trang quản trị / điều khiển trận đấu & test MC
+    ├── admin.html     # Trang quản trị / điều khiển trận đấu, nhạc nền & test MC
+    ├── music-engine.js# Bộ phát nhạc nền (synth + mp3)
+    └── music/         # Bỏ file nhạc mp3/ogg/wav của bạn vào đây
 ```

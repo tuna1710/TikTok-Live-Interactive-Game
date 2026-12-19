@@ -90,6 +90,17 @@ function isJoinQueueCommand(rawText) {
   );
 }
 
+function isSurrenderCommand(rawText) {
+  if (!rawText || typeof rawText !== 'string') return false;
+  const clean = stripVietnameseAccents(rawText)
+    .toLowerCase()
+    .replace(/[@\s.,!?]+/g, ' ')
+    .trim();
+
+  if (!clean) return false;
+  return clean === 'dau hang' || clean.startsWith('dau hang ');
+}
+
 const DIRECTIONS = [
   [0, 1],   // horizontal
   [1, 0],   // vertical
@@ -277,6 +288,7 @@ module.exports = {
   formatCoord,
   parseCoordinate,
   isJoinQueueCommand,
+  isSurrenderCommand,
   stripVietnameseAccents,
   checkWin,
   isBoardFull,
