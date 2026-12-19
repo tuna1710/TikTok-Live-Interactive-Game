@@ -481,6 +481,12 @@ let thankScripts = {
   answer_window: [],
   streak_hack_tease: [],
   round_win: [],
+  score_near_finish: [],
+  score_neck_and_neck: [],
+  score_tie_race: [],
+  score_photo_finish: [],
+  score_overtake: [],
+  score_big_lead: [],
 };
 
 function loadThankScripts() {
@@ -501,6 +507,12 @@ function loadThankScripts() {
     answer_window: [],
     streak_hack_tease: [],
     round_win: [],
+    score_near_finish: [],
+    score_neck_and_neck: [],
+    score_tie_race: [],
+    score_photo_finish: [],
+    score_overtake: [],
+    score_big_lead: [],
   };
 
   const mergeFromFile = (filePath) => {
@@ -558,7 +570,15 @@ function formatThankScript(template, vars = {}) {
     .replace(/\{streak\}/g, vars.streak ?? '')
     .replace(/\{points\}/g, vars.points ?? '')
     .replace(/\{answer\}/g, vars.answer ?? vars.word ?? '')
-    .replace(/\{word\}/g, vars.word ?? vars.answer ?? '');
+    .replace(/\{word\}/g, vars.word ?? vars.answer ?? '')
+    .replace(/\{p1\}/g, vars.p1 ?? '')
+    .replace(/\{s1\}/g, vars.s1 ?? '')
+    .replace(/\{remain1\}/g, vars.remain1 ?? '')
+    .replace(/\{p2\}/g, vars.p2 ?? '')
+    .replace(/\{s2\}/g, vars.s2 ?? '')
+    .replace(/\{remain2\}/g, vars.remain2 ?? '')
+    .replace(/\{gap\}/g, vars.gap ?? '')
+    .replace(/\{target\}/g, vars.target ?? '');
 }
 
 loadThankScripts();
@@ -987,6 +1007,127 @@ function getNextIdleLine() {
   return unusedIdleLines.pop();
 }
 
+let lastScoreCommentaryRound = 0;
+
+function buildScoreRaceCommentary({ prevTop1 = null, isIdle = false } = {}) {
+  const lb = getLeaderboardList();
+  if (!lb || lb.length === 0) return null;
+
+  const target = MILESTONE_SCORE;
+  const nearThreshold = Math.min(400, Math.max(200, Math.round(target * 0.2)));
+  const closeGapThreshold = Math.min(200, Math.max(100, Math.round(target * 0.1)));
+
+  const top1 = lb[0];
+  const top2 = lb[1] || null;
+
+  const s1 = Number(top1.score) || 0;
+  if (s1 <= 0) return null;
+
+  const p1 = sanitizeTtsName(top1.nickname) || top1.nickname || 'Top 1';
+  const remain1 = Math.max(0, target - s1);
+
+  const s2 = top2 ? (Number(top2.score) || 0) : 0;
+  const p2 = top2 ? (sanitizeTtsName(top2.nickname) || top2.nickname || 'Top 2') : '';
+  const remain2 = top2 ? Math.max(0, target - s2) : target;
+  const gap = top2 ? Math.max(0, s1 - s2) : s1;
+
+  const vars = {
+    p1,
+    s1,
+    remain1,
+    p2,
+    s2,
+    remain2,
+    gap,
+    target,
+  };
+
+  let category = '';
+  let scriptKey = '';
+  let highDrama = false;
+
+  // 1. Cả 2 người cùng sát nút VÀ cùng sắp về đích (kịch tính nhất)
+  if (
+    top2 &&
+    s2 >= 200 &&
+    remain1 > 0 &&
+    remain1 <= nearThreshold &&
+    remain2 <= nearThreshold + 150 &&
+    gap <= closeGapThreshold &&
+    thankScripts.score_photo_finish?.length > 0
+  ) {
+    category = 'score_photo_finish';
+    scriptKey = 'scorePhotoFinish';
+    highDrama = true;
+  }
+  // 2. Đổi ngôi Top 1 ngay sau vòng đấu
+  else if (
+    !isIdle &&
+    prevTop1 &&
+    prevTop1.uniqueId &&
+    prevTop1.uniqueId !== top1.uniqueId &&
+    s1 >= 200 &&
+    thankScripts.score_overtake?.length > 0
+  ) {
+    const prevName = sanitizeTtsName(prevTop1.nickname) || prevTop1.nickname || p2;
+    vars.p2 = prevName;
+    vars.s2 = Number(prevTop1.score) || s2;
+    vars.gap = Math.max(1, s1 - vars.s2);
+    category = 'score_overtake';
+    scriptKey = 'scoreOvertake';
+    highDrama = true;
+  }
+  // 3. Đồng điểm ở ngôi đầu
+  else if (
+    top2 &&
+    s2 >= 200 &&
+    gap === 0 &&
+    thankScripts.score_tie_race?.length > 0
+  ) {
+    category = 'score_tie_race';
+    scriptKey = 'scoreTieRace';
+    highDrama = true;
+  }
+  // 4. Top 1 sắp về đích
+  else if (
+    remain1 > 0 &&
+    remain1 <= nearThreshold &&
+    thankScripts.score_near_finish?.length > 0
+  ) {
+    category = 'score_near_finish';
+    scriptKey = 'scoreNearFinish';
+    highDrama = remain1 <= 200;
+  }
+  // 5. Top 1 và Top 2 bám đuổi sát nút nhau
+  else if (
+    top2 &&
+    s2 >= 200 &&
+    gap > 0 &&
+    gap <= closeGapThreshold &&
+    thankScripts.score_neck_and_neck?.length > 0
+  ) {
+    category = 'score_neck_and_neck';
+    scriptKey = 'scoreNeckAndNeck';
+    highDrama = gap <= 100;
+  }
+  // 6. Top 1 qua nửa chặng đường và dẫn cách biệt
+  else if (
+    s1 >= Math.round(target * 0.5) &&
+    (!top2 || gap >= 300) &&
+    thankScripts.score_big_lead?.length > 0
+  ) {
+    category = 'score_big_lead';
+    scriptKey = 'scoreBigLead';
+    highDrama = false;
+  }
+
+  if (!category) return null;
+
+  const tpl = pickVariedScript(scriptKey, thankScripts[category]);
+  const text = formatThankScript(tpl, vars);
+  return text ? { text, highDrama, type: category } : null;
+}
+
 function triggerIdleReminder(force = false) {
   if (!force && gameState.roundState !== 'PLAYING') return null;
   if (!force && !gameState.currentWord) return null;
@@ -999,7 +1140,12 @@ function triggerIdleReminder(force = false) {
   if (idleReminderToggle && gameState.currentWord) {
     ttsText = `Xin nhắc lại câu hỏi vòng ${gameState.round}. Chủ đề: ${gameState.currentWord.category}. Gợi ý là: ${gameState.currentWord.hint}`;
   } else {
-    ttsText = getNextIdleLine();
+    const scoreCommentary = buildScoreRaceCommentary({ isIdle: true });
+    if (scoreCommentary && (scoreCommentary.highDrama || Math.random() < 0.45)) {
+      ttsText = scoreCommentary.text;
+    } else {
+      ttsText = getNextIdleLine();
+    }
   }
 
   console.log(`🎙️ [CHỐNG KHOẢNG LẶNG 10S] Phát giọng đọc: "${ttsText}"`);
@@ -2717,6 +2863,11 @@ function finalizeRoundWinners() {
     }
   }
 
+  const prevTop1Raw = getLeaderboardList()[0] || null;
+  const prevTop1Snapshot = prevTop1Raw
+    ? { uniqueId: prevTop1Raw.uniqueId, nickname: prevTop1Raw.nickname, score: prevTop1Raw.score }
+    : null;
+
   let milestoneCandidate = null;
 
   for (const w of roundCorrectWinners) {
@@ -2821,6 +2972,14 @@ function finalizeRoundWinners() {
   gameState._usedHackTeaseThisRound = false;
   if (roundCorrectWinners.length > 1) {
     ttsText += ` Có tất cả ${roundCorrectWinners.length} bạn trả lời đúng vòng này!`;
+  }
+
+  if (!milestoneCandidate) {
+    const scoreCommentary = buildScoreRaceCommentary({ prevTop1: prevTop1Snapshot, isIdle: false });
+    if (scoreCommentary && (scoreCommentary.highDrama || (gameState.round - lastScoreCommentaryRound >= 2))) {
+      ttsText += ` ${scoreCommentary.text}`;
+      lastScoreCommentaryRound = gameState.round;
+    }
   }
 
   io.emit('roundWon', {

@@ -227,5 +227,41 @@
     "Gọi tên {winner} ở vị trí số một vòng này với {points} điểm rực rỡ! Đáp án của chúng ta là: {answer}!",
     "Nhanh như một cơn gió! {winner} về nhất giành trọn {points} điểm! Xin chúc mừng với đáp án: {answer}!",
     "Chuẩn không cần chỉnh! {winner} mở khóa ngôi đầu và nhận ngay {points} điểm! Đáp án đúng là: {answer}!"
+  ],
+  "score_near_finish": [
+    "Căng thẳng tột độ! {p1} đang có {s1} điểm, chỉ còn đúng {remain1} điểm nữa là cán mốc {target} điểm để về đích rồi cả nhà ơi!",
+    "Báo động đỏ cho cả phòng! {p1} chỉ còn cách vạch đích đúng {remain1} điểm thôi! Ai sẽ kịp cản bước {p1} ở câu tiếp theo đây?",
+    "Sắp có Đại Kiện Tướng lộ diện rồi! {p1} đã chạm {s1} điểm, chỉ cần thêm {remain1} điểm nữa là lên ngôi vô địch!",
+    "Nhịp tim tăng vọt luôn cả nhà ơi! {p1} chỉ còn thiếu {remain1} điểm nữa thôi là về đích mốc {target} điểm rồi!",
+    "Cơ hội cuối để lật kèo đây rồi! {p1} đang đứng trước ngưỡng cửa chiến thắng với {s1} điểm, chỉ còn {remain1} điểm nữa là chốt hạ!"
+  ],
+  "score_neck_and_neck": [
+    "Kịch tính quá cả nhà ơi! {p1} với {s1} điểm và {p2} với {s2} điểm đang bám đuổi sát nút nhau, chỉ cách nhau đúng {gap} điểm thôi!",
+    "Cuộc đua song mã cực gắt! {p1} và {p2} đang kèn cựa nhau từng điểm một ở ngôi đầu, khoảng cách chỉ vỏn vẹn {gap} điểm!",
+    "Không thể rời mắt khỏi bảng xếp hạng lúc này! {p1} đang dẫn {s1} điểm nhưng {p2} đã áp sát ngay phía sau với {s2} điểm, cách nhau đúng {gap} điểm!",
+    "Thế trận giằng co nghẹt thở! Chỉ cần một câu trả lời đúng là {p2} hoàn toàn có thể san bằng khoảng cách {gap} điểm với {p1}!",
+    "Hai cao thủ {p1} và {p2} đang so kè từng chút một, chênh lệch chỉ {gap} điểm! Câu tiếp theo sẽ cực kỳ quyết định đây!"
+  ],
+  "score_tie_race": [
+    "Quá nghẹt thở! {p1} và {p2} đang đồng điểm {s1} trên đỉnh bảng xếp hạng! Ai sẽ bứt lên ở vòng kế tiếp đây?",
+    "Không thể tin nổi! Hai chiến thần {p1} và {p2} đang hòa nhau đúng {s1} điểm! Một pha rượt đuổi cân tài cân sức thực sự!",
+    "Cân bằng tuyệt đối ở ngôi đầu! {p1} và {p2} cùng sở hữu {s1} điểm, chỉ còn cách đích {remain1} điểm! Quá gay cấn!"
+  ],
+  "score_photo_finish": [
+    "Đỉnh cao kịch tính luôn cả nhà ơi! {p1} còn {remain1} điểm và {p2} cũng chỉ còn {remain2} điểm nữa là về đích, hai người chỉ cách nhau đúng {gap} điểm!",
+    "Cuộc đua nước rút nghẹt thở nhất từ đầu live! Cả {p1} và {p2} đều đã áp sát vạch đích {target} điểm, hơn kém nhau chỉ {gap} điểm thôi! Chỉ một câu nữa là phân thắng bại!",
+    "Tim đập chân run luôn quý vị ơi! {p1} đang có {s1} điểm, {p2} có {s2} điểm, cả hai chỉ còn cách ngôi vô địch vài chục điểm nữa thôi!",
+    "Ai nhanh tay câu tới sẽ lên ngôi Đại Kiện Tướng ngay lập tức! {p1} chỉ còn {remain1} điểm, còn {p2} bám sát ngay sau với {remain2} điểm nữa là chạm đích!"
+  ],
+  "score_overtake": [
+    "Đảo chiều ngoạn mục! {p1} vừa bứt tốc lên {s1} điểm để chính thức soán ngôi Top một của {p2}!",
+    "Quá gắt! {p1} vừa có cú lội ngược dòng vượt mặt {p2} để chiếm giữ ngôi đầu bảng với {s1} điểm!",
+    "Ngôi vương vừa đổi chủ! {p1} đã vượt lên dẫn trước {p2} đúng {gap} điểm! Cuộc chiến Top một đang nóng hơn bao giờ hết!",
+    "Một pha bứt phá thần tốc! {p1} chính thức vượt qua {p2} để vươn lên vị trí số một với {s1} điểm!"
+  ],
+  "score_big_lead": [
+    "{p1} đang băng băng về đích với {s1} điểm, bỏ xa người xếp sau tới {gap} điểm! Cả phòng mau tăng tốc rượt đuổi đi nào!",
+    "Tốc độ khủng khiếp! {p1} đã đạt {s1} điểm và đang dẫn trước rất sâu, chỉ còn {remain1} điểm nữa là chạm mốc {target} điểm!",
+    "Liệu có ai kịp cản bước {p1} lúc này không? Khoảng cách với Top hai đang là {gap} điểm, tận dụng chuỗi thắng hoặc quà tặng để lật kèo ngay nào!"
   ]
 }
