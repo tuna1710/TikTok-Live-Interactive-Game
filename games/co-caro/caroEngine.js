@@ -97,8 +97,10 @@ const DIRECTIONS = [
   [1, -1],  // diagonal /
 ];
 
-function checkWin(board, row, col, symbol) {
+function checkWin(board, row, col, symbol, options = {}) {
   if (!symbol) return { win: false, line: [] };
+  const blockTwoEnds = Boolean(options?.blockTwoEnds);
+  const opponent = symbol === 'X' ? 'O' : 'X';
 
   for (const [dr, dc] of DIRECTIONS) {
     const line = [[row, col]];
@@ -111,6 +113,8 @@ function checkWin(board, row, col, symbol) {
       r += dr;
       c += dc;
     }
+    const fwdEndR = r;
+    const fwdEndC = c;
 
     // Backward
     r = row - dr;
@@ -120,8 +124,21 @@ function checkWin(board, row, col, symbol) {
       r -= dr;
       c -= dc;
     }
+    const bwdEndR = r;
+    const bwdEndC = c;
 
     if (line.length >= 5) {
+      if (blockTwoEnds && line.length === 5) {
+        const fwdBlocked =
+          fwdEndR >= 0 && fwdEndR < BOARD_SIZE && fwdEndC >= 0 && fwdEndC < BOARD_SIZE &&
+          board[fwdEndR][fwdEndC] === opponent;
+        const bwdBlocked =
+          bwdEndR >= 0 && bwdEndR < BOARD_SIZE && bwdEndC >= 0 && bwdEndC < BOARD_SIZE &&
+          board[bwdEndR][bwdEndC] === opponent;
+        if (fwdBlocked && bwdBlocked) {
+          continue;
+        }
+      }
       return { win: true, line };
     }
   }

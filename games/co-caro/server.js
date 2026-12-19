@@ -35,28 +35,131 @@ app.use(express.static(path.join(__dirname, 'public')));
 // ============================================================================
 // TRẠNG THÁI TRÒ CHƠI CỜ CARO & KẾT NỐI TIKTOK
 // ============================================================================
+const GRACE_SECONDS = 10;
+const RESULT_DISPLAY_MS = 5500;
+
+const gameRules = {
+  blockTwoEnds: false,
+  turnSeconds: 30,
+};
+
+const topChampions = new Map(); // uniqueId -> { uniqueId, nickname, avatar, maxStreak, totalWins }
+
+function recordChampionWin(player) {
+  if (!player || !player.uniqueId) return;
+  const existing = topChampions.get(player.uniqueId) || {
+    uniqueId: player.uniqueId,
+    nickname: player.nickname,
+    avatar: player.avatar || '',
+    maxStreak: 0,
+    totalWins: 0,
+  };
+  existing.nickname = player.nickname || existing.nickname;
+  if (player.avatar) existing.avatar = player.avatar;
+  existing.totalWins += 1;
+  existing.maxStreak = Math.max(existing.maxStreak, Number(player.streak) || 1);
+  topChampions.set(player.uniqueId, existing);
+}
+
+function getTopChampions() {
+  return Array.from(topChampions.values())
+    .sort((a, b) => b.maxStreak - a.maxStreak || b.totalWins - a.totalWins)
+    .slice(0, 5);
+}
+
 const gameState = {
   board: caro.createEmptyBoard(),
   playerX: null, // { uniqueId, nickname, avatar, streak, timeoutCount }
   playerO: null,
   turn: 'X',     // 'X' | 'O'
   queue: [],     // Array of queued users
-  matchState: 'WAITING', // 'WAITING' | 'PLAYING' | 'ENDED'
-  timeLeft: 30,
+  matchState: 'WAITING', // 'WAITING' | 'PLAYING' | 'RESULT'
+  matchNumber: 0,
+  moveCount: 0,
+  timeLeft: gameRules.turnSeconds,
+  graceActive: false,
   totalLikes: 0,
   lastMove: null, // { row, col, label, symbol }
-  winner: null,   // 'X' | 'O' | 'DRAW' | null
+  winningLine: [],
+  matchResult: null, // { type: 'WIN'|'DRAW', winnerName, winnerSymbol, winnerStreak, reason }
+  recentEvents: [],
 };
 
-let timerInterval = null;
+let matchResetTimer = null;
+
+function pushRecentEvent(type, text) {
+  if (!text) return;
+  gameState.recentEvents.unshift({ type, text, time: Date.now() });
+  if (gameState.recentEvents.length > 15) {
+    gameState.recentEvents.length = 15;
+  }
+}
+
+function getClientGameState() {
+  return {
+    board: gameState.board,
+    players: {
+      X: gameState.playerX,
+      O: gameState.playerO,
+    },
+    currentTurn: gameState.turn,
+    matchState: gameState.matchState,
+    matchNumber: gameState.matchNumber,
+    moveCount: gameState.moveCount,
+    timeLeft: gameState.timeLeft,
+    graceActive: gameState.graceActive,
+    totalLikes: gameState.totalLikes,
+    lastMove: gameState.lastMove,
+    winningLine: gameState.winningLine,
+    matchResult: gameState.matchResult,
+    queue: gameState.queue,
+    queueTotal: gameState.queue.length,
+    recentEvents: gameState.recentEvents,
+    topChampions: getTopChampions(),
+    blockTwoEnds: gameRules.blockTwoEnds,
+    turnSeconds: gameRules.turnSeconds,
+    ttsConfig: typeof ttsConfig !== 'undefined' ? getPublicTtsStatus() : null,
+    connectedChannel: tiktokState.connectedChannel,
+    tiktokConnected: tiktokState.tiktokConnected,
+    tiktokConnecting: tiktokState.tiktokConnecting,
+    tiktokStatusType: tiktokState.tiktokStatusType,
+    tiktokStatusMsg: tiktokState.tiktokStatusMsg,
+    roomId: tiktokState.roomId,
+  };
+}
 
 function emitGameState() {
-  io.emit('gameState', gameState);
+  io.emit('gameState', getClientGameState());
 }
 
 function speakMC(text, priority = false) {
   if (!text) return;
   io.emit('mcSpeak', { text, priority });
+}
+
+function startNewMatch() {
+  if (!gameState.playerX || !gameState.playerO) return;
+  if (matchResetTimer) {
+    clearTimeout(matchResetTimer);
+    matchResetTimer = null;
+  }
+  gameState.matchNumber += 1;
+  gameState.matchState = 'PLAYING';
+  gameState.board = caro.createEmptyBoard();
+  gameState.turn = 'X';
+  gameState.moveCount = 0;
+  gameState.timeLeft = gameRules.turnSeconds;
+  gameState.graceActive = false;
+  gameState.lastMove = null;
+  gameState.winningLine = [];
+  gameState.matchResult = null;
+  gameState.playerX.timeoutCount = 0;
+  gameState.playerO.timeoutCount = 0;
+
+  const msg = `Ván ${gameState.matchNumber} bắt đầu! Chủ đài ${gameState.playerX.nickname} cầm quân X đi trước, đấu với ${gameState.playerO.nickname} quân O.`;
+  console.log(`[CARO] 🎮 ${msg}`);
+  pushRecentEvent('system', `Ván #${gameState.matchNumber}: ${gameState.playerX.nickname} (X) vs ${gameState.playerO.nickname} (O)`);
+  speakMC(msg, true);
 }
 
 function assignPlayersFromQueue() {
@@ -69,55 +172,214 @@ function assignPlayersFromQueue() {
     gameState.playerO = gameState.queue.shift();
   }
 
-  if (gameState.playerX && gameState.playerO && gameState.matchState === 'WAITING') {
-    gameState.matchState = 'PLAYING';
-    gameState.board = caro.createEmptyBoard();
-    gameState.turn = 'X';
-    gameState.timeLeft = 30;
-    gameState.winner = null;
-    gameState.lastMove = null;
-
-    const msg = `Trận đấu bắt đầu! ${gameState.playerX.nickname} cầm quân X đi trước, đấu với ${gameState.playerO.nickname} quân O.`;
-    console.log(`[CARO] 🎮 ${msg}`);
-    speakMC(msg, true);
+  if (gameState.playerX && gameState.playerO) {
+    startNewMatch();
   }
+  emitGameState();
+}
+
+function finishMatch({ type, winnerSymbol = null, winningLine = [], reason = '' }) {
+  if (matchResetTimer) {
+    clearTimeout(matchResetTimer);
+    matchResetTimer = null;
+  }
+
+  gameState.matchState = 'RESULT';
+  gameState.graceActive = false;
+  gameState.winningLine = winningLine;
+
+  if (type === 'WIN' && winnerSymbol) {
+    const winnerPlayer = winnerSymbol === 'X' ? gameState.playerX : gameState.playerO;
+    if (winnerPlayer) {
+      winnerPlayer.streak = (winnerPlayer.streak || 0) + 1;
+      winnerPlayer.timeoutCount = 0;
+      recordChampionWin(winnerPlayer);
+      gameState.matchResult = {
+        type: 'WIN',
+        winnerName: winnerPlayer.nickname,
+        winnerSymbol,
+        winnerStreak: winnerPlayer.streak,
+        reason,
+      };
+      pushRecentEvent('win', `🏆 ${winnerPlayer.nickname} (${winnerSymbol}) thắng! Chuỗi ${winnerPlayer.streak}`);
+    }
+    io.emit('matchEffect', { type: 'WIN', winnerSymbol });
+  } else {
+    gameState.matchResult = {
+      type: 'DRAW',
+      winnerName: '',
+      winnerSymbol: '',
+      winnerStreak: 0,
+      reason: reason || 'Bàn cờ đã đầy!',
+    };
+    pushRecentEvent('system', `🤝 Ván #${gameState.matchNumber} hòa cờ!`);
+    io.emit('matchEffect', { type: 'DRAW' });
+  }
+
+  emitGameState();
+
+  matchResetTimer = setTimeout(() => {
+    matchResetTimer = null;
+    if (gameState.matchState !== 'RESULT') return;
+
+    // Luật Giữ Đài: Người thắng giữ ghế Chủ Đài (X), người thua rời bàn
+    if (type === 'WIN' && winnerSymbol) {
+      const winnerObj = winnerSymbol === 'X' ? gameState.playerX : gameState.playerO;
+      gameState.playerX = winnerObj || null;
+      gameState.playerO = null;
+    } else {
+      // Hòa cờ: nếu hàng đợi >= 2 người thì nhường bàn, nếu còn 1 người thì X giữ đài, nếu trống thì tái đấu
+      if (gameState.queue.length >= 2) {
+        gameState.playerX = null;
+        gameState.playerO = null;
+      } else if (gameState.queue.length === 1) {
+        gameState.playerO = null;
+      }
+    }
+
+    gameState.board = caro.createEmptyBoard();
+    gameState.winningLine = [];
+    gameState.matchResult = null;
+    gameState.lastMove = null;
+    gameState.moveCount = 0;
+    gameState.timeLeft = gameRules.turnSeconds;
+    gameState.graceActive = false;
+    gameState.matchState = 'WAITING';
+
+    assignPlayersFromQueue();
+    if (gameState.matchState === 'WAITING') {
+      emitGameState();
+    }
+  }, RESULT_DISPLAY_MS);
+}
+
+function applyValidMove(row, col, label, symbol, activePlayer, isAuto = false) {
+  gameState.board[row][col] = symbol;
+  gameState.lastMove = { row, col, label, symbol };
+  gameState.moveCount += 1;
+  gameState.timeLeft = gameRules.turnSeconds;
+  gameState.graceActive = false;
+
+  const prefix = isAuto ? '⏱️ [AUTO]' : '🎯';
+  console.log(`[CARO] ${prefix} ${activePlayer.nickname} (${symbol}) đánh ô ${label}`);
+  pushRecentEvent('move', `${symbol}: ${activePlayer.nickname} đánh ${label}${isAuto ? ' (tự động)' : ''}`);
+
+  const winResult = caro.checkWin(gameState.board, row, col, symbol, { blockTwoEnds: gameRules.blockTwoEnds });
+  if (winResult.win) {
+    let winMsg = `Chúc mừng ${activePlayer.nickname} đã chiến thắng ván cờ với nước đi ${label}!`;
+    const nextStreak = (activePlayer.streak || 0) + 1;
+    if (nextStreak > 1) {
+      winMsg = `Tuyệt đỉnh! ${activePlayer.nickname} giữ vững ngôi Chủ Đài với chuỗi ${nextStreak} trận thắng liên tiếp!`;
+    }
+    console.log(`[CARO] 🏆 ${winMsg}`);
+    speakMC(winMsg, true);
+    finishMatch({
+      type: 'WIN',
+      winnerSymbol: symbol,
+      winningLine: winResult.line,
+      reason: `Nước quyết định tại ô ${label}`,
+    });
+    return;
+  }
+
+  if (caro.isBoardFull(gameState.board)) {
+    speakMC('Ván cờ hòa! Bàn cờ đã kín chỗ.', true);
+    finishMatch({
+      type: 'DRAW',
+      reason: 'Bàn cờ 15×15 đã kín chỗ!',
+    });
+    return;
+  }
+
+  const moveContext = caro.analyzeMoveContext(gameState.board, row, col, symbol);
+  io.emit('moveEffect', {
+    symbol,
+    label,
+    isThreatFour: moveContext.isThreatFour,
+    isThreatThree: moveContext.isThreatThree,
+    isClutchBlock: moveContext.isClutchBlock,
+    isAuto,
+  });
+
+  gameState.turn = symbol === 'X' ? 'O' : 'X';
+  const nextPlayer = gameState.turn === 'X' ? gameState.playerX : gameState.playerO;
+
+  let commentText = isAuto
+    ? `Hết giờ! Hệ thống đánh hộ ${activePlayer.nickname} tại ô ${label}.`
+    : `${activePlayer.nickname} đánh ô ${label}.`;
+
+  if (!isAuto) {
+    if (moveContext.isThreatFour) {
+      commentText = `${activePlayer.nickname} vừa tạo thế uy hiếp bốn nước tại ${label}!`;
+    } else if (moveContext.isClutchBlock) {
+      commentText = `${activePlayer.nickname} có nước chặn đứng đối thủ cực hay tại ${label}!`;
+    } else if (moveContext.isThreatThree) {
+      commentText = `${activePlayer.nickname} mở thế ba nước tấn công tại ${label}!`;
+    }
+  }
+  commentText += ` Lượt của ${nextPlayer ? nextPlayer.nickname : gameState.turn}.`;
+  speakMC(commentText);
   emitGameState();
 }
 
 // Timer countdown loop
 setInterval(() => {
-  if (gameState.matchState === 'PLAYING') {
-    gameState.timeLeft--;
-    io.emit('timerTick', { timeLeft: gameState.timeLeft, graceActive: false });
+  if (gameState.matchState !== 'PLAYING') return;
 
-    if (gameState.timeLeft === 5) {
-      const activePlayer = gameState.turn === 'X' ? gameState.playerX : gameState.playerO;
-      if (activePlayer) {
-        speakMC(`Chỉ còn 5 giây cho ${activePlayer.nickname}! Nhanh tay lên nào!`);
-      }
+  gameState.timeLeft--;
+  io.emit('timerTick', { timeLeft: gameState.timeLeft, graceActive: gameState.graceActive });
+
+  if (gameState.timeLeft === 5 && !gameState.graceActive) {
+    const activePlayer = gameState.turn === 'X' ? gameState.playerX : gameState.playerO;
+    if (activePlayer) {
+      speakMC(`Chỉ còn 5 giây cho ${activePlayer.nickname}! Nhanh tay lên nào!`);
     }
+  }
 
-    if (gameState.timeLeft <= 0) {
-      // Timeout: switch turn or penalize
-      const activePlayer = gameState.turn === 'X' ? gameState.playerX : gameState.playerO;
-      if (activePlayer) {
-        activePlayer.timeoutCount = (activePlayer.timeoutCount || 0) + 1;
-        speakMC(`${activePlayer.nickname} đã quá giờ! Chuyển lượt.`);
-        if (activePlayer.timeoutCount >= 2) {
-          // Kick player
-          speakMC(`${activePlayer.nickname} bị loại do quá giờ nhiều lần.`);
-          if (gameState.turn === 'X') {
-            gameState.playerX = null;
-          } else {
-            gameState.playerO = null;
-          }
-          gameState.matchState = 'WAITING';
-        }
-      }
-      gameState.turn = gameState.turn === 'X' ? 'O' : 'X';
-      gameState.timeLeft = 30;
+  if (gameState.timeLeft <= 0) {
+    const activeSymbol = gameState.turn;
+    const activePlayer = activeSymbol === 'X' ? gameState.playerX : gameState.playerO;
+
+    if (!activePlayer) {
+      gameState.matchState = 'WAITING';
       emitGameState();
       assignPlayersFromQueue();
+      return;
+    }
+
+    // Lần 1 hết giờ -> Gia hạn +10s
+    if (!gameState.graceActive) {
+      gameState.graceActive = true;
+      gameState.timeLeft = GRACE_SECONDS;
+      io.emit('timerTick', { timeLeft: gameState.timeLeft, graceActive: true });
+      speakMC(`Hết ${gameRules.turnSeconds} giây! ${activePlayer.nickname} được gia hạn thêm ${GRACE_SECONDS} giây cuối!`);
+      emitGameState();
+      return;
+    }
+
+    // Hết cả 10s gia hạn
+    activePlayer.timeoutCount = (activePlayer.timeoutCount || 0) + 1;
+
+    if (activePlayer.timeoutCount >= 2) {
+      const oppSymbol = activeSymbol === 'X' ? 'O' : 'X';
+      const oppPlayer = oppSymbol === 'X' ? gameState.playerX : gameState.playerO;
+      speakMC(`${activePlayer.nickname} bị xử thua do quá giờ 2 lần! ${oppPlayer ? oppPlayer.nickname + ' giành chiến thắng!' : ''}`, true);
+      finishMatch({
+        type: 'WIN',
+        winnerSymbol: oppSymbol,
+        winningLine: [],
+        reason: `${activePlayer.nickname} quá giờ 2 lần`,
+      });
+    } else {
+      const autoMove = caro.pickAutoMove(gameState.board);
+      if (autoMove) {
+        applyValidMove(autoMove.row, autoMove.col, autoMove.label, activeSymbol, activePlayer, true);
+      } else {
+        gameState.turn = activeSymbol === 'X' ? 'O' : 'X';
+        gameState.timeLeft = gameRules.turnSeconds;
+        gameState.graceActive = false;
+        emitGameState();
+      }
     }
   }
 }, 1000);
@@ -226,6 +488,7 @@ function emitTikTokStatus() {
     roomId: tiktokState.roomId,
     msg: tiktokState.tiktokStatusMsg,
   });
+  emitGameState();
 }
 
 function scheduleReconnect(delay = 5000) {
@@ -255,13 +518,14 @@ function onChatReceived(userInfo, commentText) {
     if (!isPlaying && !inQueue) {
       gameState.queue.push({
         ...userInfo,
+        queueCoins: 0,
         streak: 0,
         timeoutCount: 0,
       });
       console.log(`[CARO] 👤 ${userInfo.nickname} đã vào hàng đợi.`);
+      pushRecentEvent('queue', `${userInfo.nickname} đã xếp hàng`);
       speakMC(`${userInfo.nickname} đã vào hàng đợi cờ Caro!`);
       assignPlayersFromQueue();
-      emitGameState();
     }
     return;
   }
@@ -274,71 +538,7 @@ function onChatReceived(userInfo, commentText) {
       if (coord) {
         const { row, col, label } = coord;
         if (gameState.board[row][col] === null) {
-          // Thực hiện nước đi hợp lệ
-          gameState.board[row][col] = gameState.turn;
-          gameState.lastMove = { row, col, label, symbol: gameState.turn };
-          gameState.timeLeft = 30;
-
-          console.log(`[CARO] 🎯 ${activePlayer.nickname} (${gameState.turn}) đánh ô ${label}`);
-
-          // Kiểm tra thắng thua & phân tích nước đi
-          const winResult = caro.checkWin(gameState.board, row, col, gameState.turn);
-          const moveContext = caro.analyzeMoveContext(gameState.board, row, col, gameState.turn);
-
-          if (winResult.win) {
-            gameState.matchState = 'ENDED';
-            gameState.winner = gameState.turn;
-            activePlayer.streak = (activePlayer.streak || 0) + 1;
-
-            let winMsg = `Chúc mừng ${activePlayer.nickname} đã chiến thắng ván cờ với nước đi ${label}!`;
-            if (activePlayer.streak > 1) {
-              winMsg = `Chúc mừng ${activePlayer.nickname} đã giành chiến thắng và duy trì chuỗi ${activePlayer.streak} trận thắng liên tiếp!`;
-            }
-            console.log(`[CARO] 🏆 ${winMsg}`);
-            speakMC(winMsg, true);
-
-            emitGameState();
-
-            // Tự động reset ván mới sau 6 giây
-            setTimeout(() => {
-              gameState.playerX = null;
-              gameState.playerO = null;
-              gameState.winner = null;
-              gameState.matchState = 'WAITING';
-              assignPlayersFromQueue();
-              emitGameState();
-            }, 6000);
-          } else if (caro.isBoardFull(gameState.board)) {
-            gameState.matchState = 'ENDED';
-            gameState.winner = 'DRAW';
-            speakMC(`Ván cờ hòa! Bàn cờ đã đầy.`, true);
-            emitGameState();
-
-            setTimeout(() => {
-              gameState.playerX = null;
-              gameState.playerO = null;
-              gameState.winner = null;
-              gameState.matchState = 'WAITING';
-              assignPlayersFromQueue();
-              emitGameState();
-            }, 6000);
-          } else {
-            // Chuyển lượt & Bình luận diễn biến thông minh
-            gameState.turn = gameState.turn === 'X' ? 'O' : 'X';
-            const nextPlayer = gameState.turn === 'X' ? gameState.playerX : gameState.playerO;
-
-            let commentText = `${activePlayer.nickname} đánh ô ${label}.`;
-            if (moveContext.isThreatFour) {
-              commentText = `${activePlayer.nickname} vừa tạo thế uy hiếp bốn nước tại ${label}!`;
-            } else if (moveContext.isClutchBlock) {
-              commentText = `${activePlayer.nickname} có nước chặn đứng đối thủ cực hay tại ${label}!`;
-            } else if (moveContext.isThreatThree) {
-              commentText = `${activePlayer.nickname} mở thế ba nước tấn công tại ${label}!`;
-            }
-            commentText += ` Lượt của ${nextPlayer ? nextPlayer.nickname : gameState.turn}.`;
-            speakMC(commentText);
-            emitGameState();
-          }
+          applyValidMove(row, col, label, gameState.turn, activePlayer, false);
         }
       }
     }
@@ -349,14 +549,33 @@ function onGiftReceived(userInfo, giftInfo) {
   console.log(
     `🎁 [GIFT] ${userInfo.nickname} (@${userInfo.uniqueId}) gửi ${giftInfo.displayGiftName} (${giftInfo.totalDiamonds} xu)`
   );
-  speakMC(`Cảm ơn ${userInfo.nickname} đã tặng ${giftInfo.displayGiftName}! Tuyệt vời quá.`);
+  pushRecentEvent('gift', `🎁 ${userInfo.nickname} tặng ${giftInfo.displayGiftName} (${giftInfo.totalDiamonds} xu)`);
 
-  const existing = gameState.queue.find(p => p.uniqueId === userInfo.uniqueId);
-  if (existing) {
+  const uid = userInfo.uniqueId;
+  const isPlaying = (gameState.playerX && gameState.playerX.uniqueId === uid) ||
+                    (gameState.playerO && gameState.playerO.uniqueId === uid);
+
+  if (isPlaying) {
+    speakMC(`Cảm ơn ${userInfo.nickname} đã tặng ${giftInfo.displayGiftName}! Tuyệt vời quá.`);
+  } else {
+    let existing = gameState.queue.find(p => p.uniqueId === uid);
+    if (!existing) {
+      existing = {
+        ...userInfo,
+        queueCoins: 0,
+        streak: 0,
+        timeoutCount: 0,
+      };
+      gameState.queue.push(existing);
+    }
     existing.queueCoins = (existing.queueCoins || 0) + giftInfo.totalDiamonds;
     gameState.queue.sort((a, b) => (b.queueCoins || 0) - (a.queueCoins || 0));
-    speakMC(`${userInfo.nickname} được ưu tiên đẩy lên đầu hàng nhờ tặng quà!`);
-    emitGameState();
+
+    speakMC(`Cảm ơn ${userInfo.nickname} đã tặng ${giftInfo.displayGiftName}, được ưu tiên lên hàng đầu hàng đợi!`);
+    assignPlayersFromQueue();
+    if (gameState.matchState !== 'PLAYING' || (gameState.playerX?.uniqueId !== uid && gameState.playerO?.uniqueId !== uid)) {
+      emitGameState();
+    }
   }
 
   io.emit('tiktokEventLog', { type: 'gift', user: userInfo, gift: giftInfo, time: Date.now() });
@@ -396,11 +615,16 @@ async function disconnectTikTokLive() {
   emitTikTokStatus();
 }
 
-async function connectTikTokLive(usernameOrUrl) {
+let runtimeSessionId = TIKTOK_SESSION_ID;
+
+async function connectTikTokLive(usernameOrUrl, customSessionId = '') {
   manualDisconnect = false;
   if (reconnectTimer) {
     clearTimeout(reconnectTimer);
     reconnectTimer = null;
+  }
+  if (typeof customSessionId === 'string' && customSessionId.trim()) {
+    runtimeSessionId = customSessionId.trim();
   }
 
   const cleanUser = resolveTikTokUsername(usernameOrUrl || TIKTOK_USERNAME);
@@ -436,8 +660,8 @@ async function connectTikTokLive(usernameOrUrl) {
     fetchRoomInfoOnConnect: false,
     enableExtendedGiftInfo: false,
   };
-  if (TIKTOK_SESSION_ID) {
-    connectionOptions.sessionId = TIKTOK_SESSION_ID;
+  if (runtimeSessionId) {
+    connectionOptions.sessionId = runtimeSessionId;
   }
 
   const conn = new TikTokLiveConnection(cleanUser, connectionOptions);
@@ -812,7 +1036,7 @@ app.get('/api/tts', async (req, res) => {
 // REST API & SOCKET.IO
 // ============================================================================
 app.get('/api/health', (req, res) => {
-  res.json({ ok: true, game: 'co-caro', tiktok: tiktokState, gameState });
+  res.json({ ok: true, game: 'co-caro', tiktok: tiktokState, gameState: getClientGameState() });
 });
 
 app.get('/api/tiktok/status', (req, res) => {
@@ -828,17 +1052,214 @@ app.get('/api/tiktok/status', (req, res) => {
 
 app.post('/api/tiktok/connect', (req, res) => {
   const channel = req.body?.channel || req.body?.username || '';
+  const sessionId = req.body?.sessionId || '';
   const cleanUser = resolveTikTokUsername(channel);
   if (!cleanUser) {
     return res.status(400).json({ ok: false, message: 'Vui lòng nhập TikTok ID hoặc link hợp lệ' });
   }
-  connectTikTokLive(cleanUser);
+  connectTikTokLive(cleanUser, sessionId);
   return res.json({ ok: true, channel: `@${cleanUser}` });
 });
 
 app.post('/api/tiktok/disconnect', async (req, res) => {
   await disconnectTikTokLive();
   return res.json({ ok: true });
+});
+
+function kickSeatBySymbol(symbol) {
+  if (symbol !== 'X' && symbol !== 'O') return { ok: false, message: 'Ghế không hợp lệ' };
+  const kicked = symbol === 'X' ? gameState.playerX : gameState.playerO;
+  if (!kicked) return { ok: false, message: `Ghế ${symbol} đang trống` };
+
+  if (gameState.matchState === 'PLAYING') {
+    const oppSymbol = symbol === 'X' ? 'O' : 'X';
+    const oppPlayer = oppSymbol === 'X' ? gameState.playerX : gameState.playerO;
+    speakMC(`${kicked.nickname} đã rời bàn đấu! ${oppPlayer ? oppPlayer.nickname + ' giành chiến thắng!' : ''}`, true);
+    finishMatch({
+      type: 'WIN',
+      winnerSymbol: oppSymbol,
+      winningLine: [],
+      reason: `${kicked.nickname} bị mời rời bàn`,
+    });
+  } else {
+    if (symbol === 'X') gameState.playerX = null;
+    else gameState.playerO = null;
+    gameState.matchState = 'WAITING';
+    speakMC(`${kicked.nickname} đã rời ghế ${symbol}.`);
+    assignPlayersFromQueue();
+    emitGameState();
+  }
+  return { ok: true, kicked: kicked.nickname };
+}
+
+function handleAdminAction(action, payload = {}) {
+  console.log(`[ADMIN ACTION]`, action, payload);
+
+  if (action === 'resetBoard' || action === 'resetGame') {
+    if (matchResetTimer) {
+      clearTimeout(matchResetTimer);
+      matchResetTimer = null;
+    }
+    gameState.board = caro.createEmptyBoard();
+    gameState.winningLine = [];
+    gameState.matchResult = null;
+    gameState.lastMove = null;
+    gameState.moveCount = 0;
+    gameState.timeLeft = gameRules.turnSeconds;
+    gameState.graceActive = false;
+
+    if (action === 'resetGame') {
+      gameState.playerX = null;
+      gameState.playerO = null;
+    }
+
+    if (gameState.playerX && gameState.playerO) {
+      startNewMatch();
+      emitGameState();
+    } else {
+      gameState.matchState = 'WAITING';
+      speakMC('Bàn cờ đã được đặt lại!');
+      assignPlayersFromQueue();
+    }
+    return { ok: true };
+  }
+
+  if (action === 'kickCurrent') {
+    return kickSeatBySymbol(gameState.turn);
+  }
+
+  if (action === 'kickSeat') {
+    return kickSeatBySymbol(payload?.symbol);
+  }
+
+  if (action === 'clearQueue') {
+    gameState.queue = [];
+    pushRecentEvent('system', '🗑️ Admin đã xóa hàng đợi');
+    speakMC('Hàng đợi đã được làm mới!');
+    emitGameState();
+    return { ok: true };
+  }
+
+  if (action === 'clearChampions') {
+    topChampions.clear();
+    emitGameState();
+    return { ok: true };
+  }
+
+  if (action === 'toggleBlockTwoEnds') {
+    gameRules.blockTwoEnds = payload?.enabled !== undefined ? Boolean(payload.enabled) : !gameRules.blockTwoEnds;
+    const ruleLabel = gameRules.blockTwoEnds ? 'Chặn 2 đầu (Caro VN)' : 'Tự do 5 quân (Gomoku)';
+    pushRecentEvent('system', `⚙️ Đổi luật thắng: ${ruleLabel}`);
+    speakMC(`Đã chuyển sang luật ${ruleLabel}.`);
+    emitGameState();
+    return { ok: true, blockTwoEnds: gameRules.blockTwoEnds };
+  }
+
+  if (action === 'setTurnSeconds') {
+    const sec = Math.min(90, Math.max(10, Math.round(Number(payload?.seconds) || 30)));
+    gameRules.turnSeconds = sec;
+    if (gameState.matchState !== 'PLAYING') {
+      gameState.timeLeft = sec;
+    }
+    emitGameState();
+    return { ok: true, turnSeconds: gameRules.turnSeconds };
+  }
+
+  if (action === 'setTtsConfig') {
+    if (payload?.engine) {
+      ttsConfig.engine = String(payload.engine).toLowerCase();
+    }
+    if (payload?.rate !== undefined) {
+      const r = Number(payload.rate);
+      if (Number.isFinite(r)) ttsConfig.rate = Math.round(Math.min(2.0, Math.max(0.8, r)) * 100) / 100;
+    }
+    if (payload?.vieneuVoice) {
+      ttsConfig.vieneuVoice = String(payload.vieneuVoice).trim();
+    }
+    if (payload?.enabled !== undefined) {
+      ttsConfig.enabled = Boolean(payload.enabled);
+    }
+    const pub = getPublicTtsStatus();
+    io.emit('ttsConfig', pub);
+    emitGameState();
+    return { ok: true, ttsConfig: pub };
+  }
+
+  if (action === 'switchTurn') {
+    gameState.turn = gameState.turn === 'X' ? 'O' : 'X';
+    gameState.timeLeft = gameRules.turnSeconds;
+    gameState.graceActive = false;
+    emitGameState();
+    return { ok: true };
+  }
+
+  if (action === 'testTts') {
+    const text = String(payload?.text || 'Xin chào!').trim();
+    speakMC(text, true);
+    return { ok: true };
+  }
+
+  if (action === 'simChat') {
+    const nickname = String(payload?.nickname || 'Khách Test').trim();
+    const uniqueId = String(payload?.uniqueId || nickname).trim();
+    const comment = String(payload?.comment || '').trim();
+    if (!comment) return { ok: false, message: 'Thiếu nội dung comment' };
+    onChatReceived(
+      {
+        uniqueId,
+        nickname,
+        avatar: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(uniqueId)}`,
+        gifterLevel: 0,
+      },
+      comment
+    );
+    return { ok: true };
+  }
+
+  if (action === 'simGift') {
+    const nickname = String(payload?.nickname || 'Đại Gia Test').trim();
+    const uniqueId = String(payload?.uniqueId || nickname).trim();
+    const giftName = String(payload?.giftName || 'Hoa Hồng').trim();
+    const diamonds = Math.max(1, Number(payload?.diamonds || 1));
+    const count = Math.max(1, Number(payload?.count || 1));
+    onGiftReceived(
+      {
+        uniqueId,
+        nickname,
+        avatar: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(uniqueId)}`,
+        gifterLevel: 5,
+      },
+      {
+        giftId: 0,
+        giftName,
+        displayGiftName: count > 1 ? `${count}x ${giftName}` : giftName,
+        diamondCount: diamonds,
+        repeatCount: count,
+        totalDiamonds: diamonds * count,
+      }
+    );
+    return { ok: true };
+  }
+
+  if (action === 'addBotPlayers') {
+    if (!gameState.playerX) {
+      gameState.playerX = { uniqueId: 'BotX', nickname: 'Bot X', avatar: '', streak: 0, timeoutCount: 0 };
+    }
+    if (!gameState.playerO) {
+      gameState.playerO = { uniqueId: 'BotO', nickname: 'Bot O', avatar: '', streak: 0, timeoutCount: 0 };
+    }
+    startNewMatch();
+    emitGameState();
+    return { ok: true };
+  }
+
+  return { ok: false, message: `Action không hỗ trợ: ${action}` };
+}
+
+app.post('/api/admin/action', (req, res) => {
+  const { action, payload } = req.body || {};
+  const result = handleAdminAction(action, payload || req.body || {});
+  res.status(result.ok ? 200 : 400).json(result);
 });
 
 io.on('connection', (socket) => {
@@ -851,7 +1272,7 @@ io.on('connection', (socket) => {
     msg: tiktokState.tiktokStatusMsg,
   });
 
-  socket.emit('gameState', gameState);
+  socket.emit('gameState', getClientGameState());
 
   socket.on('connectTikTok', (channel) => {
     const cleanUser = resolveTikTokUsername(channel);
@@ -863,39 +1284,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('adminAction', (data) => {
-    const action = data?.action;
-    console.log(`[ADMIN ACTION]`, action, data);
-
-    if (action === 'resetGame') {
-      gameState.board = caro.createEmptyBoard();
-      gameState.playerX = null;
-      gameState.playerO = null;
-      gameState.winner = null;
-      gameState.lastMove = null;
-      gameState.matchState = 'WAITING';
-      speakMC('Bàn cờ đã được đặt lại!');
-      assignPlayersFromQueue();
-      emitGameState();
-    } else if (action === 'switchTurn') {
-      gameState.turn = gameState.turn === 'X' ? 'O' : 'X';
-      emitGameState();
-    } else if (action === 'testTts') {
-      const text = data?.text || 'Xin chào!';
-      speakMC(text, true);
-    } else if (action === 'addBotPlayers') {
-      if (!gameState.playerX) {
-        gameState.playerX = { uniqueId: 'BotX', nickname: 'Bot X', avatar: '', streak: 0, timeoutCount: 0 };
-      }
-      if (!gameState.playerO) {
-        gameState.playerO = { uniqueId: 'BotO', nickname: 'Bot O', avatar: '', streak: 0, timeoutCount: 0 };
-      }
-      gameState.matchState = 'PLAYING';
-      gameState.board = caro.createEmptyBoard();
-      gameState.turn = 'X';
-      gameState.timeLeft = 30;
-      speakMC('Đã thêm người chơi Bot X và Bot O, trận đấu bắt đầu!', true);
-      emitGameState();
-    }
+    handleAdminAction(data?.action, data?.payload || data || {});
   });
 });
 

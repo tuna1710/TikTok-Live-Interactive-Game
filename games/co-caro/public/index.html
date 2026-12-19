@@ -376,10 +376,11 @@
       color: #fde68a;
     }
 
-    /* Bottom Panels: Queue */
+    /* Bottom Panels: Queue & Top Champions */
     .bottom-grid {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 8px;
       flex: 1;
       min-height: 0;
     }
@@ -904,6 +905,48 @@
         .replace(/"/g, '&quot;');
     }
 
+    // Web Audio API Sound Effects
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', gainVal = 0.12, delay = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + duration);
+    }
+
+    function playMoveSound(symbol) {
+      playTone(symbol === 'X' ? 520 : 420, 0.09, 'triangle', 0.14);
+    }
+
+    function playThreatSound() {
+      playTone(660, 0.1, 'sawtooth', 0.09, 0);
+      playTone(880, 0.14, 'sawtooth', 0.09, 0.1);
+    }
+
+    function playWinSound() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        playTone(f, 0.22, 'triangle', 0.15, i * 0.09);
+      });
+    }
+
     // Socket events
     socket.on('gameState', renderState);
     socket.on('timerTick', (data) => {
@@ -911,6 +954,16 @@
     });
     socket.on('likeUpdate', (data) => {
       document.getElementById('totalLikes').textContent = (data.totalLikes || 0).toLocaleString('vi-VN');
+    });
+    socket.on('moveEffect', (data) => {
+      if (data?.isThreatFour) playThreatSound();
+      else playMoveSound(data?.symbol || 'X');
+    });
+    socket.on('matchEffect', (data) => {
+      if (data?.type === 'WIN') playWinSound();
+    });
+    socket.on('ttsConfig', (cfg) => {
+      if (cfg && cfg.rate) ttsManager.rate = Number(cfg.rate) || 1.18;
     });
     socket.on('mcSpeak', (data) => {
       if (!data?.text) return;

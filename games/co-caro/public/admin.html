@@ -141,12 +141,52 @@
         <button class="gold" onclick="quickGift('Đại Gia VIP', 'Tên Lửa', 100)">🚀 Đại Gia VIP (100 xu)</button>
       </div>
     </div>
+    <!-- Rules & TTS Config -->
+    <div class="card">
+      <h2>⚙️ Luật Chơi & Giọng Đọc MC AI</h2>
+      <label>Luật thắng cờ Caro</label>
+      <div class="btn-row">
+        <button id="btnRuleBlock" class="gold" onclick="sendAction('toggleBlockTwoEnds')">⚔️ Tự Do 5 Quân (Bấm để đổi)</button>
+      </div>
+      <label>Thời gian mỗi lượt (giây)</label>
+      <div class="btn-row">
+        <button onclick="sendAction('setTurnSeconds', { seconds: 15 })">15s</button>
+        <button onclick="sendAction('setTurnSeconds', { seconds: 20 })">20s</button>
+        <button class="green" onclick="sendAction('setTurnSeconds', { seconds: 30 })">30s</button>
+        <button onclick="sendAction('setTurnSeconds', { seconds: 45 })">45s</button>
+      </div>
+      <label>TTS Engine & Tốc độ đọc</label>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <select id="ttsEngine" style="flex:1;padding:8px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #334155;">
+          <option value="auto">Auto (VieNEU / Google)</option>
+          <option value="google">Google TTS</option>
+          <option value="edge">Edge TTS</option>
+          <option value="vieneu">VieNEU TTS</option>
+        </select>
+        <select id="ttsRate" style="width:110px;padding:8px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #334155;">
+          <option value="1.0">1.0x</option>
+          <option value="1.15">1.15x</option>
+          <option value="1.2" selected>1.2x</option>
+          <option value="1.35">1.35x</option>
+          <option value="1.5">1.5x</option>
+        </select>
+      </div>
+      <div class="btn-row">
+        <button class="purple" onclick="applyTtsConfig()">💾 Lưu Cấu Hình MC</button>
+      </div>
+    </div>
   </div>
 
-  <!-- Live Queue -->
-  <div class="card" style="margin-top:14px;">
-    <h2>📋 Danh Sách Hàng Đợi Hiện Tại (<span id="qTotal">0</span>)</h2>
-    <div id="adminQueueList"></div>
+  <!-- Live Queue & Top Champions -->
+  <div class="grid" style="margin-top:14px;">
+    <div class="card">
+      <h2>📋 Danh Sách Hàng Đợi Hiện Tại (<span id="qTotal">0</span>)</h2>
+      <div id="adminQueueList"></div>
+    </div>
+    <div class="card">
+      <h2>👑 Top Chủ Đài (Chuỗi Thắng) <button class="red" style="float:right;padding:3px 8px;font-size:11px;" onclick="sendAction('clearChampions')">Xóa BXH</button></h2>
+      <div id="adminChampList"></div>
+    </div>
   </div>
 
   <script>
@@ -163,6 +203,12 @@
 
     function sendAction(action, payload = {}) {
       return postJson('/api/admin/action', { action, payload });
+    }
+
+    function applyTtsConfig() {
+      const engine = document.getElementById('ttsEngine').value;
+      const rate = Number(document.getElementById('ttsRate').value || 1.2);
+      sendAction('setTtsConfig', { engine, rate });
     }
 
     async function connectTikTok() {
@@ -210,12 +256,20 @@
         document.getElementById('ttUser').value = s.connectedChannel;
       }
 
+      const btnRule = document.getElementById('btnRuleBlock');
+      if (btnRule) {
+        btnRule.textContent = s.blockTwoEnds
+          ? '🛡️ Đang bật: Chặn 2 Đầu (Bấm để đổi)'
+          : '⚔️ Đang bật: Tự Do 5 Quân (Bấm để đổi)';
+        btnRule.className = s.blockTwoEnds ? 'green' : 'gold';
+      }
+
       const pX = s.players?.X ? `${s.players.X.nickname} (Chuỗi ${s.players.X.streak}, Quá giờ ${s.players.X.timeoutCount}/2)` : 'Trống';
       const pO = s.players?.O ? `${s.players.O.nickname} (Chuỗi ${s.players.O.streak}, Quá giờ ${s.players.O.timeoutCount}/2)` : 'Trống';
 
       document.getElementById('matchStatusBox').innerHTML = `
-        <b>Trạng thái ván:</b> ${s.matchState} (Ván #${s.matchNumber})<br/>
-        <b>Lượt:</b> ${s.currentTurn} (${s.timeLeft}s ${s.graceActive ? '+10s GIA HẠN' : ''})<br/>
+        <b>Trạng thái ván:</b> ${s.matchState} (Ván #${s.matchNumber}) • <b>Lượt:</b> ${s.turnSeconds || 30}s<br/>
+        <b>Lượt hiện tại:</b> ${s.currentTurn} (${s.timeLeft}s ${s.graceActive ? '+10s GIA HẠN' : ''})<br/>
         <b>Chủ Đài (X):</b> ${pX}<br/>
         <b>Thách Đấu (O):</b> ${pO}
       `;
@@ -231,6 +285,21 @@
             <span style="color:#38bdf8;font-weight:700;">💎 ${q.queueCoins} xu</span>
           </div>
         `).join('');
+      }
+
+      const cEl = document.getElementById('adminChampList');
+      if (cEl) {
+        const champs = s.topChampions || [];
+        if (champs.length === 0) {
+          cEl.innerHTML = '<div style="color:#64748b;font-size:13px;margin-top:6px;">Chưa có dữ liệu nhà vô địch</div>';
+        } else {
+          cEl.innerHTML = champs.map((c, i) => `
+            <div class="queue-item">
+              <span><b>#${i + 1}</b> ${c.nickname}</span>
+              <span style="color:#ffd32a;font-weight:700;">🔥 Chuỗi ${c.maxStreak} (${c.totalWins} thắng)</span>
+            </div>
+          `).join('');
+        }
       }
     });
   </script>
