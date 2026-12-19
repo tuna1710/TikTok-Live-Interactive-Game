@@ -1335,6 +1335,19 @@ function handleAdminAction(action, payload = {}) {
     return kickSeatBySymbol(payload?.symbol);
   }
 
+  if (action === 'kickQueue') {
+    const uid = String(payload?.uniqueId || '');
+    const idx = gameState.queue.findIndex((p) => p.uniqueId === uid);
+    if (idx === -1) return { ok: false, message: 'Người này không còn trong hàng đợi' };
+    const [removed] = gameState.queue.splice(idx, 1);
+    lastActiveAt.delete(uid);
+    inactiveWarned.delete(uid);
+    pushRecentEvent('warn', `🚫 Admin mời ${removed.nickname} khỏi hàng đợi`);
+    speakMC(mcPick('adminKickQueue', { name: removed.nickname }));
+    emitGameState();
+    return { ok: true, kicked: removed.nickname };
+  }
+
   if (action === 'clearQueue') {
     gameState.queue = [];
     pushRecentEvent('system', '🗑️ Admin đã xóa hàng đợi');

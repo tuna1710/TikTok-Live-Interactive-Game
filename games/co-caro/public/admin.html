@@ -282,6 +282,23 @@
 
     socket.on('musicConfig', (cfg) => { musicCfg = Object.assign({}, musicCfg, cfg); renderMusic(); });
 
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function kickQueueUser(btn) {
+      const uid = btn.dataset.uid;
+      const name = btn.dataset.name || uid;
+      if (!confirm(`Mời "${name}" ra khỏi hàng đợi?`)) return;
+      const out = await sendAction('kickQueue', { uniqueId: uid });
+      if (!out.ok) alert(out.message || 'Không kick được');
+    }
+
     function applyTtsConfig() {
       const engine = document.getElementById('ttsEngine').value;
       const rate = Number(document.getElementById('ttsRate').value || 1.2);
@@ -358,9 +375,10 @@
         qEl.innerHTML = '<div style="color:#64748b;font-size:13px;margin-top:6px;">Hàng đợi đang trống</div>';
       } else {
         qEl.innerHTML = s.queue.map((q, i) => `
-          <div class="queue-item">
-            <span><b>#${i + 1}</b> ${q.nickname} (@${q.uniqueId})</span>
-            <span style="color:#38bdf8;font-weight:700;">💎 ${q.queueCoins} xu</span>
+          <div class="queue-item" style="align-items:center;gap:8px;">
+            <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>#${i + 1}</b> ${escapeHtml(q.nickname)} (@${escapeHtml(q.uniqueId)})</span>
+            <span style="color:#38bdf8;font-weight:700;white-space:nowrap;">💎 ${Number(q.queueCoins) || 0} xu</span>
+            <button class="red" style="padding:3px 8px;font-size:11px;" data-uid="${escapeHtml(q.uniqueId)}" data-name="${escapeHtml(q.nickname)}" onclick="kickQueueUser(this)">🚫 Kick</button>
           </div>
         `).join('');
       }

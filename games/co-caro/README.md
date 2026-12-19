@@ -21,8 +21,9 @@ Game Cờ Caro 15x15 tương tác trực tiếp trên **TikTok Live**, cho phép
 6. **Tự Dọn Hàng Đợi**: người không tặng quà mà không bình luận/thả tim/chia sẻ quá **3 phút** sẽ bị mời khỏi hàng đợi (MC cảnh báo trước 30 giây). Người đã tặng quà không bị kick. Đổi thời gian bằng biến môi trường `QUEUE_INACTIVE_SECONDS` (tối thiểu 30).
 7. **MC Nhiều Câu Bình Luận**: mỗi tình huống có nhiều câu biến thể (file `mcPhrases.js`), không lặp lại câu vừa nói. Muốn thêm câu mới chỉ cần thêm vào mảng tương ứng.
 8. **Nhạc Nền**: 4 bài tạo bằng code (đàn tranh, lo-fi, piano, sáo trúc) và hỗ trợ file mp3/ogg/wav trong `public/music/`. Chọn bài, bật/tắt, chỉnh âm lượng ở trang `admin.html` (hoặc rê chuột vào góc phải trên của trang game). Nhạc tự nhỏ lại khi MC nói.
-9. **Bảng Hướng Dẫn Cách Chơi** cạnh bảng hàng đợi trên màn hình livestream.
-10. **Giao Diện 9:16 Tối Ưu Cho Livestream**:
+9. **Admin Kick Hàng Đợi**: nút `🚫 Kick` cạnh từng người trong danh sách hàng đợi ở `admin.html` (người bị kick vẫn có thể gõ `chơi` để xếp hàng lại).
+10. **Bảng Hướng Dẫn Cách Chơi** cạnh bảng hàng đợi trên màn hình livestream.
+11. **Giao Diện 9:16 Tối Ưu Cho Livestream**:
    - Tối ưu hoàn toàn cho **TikTok LIVE Studio** và **OBS Studio**.
    - Thiết kế trực quan, hiển thị rõ ràng hàng đợi và trạng thái 2 kỳ thủ (Chủ Đài X & Thách Đấu O).
 

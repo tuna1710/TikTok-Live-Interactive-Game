@@ -169,6 +169,12 @@ const PHRASES = {
     'Ghế của {names} đã được thu hồi vì vắng tương tác!',
   ],
 
+  adminKickQueue: [
+    '{name} đã được mời ra khỏi hàng đợi.',
+    'Ban tổ chức vừa mời {name} rời hàng đợi.',
+    '{name} không còn trong hàng đợi nữa nhé!',
+  ],
+
   // ---- Nhắc khán giả định kỳ ----
   remindQueue: [
     'Đang có {count} kỳ thủ trong hàng đợi cờ Caro. Cả nhà bình luận chữ chơi hoặc số 1 để xếp hàng nhé!',
